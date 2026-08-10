@@ -21,3 +21,17 @@ Nettside for MCTY (MCTY Eiendom AS, org.nr 935 896 134). Statisk site, ingen bui
 ## Struktur
 
 Alle sider er selvstendige `index.html` i egne mapper. Delt CSS i `css/site.css`, bilder/video i `assets/`, logo-favicon i `favicon.svg`.
+
+## Endringer via @claude (for Marie og Anders)
+
+Repoet har en Claude-integrasjon: skriv hva du vil endre, så gjør Claude det.
+
+1. Gå til fanen **Issues** øverst → **New issue**
+2. Skriv hva du vil, på vanlig norsk, og start med `@claude`. Eksempler:
+   - `@claude Endre teksten under Om oss til: «...»`
+   - `@claude Bytt svartiden på Vi kjøper-siden til 3 virkedager`
+   - `@claude Legg inn dette som biografi for Marie: «...»`
+3. Claude svarer i saken og lager en **pull request** med endringen
+4. Erlend (eller den som har tilgang) godkjenner, og endringen går live på mcty.no automatisk
+
+Claude følger husreglene i `CLAUDE.md` (tone, design, hva som ikke skal røres).
