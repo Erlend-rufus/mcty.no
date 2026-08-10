@@ -1,0 +1,6 @@
+# SPERRET FØR LANSERING: siden inneholder plassholdere.
+# Ved lansering: bytt ut hele filen med:
+#   User-agent: *
+#   Allow: /
+User-agent: *
+Disallow: /
