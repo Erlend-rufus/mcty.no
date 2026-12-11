@@ -27,7 +27,7 @@ try:
     from matplotlib.path import Path as Polygon
     from scipy.interpolate import RBFInterpolator
 except ImportError as e:
-    sys.exit(f"Mangler bibliotek ({e.name}). Installer med: pip install numpy scipy trimesh matplotlib")
+    sys.exit(f"Mangler bibliotek ({e.name}). Installer med: pip install numpy scipy trimesh matplotlib mapbox_earcut")
 
 
 # ---------------------------------------------------------------------------------
@@ -35,12 +35,13 @@ except ImportError as e:
 # bakveggen, z opp fra gulv 1. etasje.
 # ---------------------------------------------------------------------------------
 class Deler:
-    """Samler bokser per materiale."""
+    """Samler bokser per gruppe og materiale. Gruppen brukes av etasjevelgeren i webviseren."""
 
     def __init__(self):
-        self.v: dict[str, list[np.ndarray]] = {}
-        self.f: dict[str, list[np.ndarray]] = {}
-        self.n: dict[str, int] = {}
+        self.gruppe = ""
+        self.v: dict[tuple, list[np.ndarray]] = {}
+        self.f: dict[tuple, list[np.ndarray]] = {}
+        self.n: dict[tuple, int] = {}
 
     def boks(self, mat: str, x, y, z):
         x0, x1 = sorted(x); y0, y1 = sorted(y); z0, z1 = sorted(z)
@@ -63,14 +64,42 @@ class Deler:
             f += [[i, j, n + j], [i, n + j, n + i], [n + i, n + j, 2 * n]]
         self.legg_til(mat, v, np.array(f))
 
+    def flate(self, mat: str, ytre, hull, z):
+        """Vannrett flate med vilkårlig omriss, og eventuelle hull."""
+        import mapbox_earcut
+        ringer = [np.asarray(ytre, dtype=float)] + [np.asarray(h, dtype=float) for h in hull]
+        pkt = np.vstack(ringer)
+        f = mapbox_earcut.triangulate_float64(pkt, np.cumsum([len(r) for r in ringer]).astype(np.uint32))
+        self.legg_til(mat, np.column_stack([pkt, np.full(len(pkt), float(z))]), np.asarray(f).reshape(-1, 3))
+
+    def prisme(self, mat: str, ytre, hull, z0, z1):
+        """Loddrett ekstrudert omriss: toppflate og sider. Bunnen står mot et gulv og utelates."""
+        self.flate(mat, ytre, hull, z1)
+        for r in [ytre] + list(hull):
+            r = np.asarray(r, dtype=float)
+            n = len(r)
+            v = np.vstack([np.column_stack([r, np.full(n, float(z0))]), np.column_stack([r, np.full(n, float(z1))])])
+            f = [[i, (i + 1) % n, n + (i + 1) % n] for i in range(n)] + [[i, n + (i + 1) % n, n + i] for i in range(n)]
+            self.legg_til(mat, v, np.array(f))
+
     def legg_til(self, mat: str, v: np.ndarray, f: np.ndarray):
-        off = self.n.get(mat, 0)
-        self.v.setdefault(mat, []).append(v)
-        self.f.setdefault(mat, []).append(f + off)
-        self.n[mat] = off + len(v)
+        k = (self.gruppe, mat)
+        off = self.n.get(k, 0)
+        self.v.setdefault(k, []).append(v)
+        self.f.setdefault(k, []).append(f + off)
+        self.n[k] = off + len(v)
+
+    def nett_gruppert(self) -> dict[tuple, tuple[np.ndarray, np.ndarray]]:
+        """{(gruppe, materiale): (hjørner, flater)}"""
+        return {k: (np.vstack(self.v[k]), np.vstack(self.f[k])) for k in self.v}
 
     def nett(self) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-        return {m: (np.vstack(self.v[m]), np.vstack(self.f[m])) for m in self.v}
+        """{materiale: (hjørner, flater)}, gruppene slått sammen."""
+        ut: dict[str, tuple[list, list, int]] = {}
+        for (_, mat), (v, f) in self.nett_gruppert().items():
+            vs, fs, off = ut.get(mat, ([], [], 0))
+            ut[mat] = (vs + [v], fs + [f + off], off + len(v))
+        return {m: (np.vstack(vs), np.vstack(fs)) for m, (vs, fs, _) in ut.items()}
 
 
 def vegg(d: Deler, t: dict, akse: str, linje: float, ut: int, langs: tuple, z: tuple, apninger: list[dict]):
@@ -120,7 +149,23 @@ def vegg(d: Deler, t: dict, akse: str, linje: float, ut: int, langs: tuple, z: t
     b("kledning", pos, a1, (z0, z1))
 
 
-def bygg_hus(t: dict) -> Deler:
+def rektangel_uten_hull(x, y, hull: list) -> list[tuple]:
+    """Deler et rektangel i bokser rundt rektangulære hull [x0, y0, x1, y1]."""
+    xs = sorted({x[0], x[1], *[v for h in hull for v in (h[0], h[2]) if x[0] < v < x[1]]})
+    ut = []
+    for xa, xb in zip(xs, xs[1:]):
+        sperret = sorted((h[1], h[3]) for h in hull if h[0] < xb and h[2] > xa)
+        ya = y[0]
+        for h0, h1 in sperret:
+            if h0 > ya:
+                ut.append(((xa, xb), (ya, h0)))
+            ya = max(ya, h1)
+        if ya < y[1]:
+            ut.append(((xa, xb), (ya, y[1])))
+    return ut
+
+
+def bygg_hus(t: dict, trappehull: list | None = None) -> Deler:
     d = Deler()
     h = t["hoyder"]
     L, D = t["ytre_mal"]["lengde"], t["ytre_mal"]["dybde"]
@@ -133,6 +178,9 @@ def bygg_hus(t: dict) -> Deler:
     sy1 = sor["y"][1]
     kx0, kx1 = kropp["x"]
 
+    # Gruppene styrer etasjevelgeren i webviseren: e1 er alt opp til underkant av det
+    # mørke båndet, e2 er etasjeskilleren og 2. etasje, tak er gesimskassen og pipene.
+    d.gruppe = "e1"
     # Sokkel og gulv under 1. etasje
     for blk in (sor, kropp):
         d.boks("sokkel", (blk["x"][0] - kl, blk["x"][1] + kl), (blk["y"][0] - kl, blk["y"][1] + kl),
@@ -149,9 +197,24 @@ def bygg_hus(t: dict) -> Deler:
     vegg(d, t, "x", kx1, +1, (sy1, D), z1, ap.get("kropp_ost1", []))
     vegg(d, t, "y", D, +1, (kx0, kx1), z1, ap.get("nord1", []))
 
+    # Carport: søyle i ytre hjørne og dekke på bakken
+    cp = t["carport"]
+    for s in cp["soyler"]:
+        d.boks("mork", s["x"], s["y"], (h["planert"], h["underkant_band"]))
+    for dk in cp["dekker"]:
+        d.boks("dekke", dk["x"], dk["y"], (h["planert"], h["planert"] + 30))
+    # Søylene under terrassen
+    te = t["terrasse"]
+    y_ut = -te["dybde"]
+    for sx in te["soyler"]:
+        d.boks("mork", sx, (y_ut, y_ut + te["soyle"]), (h["planert"], h["underkant_band"]))
+
+    d.gruppe = "e2"
     # Etasjeskiller med det mørke båndet. Går ut under terrassen.
     bd = t["band"]
-    d.boks("mork", bd["x"], bd["y"], (h["underkant_band"], h["overkant_band"]))
+    # Trappehullene fra interiøret skjæres ut, ellers står trappa inne i dekket.
+    for bx, by in rektangel_uten_hull(bd["x"], bd["y"], trappehull or []):
+        d.boks("mork", bx, by, (h["underkant_band"], h["overkant_band"]))
     # Terrassegulv og gulv 2. etasje oppå båndet
     d.boks("dekke", (bd["x"][0], bd["x"][1]), (bd["y"][0], 0), (h["overkant_band"], h["gulv2"]))
 
@@ -166,21 +229,23 @@ def bygg_hus(t: dict) -> Deler:
     hb = t["hjornebord"]["bredde"]
     for x0 in (-kl - 5, L + kl + 5 - hb):
         d.boks("mork", (x0, x0 + hb), (D + kl, D + kl + 15), z2)
-    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["gulv1"], h["topp_vegg2"]))
+    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["overkant_band"], h["topp_vegg2"]))
+    d.gruppe = "e1"
+    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["gulv1"], h["underkant_band"]))
 
     # Tak: flat gesimskasse med utstikk hele veien rundt
+    d.gruppe = "tak"
     u = t["tak"]["utstikk"]
     d.boks("mork", (-u, L + u), (-u, D + u), (h["topp_vegg2"], h["topp_gesims"]))
     for p in t["piper"]:
         d.sylinder("mork", p["x"], p["y"], p["diameter"] / 2, h["topp_gesims"], p["topp"])
 
-    # Terrasse: søyler, skillevegg og glassrekkverk
-    te = t["terrasse"]
-    y_ut = -te["dybde"]
-    for sx in te["soyler"]:
-        d.boks("mork", sx, (y_ut, y_ut + te["soyle"]), (h["planert"], h["underkant_band"]))
+    # Terrasse: skillevegg og glassrekkverk. Skilleveggen deles ved båndet.
     sk = te["skillevegg"]
-    d.boks("mork", sk["x"], (y_ut, -kl), sk["z"])
+    d.gruppe = "e1"
+    d.boks("mork", sk["x"], (y_ut, -kl), (sk["z"][0], h["underkant_band"]))
+    d.gruppe = "e2"
+    d.boks("mork", sk["x"], (y_ut, -kl), (h["underkant_band"], sk["z"][1]))
     g0, g1 = te["rekkverk_glass"]
     rt = te["rekkverk_topp"]
     x0, x1 = te["x"]
@@ -190,14 +255,84 @@ def bygg_hus(t: dict) -> Deler:
     for xe in (x0, x1 - 20):
         d.boks("rekkverk", (xe, xe + 20), (y_ut, -kl), (g0, g1))
         d.boks("mork", (xe - 10, xe + 30), (y_ut, -kl), (g1, rt))
-
-    # Carport: søyle i ytre hjørne og dekke på bakken
-    cp = t["carport"]
-    for s in cp["soyler"]:
-        d.boks("mork", s["x"], s["y"], (h["planert"], h["underkant_band"]))
-    for dk in cp["dekker"]:
-        d.boks("dekke", dk["x"], dk["y"], (h["planert"], h["planert"] + 30))
+    d.gruppe = ""
     return d
+
+
+# ---------------------------------------------------------------------------------
+# Interiør: innervegger, romgulv og trapp, fra seksjonen "interior" i modelldataene
+# ---------------------------------------------------------------------------------
+GULV_OVER = 5  # romflatene ligger 5 mm over dekket, så de ikke flimrer mot det
+
+
+def trappehull(modell: dict) -> list:
+    i = modell.get("interior")
+    return [b["hull"] for b in i["trapp"]["boliger"].values()] if i else []
+
+
+def bygg_interior(modell: dict) -> tuple[Deler, dict]:
+    """Returnerer delene og materialene til romgulvene. Gruppene er e1, e2 og trapp,
+    materialnavnet på et romgulv er rom-<id>, slik at webviseren kan finne rommet."""
+    i, h = modell["interior"], modell["typologi"]["hoyder"]
+    d = Deler()
+    mat = {}
+    for e in i["etasjer"]:
+        d.gruppe = e["id"]
+        forste = e["gulv"] == h["gulv1"]
+        z0 = e["gulv"] if forste else h["overkant_band"]
+        z1 = e["gulv"] + e["takhoyde"]
+        for v in e["vegger"]:
+            d.prisme("innervegg", v["ytre"], v.get("hull", []), z0, z1)
+        for dor in e["dorer"]:                      # veggfeltet over døra
+            d.prisme("innervegg", dor, [], e["gulv"] + i["dor_hoyde"], z1)
+        hull = [] if forste else trappehull(modell)
+        for r in e["rom"]:
+            navn = f"rom-{r['id']}"
+            mat[navn] = {"farge": r.get("farge", modell["materialer"]["dekke"]["farge"])}
+            ute = r["type"] == "ute"
+            z = (h["planert"] + 30 if forste else e["gulv"]) if ute else e["gulv"]
+            inni = []
+            for x0, y0, x1, y1 in hull:             # trappehullet ligger inne i stuesonen
+                xs, ys = [p[0] for p in r["polygon"]], [p[1] for p in r["polygon"]]
+                if min(xs) <= x0 and x1 <= max(xs) and min(ys) <= y0 and y1 <= max(ys) and r["type"] == "stue":
+                    inni.append([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+            d.flate(navn, r["polygon"], inni, z + GULV_OVER)
+    d.gruppe = "trapp"
+    stig = h["gulv2"] / i["trapp"]["opptrinn"]
+    for b in i["trapp"]["boliger"].values():
+        for n, trinn in enumerate(b["trinn"][:-1], start=1):   # det siste inntrinnet er gulvet i 2. etasje
+            d.prisme("trapp", trinn, [], (n - 1) * stig, n * stig)
+    return d, mat
+
+
+def interior_deler(modell: dict) -> tuple[dict, dict]:
+    d, mat = bygg_interior(modell)
+    ut = {}
+    for b in modell["bygg"]:
+        for (grp, m), (v, f) in d.nett_gruppert().items():
+            ut[f"{b['id']}__{grp}__{m}"] = (plasser(modell, v, b["id"]), f, m)
+    return ut, mat
+
+
+def kontroller_interior(modell: dict) -> list[str]:
+    """Fase 3: hvert rom skal ha arealet som står på tegningen."""
+    feil = []
+    d, _ = bygg_interior(modell)
+    nett = d.nett()
+    hull = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in trappehull(modell)[:1])
+    for e in modell["interior"]["etasjer"]:
+        for r in e["rom"]:
+            v, f = nett[f"rom-{r['id']}"]
+            t = v[f]
+            bygget = float(np.abs(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2]).sum()) / 2e6
+            if r["type"] == "stue":
+                bygget += hull / 1e6
+            avvik = bygget - r["areal_tegning"]
+            grense = 0.45 if r["type"] == "ute" else 0.06
+            print(f"  {r['id']:<18} tegning {r['areal_tegning']:>5.1f}  bygget {bygget:>6.2f}  avvik {avvik:+.2f}")
+            if abs(avvik) > grense:
+                feil.append(f"{r['id']}: bygget areal {bygget:.2f} avviker fra tegningens {r['areal_tegning']}")
+    return feil
 
 
 # ---------------------------------------------------------------------------------
@@ -343,24 +478,25 @@ def murer(modell: dict, d: Deler):
 def bygg(modell: dict, terrengvariant: str = "nytt", med_terreng: bool = True) -> dict:
     """Returnerer {navn: (hjørner i meter, flater, materialnavn)} i modellkoordinater."""
     ut = {}
-    hus = bygg_hus(modell["typologi"]).nett()
+    # Navnene er <objekt>__<gruppe>__<materiale>. Webviseren leser gruppen av navnet.
+    hus = bygg_hus(modell["typologi"], trappehull(modell)).nett_gruppert()
     for b in modell["bygg"]:
-        for mat, (v, f) in hus.items():
-            ut[f"{b['id']}/{mat}"] = (plasser(modell, v, b["id"]), f, mat)
+        for (grp, mat), (v, f) in hus.items():
+            ut[f"{b['id']}__{grp}__{mat}"] = (plasser(modell, v, b["id"]), f, mat)
     md = Deler()
     murer(modell, md)
     for mat, (v, f) in md.nett().items():
-        ut[f"murer/{mat}"] = (v, f, mat)
+        ut[f"murer__ute__{mat}"] = (v, f, mat)
     if med_terreng:
         t = terreng(modell)
         z = t["ny"] if terrengvariant == "nytt" else t["eks"]
         v = til_modell(modell, t["p"][:, 0], t["p"][:, 1], z)
         if terrengvariant == "nytt":
             pf = t["plata"][t["flater"]].all(axis=1)
-            ut["terreng/plata"] = (v, t["flater"][pf], "plata")
-            ut["terreng/terreng"] = (v, t["flater"][~pf], "terreng")
+            ut["terreng__ute__plata"] = (v, t["flater"][pf], "plata")
+            ut["terreng__ute__terreng"] = (v, t["flater"][~pf], "terreng")
         else:
-            ut["terreng/terreng"] = (v, t["flater"], "terreng")
+            ut["terreng__ute__terreng"] = (v, t["flater"], "terreng")
     return ut
 
 
@@ -408,6 +544,7 @@ def main() -> int:
     ap.add_argument("modell", type=Path)
     ap.add_argument("-o", "--ut", type=Path, default=Path("geitevikja.glb"))
     ap.add_argument("--terreng", choices=["nytt", "eksisterende"], default="nytt")
+    ap.add_argument("--interior", type=Path, help="skriv innervegger, romgulv og trapp til en egen GLB-fil")
     args = ap.parse_args()
     modell = json.loads(args.modell.read_text(encoding="utf-8"))
 
@@ -420,6 +557,18 @@ def main() -> int:
     skriv_glb(deler, modell["materialer"], args.ut)
     trekanter = sum(len(f) for _, f, _ in deler.values())
     print(f"Skrev {args.ut} ({args.ut.stat().st_size / 1024:.0f} kB, {trekanter} trekanter, {len(deler)} deler)")
+
+    if args.interior:
+        if "interior" not in modell:
+            sys.exit("Modelldataene mangler seksjonen interior. Kjør tools/interior.py først.")
+        print("Kontroll av romarealer:")
+        feil = kontroller_interior(modell)
+        if feil:
+            sys.exit("AVBRUTT:\n  " + "\n  ".join(feil))
+        inne, rommat = interior_deler(modell)
+        skriv_glb(inne, {**modell["materialer"], **rommat}, args.interior)
+        trekanter = sum(len(f) for _, f, _ in inne.values())
+        print(f"Skrev {args.interior} ({args.interior.stat().st_size / 1024:.0f} kB, {trekanter} trekanter, {len(inne)} deler)")
     return 0
 
 

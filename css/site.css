@@ -358,3 +358,36 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .skjema--lys-side label { color: var(--note); }
 .skjema--lys-side input, .skjema--lys-side textarea { background: var(--flate); border-color: var(--linje); color: var(--lys); }
 .skjema--lys-side input:focus-visible, .skjema--lys-side textarea:focus-visible { outline-color: var(--sand); }
+
+/* 3D-viser. Brukes av /assets/3d/viser.js på prosjektsidene. */
+.viser { margin-top: 2rem; }
+.viser-tittel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.viser-flate { position: relative; aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; background: var(--flate); border: 1px solid var(--linje); overflow: hidden; }
+@media (max-width: 700px) { .viser-flate { aspect-ratio: 4 / 5; max-height: 70vh; } }
+.viser-poster, .viser-flate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.viser-poster { object-fit: cover; }
+.viser-flate canvas { cursor: grab; outline: none; }
+.viser-flate canvas:active { cursor: grabbing; }
+.viser-flate canvas:focus-visible { outline: 3px solid var(--sand); outline-offset: -3px; }
+.viser-flate canvas[hidden] { display: none; }
+.viser--aktiv .viser-poster { visibility: hidden; }
+.viser-merke { position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2; pointer-events: none; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,240,234,0.9); background: rgba(11,10,9,0.6); padding: 0.3rem 0.6rem; }
+.viser-start { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
+.viser-start[hidden] { display: none; }
+.viser-start:disabled { opacity: 0.7; cursor: progress; }
+.viser-status { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--note); max-width: none; }
+.viser-kontroller { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin-top: 0.6rem; }
+.viser-kontroller[hidden] { display: none; }
+@media (max-width: 820px) { .viser-kontroller { grid-template-columns: 1fr; } }
+.viser-navn { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--note); margin-bottom: 0.5rem; }
+.viser-knapper { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.viser-valg { -webkit-tap-highlight-color: transparent; border: 1px solid var(--linje); background: transparent; color: var(--dus); font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.55rem 0.9rem; min-height: 44px; cursor: pointer; }
+.viser-valg:hover { border-color: var(--sand-mork); color: var(--lys); }
+.viser-valg[aria-pressed="true"] { background: var(--sand); color: #1A1712; border-color: var(--sand); }
+.viser-valg:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.viser-rom { grid-column: 1 / -1; }
+.viser-rom[hidden] { display: none; }
+.viser-velger { border: 1px solid var(--linje); background: var(--flate); color: var(--lys); font: inherit; font-size: 0.9rem; padding: 0.55rem 0.9rem; min-height: 44px; min-width: min(100%, 18rem); cursor: pointer; }
+.viser-velger:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.viser-rominfo { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--lys); max-width: none; }
+.viser-hjelp { grid-column: 1 / -1; font-size: 0.82rem; color: var(--note); margin: 0; max-width: none; }
