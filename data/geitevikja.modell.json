@@ -3177,6 +3177,132 @@
    "_merknad": "Kameraet viseren går til når en etasje velges, høyt nok til å se ned i rommene."
   }
  },
+ "film": {
+  "_merknad": "Leses av tools/render_film.py. Kameraene følger samme mønster som 'viser': type 'bane' er retning i grader fra nord, avstand og kote fra midten av bebyggelsen, type 'bygg' er punkter i husets lokale aksesystem i millimeter. Solretningen regnes ut for tomtas posisjon på tidspunktet under.",
+  "sol": {
+   "tidspunkt": "2027-06-15T17:00",
+   "utc_forskyvning_timer": 2,
+   "kilde": "Valgt for lesbarhet: ettermiddagssol fra vest på terrassefasadene. Ikke en solstudie.",
+   "styrke": 2.2,
+   "himmel_styrke": 0.35,
+   "eksponering": -0.3
+  },
+  "bildevinkel_grader": 38,
+  "stills_px": [
+   1600,
+   900
+  ],
+  "stills_stråler": 96,
+  "film_px": [
+   960,
+   540
+  ],
+  "film_stråler": 16,
+  "varighet_s": 24,
+  "bilder_per_s": 24,
+  "stills": [
+   {
+    "id": "fra-sjosiden",
+    "navn": "Begge husene sett fra sjøsiden",
+    "type": "bane",
+    "retning_grader": 262,
+    "avstand_m": 62,
+    "kote": 36,
+    "ser_mot_kote": 27
+   },
+   {
+    "id": "fra-parkeringen",
+    "navn": "Sett fra parkeringen i nordøst",
+    "type": "bane",
+    "retning_grader": 50,
+    "avstand_m": 52,
+    "kote": 38,
+    "ser_mot_kote": 27
+   },
+   {
+    "id": "fugleperspektiv",
+    "navn": "Fugleperspektiv med terrenget",
+    "type": "bane",
+    "retning_grader": 235,
+    "avstand_m": 70,
+    "kote": 64
+   },
+   {
+    "id": "fra-sor",
+    "navn": "Begge husene sett fra sør",
+    "type": "bane",
+    "retning_grader": 185,
+    "avstand_m": 60,
+    "kote": 40,
+    "ser_mot_kote": 27
+   },
+   {
+    "id": "plan-2-etasje",
+    "navn": "2. etasje i nedre hus, uten tak",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     5200,
+     -9000,
+     21000
+    ],
+    "ser_mot_lokal_mm": [
+     7200,
+     3900,
+     2886
+    ],
+    "skjul": [
+     "tak"
+    ]
+   },
+   {
+    "id": "plan-1-etasje",
+    "navn": "1. etasje i nedre hus, uten etasjen over",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     5200,
+     -9000,
+     19000
+    ],
+    "ser_mot_lokal_mm": [
+     7200,
+     4200,
+     0
+    ],
+    "skjul": [
+     "tak",
+     "e2"
+    ]
+   }
+  ],
+  "bane": [
+   {
+    "retning_grader": 300,
+    "avstand_m": 78,
+    "kote": 52,
+    "ser_mot_kote": 27
+   },
+   {
+    "retning_grader": 255,
+    "avstand_m": 64,
+    "kote": 41,
+    "ser_mot_kote": 27
+   },
+   {
+    "retning_grader": 212,
+    "avstand_m": 58,
+    "kote": 38,
+    "ser_mot_kote": 27
+   },
+   {
+    "retning_grader": 172,
+    "avstand_m": 62,
+    "kote": 46,
+    "ser_mot_kote": 27
+   }
+  ]
+ },
  "avvik": [
   "Gesims: tegningenes 6 490 er målt fra planert terreng, ikke fra gulv. Over gulv 1. etasje er gesimsen 6 240.",
   "Profil 4 oppgir gesims 30,69 på øvre hus, profil 2 oppgir 30,79. Modellen bruker 30,79, som følger av gulv 24,55 pluss 6,24.",
