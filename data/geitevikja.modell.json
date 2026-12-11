@@ -615,6 +615,38 @@
    ]
   }
  },
+ "viser": {
+  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er utelatt i fase 2: omgivelsene utenfor tomta er ikke modellert, så utsikten ville vært en tom flate.",
+  "standard": "fugl",
+  "utsiktspunkt": [
+   {
+    "id": "fugl",
+    "navn": "Fugleperspektiv",
+    "type": "bane",
+    "retning_grader": 235,
+    "avstand_m": 70,
+    "kote": 64
+   },
+   {
+    "id": "sjo",
+    "navn": "Fra sjøsiden",
+    "type": "bane",
+    "retning_grader": 270,
+    "avstand_m": 58,
+    "kote": 31,
+    "kilde": "A10-01: sjøen ligger vest for tomta. Kameraet står på kote 31, like over midten av bebyggelsen, ikke ved vannflaten, fordi terrenget mellom tomta og sjøen ikke er modellert."
+   },
+   {
+    "id": "parkering",
+    "navn": "Fra parkeringen",
+    "type": "bane",
+    "retning_grader": 45,
+    "avstand_m": 44,
+    "kote": 35,
+    "kilde": "A10-01: parkeringen ligger nordøst på tomta. Terrenget der er eksisterende terreng, se FUNN.md punkt 11."
+   }
+  ]
+ },
  "avvik": [
   "Gesims: tegningenes 6 490 er målt fra planert terreng, ikke fra gulv. Over gulv 1. etasje er gesimsen 6 240.",
   "Profil 4 oppgir gesims 30,69 på øvre hus, profil 2 oppgir 30,79. Modellen bruker 30,79, som følger av gulv 24,55 pluss 6,24.",

@@ -35,12 +35,13 @@ except ImportError as e:
 # bakveggen, z opp fra gulv 1. etasje.
 # ---------------------------------------------------------------------------------
 class Deler:
-    """Samler bokser per materiale."""
+    """Samler bokser per gruppe og materiale. Gruppen brukes av etasjevelgeren i webviseren."""
 
     def __init__(self):
-        self.v: dict[str, list[np.ndarray]] = {}
-        self.f: dict[str, list[np.ndarray]] = {}
-        self.n: dict[str, int] = {}
+        self.gruppe = ""
+        self.v: dict[tuple, list[np.ndarray]] = {}
+        self.f: dict[tuple, list[np.ndarray]] = {}
+        self.n: dict[tuple, int] = {}
 
     def boks(self, mat: str, x, y, z):
         x0, x1 = sorted(x); y0, y1 = sorted(y); z0, z1 = sorted(z)
@@ -64,13 +65,23 @@ class Deler:
         self.legg_til(mat, v, np.array(f))
 
     def legg_til(self, mat: str, v: np.ndarray, f: np.ndarray):
-        off = self.n.get(mat, 0)
-        self.v.setdefault(mat, []).append(v)
-        self.f.setdefault(mat, []).append(f + off)
-        self.n[mat] = off + len(v)
+        k = (self.gruppe, mat)
+        off = self.n.get(k, 0)
+        self.v.setdefault(k, []).append(v)
+        self.f.setdefault(k, []).append(f + off)
+        self.n[k] = off + len(v)
+
+    def nett_gruppert(self) -> dict[tuple, tuple[np.ndarray, np.ndarray]]:
+        """{(gruppe, materiale): (hjørner, flater)}"""
+        return {k: (np.vstack(self.v[k]), np.vstack(self.f[k])) for k in self.v}
 
     def nett(self) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-        return {m: (np.vstack(self.v[m]), np.vstack(self.f[m])) for m in self.v}
+        """{materiale: (hjørner, flater)}, gruppene slått sammen."""
+        ut: dict[str, tuple[list, list, int]] = {}
+        for (_, mat), (v, f) in self.nett_gruppert().items():
+            vs, fs, off = ut.get(mat, ([], [], 0))
+            ut[mat] = (vs + [v], fs + [f + off], off + len(v))
+        return {m: (np.vstack(vs), np.vstack(fs)) for m, (vs, fs, _) in ut.items()}
 
 
 def vegg(d: Deler, t: dict, akse: str, linje: float, ut: int, langs: tuple, z: tuple, apninger: list[dict]):
@@ -133,6 +144,9 @@ def bygg_hus(t: dict) -> Deler:
     sy1 = sor["y"][1]
     kx0, kx1 = kropp["x"]
 
+    # Gruppene styrer etasjevelgeren i webviseren: e1 er alt opp til underkant av det
+    # mørke båndet, e2 er etasjeskilleren og 2. etasje, tak er gesimskassen og pipene.
+    d.gruppe = "e1"
     # Sokkel og gulv under 1. etasje
     for blk in (sor, kropp):
         d.boks("sokkel", (blk["x"][0] - kl, blk["x"][1] + kl), (blk["y"][0] - kl, blk["y"][1] + kl),
@@ -149,6 +163,19 @@ def bygg_hus(t: dict) -> Deler:
     vegg(d, t, "x", kx1, +1, (sy1, D), z1, ap.get("kropp_ost1", []))
     vegg(d, t, "y", D, +1, (kx0, kx1), z1, ap.get("nord1", []))
 
+    # Carport: søyle i ytre hjørne og dekke på bakken
+    cp = t["carport"]
+    for s in cp["soyler"]:
+        d.boks("mork", s["x"], s["y"], (h["planert"], h["underkant_band"]))
+    for dk in cp["dekker"]:
+        d.boks("dekke", dk["x"], dk["y"], (h["planert"], h["planert"] + 30))
+    # Søylene under terrassen
+    te = t["terrasse"]
+    y_ut = -te["dybde"]
+    for sx in te["soyler"]:
+        d.boks("mork", sx, (y_ut, y_ut + te["soyle"]), (h["planert"], h["underkant_band"]))
+
+    d.gruppe = "e2"
     # Etasjeskiller med det mørke båndet. Går ut under terrassen.
     bd = t["band"]
     d.boks("mork", bd["x"], bd["y"], (h["underkant_band"], h["overkant_band"]))
@@ -166,21 +193,23 @@ def bygg_hus(t: dict) -> Deler:
     hb = t["hjornebord"]["bredde"]
     for x0 in (-kl - 5, L + kl + 5 - hb):
         d.boks("mork", (x0, x0 + hb), (D + kl, D + kl + 15), z2)
-    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["gulv1"], h["topp_vegg2"]))
+    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["overkant_band"], h["topp_vegg2"]))
+    d.gruppe = "e1"
+    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["gulv1"], h["underkant_band"]))
 
     # Tak: flat gesimskasse med utstikk hele veien rundt
+    d.gruppe = "tak"
     u = t["tak"]["utstikk"]
     d.boks("mork", (-u, L + u), (-u, D + u), (h["topp_vegg2"], h["topp_gesims"]))
     for p in t["piper"]:
         d.sylinder("mork", p["x"], p["y"], p["diameter"] / 2, h["topp_gesims"], p["topp"])
 
-    # Terrasse: søyler, skillevegg og glassrekkverk
-    te = t["terrasse"]
-    y_ut = -te["dybde"]
-    for sx in te["soyler"]:
-        d.boks("mork", sx, (y_ut, y_ut + te["soyle"]), (h["planert"], h["underkant_band"]))
+    # Terrasse: skillevegg og glassrekkverk. Skilleveggen deles ved båndet.
     sk = te["skillevegg"]
-    d.boks("mork", sk["x"], (y_ut, -kl), sk["z"])
+    d.gruppe = "e1"
+    d.boks("mork", sk["x"], (y_ut, -kl), (sk["z"][0], h["underkant_band"]))
+    d.gruppe = "e2"
+    d.boks("mork", sk["x"], (y_ut, -kl), (h["underkant_band"], sk["z"][1]))
     g0, g1 = te["rekkverk_glass"]
     rt = te["rekkverk_topp"]
     x0, x1 = te["x"]
@@ -190,13 +219,7 @@ def bygg_hus(t: dict) -> Deler:
     for xe in (x0, x1 - 20):
         d.boks("rekkverk", (xe, xe + 20), (y_ut, -kl), (g0, g1))
         d.boks("mork", (xe - 10, xe + 30), (y_ut, -kl), (g1, rt))
-
-    # Carport: søyle i ytre hjørne og dekke på bakken
-    cp = t["carport"]
-    for s in cp["soyler"]:
-        d.boks("mork", s["x"], s["y"], (h["planert"], h["underkant_band"]))
-    for dk in cp["dekker"]:
-        d.boks("dekke", dk["x"], dk["y"], (h["planert"], h["planert"] + 30))
+    d.gruppe = ""
     return d
 
 
@@ -343,24 +366,25 @@ def murer(modell: dict, d: Deler):
 def bygg(modell: dict, terrengvariant: str = "nytt", med_terreng: bool = True) -> dict:
     """Returnerer {navn: (hjørner i meter, flater, materialnavn)} i modellkoordinater."""
     ut = {}
-    hus = bygg_hus(modell["typologi"]).nett()
+    # Navnene er <objekt>__<gruppe>__<materiale>. Webviseren leser gruppen av navnet.
+    hus = bygg_hus(modell["typologi"]).nett_gruppert()
     for b in modell["bygg"]:
-        for mat, (v, f) in hus.items():
-            ut[f"{b['id']}/{mat}"] = (plasser(modell, v, b["id"]), f, mat)
+        for (grp, mat), (v, f) in hus.items():
+            ut[f"{b['id']}__{grp}__{mat}"] = (plasser(modell, v, b["id"]), f, mat)
     md = Deler()
     murer(modell, md)
     for mat, (v, f) in md.nett().items():
-        ut[f"murer/{mat}"] = (v, f, mat)
+        ut[f"murer__ute__{mat}"] = (v, f, mat)
     if med_terreng:
         t = terreng(modell)
         z = t["ny"] if terrengvariant == "nytt" else t["eks"]
         v = til_modell(modell, t["p"][:, 0], t["p"][:, 1], z)
         if terrengvariant == "nytt":
             pf = t["plata"][t["flater"]].all(axis=1)
-            ut["terreng/plata"] = (v, t["flater"][pf], "plata")
-            ut["terreng/terreng"] = (v, t["flater"][~pf], "terreng")
+            ut["terreng__ute__plata"] = (v, t["flater"][pf], "plata")
+            ut["terreng__ute__terreng"] = (v, t["flater"][~pf], "terreng")
         else:
-            ut["terreng/terreng"] = (v, t["flater"], "terreng")
+            ut["terreng__ute__terreng"] = (v, t["flater"], "terreng")
     return ut
 
 
