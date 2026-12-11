@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""
+Geometribygger for Geitevikja.
+
+Leser data/geitevikja.modell.json og bygger husene, murene og terrenget som trekantnett.
+Skriver assets/3d/geitevikja.glb. Ingen tall står i denne filen: alt hentes fra
+modelldataene, slik at neste prosjekt kan bygges ved å bytte datafil.
+
+Vegger bygges som sammensatte bokser rundt åpningene, aldri som boolske subtraksjoner.
+
+Bruk:
+    pip install numpy scipy trimesh matplotlib
+    python3 bygg_modell.py <modell.json> [-o geitevikja.glb] [--terreng nytt|eksisterende]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+try:
+    import trimesh
+    from matplotlib.path import Path as Polygon
+    from scipy.interpolate import RBFInterpolator
+except ImportError as e:
+    sys.exit(f"Mangler bibliotek ({e.name}). Installer med: pip install numpy scipy trimesh matplotlib")
+
+
+# ---------------------------------------------------------------------------------
+# Grunnleggende geometri. Alt lokalt i millimeter, x langs terrassefasaden, y mot
+# bakveggen, z opp fra gulv 1. etasje.
+# ---------------------------------------------------------------------------------
+class Deler:
+    """Samler bokser per materiale."""
+
+    def __init__(self):
+        self.v: dict[str, list[np.ndarray]] = {}
+        self.f: dict[str, list[np.ndarray]] = {}
+        self.n: dict[str, int] = {}
+
+    def boks(self, mat: str, x, y, z):
+        x0, x1 = sorted(x); y0, y1 = sorted(y); z0, z1 = sorted(z)
+        if x1 - x0 < 1e-6 or y1 - y0 < 1e-6 or z1 - z0 < 1e-6:
+            return
+        v = np.array([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+                      [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], dtype=float)
+        f = np.array([[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4],
+                      [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]])
+        self.legg_til(mat, v, f)
+
+    def sylinder(self, mat: str, cx, cy, r, z0, z1, n=16):
+        vink = np.linspace(0, 2 * math.pi, n, endpoint=False)
+        ring = np.stack([cx + r * np.cos(vink), cy + r * np.sin(vink)], axis=1)
+        v = np.vstack([np.column_stack([ring, np.full(n, z0)]), np.column_stack([ring, np.full(n, z1)]),
+                       [[cx, cy, z1]]])
+        f = []
+        for i in range(n):
+            j = (i + 1) % n
+            f += [[i, j, n + j], [i, n + j, n + i], [n + i, n + j, 2 * n]]
+        self.legg_til(mat, v, np.array(f))
+
+    def legg_til(self, mat: str, v: np.ndarray, f: np.ndarray):
+        off = self.n.get(mat, 0)
+        self.v.setdefault(mat, []).append(v)
+        self.f.setdefault(mat, []).append(f + off)
+        self.n[mat] = off + len(v)
+
+    def nett(self) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+        return {m: (np.vstack(self.v[m]), np.vstack(self.f[m])) for m in self.v}
+
+
+def vegg(d: Deler, t: dict, akse: str, linje: float, ut: int, langs: tuple, z: tuple, apninger: list[dict]):
+    """
+    Én yttervegg med åpninger, bygget av bokser.
+    akse: 'x' betyr at veggen ligger i et plan x = linje og løper langs y. 'y' omvendt.
+    ut: +1 eller -1, retningen ut av huset langs aksen.
+    """
+    kl, tyk, karm = t["vegg"]["kledning_utenfor_mallinje"], t["vegg"]["tykkelse_innover"], t["karm"]
+    ytre, indre = linje + ut * kl, linje - ut * tyk
+    a0, a1 = langs[0] - kl, langs[1] + kl  # hjørnene dekkes av at veggene overlapper
+    z0, z1 = z
+
+    def b(mat, lo, hi, zz, dybde=None):
+        dyb = dybde if dybde else (ytre, indre)
+        if akse == "x":
+            d.boks(mat, dyb, (lo, hi), zz)
+        else:
+            d.boks(mat, (lo, hi), dyb, zz)
+
+    ap = sorted(apninger, key=lambda o: o["senter"])
+    pos = a0
+    for o in ap:
+        lo, hi = o["senter"] - o["b"] / 2, o["senter"] + o["b"] / 2
+        bunn, topp = o["bryst"], o["bryst"] + o["h"]
+        b("kledning", pos, lo, (z0, z1))             # pilar foran åpningen
+        b("kledning", lo, hi, (z0, bunn))            # brystning
+        b("kledning", lo, hi, (topp, z1))            # overdekning
+        # Karm og glass, trukket litt inn fra kledningsflaten
+        f0, f1 = ytre - ut * 40, ytre - ut * 140
+        if o["type"] == "dor":
+            b("mork", lo, hi, (bunn, topp), (f0, f1))
+        else:
+            b("mork", lo, lo + karm, (bunn, topp), (f0, f1))
+            b("mork", hi - karm, hi, (bunn, topp), (f0, f1))
+            b("mork", lo + karm, hi - karm, (bunn, bunn + karm), (f0, f1))
+            b("mork", lo + karm, hi - karm, (topp - karm, topp), (f0, f1))
+            if o["type"] == "skyvedor":  # midtpost
+                m = o["senter"]
+                b("mork", m - karm / 2, m + karm / 2, (bunn + karm, topp - karm), (f0, f1))
+            if o.get("losholt"):  # vannrett sprosse mellom nedre og øvre felt
+                lh = bunn + o["losholt"]
+                b("mork", lo + karm, hi - karm, (lh - karm / 2, lh + karm / 2), (f0, f1))
+            g0, g1 = ytre - ut * 80, ytre - ut * 100
+            b("glass", lo + karm, hi - karm, (bunn + karm, topp - karm), (g0, g1))
+        pos = hi
+    b("kledning", pos, a1, (z0, z1))
+
+
+def bygg_hus(t: dict) -> Deler:
+    d = Deler()
+    h = t["hoyder"]
+    L, D = t["ytre_mal"]["lengde"], t["ytre_mal"]["dybde"]
+    kl = t["vegg"]["kledning_utenfor_mallinje"]
+    ap = {}
+    for o in t["apninger"]:
+        ap.setdefault(o["vegg"], []).append(o)
+
+    sor, kropp = t["etasje1"]["blokker"]
+    sy1 = sor["y"][1]
+    kx0, kx1 = kropp["x"]
+
+    # Sokkel og gulv under 1. etasje
+    for blk in (sor, kropp):
+        d.boks("sokkel", (blk["x"][0] - kl, blk["x"][1] + kl), (blk["y"][0] - kl, blk["y"][1] + kl),
+               (h["underkant_sokkel"], h["gulv1"]))
+
+    # 1. etasje
+    z1 = (h["gulv1"], h["underkant_band"])
+    vegg(d, t, "y", 0, -1, (0, L), z1, ap.get("sor1", []))
+    vegg(d, t, "x", 0, -1, (0, sy1), z1, ap.get("vest1", []))
+    vegg(d, t, "x", L, +1, (0, sy1), z1, ap.get("ost1", []))
+    vegg(d, t, "y", sy1, +1, (0, kx0), z1, [])        # bakvegg i carport, vest
+    vegg(d, t, "y", sy1, +1, (kx1, L), z1, [])        # bakvegg i carport, øst
+    vegg(d, t, "x", kx0, -1, (sy1, D), z1, ap.get("kropp_vest1", []))
+    vegg(d, t, "x", kx1, +1, (sy1, D), z1, ap.get("kropp_ost1", []))
+    vegg(d, t, "y", D, +1, (kx0, kx1), z1, ap.get("nord1", []))
+
+    # Etasjeskiller med det mørke båndet. Går ut under terrassen.
+    bd = t["band"]
+    d.boks("mork", bd["x"], bd["y"], (h["underkant_band"], h["overkant_band"]))
+    # Terrassegulv og gulv 2. etasje oppå båndet
+    d.boks("dekke", (bd["x"][0], bd["x"][1]), (bd["y"][0], 0), (h["overkant_band"], h["gulv2"]))
+
+    # 2. etasje
+    z2 = (h["overkant_band"], h["topp_vegg2"])
+    vegg(d, t, "y", 0, -1, (0, L), z2, ap.get("sor2", []))
+    vegg(d, t, "y", D, +1, (0, L), z2, ap.get("nord2", []))
+    vegg(d, t, "x", 0, -1, (0, D), z2, ap.get("vest2", []))
+    vegg(d, t, "x", L, +1, (0, D), z2, ap.get("ost2", []))
+
+    # Mørke hjørnebord på bakveggen, og midtfelt i begge etasjer
+    hb = t["hjornebord"]["bredde"]
+    for x0 in (-kl - 5, L + kl + 5 - hb):
+        d.boks("mork", (x0, x0 + hb), (D + kl, D + kl + 15), z2)
+    d.boks("mork", (L / 2 - hb / 2, L / 2 + hb / 2), (D + kl, D + kl + 15), (h["gulv1"], h["topp_vegg2"]))
+
+    # Tak: flat gesimskasse med utstikk hele veien rundt
+    u = t["tak"]["utstikk"]
+    d.boks("mork", (-u, L + u), (-u, D + u), (h["topp_vegg2"], h["topp_gesims"]))
+    for p in t["piper"]:
+        d.sylinder("mork", p["x"], p["y"], p["diameter"] / 2, h["topp_gesims"], p["topp"])
+
+    # Terrasse: søyler, skillevegg og glassrekkverk
+    te = t["terrasse"]
+    y_ut = -te["dybde"]
+    for sx in te["soyler"]:
+        d.boks("mork", sx, (y_ut, y_ut + te["soyle"]), (h["planert"], h["underkant_band"]))
+    sk = te["skillevegg"]
+    d.boks("mork", sk["x"], (y_ut, -kl), sk["z"])
+    g0, g1 = te["rekkverk_glass"]
+    rt = te["rekkverk_topp"]
+    x0, x1 = te["x"]
+    for xa, xb in ((x0, sk["x"][0]), (sk["x"][1], x1)):
+        d.boks("rekkverk", (xa, xb), (y_ut, y_ut + 20), (g0, g1))
+        d.boks("mork", (xa, xb), (y_ut - 10, y_ut + 30), (g1, rt))
+    for xe in (x0, x1 - 20):
+        d.boks("rekkverk", (xe, xe + 20), (y_ut, -kl), (g0, g1))
+        d.boks("mork", (xe - 10, xe + 30), (y_ut, -kl), (g1, rt))
+
+    # Carport: søyle i ytre hjørne og dekke på bakken
+    cp = t["carport"]
+    for s in cp["soyler"]:
+        d.boks("mork", s["x"], s["y"], (h["planert"], h["underkant_band"]))
+    for dk in cp["dekker"]:
+        d.boks("dekke", dk["x"], dk["y"], (h["planert"], h["planert"] + 30))
+    return d
+
+
+# ---------------------------------------------------------------------------------
+# Plassering i terrenget
+# ---------------------------------------------------------------------------------
+def til_modell(modell: dict, e, n, kote):
+    """UTM og kote til GLB-koordinater: x øst, y opp, z sør. Meter."""
+    o = modell["modellorigo"]
+    return np.column_stack([np.asarray(e) - o["utm"][0], np.asarray(kote) - o["kote"],
+                            -(np.asarray(n) - o["utm"][1])])
+
+
+def plasser(modell: dict, v_lokal_mm: np.ndarray, bygg_id: str) -> np.ndarray:
+    tb = next(b for b in modell["tomt"]["bygg"] if b["id"] == bygg_id)
+    hb = next(b for b in modell["bygg"] if b["id"] == bygg_id)
+    x, y, z = (v_lokal_mm[:, i] / 1000.0 for i in range(3))
+    e = tb["origo_utm"][0] + x * tb["x_retning"][0] + y * tb["y_retning"][0]
+    n = tb["origo_utm"][1] + x * tb["x_retning"][1] + y * tb["y_retning"][1]
+    return til_modell(modell, e, n, hb["gulv_kote"] + z)
+
+
+# ---------------------------------------------------------------------------------
+# Terreng
+# ---------------------------------------------------------------------------------
+def avstand_til_segmenter(p: np.ndarray, seg: list) -> np.ndarray:
+    best = np.full(len(p), 1e9)
+    for a, b in seg:
+        a, b = np.asarray(a), np.asarray(b)
+        ab = b - a
+        t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
+        best = np.minimum(best, np.linalg.norm(p - (a + t[:, None] * ab), axis=1))
+    return best
+
+
+def venstre_for(p: np.ndarray, kjede: np.ndarray) -> np.ndarray:
+    """Sant der punktet ligger til venstre for nærmeste segment i kjeden."""
+    best = np.full(len(p), 1e9)
+    side = np.zeros(len(p), dtype=bool)
+    for a, b in zip(kjede[:-1], kjede[1:]):
+        ab = b - a
+        t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
+        dist = np.linalg.norm(p - (a + t[:, None] * ab), axis=1)
+        kryss = ab[0] * (p[:, 1] - a[1]) - ab[1] * (p[:, 0] - a[0])
+        naer = dist < best
+        side[naer] = kryss[naer] > 0
+        best = np.minimum(best, dist)
+    return side
+
+
+def terreng(modell: dict):
+    tomt, tr = modell["tomt"], modell["terreng"]
+    grense = np.array(tomt["grense"])
+    m, steg = tr["margin_m"], tr["rutenett_m"]
+    e = np.arange(grense[:, 0].min() - m, grense[:, 0].max() + m + steg, steg)
+    n = np.arange(grense[:, 1].min() - m, grense[:, 1].max() + m + steg, steg)
+    E, N = np.meshgrid(e, n)
+    p = np.column_stack([E.ravel(), N.ravel()])
+
+    # Eksisterende terreng: interpolert mellom profilene
+    pkt = np.array([q for pr in tomt["profiler"] for q in pr["eksisterende"]])
+    _, unike = np.unique(np.round(pkt[:, :2], 1), axis=0, return_index=True)
+    pkt = pkt[np.sort(unike)]
+    rbf = RBFInterpolator(pkt[:, :2], pkt[:, 2], kernel="linear", smoothing=0.05)
+    eks = np.clip(rbf(p), pkt[:, 2].min(), pkt[:, 2].max())
+
+    # Nytt terreng: to platåer innenfor tomtegrensen
+    inne = Polygon(grense).contains_points(p)
+    ovre_hus = next(b for b in tomt["bygg"] if b["id"] == "hus-ovre")
+    o = np.array(ovre_hus["origo_utm"])
+    lx = (p - o) @ np.array(ovre_hus["x_retning"])
+    ly = (p - o) @ np.array(ovre_hus["y_retning"])
+    ost = np.array(next(k for k in tomt["murlinjer"] if k["kjede"] == "ost")["punkter"])
+    bak_y = tr["bakkant"]["lokal_y_m"]
+    stig = tr["bakkant"]["skraning_stigning"]
+    er_ovre = venstre_for(p, ost) & (lx <= tr["ovre_grense_lokal_x_m"])
+    niva = np.where(er_ovre, tr["plata_ovre"], tr["plata_nedre"])
+    bak = ly > bak_y
+    niva_bak = np.where(lx <= tr["ovre_grense_lokal_x_m"], tr["plata_ovre"], tr["plata_nedre"])
+    db = np.maximum(ly - bak_y, 0)
+    skraning = np.where(eks >= niva_bak, np.minimum(eks, niva_bak + stig * db), np.maximum(eks, niva_bak - stig * db))
+    ny = np.where(bak, skraning, niva)
+
+    # Myk overgang mot eksisterende terreng der grensen ikke har mur
+    murpkt = [np.array(k["punkter"]) for k in tomt["murlinjer"]]
+    murseg = [(a, b) for k in murpkt for a, b in zip(k[:-1], k[1:])]
+    myke = []
+    for i in range(len(grense)):
+        a, b = grense[i], grense[(i + 1) % len(grense)]
+        prover = np.linspace(a, b, 7)
+        if np.mean(avstand_til_segmenter(prover, murseg) < 1.2) < 0.5:
+            myke.append((a, b))
+    w = np.clip(avstand_til_segmenter(p, myke) / tr["overgang_ved_grense_m"], 0, 1)
+    ny = eks + (ny - eks) * w
+    ny = np.where(inne, ny, eks)
+    plata = inne & ~bak & (w > 0.99)
+
+    # Trekantnett
+    nx, nn = len(e), len(n)
+    idx = np.arange(nx * nn).reshape(nn, nx)
+    a, b, c, d_ = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+    flater = np.vstack([np.column_stack([a, b, c]), np.column_stack([a, c, d_])])
+    return {"p": p, "eks": eks, "ny": ny, "flater": flater, "plata": plata, "inne": inne}
+
+
+def murer(modell: dict, d: Deler):
+    """Støttemurer og gjerde. Bygges direkte i modellkoordinater (meter)."""
+    mm = modell["murer"]
+    tyk = mm["tykkelse"] / 1000.0
+    gj = mm["gjerde_hoyde"] / 1000.0
+    for kj in modell["tomt"]["murlinjer"]:
+        spes = mm[kj["kjede"]]
+        pkt, st = np.array(kj["punkter"]), np.array(kj["stasjon_m"])
+        hs = np.array(spes["hoyde"])
+        # jevn inndeling langs kjeden
+        s = np.unique(np.concatenate([np.arange(0, st[-1], 0.25), st]))
+        ee, nn = np.interp(s, st, pkt[:, 0]), np.interp(s, st, pkt[:, 1])
+        hoyde = np.interp(s, hs[:, 0], hs[:, 1]) / 1000.0
+        topp = spes["topp_kote"]
+        ret = np.gradient(np.column_stack([ee, nn]), axis=0)
+        ret /= np.linalg.norm(ret, axis=1)[:, None]
+        norm = np.column_stack([-ret[:, 1], ret[:, 0]])
+        for mat, bredde, z_lo, z_hi in (("mur", tyk, topp - hoyde - 0.3, np.full(len(s), topp)),
+                                        ("mork", 0.04, np.full(len(s), topp), np.full(len(s), topp + gj))):
+            v_ = []
+            for sgn in (-1, 1):
+                e2, n2 = ee + sgn * bredde / 2 * norm[:, 0], nn + sgn * bredde / 2 * norm[:, 1]
+                v_.append(til_modell(modell, e2, n2, z_lo))
+                v_.append(til_modell(modell, e2, n2, z_hi))
+            k = len(s)
+            v = np.vstack(v_)  # rekkefølge: venstre bunn, venstre topp, høyre bunn, høyre topp
+            f = []
+            for i in range(k - 1):
+                lb, lt, rb, rt = i, k + i, 2 * k + i, 3 * k + i
+                f += [[lb, lb + 1, lt + 1], [lb, lt + 1, lt], [rb, rt + 1, rb + 1], [rb, rt, rt + 1],
+                      [lt, lt + 1, rt + 1], [lt, rt + 1, rt]]
+            f += [[0, k, 3 * k], [0, 3 * k, 2 * k], [k - 1, 4 * k - 1, 2 * k - 1], [k - 1, 3 * k - 1, 4 * k - 1]]
+            d.legg_til(mat, v, np.array(f))
+
+
+# ---------------------------------------------------------------------------------
+# Sammenstilling
+# ---------------------------------------------------------------------------------
+def bygg(modell: dict, terrengvariant: str = "nytt", med_terreng: bool = True) -> dict:
+    """Returnerer {navn: (hjørner i meter, flater, materialnavn)} i modellkoordinater."""
+    ut = {}
+    hus = bygg_hus(modell["typologi"]).nett()
+    for b in modell["bygg"]:
+        for mat, (v, f) in hus.items():
+            ut[f"{b['id']}/{mat}"] = (plasser(modell, v, b["id"]), f, mat)
+    md = Deler()
+    murer(modell, md)
+    for mat, (v, f) in md.nett().items():
+        ut[f"murer/{mat}"] = (v, f, mat)
+    if med_terreng:
+        t = terreng(modell)
+        z = t["ny"] if terrengvariant == "nytt" else t["eks"]
+        v = til_modell(modell, t["p"][:, 0], t["p"][:, 1], z)
+        if terrengvariant == "nytt":
+            pf = t["plata"][t["flater"]].all(axis=1)
+            ut["terreng/plata"] = (v, t["flater"][pf], "plata")
+            ut["terreng/terreng"] = (v, t["flater"][~pf], "terreng")
+        else:
+            ut["terreng/terreng"] = (v, t["flater"], "terreng")
+    return ut
+
+
+def kontroller(modell: dict) -> list[str]:
+    """Akseptansekriteriene for fase 0 og 1, målt på den ferdige geometrien."""
+    feil = []
+    hus = bygg_hus(modell["typologi"]).nett()
+    kled = hus["kledning"][0]
+    kl = modell["typologi"]["vegg"]["kledning_utenfor_mallinje"]
+    lx = kled[:, 0].max() - kled[:, 0].min() - 2 * kl
+    ly = kled[:, 1].max() - kled[:, 1].min() - 2 * kl
+    h = modell["typologi"]["hoyder"]
+    print(f"  fotavtrykk: {lx:.0f} x {ly:.0f} mm")
+    if abs(lx - 14400) > 1 or abs(ly - 8400) > 1:
+        feil.append("fotavtrykket er ikke 14 400 x 8 400")
+    for b in modell["bygg"]:
+        gesims = b["gulv_kote"] + h["topp_gesims"] / 1000
+        over_planert = gesims - b["planert_kote"]
+        print(f"  {b['id']}: gulv {b['gulv_kote']:.2f}, gesims {gesims:.2f}, {over_planert:.2f} m over planert terreng")
+        if abs(gesims - b["gesims_kote"]) > 0.005:
+            feil.append(f"{b['id']}: gesims {gesims:.2f} avviker fra tegningens {b['gesims_kote']:.2f}")
+        if abs(over_planert - 6.49) > 0.005:
+            feil.append(f"{b['id']}: gesims ligger ikke 6,49 m over planert terreng")
+    return feil
+
+
+def skriv_glb(deler: dict, materialer: dict, sti: Path):
+    scene = trimesh.Scene()
+    for navn, (v, f, mat) in deler.items():
+        m = materialer[mat]
+        rgba = [*m["farge"], m.get("alfa", 1.0)]
+        pbr = trimesh.visual.material.PBRMaterial(
+            name=mat, baseColorFactor=rgba, metallicFactor=0.0,
+            roughnessFactor=0.15 if mat in ("glass", "rekkverk") else 0.9,
+            alphaMode="BLEND" if rgba[3] < 1 else "OPAQUE")
+        nett = trimesh.Trimesh(vertices=v, faces=f, process=False)
+        nett.visual = trimesh.visual.TextureVisuals(material=pbr)
+        scene.add_geometry(nett, node_name=navn, geom_name=navn)
+    sti.parent.mkdir(parents=True, exist_ok=True)
+    sti.write_bytes(scene.export(file_type="glb"))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Bygg 3D-modellen fra modelldataene")
+    ap.add_argument("modell", type=Path)
+    ap.add_argument("-o", "--ut", type=Path, default=Path("geitevikja.glb"))
+    ap.add_argument("--terreng", choices=["nytt", "eksisterende"], default="nytt")
+    args = ap.parse_args()
+    modell = json.loads(args.modell.read_text(encoding="utf-8"))
+
+    print("Kontroll mot tegningene:")
+    feil = kontroller(modell)
+    if feil:
+        sys.exit("AVBRUTT:\n  " + "\n  ".join(feil))
+
+    deler = bygg(modell, args.terreng)
+    skriv_glb(deler, modell["materialer"], args.ut)
+    trekanter = sum(len(f) for _, f, _ in deler.values())
+    print(f"Skrev {args.ut} ({args.ut.stat().st_size / 1024:.0f} kB, {trekanter} trekanter, {len(deler)} deler)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

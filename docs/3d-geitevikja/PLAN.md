@@ -150,18 +150,18 @@ Skjema:
 To ting må løses manuelt her, én gang:
 
 **Georeferering.** Rutenettetikettene på situasjonsplanen ligger i rasterkartet, ikke i
-teksten, så de kan ikke leses programmatisk uten OCR. Løsning: render kartbildet i full
-oppløsning, les av to rutenettkryss, for eksempel E 298150 / N 6696650 og
-E 298250 / N 6696700, og legg dem inn som kontrollpunkter. Resten er en affin
-transformasjon. Kontroller etterpå at tomtegrensen i modellen får lengdene 54,87 m og
-53,85 m, som er de lengste vektorsegmentene i tegningen.
+teksten, så de kan ikke leses programmatisk uten OCR. Løsning, slik `tools/tolk.py` gjør
+det: render kartet i 400 dpi, finn de blå rutenettlinjene, og knytt dem til etikettene
+som er lest manuelt, E 286100 til E 286250 og N 6696700 til N 6696600. Kontrollen er at
+avstanden mellom linjene stemmer med målestokk 1:500, og at husflatene måler
+14,40 × 8,40 m etter omregning.
 
 **Byggenes plassering og rotasjon.** Leses fra situasjonsplanens vektorlag, ikke fra
 rasteret. Byggene står ikke rett nord og sør, så rotasjonen må måles.
 
 ### Ledd 3: geometribygger
 
-`tools/bygg_modell.py`, ren Python med `trimesh` og `pygltflib`. Ingen Blender i dette
+`tools/bygg_modell.py`, ren Python med `numpy`, `scipy` og `trimesh`. Ingen Blender i dette
 leddet, fordi modellen skal kunne bygges på nytt i et hvilket som helst miljø.
 
 Viktig teknisk valg: **bygg vegger som sammensatte bokser rundt åpningene, ikke som
@@ -198,7 +198,8 @@ Lag to varianter av terrengflaten, eksisterende og nytt. Det gir grunneiersiden 
 før-og-etter-visning som er hentet rett fra godkjente tegninger, og det er mer
 overbevisende enn noe vi kan illustrere selv.
 
-Støttemurene ekstruderes fra tabellen i `FUNN.md`. Mur 6 og 7 må stedfestes først.
+Støttemurene ekstruderes langs planlinjene fra situasjonsplanen, med høydene fra
+tabellen i `FUNN.md`.
 
 Bakketekstur: bruk rasterkartet fra situasjonsplanen, 4678 × 3001 px over 197,9 × 127,0 m.
 **Avklar rettigheter før dette publiseres.** Kartet tilhører Norkart, Geovekst og
@@ -264,15 +265,20 @@ Hver fase er ferdig når kriteriet er oppfylt. Ikke gå videre før det er det.
 
 Uttrekk kjørt, `data/geitevikja.modell.json` fylt ut, georeferering på plass.
 
-*Ferdig når:* tomtegrensen i modelldataene måler 54,87 m og 53,85 m på de to lengste
-sidene, og begge byggene står med riktig gulvnivå på 23,30 og 24,30.
+*Ferdig når:* rutenettet i rasterkartet stemmer med målestokk 1:500 innenfor 0,2 %,
+begge husflatene måler 14,40 × 8,40 m i UTM, og byggene står med gulv på 23,55 og 24,55
+over planert terreng på 23,30 og 24,30.
+
+Rettet i fase 0: det opprinnelige kriteriet viste til 54,87 m og 53,85 m som sider i
+tomtegrensen. 54 866 er en målsatt avstand fra huset til strandlinja, ikke en
+grenseside. Den lengste grensesiden er 29,9 m.
 
 ### Fase 1: eksteriør og terreng
 
 Volum, tak, carport, terrasse, vinduer, dører, terreng, murer.
 
-*Ferdig når:* gesims ligger 6,49 m over gulv 1. etasje, fotavtrykket er 14,4 × 8,4 m,
-og en render fra sør er visuelt lik fasadetegning A40-02.
+*Ferdig når:* gesims ligger 6,49 m over planert terreng (6,24 m over gulv 1. etasje),
+fotavtrykket er 14,4 × 8,4 m, og en render fra sør er visuelt lik fasadetegning A40-02.
 
 ### Fase 2: webviser
 

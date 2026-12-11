@@ -1,5 +1,8 @@
 # Startprompt for byggingen
 
+Status: fase 0 og 1 er utført. Se `FASE1.md`. Teksten under står som den ble gitt, med
+unntak av gesimsmålet, og flere av punktene under «Ting som ikke er avklart» er løst.
+
 Lim inn teksten under i en ny økt, og legg ved de åtte PDF-tegningene i samme melding.
 Tegningene ligger ikke i repoet, så uten vedleggene kommer modellen ingen vei.
 
@@ -39,7 +42,7 @@ Bare fase 0 og fase 1 i planen. Følg avsnitt 10, «Første oppgave for den som 
 5. Stopp. Legg ved en render fra sør, slik at den kan sammenlignes med fasadetegning
    A40-02 før arbeidet går videre.
 
-Fase 1 er ferdig når gesims ligger 6,49 m over gulv i 1. etasje, fotavtrykket er
+Fase 1 er ferdig når gesims ligger 6,49 m over planert terreng, fotavtrykket er
 14,4 × 8,4 m, og renderen fra sør er visuelt lik A40-02.
 
 Ikke start på webviseren, interiøret, filmen eller de to sidene. De krever at MCTY har
