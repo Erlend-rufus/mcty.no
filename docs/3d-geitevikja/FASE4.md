@@ -49,6 +49,20 @@ solstudie.
 | Reell solvinkel for stedet | Regnet ut, se over |
 | Film under 3 MB | Se vekttabellen |
 
+Vekt:
+
+| Ressurs | Størrelse | Tak i planen |
+|---|---|---|
+| Film, 576 bilder, H.264 | 656 kB | 3 MB |
+| Posterbilde til filmen | 24 kB | 150 kB |
+| Stillbilder, seks stykker | 42 til 92 kB hver, 360 kB til sammen | ikke satt |
+
+Filmen ble først rendret i 1280 x 720, men det tok 9 sekunder per bilde på fire
+prosessorkjerner. Den er derfor rendret i 960 x 540 med 16 stråler, 2,8 sekunder per bilde.
+
+Testet i Chromium: filmen hentes ikke før den rulles inn i synsfeltet, den starter da
+av seg selv, pauseknappen virker, og med redusert bevegelse starter den først ved trykk.
+
 ## Avvik fra planen
 
 - **Bildene er ikke fotorealistiske.** Det mangler materialer med struktur, vegetasjon,
