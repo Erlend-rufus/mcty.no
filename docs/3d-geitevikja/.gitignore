@@ -1,0 +1,3 @@
+# Mellomprodukt fra tools/uttrekk.py, rundt 33 MB. Regenereres ved behov.
+data/*.raa.json
+*.raa.json
