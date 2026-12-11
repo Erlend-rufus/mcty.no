@@ -103,7 +103,7 @@
     <h1 class="serif">Geitevikja</h1>
   </div>
 
-  <section class="viser" data-viser data-modell="/data/geitevikja.modell.json" data-glb="/assets/3d/geitevikja.glb" aria-labelledby="viser-tittel">
+  <section class="viser" data-viser data-modell="/data/geitevikja.modell.json" data-glb="/assets/3d/geitevikja.glb" data-glb-interior="/assets/3d/geitevikja-interior.glb" aria-labelledby="viser-tittel">
     <h2 class="viser-tittel" id="viser-tittel">3D-modell av prosjektet</h2>
     <div class="viser-flate">
       <img class="viser-poster" src="/assets/3d/geitevikja-poster.jpg" width="1600" height="900" alt="Illustrasjon: to tomannsboliger i to etasjer med flatt tak, plassert i skrånende terreng med støttemurer. Sett ovenfra, fra sørvest." fetchpriority="high">
@@ -122,13 +122,18 @@
         <span class="viser-navn" id="viser-etasje-navn">Etasjer</span>
         <div class="viser-knapper" data-viser-etasjer></div>
       </div>
-      <p class="viser-hjelp">Dra for å rotere. Knip med to fingre, eller hold Ctrl og rull, for å zoome. Høyreklikk og dra for å flytte.</p>
+      <div class="viser-gruppe viser-rom" data-viser-romgruppe hidden>
+        <label class="viser-navn" for="viser-romvalg">Rom</label>
+        <select class="viser-velger" id="viser-romvalg" data-viser-rom></select>
+        <p class="viser-rominfo" data-viser-rominfo role="status" aria-live="polite"></p>
+      </div>
+      <p class="viser-hjelp">Dra for å rotere. Knip med to fingre, eller hold Ctrl og rull, for å zoome. Høyreklikk og dra for å flytte. Velg en etasje for å se rommene.</p>
     </div>
   </section>
 
   <div class="smal" style="margin-top:3rem;">
     <p>Geitevikja ligger i Øygarden. Prosjektet er to tomannsboliger, altså fire boliger, i to etasjer med flatt tak og terrasse i 2. etasje. Tomta faller mot sjøen i vest.</p>
-    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng og støttemurer. Innvendige vegger, møblering og vegetasjon er ikke med ennå, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
+    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møblering, fast innredning og vegetasjon er ikke med ennå. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
     <span class="ph-note">Pris, ferdigstillelse og arealer legges inn når de er bekreftet</span>
   </div>
 </div>

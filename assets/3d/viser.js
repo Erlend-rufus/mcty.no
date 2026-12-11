@@ -10,12 +10,15 @@
 const VENDOR = new URL('./vendor/three-viser.min.js', import.meta.url).href;
 const DRACO = new URL('./vendor/draco/', import.meta.url).href;
 
-/* Etasjevelgeren. Gruppene e1, e2 og tak står i nodenavnene i GLB-filen. */
+/*
+ * Etasjevelgeren. Gruppene e1, e2 og tak står i nodenavnene i GLB-filen. "inne" er
+ * gruppene i interiørfilen (data-glb-interior), som først lastes når en etasje velges.
+ */
 const ETASJER = [
-  { id: 'alt', navn: 'Hele bygget', vis: ['e1', 'e2', 'tak'], dus: [] },
-  { id: 'e1', navn: '1. etasje', vis: ['e1'], dus: [] },
-  { id: 'e2', navn: '2. etasje', vis: ['e2'], dus: ['e1'] },
-  { id: 'dukkehus', navn: 'Uten tak', vis: ['e1', 'e2'], dus: [] },
+  { id: 'alt', navn: 'Hele bygget', vis: ['e1', 'e2', 'tak'], dus: [], inne: [] },
+  { id: 'e1', navn: '1. etasje', vis: ['e1'], dus: [], inne: ['e1', 'trapp'] },
+  { id: 'e2', navn: '2. etasje', vis: ['e2'], dus: ['e1'], inne: ['e2', 'trapp'] },
+  { id: 'dukkehus', navn: 'Uten tak', vis: ['e1', 'e2'], dus: [], inne: ['e2', 'trapp'] },
 ];
 
 const TEKST = {
@@ -23,7 +26,17 @@ const TEKST = {
   klar: 'Modellen er lastet. Dra for å rotere, eller bruk piltastene.',
   utenWebgl: 'Nettleseren din kan ikke vise 3D-modellen. Bildet viser prosjektet fra samme modell.',
   feil: 'Modellen kunne ikke lastes. Bildet viser prosjektet fra samme modell.',
+  lasterRom: 'Laster rommene.',
+  romKlar: 'Trykk på et rom, eller velg det i listen, for å se areal og takhøyde.',
+  romFeil: 'Rommene kunne ikke lastes. Bygget vises uten innvendige vegger.',
+  velgRom: 'Velg rom',
+  bolig: 'Bolig',
+  areal: 'Areal',
+  arealKilde: 'ifølge arkitektens tegning',
+  takhoyde: 'Takhøyde',
 };
+
+const tall = (v, desimaler) => v.toLocaleString('nb-NO', { minimumFractionDigits: desimaler, maximumFractionDigits: desimaler });
 
 function harWebGL() {
   try {
@@ -87,6 +100,7 @@ async function last(rot, flate) {
     }),
   ]);
   const rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const si = (t) => { rot.querySelector('.viser-status').textContent = t; };
   const stil = getComputedStyle(rot);
   const farge = (navn, reserve) => (stil.getPropertyValue(navn).trim() || reserve);
 
@@ -104,7 +118,6 @@ async function last(rot, flate) {
   const laster = new T.GLTFLoader();
   laster.setDRACOLoader(draco);
   const gltf = await laster.loadAsync(rot.dataset.glb);
-  draco.dispose();
   scene.add(gltf.scene);
 
   /* Nodenavnene er <objekt>__<gruppe>__<materiale>. */
@@ -210,7 +223,69 @@ async function last(rot, flate) {
     animasjon = requestAnimationFrame(steg);
   };
 
+  /* Interiør: innervegger, romgulv og trapp. Lastes første gang en etasje velges. */
+  const inne = [];
+  const romdata = new Map();
+  ((modell.interior && modell.interior.etasjer) || []).forEach((e) => {
+    e.rom.forEach((r) => romdata.set(r.id, { rom: r, etasje: e }));
+  });
+  const romgruppe = rot.querySelector('[data-viser-romgruppe]');
+  const romvelger = rot.querySelector('[data-viser-rom]');
+  const rominfo = rot.querySelector('[data-viser-rominfo]');
+  const harRom = !!(rot.dataset.glbInterior && romdata.size && romgruppe && romvelger && rominfo);
+  let interior = null;
+  const lastInterior = () => {
+    if (!interior) {
+      interior = laster.loadAsync(rot.dataset.glbInterior).then((g) => {
+        scene.add(g.scene);
+        g.scene.traverse((o) => {
+          if (!o.isMesh) return;
+          const [objekt, gruppe, materiale] = o.name.split('__');
+          o.userData = { objekt, gruppe, materiale, eget: o.material };
+          if (materiale.startsWith('rom-')) o.userData.rom = materiale.slice(4);
+          o.material.side = T.DoubleSide;
+          o.castShadow = !o.userData.rom;
+          o.receiveShadow = true;
+          o.visible = false;
+          inne.push(o);
+        });
+      });
+    }
+    return interior;
+  };
+
+  let aktivEtasje = ETASJER[0];
+  let valgtRom = '';
+  const markert = new T.MeshBasicMaterial({ color: farge('--sand', '#C7B287'), side: T.DoubleSide });
+  const velgRom = (id) => {
+    valgtRom = romdata.has(id) ? id : '';
+    inne.forEach((o) => { if (o.userData.rom) o.material = o.userData.rom === valgtRom ? markert : o.userData.eget; });
+    if (romvelger) romvelger.value = valgtRom;
+    if (rominfo) {
+      const d = romdata.get(valgtRom);
+      rominfo.textContent = !d ? '' : [
+        d.rom.navn + ', ' + TEKST.bolig.toLowerCase() + ' ' + d.rom.bolig + ', ' + d.etasje.navn.toLowerCase() + '.',
+        TEKST.areal + ' ' + tall(d.rom.areal_tegning, 1) + ' m² ' + TEKST.arealKilde + '.',
+        d.rom.takhoyde ? TEKST.takhoyde + ' ' + tall(d.rom.takhoyde / 1000, 2) + ' m.' : '',
+      ].join(' ').trim();
+    }
+    tegn();
+  };
+  const fyllRomliste = (valg) => {
+    romvelger.textContent = '';
+    romvelger.add(new Option(TEKST.velgRom, ''));
+    modell.interior.etasjer.filter((e) => valg.inne.includes(e.id)).forEach((e) => {
+      [...new Set(e.rom.map((r) => r.bolig))].forEach((bolig) => {
+        const og = document.createElement('optgroup');
+        og.label = TEKST.bolig + ' ' + bolig + ', ' + e.navn.toLowerCase();
+        e.rom.filter((r) => r.bolig === bolig).forEach((r) => og.appendChild(new Option(r.navn, r.id)));
+        romvelger.appendChild(og);
+      });
+    });
+  };
+
   const visEtasje = (valg) => {
+    aktivEtasje = valg;
     deler.forEach((o) => {
       const g = o.userData.gruppe;
       if (g === 'ute') return;
@@ -219,7 +294,23 @@ async function last(rot, flate) {
       o.material = dus ? dust : o.userData.eget;
       o.castShadow = !dus && !o.userData.eget.transparent;
     });
+    inne.forEach((o) => { o.visible = valg.inne.includes(o.userData.gruppe); });
     tegn();
+    if (!harRom) return;
+    const medRom = valg.inne.length > 0;
+    romgruppe.hidden = !medRom;
+    if (!medRom) { velgRom(''); return; }
+    fyllRomliste(valg);
+    const d = romdata.get(valgtRom);
+    velgRom(d && valg.inne.includes(d.etasje.id) ? valgtRom : '');
+    if (modell.viser.etasjevisning) { velg(punktgruppe, null); gaTil(modell.viser.etasjevisning); }
+    if (inne.length) return;
+    si(TEKST.lasterRom);
+    lastInterior().then(() => {
+      inne.forEach((o) => { o.visible = aktivEtasje.inne.includes(o.userData.gruppe); });
+      velgRom(valgtRom);
+      si(TEKST.romKlar);
+    }).catch((e) => { console.error(e); si(TEKST.romFeil); });
   };
 
   /* Knappene */
@@ -236,6 +327,22 @@ async function last(rot, flate) {
     b.addEventListener('click', () => { velg(etasjegruppe, b); visEtasje(valg); });
     if (i === 0) b.setAttribute('aria-pressed', 'true');
   });
+  if (harRom) {
+    romvelger.addEventListener('change', () => velgRom(romvelger.value));
+    /* Et trykk uten drag velger rommet under pekeren. */
+    const stråle = new T.Raycaster();
+    const peker = new T.Vector2();
+    let ned = null;
+    lerret.addEventListener('pointerdown', (e) => { ned = { x: e.clientX, y: e.clientY }; });
+    lerret.addEventListener('pointerup', (e) => {
+      if (!ned || Math.hypot(e.clientX - ned.x, e.clientY - ned.y) > 6) return;
+      const r = lerret.getBoundingClientRect();
+      peker.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      stråle.setFromCamera(peker, kamera);
+      const treff = stråle.intersectObjects(inne.filter((o) => o.userData.rom && o.visible), false)[0];
+      if (treff) velgRom(treff.object.userData.rom);
+    });
+  }
   /* Når besøkende selv flytter kameraet, står ingen utsiktspunkt lenger valgt. */
   styring.addEventListener('start', () => { cancelAnimationFrame(animasjon); velg(punktgruppe, null); });
 
@@ -283,7 +390,7 @@ async function last(rot, flate) {
   rot.querySelector('.viser-kontroller').hidden = false;
 
   /* Brukes av tools/poster.mjs for å ta posterbildet fra samme modell. */
-  rot.viser = { renderer, scene, kamera, styring, gaTil, punkter };
+  rot.viser = { renderer, scene, kamera, styring, gaTil, punkter, inne, velgRom };
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);

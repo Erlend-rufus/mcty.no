@@ -1,6 +1,6 @@
 # Fase 2: webviser
 
-Status: klar for gjennomgang hos MCTY. Fase 3 er ikke startet.
+Status: klar for gjennomgang hos MCTY. Fase 3 er bygget oppå, se `FASE3.md`.
 
 Siden ligger på `/prosjekter/geitevikja/`. Den er ikke lenket fra andre sider og har
 `noindex`, fordi tekst, farger og avklaringene med Aasebø Sag ikke er godkjent.
@@ -31,7 +31,7 @@ three.js-pakken er bygget slik, med `three@0.187.0` og `esbuild@0.28.2`:
 ```
 // entry.js
 export { Scene, PerspectiveCamera, WebGLRenderer, Color, HemisphereLight, DirectionalLight,
-  Vector3, Box3, Spherical, MeshBasicMaterial, DoubleSide, REVISION } from 'three';
+  Vector3, Box3, Spherical, MeshBasicMaterial, DoubleSide, Raycaster, Vector2, REVISION } from 'three';
 export { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 export { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';

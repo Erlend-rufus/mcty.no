@@ -385,4 +385,9 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .viser-valg:hover { border-color: var(--sand-mork); color: var(--lys); }
 .viser-valg[aria-pressed="true"] { background: var(--sand); color: #1A1712; border-color: var(--sand); }
 .viser-valg:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.viser-rom { grid-column: 1 / -1; }
+.viser-rom[hidden] { display: none; }
+.viser-velger { border: 1px solid var(--linje); background: var(--flate); color: var(--lys); font: inherit; font-size: 0.9rem; padding: 0.55rem 0.9rem; min-height: 44px; min-width: min(100%, 18rem); cursor: pointer; }
+.viser-velger:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.viser-rominfo { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--lys); max-width: none; }
 .viser-hjelp { grid-column: 1 / -1; font-size: 0.82rem; color: var(--note); margin: 0; max-width: none; }
