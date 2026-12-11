@@ -629,6 +629,30 @@
     0.54
    ],
    "kilde": "Arbeidsfarge. Tegningene angir ikke materiale i trappa."
+  },
+  "innredning": {
+   "farge": [
+    0.9,
+    0.89,
+    0.86
+   ],
+   "kilde": "Arbeidsfarge, illustrasjon"
+  },
+  "mobel": {
+   "farge": [
+    0.62,
+    0.5,
+    0.36
+   ],
+   "kilde": "Arbeidsfarge, illustrasjon"
+  },
+  "tekstil": {
+   "farge": [
+    0.55,
+    0.56,
+    0.55
+   ],
+   "kilde": "Arbeidsfarge, illustrasjon"
   }
  },
  "interior": {
@@ -3138,6 +3162,388 @@
    }
   }
  },
+ "mobler": {
+  "_merknad": "Møblering og innredning som illustrasjon. Plassering og grunnflate er lest av symbolene på A20-02 og A20-03 for bolig A, i husets lokale aksesystem i millimeter. Bolig B bygges speilet om skilleveggen. Høydene står ikke på tegningene og er vanlige standardmål. Ingenting her er en leveransebeskrivelse.",
+  "speil_om_x": 7200,
+  "materialer": {
+   "innredning": "innredning",
+   "mobel": "mobel",
+   "tekstil": "tekstil"
+  },
+  "e1": [
+   {
+    "navn": "Seng",
+    "mat": "tekstil",
+    "x": [
+     3506,
+     4406
+    ],
+    "y": [
+     209,
+     2209
+    ],
+    "z": [
+     0,
+     500
+    ]
+   },
+   {
+    "navn": "Seng",
+    "mat": "tekstil",
+    "x": [
+     6166,
+     7066
+    ],
+    "y": [
+     209,
+     2209
+    ],
+    "z": [
+     0,
+     500
+    ]
+   },
+   {
+    "navn": "Servant",
+    "mat": "innredning",
+    "x": [
+     5375,
+     6375
+    ],
+    "y": [
+     5753,
+     6253
+    ],
+    "z": [
+     0,
+     850
+    ]
+   }
+  ],
+  "e2": [
+   {
+    "navn": "Høyskap",
+    "mat": "innredning",
+    "x": [
+     209,
+     809
+    ],
+    "y": [
+     3944,
+     4544
+    ],
+    "z": [
+     0,
+     2100
+    ]
+   },
+   {
+    "navn": "Benk",
+    "mat": "innredning",
+    "x": [
+     239,
+     739
+    ],
+    "y": [
+     4724,
+     5624
+    ],
+    "z": [
+     0,
+     900
+    ]
+   },
+   {
+    "navn": "Høyskap",
+    "mat": "innredning",
+    "x": [
+     1281,
+     1881
+    ],
+    "y": [
+     5627,
+     6227
+    ],
+    "z": [
+     0,
+     2100
+    ]
+   },
+   {
+    "navn": "Kjøleskap",
+    "mat": "innredning",
+    "x": [
+     2353,
+     2953
+    ],
+    "y": [
+     4570,
+     5170
+    ],
+    "z": [
+     0,
+     2100
+    ]
+   },
+   {
+    "navn": "Kjøkkenøy",
+    "mat": "innredning",
+    "x": [
+     809,
+     2704
+    ],
+    "y": [
+     2711,
+     3611
+    ],
+    "z": [
+     0,
+     900
+    ]
+   },
+   {
+    "navn": "Spisebord",
+    "mat": "mobel",
+    "x": [
+     953,
+     2858
+    ],
+    "y": [
+     1022,
+     1822
+    ],
+    "z": [
+     700,
+     740
+    ]
+   },
+   {
+    "navn": "Bordbein",
+    "mat": "mobel",
+    "x": [
+     1053,
+     1113
+    ],
+    "y": [
+     1122,
+     1182
+    ],
+    "z": [
+     0,
+     700
+    ]
+   },
+   {
+    "navn": "Bordbein",
+    "mat": "mobel",
+    "x": [
+     2698,
+     2758
+    ],
+    "y": [
+     1122,
+     1182
+    ],
+    "z": [
+     0,
+     700
+    ]
+   },
+   {
+    "navn": "Bordbein",
+    "mat": "mobel",
+    "x": [
+     1053,
+     1113
+    ],
+    "y": [
+     1662,
+     1722
+    ],
+    "z": [
+     0,
+     700
+    ]
+   },
+   {
+    "navn": "Bordbein",
+    "mat": "mobel",
+    "x": [
+     2698,
+     2758
+    ],
+    "y": [
+     1662,
+     1722
+    ],
+    "z": [
+     0,
+     700
+    ]
+   },
+   {
+    "navn": "Lenestol",
+    "mat": "tekstil",
+    "x": [
+     4317,
+     5117
+    ],
+    "y": [
+     640,
+     1440
+    ],
+    "z": [
+     0,
+     420
+    ]
+   },
+   {
+    "navn": "Lenestol, rygg",
+    "mat": "tekstil",
+    "x": [
+     4317,
+     4497
+    ],
+    "y": [
+     640,
+     1440
+    ],
+    "z": [
+     420,
+     780
+    ]
+   },
+   {
+    "navn": "Lenestol",
+    "mat": "tekstil",
+    "x": [
+     4317,
+     5117
+    ],
+    "y": [
+     1640,
+     2440
+    ],
+    "z": [
+     0,
+     420
+    ]
+   },
+   {
+    "navn": "Lenestol, rygg",
+    "mat": "tekstil",
+    "x": [
+     4317,
+     4497
+    ],
+    "y": [
+     1640,
+     2440
+    ],
+    "z": [
+     420,
+     780
+    ]
+   },
+   {
+    "navn": "Sofabord",
+    "mat": "mobel",
+    "x": [
+     5317,
+     5917
+    ],
+    "y": [
+     940,
+     2140
+    ],
+    "z": [
+     0,
+     400
+    ]
+   },
+   {
+    "navn": "Sofa",
+    "mat": "tekstil",
+    "x": [
+     6117,
+     7017
+    ],
+    "y": [
+     390,
+     2690
+    ],
+    "z": [
+     0,
+     420
+    ]
+   },
+   {
+    "navn": "Sofa, rygg",
+    "mat": "tekstil",
+    "x": [
+     6817,
+     7017
+    ],
+    "y": [
+     390,
+     2690
+    ],
+    "z": [
+     420,
+     800
+    ]
+   },
+   {
+    "navn": "Seng",
+    "mat": "tekstil",
+    "x": [
+     5066,
+     7066
+    ],
+    "y": [
+     6141,
+     7741
+    ],
+    "z": [
+     0,
+     500
+    ]
+   },
+   {
+    "navn": "Garderobe",
+    "mat": "innredning",
+    "x": [
+     3077,
+     3677
+    ],
+    "y": [
+     4689,
+     6395
+    ],
+    "z": [
+     0,
+     2100
+    ]
+   },
+   {
+    "navn": "Servant",
+    "mat": "innredning",
+    "x": [
+     685,
+     1685
+    ],
+    "y": [
+     6351,
+     6831
+    ],
+    "z": [
+     0,
+     850
+    ]
+   }
+  ],
+  "kilde": "A20-02 og A20-03, symboler. Stoler, sanitærutstyr og hvitevarer utover kjøleskapet er ikke med."
+ },
  "viser": {
   "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er utelatt i fase 2: omgivelsene utenfor tomta er ikke modellert, så utsikten ville vært en tom flate.",
   "standard": "fugl",
@@ -3274,6 +3680,78 @@
      "tak",
      "e2"
     ]
+   },
+   {
+    "id": "inne-stue",
+    "navn": "Stue mot terrassen, bolig A",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     3500,
+     3250,
+     4500
+    ],
+    "ser_mot_lokal_mm": [
+     4900,
+     -800,
+     3700
+    ],
+    "bildevinkel_grader": 70,
+    "eksponering": 3.2
+   },
+   {
+    "id": "inne-kjokken",
+    "navn": "Kjøkken, bolig A",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     6500,
+     1700,
+     4500
+    ],
+    "ser_mot_lokal_mm": [
+     800,
+     3900,
+     3800
+    ],
+    "bildevinkel_grader": 62,
+    "eksponering": 3.2
+   },
+   {
+    "id": "inne-soverom-2",
+    "navn": "Soverom i 2. etasje, bolig A",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     3900,
+     7900,
+     4500
+    ],
+    "ser_mot_lokal_mm": [
+     6400,
+     6600,
+     3500
+    ],
+    "bildevinkel_grader": 62,
+    "eksponering": 3.2
+   },
+   {
+    "id": "inne-soverom-1",
+    "navn": "Soverom i 1. etasje, bolig A",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "lokal_mm": [
+     4750,
+     3300,
+     1600
+    ],
+    "ser_mot_lokal_mm": [
+     6300,
+     400,
+     700
+    ],
+    "bildevinkel_grader": 62,
+    "eksponering": 3.2
    }
   ],
   "bane": [
@@ -3301,7 +3779,8 @@
     "kote": 46,
     "ser_mot_kote": 27
    }
-  ]
+  ],
+  "glass_alfa": 0.2
  },
  "avvik": [
   "Gesims: tegningenes 6 490 er målt fra planert terreng, ikke fra gulv. Over gulv 1. etasje er gesimsen 6 240.",

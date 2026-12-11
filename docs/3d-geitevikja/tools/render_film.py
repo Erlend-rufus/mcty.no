@@ -54,6 +54,7 @@ def main() -> int:
     ap.add_argument("ut", type=Path)
     ap.add_argument("--bare", choices=["stills", "film"])
     ap.add_argument("--prove", action="store_true", help="få stråler og hvert 48. bilde, for å se på utsnittene")
+    ap.add_argument("--kun", help="bare stillbilder der id-en begynner slik")
     ap.add_argument("--fra", type=int, default=1)
     ap.add_argument("--til", type=int, default=0)
     a = ap.parse_args()
@@ -70,12 +71,13 @@ def main() -> int:
         # Navnene er <objekt>__<gruppe>__<materiale>, som i webviseren.
         d = o.name.split("__")
         o["objekt"], o["gruppe"] = d[0], d[1] if len(d) > 1 else "ute"
-        o["inne"] = len(d) > 2 and (d[2].startswith("rom-") or d[2] in ("innervegg", "trapp"))
         for m in o.data.materials:
             if m and m.name.startswith(("glass", "rekkverk")):
                 bsdf = m.node_tree.nodes.get("Principled BSDF")
                 if bsdf:
                     bsdf.inputs["Roughness"].default_value = 0.05
+                    if m.name.startswith("glass"):   # lysere glass enn i webviseren, så sola når inn i rommene
+                        bsdf.inputs["Alpha"].default_value = film["glass_alfa"]
 
     # GLB: x øst, y opp, z sør. Blender etter import: x øst, y nord, z opp.
     def fra_utm(e, n, kote):
@@ -131,6 +133,23 @@ def main() -> int:
     mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
     bakke.data.materials.append(mat)
 
+    # Himlinger til interiørbildene. De skjules ellers, så en kan se ned i rommene.
+    himlinger = []
+    hvit = bpy.data.materials.new("himling")
+    hvit.use_nodes = True
+    hvit.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.9, 0.9, 0.88, 1)
+    L, D = modell["typologi"]["ytre_mal"]["lengde"], modell["typologi"]["ytre_mal"]["dybde"]
+    for b in modell["bygg"]:
+        for e in modell["interior"]["etasjer"]:
+            z = e["gulv"] + e["takhoyde"]
+            hj = [fra_bygg(b["id"], p + (z,)) for p in ((0, 0), (L, 0), (L, D), (0, D))]
+            nett_h = bpy.data.meshes.new("himling")
+            nett_h.from_pydata(hj, [], [(0, 1, 2, 3)])
+            nett_h.materials.append(hvit)
+            o = bpy.data.objects.new("himling", nett_h)
+            sc.collection.objects.link(o)
+            himlinger.append(o)
+
     kam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
     kam.data.sensor_fit = "VERTICAL"
     kam.data.angle_y = math.radians(film["bildevinkel_grader"])
@@ -142,16 +161,18 @@ def main() -> int:
         kam.location = pos
         kam.rotation_euler = (mål - pos).to_track_quat("-Z", "Y").to_euler()
 
-    def vis(skjul_grupper, bare_bygg=None):
+    def vis(skjul_grupper, bare_bygg=None, med_himling=False):
         for o in nett:
             skjult = o["gruppe"] in skjul_grupper and (bare_bygg is None or o["objekt"] == bare_bygg)
             o.hide_render = skjult
+        for o in himlinger:
+            o.hide_render = not med_himling
 
     r = sc.render
     r.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 4
+    sc.cycles.max_bounces = 8
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.view_settings.exposure = film["sol"]["eksponering"]
@@ -164,14 +185,20 @@ def main() -> int:
         if a.prove:
             r.resolution_percentage = 50
         for s in film["stills"]:
-            vis(s.get("skjul", []), s.get("bygg") if s.get("skjul") else None)
+            if a.kun and not s["id"].startswith(a.kun):
+                continue
+            vis(s.get("skjul", []), s.get("bygg") if s.get("skjul") else None, s["id"].startswith("inne-"))
             sikt(*oppstilling(s))
+            kam.data.angle_y = math.radians(s.get("bildevinkel_grader", film["bildevinkel_grader"]))
+            sc.view_settings.exposure = film["sol"]["eksponering"] + s.get("eksponering", 0)
             r.filepath = str(a.ut / "stills" / s["id"])
             bpy.ops.render.render(write_still=True)
             print("skrev", r.filepath)
 
     if a.bare != "stills":
         vis([])
+        kam.data.angle_y = math.radians(film["bildevinkel_grader"])
+        sc.view_settings.exposure = film["sol"]["eksponering"]
         r.resolution_x, r.resolution_y = film["film_px"]
         sc.cycles.samples = 8 if a.prove else film["film_stråler"]
         n = round(film["varighet_s"] * film["bilder_per_s"])
