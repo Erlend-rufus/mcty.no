@@ -63,6 +63,12 @@ godkjent fase 1 først.
 Disse er listet i `FUNN.md` under «Mangler». Ikke gjett på noen av dem, og ikke la dem
 stoppe fase 1.
 
+- Mur 6 og Mur 7 er ikke stedfestet. Dette er det eneste uavklarte punktet som
+  faktisk treffer fase 1. Begge er oppgitt med høyde på murtegningen A30-03, 2 300 og
+  2 400 mm, altså de to høyeste murene på tomta, men de opptrer ikke på
+  situasjonsplanen, og Mur 7 mangler lengde. Bygg Mur 1 til 5, som er stedfestet, og
+  la 6 og 7 stå igjen med en tydelig merknad i modelldataene om at de mangler. Ikke
+  plasser dem etter skjønn. Svar er etterspurt fra Aasebø Sag.
 - Carportarealet spriker mellom tegningene, 18,0 m² på planen mot 14,0 m² på
   situasjonsplanen. Bruk målene fra planen til geometrien, og flagg spriket.
 - Fargekoder i NCS eller RAL er ikke oppgitt. Fasadene viser lys stående trekledning
