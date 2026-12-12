@@ -195,6 +195,8 @@ export function koble({ T, rot, modell, kamera, lerret, deler, inne, tegn }) {
   velger.addEventListener('change', () => vis(velger.value));
   /* Interiøret lastes først når en etasje velges. */
   rot.addEventListener('viser:interior', () => { if (pa) { fyll(); bruk(); } });
+  /* Omgivelsene lastes ved siden av hovedmodellen og kan komme etter at bryteren er slått på. */
+  rot.addEventListener('viser:omgivelser', () => { if (pa) { fyll(); bruk(); } });
 
   /* Et trykk uten drag i kildemodus viser kilden til delen under pekeren. */
   const strale = new T.Raycaster();

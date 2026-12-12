@@ -41,6 +41,9 @@ python3 docs/3d-geitevikja/tools/bygg_omgivelser.py data/geitevikja.modell.json 
 npx @gltf-transform/cli@4.5.1 draco /tmp/omg.glb assets/3d/geitevikja-omgivelser.glb
 ```
 
+Fra fase 8 går filen gjennom `tools/bak_ao.py` før Draco, nabobygg har flatt tak og
+vegetasjonen er glattet. Se `FASE8-lys-materialer.md` for gjeldende kommandoer.
+
 Filer:
 
 - `tools/hent_omgivelser.py` henter DOM og DTM for 400 x 400 m rundt modellorigo og

@@ -73,13 +73,14 @@ Tre forhold gjelder hele modellen og vises under tegnforklaringen:
 vektorlinjene i PDF-en. Forskjellen står i teksten på hver del, og i kolonnen «Bør
 kontrolleres» over.
 
-## Ingenting i 3D-visningen er fra Kartverket
+## Omgivelsene er fra Kartverket
 
-Klassen `kartverket` finnes, men ingen del av GLB-filene bruker den. Terrenget i
-3D-visningen er regnet ut fra de fire profilene på A30-02, se `FASE1.md`. Kartverkets
-høydedata i `docs/3d-geitevikja/data/hoyde.json` brukes bare av `render_film.py` til
-eksteriørbildene, se `FASE4.md`. Hvis omgivelsene fra Kartverket senere legges inn i
-3D-visningen, skal de merkes som beskrevet under.
+Oppdatert i fase 8: omgivelsesfilen `geitevikja-omgivelser.glb` har nå fjerde ledd i
+nodenavnene (`omland`, `sjo`, `vegetasjon`, `nabobygg`), og de fire delene står i
+`kilder.deler` med klassen `kartverket`. Viseren sender hendelsen `viser:omgivelser`
+når filen er lastet, og kildelaget tar da delene med. Terrenget på selve tomta er
+fortsatt regnet ut fra profilene på A30-02 og står som «antatt eller tolket».
+Se `FASE8-lys-materialer.md`.
 
 ## Udokumentert
 

@@ -12,7 +12,8 @@ Bruk:
     python3 bygg_omgivelser.py ../../../data/geitevikja.modell.json --data ../data -o /tmp/omg.glb
     npx @gltf-transform/cli@4.5.1 draco /tmp/omg.glb ../../../assets/3d/geitevikja-omgivelser.glb
 
-Ingenting her er tegnet for hånd. Det som vises er høyder fra laserskanning. Skillet
+Ingenting her er tegnet for hånd. Det som vises er høyder fra laserskanning. Kronetaket
+er glattet og byggene har flatt tak på målt høyde, se FASE8-lys-materialer.md. Skillet
 mellom bygg og vegetasjon er regnet ut fra hvor plan overflaten er, og er ikke hentet
 fra et bygningsregister. Se FASE7-omgivelser.md for metode og svakheter.
 """
@@ -27,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 try:
+    import mapbox_earcut
     import trimesh
     from matplotlib.path import Path as Polygon
     from PIL import Image
@@ -53,13 +55,15 @@ MIN_SJO_M2 = 500
 SJOBUNN_MAKS = -0.5        # sjøbunnen legges minst så dypt, så havflaten ikke flimrer mot den
 OVERGANG_M = 12.0          # overgang fra tomtas eget terreng til høydemodellen, som i render_film.py
 TETT_UT_TIL_M = 90         # 2 m mellom terrengpunktene så langt fra tomteutsnittet, 4 m utenfor
-DEMPING_UT_TIL_M = 40      # terrengfargen går fra tomtas farge til den dempede over denne avstanden
-FARGER = {                 # arbeidsfarger, dempet mot sidens mørke bakgrunn
-    "omland": [0.20, 0.23, 0.185],
-    "sjo": [0.045, 0.08, 0.11],
-    "vegetasjon": [0.105, 0.14, 0.105],
-    "nabobygg": [0.27, 0.265, 0.25],
+VEG_GLATT_M = 2.5          # kronetaket glattes over denne avstanden, så enkelttopper ikke står som spisser
+VEG_KANT_M = 3.0           # kanten av kronetaket rundes av over denne avstanden
+FARGER = {                 # arbeidsfarger for filen alene. Viseren setter sine egne, se assets/3d/viser-lys.js
+    "sjo": [0.16, 0.27, 0.33],
+    "vegetasjon": [0.33, 0.40, 0.29],
+    "nabobygg": [0.66, 0.65, 0.62],
 }
+# Fjerde ledd i nodenavnet er delen i kildelaget, se "kilder.deler" i modelldataene.
+KILDEDEL = {"terreng": "omland", "fjernterreng": "omland", "sjo": "sjo", "vegetasjon": "vegetasjon", "nabobygg": "nabobygg"}
 
 
 def les_raster(mappe: Path):
@@ -305,9 +309,8 @@ def main() -> int:
     nf = Delaunay(nv[:, :2]).simplices
     midt = nv[nf][:, :, :2].mean(axis=1)
     nf = nf[~((midt[:, 0] > rekt[0] + inn) & (midt[:, 0] < rekt[2] - inn) & (midt[:, 1] > rekt[1] + inn) & (midt[:, 1] < rekt[3] - inn))]
-    d_nv = avstand_utenfor(nv[:, 0], nv[:, 1], rekt)
-    tf = np.array(modell["materialer"]["terreng"]["farge"])
-    nfarge = tf + (np.array(FARGER["omland"]) - tf) * glatt(d_nv / DEMPING_UT_TIL_M)[:, None]
+    # Samme farge som tomtas terreng i geitevikja.glb, uten demping, så flatene møtes uten skille.
+    tf = list(modell["materialer"]["terreng"]["farge"])
 
     # ----- Fjernt terreng: 10 m ut til 350 m, 50 m ut til 3 km. Ligger litt under det nære i skjøten -----
     pa_kant = (nv[:, 0] == vest) | (nv[:, 0] == ost) | (nv[:, 1] == sor) | (nv[:, 1] == nord)
@@ -333,9 +336,11 @@ def main() -> int:
     ytre = [fv[:, 0].min(), fv[:, 1].min(), fv[:, 0].max(), fv[:, 1].max()]
 
     # ----- Vegetasjon: kronetaket som en myk flate, 2 m mellom punktene -----
+    # Høyden glattes, og kanten rundes av, så volumene leses som rolige kroner og ikke som spisser.
     vh = np.where(veg, over, 0.0)
-    vekt = ndi.gaussian_filter(veg.astype(float), 1.0)
-    vh = np.where(veg, ndi.gaussian_filter(vh, 1.0) / np.maximum(vekt, 1e-6), 0.0)
+    vekt = ndi.gaussian_filter(veg.astype(float), VEG_GLATT_M)
+    vh = np.where(veg, ndi.gaussian_filter(vh, VEG_GLATT_M) / np.maximum(vekt, 1e-6), 0.0)
+    vh *= 1 - np.clip(1 - ndi.distance_transform_edt(veg) / VEG_KANT_M, 0, 1) ** 2
     antall_h = hjorner(veg.astype(float)) * 4
     hoyde_h = np.where(antall_h > 0, hjorner(vh) * 4 / np.maximum(antall_h, 1), 0.0)
     s2 = slice(0, side + 1, 2)
@@ -349,26 +354,17 @@ def main() -> int:
     vv = np.column_stack([(vest + je[s2, s2]).ravel(), (sor + jn[s2, s2]).ravel(), gz.ravel()])
     vv, vf = rydd(vv, vf)
 
-    # ----- Nabobygg: forenklet fotavtrykk, med taket slik overflatemodellen viser det -----
-    # Punkter langs omrisset og i et 2 m rutenett innenfor. Høyden hentes fra nærmeste rute
-    # som ligger på selve taket, så takkanten ikke trekkes ned av ruter som er halvt bakke.
-    rutesentre = (sor + 0.5 + np.arange(side), vest + 0.5 + np.arange(side))
+    # ----- Nabobygg: forenklet fotavtrykk med flatt tak -----
+    # Taket ligger på medianen av de plane rutene i overflatemodellen (topp_kote). Takform,
+    # møner og nivåsprang vises ikke: 1 m ruter gir ikke grunnlag for å tegne dem.
     bv, bf, n0 = [], [], 0
     for b in bygg:
         omriss, bunn, tak = b.pop("_omriss"), b.pop("_bunn"), b.pop("_tak")
-        naer = ndi.distance_transform_edt(~tak, return_distances=False, return_indices=True)
-        takflate = RegularGridInterpolator(rutesentre, dom[naer[0], naer[1]], bounds_error=False, fill_value=None)
-        kantlinje = omriss.exterior.segmentize(2.0)
+        kantlinje = omriss.exterior.segmentize(4.0)
         kp = np.array(kantlinje.coords)[:-1]
-        x0, y0, x1, y1 = omriss.bounds
-        gx, gy = np.meshgrid(np.arange(np.ceil(x0), x1, 2.0), np.arange(np.ceil(y0), y1, 2.0))
-        indre = np.column_stack([gx.ravel(), gy.ravel()])
-        innenfor = omriss.buffer(-1.0)
-        indre = indre[Polygon(np.array(innenfor.exterior.coords)).contains_points(indre)] if innenfor.geom_type == "Polygon" and not innenfor.is_empty else indre[:0]
-        tp = np.vstack([kp, indre])
-        tri = Delaunay(tp).simplices
-        tri = tri[Polygon(np.array(omriss.exterior.coords)).contains_points(tp[tri].mean(axis=1))]
-        tz_ = takflate(tp[:, ::-1])
+        tp = kp
+        tri = mapbox_earcut.triangulate_float64(kp, np.array([len(kp)], dtype=np.uint32)).reshape(-1, 3)
+        tz_ = np.full(len(tp), b["topp_kote"])
         topp = np.column_stack([tp, tz_])
         fot = np.column_stack([kp, np.full(len(kp), bunn)])
         k = len(kp)
@@ -422,20 +418,26 @@ def main() -> int:
     tm = lambda v: np.column_stack([v[:, 0] - o["utm"][0], v[:, 2] - o["kote"], -(v[:, 1] - o["utm"][1])])
     hav = np.array([[ytre[0], ytre[1], 0], [ytre[2], ytre[1], 0], [ytre[2], ytre[3], 0], [ytre[0], ytre[3], 0]], dtype=float)
     deler = [
-        {"navn": "omgivelser__ute__terreng", "materiale": "omland-naer", "farge": [1, 1, 1], "v": tm(nv), "f": nf, "farger": nfarge},
-        {"navn": "omgivelser__ute__fjernterreng", "materiale": "omland", "farge": FARGER["omland"], "v": tm(fv), "f": ff},
+        {"navn": "omgivelser__ute__terreng", "materiale": "omland-naer", "farge": tf, "v": tm(nv), "f": nf},
+        {"navn": "omgivelser__ute__fjernterreng", "materiale": "omland", "farge": tf, "v": tm(fv), "f": ff},
         {"navn": "omgivelser__ute__sjo", "materiale": "sjo", "farge": FARGER["sjo"], "ruhet": 0.35, "v": tm(hav), "f": np.array([[0, 1, 2], [0, 2, 3]])},
         {"navn": "omgivelser__ute__vegetasjon", "materiale": "vegetasjon", "farge": FARGER["vegetasjon"], "v": tm(vv), "f": vf},
         {"navn": "omgivelser__ute__nabobygg", "materiale": "nabobygg", "farge": FARGER["nabobygg"], "v": tm(bv), "f": bf},
     ]
+    for d in deler:
+        d["navn"] += "__" + KILDEDEL[d["navn"].split("__")[-1]]
+    mangler = sorted(set(KILDEDEL.values()) - set(modell.get("kilder", {}).get("deler", {})))
+    if mangler:
+        sys.exit('AVBRUTT: delene mangler i "kilder.deler" i modelldataene: ' + ", ".join(mangler))
     skriv_glb(deler, a.ut)
-    kontroll["trekanter"] = {d["navn"].split("__")[-1]: int(len(d["f"])) for d in deler}
+    kontroll["trekanter"] = {d["navn"].split("__")[2]: int(len(d["f"])) for d in deler}
     (a.data / "omgivelser-volumer.json").write_text(json.dumps({
         "_merknad": "Skrevet av tools/bygg_omgivelser.py. Bygg er flater som er plane i overflatemodellen, ikke oppslag i et bygningsregister. Koordinater i UTM, høyder som kote.",
         "kilde": meta["kilde"], "hentet": meta["hentet"], "koordinatsystem": meta["koordinatsystem"],
         "utsnitt": {"vest": vest, "sor": sor, "side_m": side, "fjernterreng_ut_til": ytre},
         "terskler": {"min_hoyde_m": MIN_HOYDE_M, "plan_rms_m": PLAN_RMS_M, "maks_takfall": MAX_TAKFALL, "min_bygg_m2": MIN_BYGG_M2,
-                     "min_planandel": MIN_PLANANDEL, "min_vegetasjon_m2": MIN_VEG_M2, "overgang_m": OVERGANG_M},
+                     "min_planandel": MIN_PLANANDEL, "min_vegetasjon_m2": MIN_VEG_M2, "overgang_m": OVERGANG_M,
+                     "vegetasjon_glattet_over_m": VEG_GLATT_M, "vegetasjon_kant_avrundet_over_m": VEG_KANT_M},
         "kontroll": kontroll, "bygg": bygg,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(kontroll, ensure_ascii=False, indent=1))

@@ -214,7 +214,7 @@ export function lagPlan(modell, etasje) {
 export default function kobleInne(k) {
   const { T, rot, flate, lerret, modell, scene, kamera, renderer, styring, deler, inne } = k;
   const kontroller = rot.querySelector('.viser-kontroller');
-  const hjelp = rot.querySelector('.viser-hjelp');
+  const hjelp = kontroller.querySelector('.viser-hjelp');
   if (!kontroller || !modell.interior) return null;
 
   const planer = modell.interior.etasjer.map((e) => lagPlan(modell, e));
