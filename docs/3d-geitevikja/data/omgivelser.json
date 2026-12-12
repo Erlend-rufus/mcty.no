@@ -1,0 +1,13 @@
+{
+ "_merknad": "Skrevet av tools/hent_omgivelser.py. PNG-filene er 16-bits gråtoner: høyde i cm pluss null_cm. Første rad er lengst nord, første kolonne lengst vest. Hver rute er 1 x 1 m, og verdien gjelder ruta, ikke hjørnet.",
+ "kilde": "Kartverket, Nasjonal høydemodell: nhm_dom_topo og nhm_dtm_topo, 1 m, via wcs.geonorge.no. CC BY 4.0",
+ "hentet": "2026-12-12",
+ "koordinatsystem": "EPSG:25832",
+ "vest": 285985,
+ "sor": 6696455,
+ "side_m": 400,
+ "rute_m": 1,
+ "null_cm": 1000,
+ "dtm": "omgivelser-dtm.png",
+ "dom": "omgivelser-dom.png"
+}

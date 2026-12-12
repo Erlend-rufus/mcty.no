@@ -22,6 +22,8 @@ const side = await nettleser.newPage({ viewport: { width: 1600, height: 900 }, d
 await side.goto(url, { waitUntil: 'load' });
 await side.click('.viser-start');
 await side.waitForSelector('.viser--aktiv', { timeout: 60000 });
+/* Omgivelsene lastes ved siden av hovedmodellen. Posteren skal ha dem med. */
+await side.evaluate(() => document.querySelector('[data-viser]').omgivelser);
 await side.evaluate(() => {
   document.querySelector('.viser-flate').style.cssText =
     'position:fixed;inset:0;width:1600px;height:900px;max-height:none;aspect-ratio:auto;z-index:99;border:0';
