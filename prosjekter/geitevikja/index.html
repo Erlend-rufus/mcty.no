@@ -133,9 +133,35 @@
 
   <div class="smal" style="margin-top:3rem;">
     <p>Geitevikja ligger i Øygarden. Prosjektet er to tomannsboliger, altså fire boliger, i to etasjer med flatt tak og terrasse i 2. etasje. Tomta faller mot sjøen i vest.</p>
-    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møblering, fast innredning og vegetasjon er ikke med ennå. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
+    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som enkle volumer for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Vegetasjon er ikke med. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
     <span class="ph-note">Pris, ferdigstillelse og arealer legges inn når de er bekreftet</span>
   </div>
+
+  <section class="prosjektfilm" aria-labelledby="film-tittel">
+    <h2 class="serif" id="film-tittel">Film</h2>
+    <div class="film-flate">
+      <video muted loop playsinline preload="none" poster="/assets/3d/film/geitevikja-poster.jpg" width="960" height="540" aria-label="Illustrasjon: kameraet flyr i en bue rundt de to tomannsboligene, fra nordvest til sør. Filmen er uten lyd.">
+        <source src="/assets/3d/film/geitevikja.mp4" type="video/mp4">
+      </video>
+      <button class="video-knapp" type="button" aria-label="Spill av filmen">&#9654;</button>
+    </div>
+    <p class="film-tekst">Filmen er rendret fra samme modell som 3D-visningen, med solretning regnet ut for tomta en ettermiddag i juni. Den viser bygningene i arbeidsfarger, uten vegetasjon og uten omgivelsene utenfor tomta.</p>
+  </section>
+
+  <section class="stillbilder" aria-labelledby="bilder-tittel">
+    <h2 class="serif" id="bilder-tittel">Bilder</h2>
+    <p class="film-tekst">Bildene av eksteriøret, stua og kjøkkenet er rendret fra modellen og deretter bearbeidet med KI for materialer, vegetasjon og lys. Bygningene er kontrollert mot modellen etterpå. Landskapet utenfor tomta er ikke gjengitt slik det er, og møbler og kjøkkeninnredning er ikke hentet fra tegningene. De tre siste bildene viser modellen uten bearbeiding.</p>
+    <div class="stillbilder-rutenett">
+      <figure><img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: begge tomannsboligene sett fra vest, med lys trekledning, terrasser i 2. etasje og støttemurer i forkant."><figcaption>Begge husene sett fra sjøsiden</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-sor.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre."><figcaption>Begge husene sett fra sør</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-parkeringen.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett fra nordøst, med inngangssiden og carportene."><figcaption>Sett fra parkeringen i nordøst</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-stue.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen."><figcaption>Stue mot terrassen, 2. etasje</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-kjokken.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene."><figcaption>Stue og kjøkken, 2. etasje</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fugleperspektiv.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene. Vist i arbeidsfarger."><figcaption>Fugleperspektiv med terrenget, modellen uten bearbeiding</figcaption></figure>
+      <figure><img src="/assets/3d/stills/plan-2-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen."><figcaption>2. etasje, vist uten tak</figcaption></figure>
+      <figure><img src="/assets/3d/stills/plan-1-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot sør, gang, bad og trapp i midten, og carport på hver side."><figcaption>1. etasje, vist uten etasjen over</figcaption></figure>
+    </div>
+  </section>
 </div>
 </main>
 <footer class="site">
@@ -231,5 +257,33 @@
   </div>
 </footer>
 <script type="module" src="/assets/3d/viser.js"></script>
+<script>
+  /* Filmen hentes først når den kommer i synsfeltet, og starter ikke ved redusert bevegelse. */
+  (function () {
+    var flate = document.querySelector('.film-flate');
+    if (!flate) return;
+    var vid = flate.querySelector('video');
+    var knapp = flate.querySelector('.video-knapp');
+    var rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stoppet = false;
+    function vis() {
+      knapp.innerHTML = vid.paused ? '&#9654;' : '&#10074;&#10074;';
+      knapp.setAttribute('aria-label', vid.paused ? 'Spill av filmen' : 'Pause filmen');
+    }
+    vid.addEventListener('play', vis);
+    vid.addEventListener('pause', vis);
+    knapp.addEventListener('click', function () {
+      if (vid.paused) { stoppet = false; vid.play(); } else { stoppet = true; vid.pause(); }
+    });
+    if (!rolig && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (poster) {
+        poster.forEach(function (p) {
+          if (p.isIntersecting && !stoppet) { var s = vid.play(); if (s) s.catch(function () {}); }
+          else if (!p.isIntersecting) vid.pause();
+        });
+      }, { threshold: 0.4 }).observe(flate);
+    }
+  })();
+</script>
 </body>
 </html>

@@ -297,6 +297,16 @@ def bygg_interior(modell: dict) -> tuple[Deler, dict]:
                 if min(xs) <= x0 and x1 <= max(xs) and min(ys) <= y0 and y1 <= max(ys) and r["type"] == "stue":
                     inni.append([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
             d.flate(navn, r["polygon"], inni, z + GULV_OVER)
+    # Møblering som illustrasjon, se seksjonen "mobler". Bolig B speiles om skilleveggen.
+    mob = modell.get("mobler")
+    if mob:
+        sp = mob["speil_om_x"]
+        for e in i["etasjer"]:
+            d.gruppe = e["id"]
+            for o in mob.get(e["id"], []):
+                z = (e["gulv"] + o["z"][0], e["gulv"] + o["z"][1])
+                d.boks(o["mat"], o["x"], o["y"], z)
+                d.boks(o["mat"], (2 * sp - o["x"][0], 2 * sp - o["x"][1]), o["y"], z)
     d.gruppe = "trapp"
     stig = h["gulv2"] / i["trapp"]["opptrinn"]
     for b in i["trapp"]["boliger"].values():
