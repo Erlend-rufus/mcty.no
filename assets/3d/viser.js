@@ -34,6 +34,11 @@ const TEKST = {
   areal: 'Areal',
   arealKilde: 'ifølge arkitektens tegning',
   takhoyde: 'Takhøyde',
+  utsikt: 'Utsikt fra boligen',
+  velgUtsikt: 'Velg bolig og sted',
+  utsiktHjelp: 'Utsikten vises fra øyehøyde, 1,6 meter over gulvet. Dra, eller bruk piltastene, for å se deg rundt. '
+    + 'Velg et utsiktspunkt over for å komme ut igjen. Terreng, sjø, bygg og vegetasjon utenfor tomta vises slik de sto da '
+    + 'området ble laserskannet, og alt som er lavere enn 2 meter mangler. Utsikten kan være en annen i dag.',
 };
 
 const tall = (v, desimaler) => v.toLocaleString('nb-NO', { minimumFractionDigits: desimaler, maximumFractionDigits: desimaler });
@@ -219,6 +224,16 @@ async function last(rot, flate) {
   styring.minDistance = 3;
   styring.maxDistance = radius * 3;
   styring.zoomSpeed = 0.8;
+  /*
+   * To måter å styre kameraet på. Fritt: kameraet går i bane rundt et punkt. Øyehøyde:
+   * kameraet står stille i et punkt i boligen, og besøkende ser seg rundt. Banepunktet
+   * ligger da 10 cm foran kameraet, og dreieretningen er snudd så bildet følger fingeren.
+   */
+  const FRITT = { minDistance: 3, maxDistance: radius * 3, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.485, enablePan: true, enableZoom: true, rotateSpeed: 1 };
+  const OYE = { minDistance: 0.1, maxDistance: 0.1, minPolarAngle: Math.PI * 0.3, maxPolarAngle: Math.PI * 0.7, enablePan: false, enableZoom: false, rotateSpeed: -0.4 };
+  const LOST = { minDistance: 0.01, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI };
+  const linse = { fov: kamera.fov, near: kamera.near };
+  let oye = null; /* utsiktspunktet i øyehøyde som er valgt, ellers null */
   /* Loddrett sveip skal rulle siden. Vannrett sveip roterer, to fingre zoomer. */
   lerret.style.touchAction = 'pan-y';
 
@@ -250,6 +265,11 @@ async function last(rot, flate) {
       tb.origo_utm[1] + x * tb.x_retning[1] + y * tb.y_retning[1], hb.gulv_kote + z);
   };
   const oppstilling = (u) => {
+    if (u.type === 'bygg' && u.oyehoyde) {
+      const pos = fraBygg(u.bygg, u.lokal_mm);
+      const mal = fraBygg(u.bygg, u.ser_mot_lokal_mm).sub(pos).setLength(OYE.minDistance).add(pos);
+      return { pos, mal };
+    }
     if (u.type === 'bygg') return { pos: fraBygg(u.bygg, u.lokal_mm), mal: fraBygg(u.bygg, u.ser_mot_lokal_mm) };
     const v = (u.retning_grader * Math.PI) / 180;
     const pos = new T.Vector3(midt.x + u.avstand_m * Math.sin(v), u.kote - origo.kote, midt.z - u.avstand_m * Math.cos(v));
@@ -257,28 +277,58 @@ async function last(rot, flate) {
   };
 
   let animasjon = 0;
+  let etterGaTil = () => {};
   const gaTil = (u, straks) => {
     cancelAnimationFrame(animasjon);
     const til = oppstilling(u);
-    if (straks || rolig) {
+    oye = u.oyehoyde ? u : null;
+    const modus = oye ? OYE : FRITT;
+    const fov = oye ? (u.synsfelt_grader || 65) : linse.fov;
+    /* Nært nok til å stå inntil en vegg i øyehøyde, uten å miste dybdeoppløsning ellers. */
+    kamera.near = oye ? 0.15 : linse.near;
+    etterGaTil(u);
+    const ferdig = () => {
       kamera.position.copy(til.pos);
       styring.target.copy(til.mal);
+      kamera.fov = fov;
+      kamera.updateProjectionMatrix();
+      Object.assign(styring, modus);
       styring.update();
       tegn();
-      return;
-    }
-    const fra = { pos: kamera.position.clone(), mal: styring.target.clone() };
+    };
+    if (straks || rolig) { Object.assign(styring, LOST); ferdig(); return; }
+    /* Grensene løses opp mens kameraet flytter seg, ellers skyver styringen det tilbake. */
+    Object.assign(styring, LOST, { enablePan: false, enableZoom: false });
+    const fra = { pos: kamera.position.clone(), mal: styring.target.clone(), fov: kamera.fov };
     const t0 = performance.now();
     const steg = (na) => {
       const t = Math.min((na - t0) / 900, 1);
       const k = t * t * (3 - 2 * t);
       kamera.position.lerpVectors(fra.pos, til.pos, k);
       styring.target.lerpVectors(fra.mal, til.mal, k);
+      kamera.fov = fra.fov + (fov - fra.fov) * k;
+      kamera.updateProjectionMatrix();
       styring.update();
       renderer.render(scene, kamera);
       if (t < 1) animasjon = requestAnimationFrame(steg);
+      else ferdig();
     };
     animasjon = requestAnimationFrame(steg);
+  };
+  /* Avbryter en kamerabevegelse og setter grensene som hører til visningen. */
+  const stans = () => {
+    cancelAnimationFrame(animasjon);
+    Object.assign(styring, oye ? OYE : FRITT);
+  };
+  /* Brukes av tillegg som setter kameraet selv: ut av øyehøyde, tilbake til fri bane. */
+  const friKamera = () => {
+    cancelAnimationFrame(animasjon);
+    oye = null;
+    kamera.near = linse.near;
+    kamera.fov = linse.fov;
+    kamera.updateProjectionMatrix();
+    Object.assign(styring, FRITT);
+    etterGaTil(null);
   };
 
   /* Interiør: innervegger, romgulv og trapp. Lastes første gang en etasje velges. */
@@ -301,6 +351,8 @@ async function last(rot, flate) {
           const [objekt, gruppe, materiale] = o.name.split('__');
           o.userData = { objekt, gruppe, materiale, eget: o.material };
           if (materiale.startsWith('rom-')) o.userData.rom = materiale.slice(4);
+          /* Romgulvet på terrassen ligger i samme høyde som dekket under. Uten dette flimrer flaten. */
+          if (o.userData.rom) Object.assign(o.material, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
           o.material.side = T.DoubleSide;
           o.castShadow = !o.userData.rom;
           o.receiveShadow = true;
@@ -344,6 +396,11 @@ async function last(rot, flate) {
     });
   };
 
+  /* Interiøret som skal vises: etasjevalgets, eller det utsiktspunktet i øyehøyde ber om. */
+  const visInne = () => {
+    const grupper = oye ? (oye.interior || []) : aktivEtasje.inne;
+    inne.forEach((o) => { o.visible = grupper.includes(o.userData.gruppe); });
+  };
   const visEtasje = (valg) => {
     aktivEtasje = valg;
     deler.forEach((o) => {
@@ -354,7 +411,7 @@ async function last(rot, flate) {
       o.material = dus ? dust : o.userData.eget;
       o.castShadow = !dus && !o.userData.eget.transparent;
     });
-    inne.forEach((o) => { o.visible = valg.inne.includes(o.userData.gruppe); });
+    visInne();
     tegn();
     if (!harRom) return;
     const medRom = valg.inne.length > 0;
@@ -367,7 +424,7 @@ async function last(rot, flate) {
     if (inne.length) return;
     si(TEKST.lasterRom);
     lastInterior().then(() => {
-      inne.forEach((o) => { o.visible = aktivEtasje.inne.includes(o.userData.gruppe); });
+      visInne();
       velgRom(valgtRom);
       si(TEKST.romKlar);
     }).catch((e) => { console.error(e); si(TEKST.romFeil); });
@@ -385,11 +442,69 @@ async function last(rot, flate) {
   const punktgruppe = rot.querySelector('[data-viser-utsikt]');
   const etasjegruppe = rot.querySelector('[data-viser-etasjer]');
   const punkter = modell.viser.utsiktspunkt;
-  punkter.forEach((u) => {
+  punkter.filter((u) => !u.oyehoyde).forEach((u) => {
     const b = knapp(u.navn, punktgruppe);
     b.dataset.id = u.id;
     b.addEventListener('click', () => { velg(punktgruppe, b); gaTil(u); });
   });
+  /* Utsikt fra boligen: faste punkter i øyehøyde, valgt i en liste. */
+  const oyepunkter = punkter.filter((u) => u.oyehoyde && u.type === 'bygg');
+  let oyevelger = null;
+  if (oyepunkter.length) {
+    const g = document.createElement('div');
+    g.className = 'viser-gruppe viser-oye';
+    const l = document.createElement('label');
+    l.className = 'viser-navn';
+    l.htmlFor = 'viser-oyevalg-' + Math.random().toString(36).slice(2, 7);
+    l.textContent = TEKST.utsikt;
+    oyevelger = document.createElement('select');
+    oyevelger.className = 'viser-velger';
+    oyevelger.id = l.htmlFor;
+    oyevelger.add(new Option(TEKST.velgUtsikt, ''));
+    const navn = modell.viser.bygg_navn || {};
+    [...new Set(oyepunkter.map((u) => u.bygg))].forEach((id) => {
+      const og = document.createElement('optgroup');
+      og.label = navn[id] || id;
+      oyepunkter.filter((u) => u.bygg === id).forEach((u) => og.appendChild(new Option(u.navn, u.id)));
+      oyevelger.appendChild(og);
+    });
+    const h = document.createElement('p');
+    h.className = 'viser-note';
+    h.id = oyevelger.id + '-hjelp';
+    h.textContent = TEKST.utsiktHjelp;
+    oyevelger.setAttribute('aria-describedby', h.id);
+    g.append(l, oyevelger, h);
+    punktgruppe.closest('.viser-gruppe').after(g);
+    oyevelger.addEventListener('change', () => {
+      const u = oyepunkter.find((q) => q.id === oyevelger.value);
+      if (!u) { gaTil(punkter.find((q) => q.id === modell.viser.standard) || punkter[0]); return; }
+      velg(punktgruppe, null);
+      gaTil(u);
+    });
+  }
+  /*
+   * Kalles hver gang kameraet sendes til et punkt. I øyehøyde vises hele bygget med tak,
+   * og interiøret punktet ber om. Glasset gjøres klarere så en ser ut gjennom det.
+   */
+  etterGaTil = (u) => {
+    if (oyevelger) oyevelger.value = u && u.oyehoyde ? u.id : '';
+    if (oye && aktivEtasje !== ETASJER[0]) {
+      velg(etasjegruppe, etasjegruppe.querySelector('button'));
+      const p = oye;
+      visEtasje(ETASJER[0]); /* kan ikke sende kameraet et annet sted: valget har ikke interiør */
+      oye = p;
+    }
+    deler.forEach((o) => {
+      const m = o.userData.eget;
+      if (!m.transparent) return;
+      if (m.userData.alfa === undefined) m.userData.alfa = m.opacity;
+      m.opacity = oye ? Math.min(m.userData.alfa, 0.12) : m.userData.alfa;
+    });
+    if (oye && (oye.interior || []).length && harRom && !inne.length) {
+      lastInterior().then(() => { visInne(); tegn(); }).catch((e) => console.error(e));
+    }
+    visInne();
+  };
   ETASJER.forEach((valg, i) => {
     const b = knapp(valg.navn, etasjegruppe);
     b.addEventListener('click', () => { velg(etasjegruppe, b); visEtasje(valg); });
@@ -412,13 +527,13 @@ async function last(rot, flate) {
     });
   }
   /* Når besøkende selv flytter kameraet, står ingen utsiktspunkt lenger valgt. */
-  styring.addEventListener('start', () => { cancelAnimationFrame(animasjon); velg(punktgruppe, null); });
+  styring.addEventListener('start', () => { stans(); if (!oye) velg(punktgruppe, null); });
 
   /* Tastatur: piltaster roterer, pluss og minus zoomer. */
   const kule = new T.Spherical();
   const forskyvning = new T.Vector3();
   lerret.addEventListener('keydown', (e) => {
-    const steg = Math.PI / 24;
+    const steg = (Math.PI / 24) * (oye ? -1 : 1); /* i øyehøyde dreier pilene blikket, ikke banen */
     forskyvning.copy(kamera.position).sub(styring.target);
     kule.setFromVector3(forskyvning);
     if (e.key === 'ArrowLeft') kule.theta -= steg;
@@ -429,9 +544,9 @@ async function last(rot, flate) {
     else if (e.key === '-') kule.radius /= 0.85;
     else return;
     e.preventDefault();
-    cancelAnimationFrame(animasjon);
-    velg(punktgruppe, null);
-    kule.phi = Math.min(Math.max(kule.phi, 0.05), styring.maxPolarAngle);
+    stans();
+    if (!oye) velg(punktgruppe, null);
+    kule.phi = Math.min(Math.max(kule.phi, 0.05, styring.minPolarAngle), styring.maxPolarAngle);
     kule.radius = Math.min(Math.max(kule.radius, styring.minDistance), styring.maxDistance);
     kamera.position.copy(styring.target).add(forskyvning.setFromSpherical(kule));
     styring.update();
@@ -461,9 +576,12 @@ async function last(rot, flate) {
   rot.viser = { renderer, scene, kamera, styring, gaTil, punkter, inne, velgRom };
 
   /* Koblingspunkt for tillegg, i dag assets/3d/viser-kommentar.js. */
-  rot.viserTillegg = { ...rot.viser, T, modell, lerret, tegn, etasjer: ETASJER, etasje: () => aktivEtasje, rom: () => valgtRom };
+  rot.viserTillegg = { ...rot.viser, T, rot, modell, lerret, tegn, etasjer: ETASJER, etasje: () => aktivEtasje, rom: () => valgtRom,
+    sol, midt, radius, deler, fraBygg, friKamera, oye: () => oye };
   rot.dispatchEvent(new CustomEvent('viser:klar', { detail: rot.viserTillegg }));
   /* Kildelaget ligger i egen fil og kobles på her. */
+  /* Sol og skygge ligger i egen fil. Den styrer retningslyset og skyggekartet. */
+  import('./viser-sol.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
   import('./viser-kilder.js').then((m) => m.koble({ T, rot, modell, kamera, lerret, deler, inne, tegn })).catch((e) => console.error(e));
 }
 
