@@ -284,7 +284,7 @@ def trappehull(modell: dict) -> list:
 
 
 def bygg_interior(modell: dict) -> tuple[Deler, dict]:
-    """Returnerer delene og materialene til romgulvene. Gruppene er e1, e2 og trapp,
+    """Returnerer delene og materialene til romgulvene. Gruppene er e1, e2, trapp og himling-<etasje>,
     materialnavnet på et romgulv er rom-<id>, slik at webviseren kan finne rommet."""
     i, h = modell["interior"], modell["typologi"]["hoyder"]
     d = Deler()
@@ -312,6 +312,19 @@ def bygg_interior(modell: dict) -> tuple[Deler, dict]:
                 if min(xs) <= x0 and x1 <= max(xs) and min(ys) <= y0 and y1 <= max(ys) and r["type"] == "stue":
                     inni.append([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
             d.flate(navn, r["polygon"], inni, z + GULV_OVER)
+    # Himlinger til «Gå inn» i webviseren (FASE7-inne.md). De ligger i egne grupper,
+    # himling-e1 og himling-e2, så etasjevisningen ovenfra ikke får dem med. Himlingen i
+    # 1. etasje har hull der trappa går opp.
+    for e in i["etasjer"]:
+        d.gruppe = f"himling-{e['id']}"
+        hull = trappehull(modell) if e["gulv"] == h["gulv1"] else []
+        for r in e["rom"]:
+            if r["type"] == "ute":
+                continue
+            xs, ys = [p[0] for p in r["polygon"]], [p[1] for p in r["polygon"]]
+            inni = [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]] for x0, y0, x1, y1 in hull
+                    if min(xs) <= x0 and x1 <= max(xs) and min(ys) <= y0 and y1 <= max(ys)]
+            d.flate("innervegg", r["polygon"], inni, e["gulv"] + e["takhoyde"])
     # Møblering som illustrasjon, se seksjonen "mobler". Bolig B speiles om skilleveggen.
     mob = modell.get("mobler")
     if mob:

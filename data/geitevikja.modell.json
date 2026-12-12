@@ -23,6 +23,7 @@
  "bygg": [
   {
    "id": "hus-nedre",
+   "navn": "Nedre hus",
    "gulv_kote": 23.55,
    "planert_kote": 23.3,
    "gesims_kote": 29.79,
@@ -30,6 +31,7 @@
   },
   {
    "id": "hus-ovre",
+   "navn": "Øvre hus",
    "gulv_kote": 24.55,
    "planert_kote": 24.3,
    "gesims_kote": 30.79,
@@ -3581,6 +3583,15 @@
    "avstand_m": 24,
    "kote": 72,
    "_merknad": "Kameraet viseren går til når en etasje velges, høyt nok til å se ned i rommene."
+  },
+  "inne": {
+   "_merknad": "«Gå inn» i webviseren, se assets/3d/viser-inne.js. Start er der besøkende står og hvor de ser når de går inn, i husets lokale akser i millimeter. Uten denne seksjonen starter viseren i første rom av typen stue.",
+   "start": {
+    "bygg": "hus-nedre",
+    "etasje": "e2",
+    "lokal_mm": [3000, 3250],
+    "ser_mot_lokal_mm": [5400, 600]
+   }
   },
   "vis_areal": false,
   "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort."
