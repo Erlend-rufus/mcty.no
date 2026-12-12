@@ -117,6 +117,13 @@ bolig = '''  <div class="side-hode">
     <span class="ph-note">Arealer legges inn når de er kontrollert mot NS 3940:2023</span>
   </section>
 
+  <section class="stillbilder" aria-labelledby="ute-tittel">
+    <h2 class="serif" id="ute-tittel">Husene på tomta</h2>
+    <div class="stillbilder-rutenett">
+''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene, og svaberg ned mot sjøen i forgrunnen.', 'Begge husene sett ovenfra, fra sørvest') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Sjøen ligger til venstre i bildet.', 'Husene på hvert sitt platå, sett fra sør') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Husene, platåene og støttemurene er rendret fra modellen. Landskapet rundt er laget med KI. Sjøen ligger i vest, men bildene viser ikke riktig avstand eller høyde ned til vannet: platåene ligger 23 og 24 meter over havet. Svaberg, vegetasjon og strandlinje er ikke hentet fra stedet.</p>
+  </section>
+
   <section class="stillbilder" aria-labelledby="inne-tittel">
     <h2 class="serif" id="inne-tittel">Stue og kjøkken</h2>
     <div class="stillbilder-rutenett">
