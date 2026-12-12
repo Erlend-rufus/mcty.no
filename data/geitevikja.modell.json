@@ -4291,9 +4291,17 @@
     "navn": "Bygg utenfor tomta",
     "klasse": "kartverket",
     "tegning": [],
-    "tekst": "Hentet fra Kartverket: plane flater i overflatemodellen, vist med forenklet fotavtrykk og flatt tak på målt høyde.",
-    "begrunnelse": "Skilt fra vegetasjon ut fra hvor plan overflaten er, i tools/bygg_omgivelser.py. Ikke hentet fra et bygningsregister.",
-    "merknad": "Takform, vinduer og farger er ikke målt og vises ikke. Bygg som står tett, vises som ett volum. Bygg kan være kommet til eller revet siden skanningen."
+    "tekst": "Hentet fra Kartverket: takflatene i overflatemodellen, vist med målt takomriss, målt gesims- og mønehøyde og målt takform.",
+    "begrunnelse": "Takflatene er skilt fra vegetasjon og tilpasset plan i tools/bygg_nabobygg.py. Matrikkelens bygningspunkter er brukt som kontroll. Se docs/3d-geitevikja/FASE-C-nabobygg.md.",
+    "merknad": "Veggfarger, vinduer og takutstikk er ikke målt og er illustrasjon. Arker, piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen. Kan filen med takformer ikke lastes, vises byggene som enkle volumer med flatt tak på målt høyde."
+   },
+   "nabovindu": {
+    "navn": "Vinduer på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tegning": [],
+    "tekst": "Antatt: vinduene på byggene utenfor tomta er ikke målt. De er satt inn for at veggene skal ligne bebodde hus.",
+    "begrunnelse": "Laserdataene viser tak og terreng, ikke fasader. Vinduene lages av tools/bygg_nabobygg.py og er merket som ikke målt i docs/3d-geitevikja/data/nabobygg.json.",
+    "merknad": "Illustrasjon. Antall, størrelse og plassering sier ingenting om de virkelige vinduene."
    }
   },
   "generelt": [
@@ -4315,7 +4323,7 @@
    {
     "navn": "Veggfarger på bygg utenfor tomta",
     "klasse": "antatt",
-    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. De er valgt for at byggene skal kunne skilles fra hverandre."
+    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. Ti dempede veggfarger er fordelt etter en fast regel, og sier ingenting om de virkelige fargene."
    },
    {
     "navn": "Speiling",

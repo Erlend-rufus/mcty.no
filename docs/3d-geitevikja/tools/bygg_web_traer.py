@@ -7,12 +7,23 @@ Leser  docs/3d-geitevikja/data/traer.json        trær og kratt funnet i laserda
 Skriver assets/3d/geitevikja-traer.json           ett tre per rad, med treslag, høyde og bredde
         assets/3d/geitevikja-traer-fjern.webp     kryssplanbildene til alle treslagene i ett bilde
 
+       docs/3d-geitevikja/data/treslag-scene.json  treslag per tre fra Blender-scenen (fase C)
+
 Hvorfor en egen fil: /docs/ er sperret på nettstedet (netlify.toml), og viseren skal ikke
-gjette treslag selv. Treslaget bestemmes her, ett sted, og står i fila. Regelen er
-funksjonen treslag() under. Den er en tolkning, ikke en måling: laserdataene sier hvor
-trærne står og hvor høye og brede de er, ikke hvilket treslag det er.
+gjette treslag selv. Treslaget står i fila. Det er en tolkning, ikke en måling:
+laserdataene sier hvor trærne står og hvor høye og brede de er, ikke hvilket treslag det er.
+
+Treslaget følger den kanoniske Blender-scenen, så nettleseren og rendringene viser samme
+treslag på samme sted. Regelen er velg_art() i tools/scene/vegetasjon.py, med frøet i
+tools/scene/felles.py. Den bruker scenens egne terrengkart, så resultatet hentes ut av den
+ferdige scenen med tools/eksporter_treslag.py og leses herfra, i stedet for å regne det ut
+en gang til. Fra tabellen brukes treslag, dreining og forholdet mellom bredde og høyde.
+For kratt brukes også plassen i ruta og høyden. Trær og krattruter som scenen har utelatt
+(sperret flate eller i sjøkanten), utelates også her. Finnes ikke tabellen, brukes
+reserveregelen i treslag() og krattslag() under, og utfila merkes med det.
 
 Bruk, fra repo-roten:  python3 docs/3d-geitevikja/tools/bygg_web_traer.py
+Etter at scenen er bygget på nytt: kjør tools/eksporter_treslag.py først.
 Krever Pillow og numpy.
 """
 import io
@@ -29,10 +40,11 @@ DATA = ROT / "docs/3d-geitevikja/data/traer.json"
 BIB = ROT / "assets/3d/bibliotek/traer"
 UT_JSON = ROT / "assets/3d/geitevikja-traer.json"
 UT_ATLAS = ROT / "assets/3d/geitevikja-traer-fjern.webp"
+SCENE = ROT / "docs/3d-geitevikja/data/treslag-scene.json"
 
 ARTER = ["furu", "gran", "bjork", "einer", "kratt", "lyng"]
 FJERN = ARTER[:5]  # lyngtuer tegnes bare nær kameraet og har ikke kryssplan i fellesbildet
-FRO = 4          # samme frø som testscenen i fase B brukte
+FRO = 4          # frøet til reserveregelen (samme som testscenen i fase B brukte)
 RUTE = 160       # piksler per kryssplanbilde i fellesbildet. Brukes bare langt unna
 
 
@@ -51,7 +63,9 @@ def u01(ost, nord, salt=0):
 
 
 def treslag(type_, hoyde, ost, nord):
-    """Treslag for ett tre. type_: 0 usikker, 1 bartre, 2 løvtre (fra kroneformen i fase A).
+    """Reserveregel, brukes bare når tabellen fra Blender-scenen mangler.
+
+    Treslag for ett tre. type_: 0 usikker, 1 bartre, 2 løvtre (fra kroneformen i fase A).
 
     Bartre og løvtre følger tolkningen fra fase A. Usikre trær fordeles etter høyde:
     lave trær blir mest bjørk og furu, middels høye mest furu og bjørk, og de høyeste
@@ -77,7 +91,9 @@ def treslag(type_, hoyde, ost, nord):
 
 
 def krattslag(hoyde, ost, nord):
-    """Hva som tegnes i en krattrute (vegetasjon på 2 til 5 m som ikke er enkelttrær).
+    """Reserveregel, brukes bare når tabellen fra Blender-scenen mangler.
+
+    Hva som tegnes i en krattrute (vegetasjon på 2 til 5 m som ikke er enkelttrær).
 
     Slik vegetasjon er her mest ungskog og kratt: bjørk, furu, einer og busker. De høyeste
     rutene tegnes som unge trær, de laveste også som einer og busker.
@@ -167,32 +183,62 @@ def main():
         maalt = radius / bib[art]["kroneradius_ved_1m"]
         return float(np.clip(maalt, 0.75 * hoyde, 1.45 * hoyde))
 
-    traer, antall = [], {a: 0 for a in ARTER}
-    for r in d["traer"]["rader"]:
+    # Tabellen fra Blender-scenen: {rad: (art, x, z, hoyde, bredde, rot)} for trær og for kratt
+    scene = json.loads(SCENE.read_text()) if SCENE.exists() else None
+    fra_scene = {"traer": {}, "kratt": {}}
+    if scene:
+        assert scene["arter"] == ARTER and scene["kolonner"] == ["rad", "art", "x", "z", "hoyde", "bredde", "rot"]
+        for slag in fra_scene:
+            flat = scene[slag]
+            fra_scene[slag] = {int(flat[i]): flat[i + 1:i + 7] for i in range(0, len(flat), 7)}
+
+    traer, antall, utelatt = [], {a: 0 for a in ARTER}, {"traer": 0, "kratt": 0}
+    for nr, r in enumerate(d["traer"]["rader"]):
         ost, nord, h, typ = r[kol["ost"]], r[kol["nord"]], r[kol["hoyde"]], int(r[kol["type"]])
-        art = treslag(typ, h, ost, nord)
+        if scene:
+            if nr not in fra_scene["traer"]:
+                utelatt["traer"] += 1
+                continue
+            a_nr, sx, sz, sh, sb, rot = fra_scene["traer"][nr]
+            assert abs(sx - r[kol["x"]]) < 0.02 and abs(sz - r[kol["z"]]) < 0.02, f"rad {nr} står et annet sted i scenen"
+            art = ARTER[int(a_nr)]
+            # Høyden er den målte. Forholdet mellom bredde og høyde er scenens, så kronen får samme form.
+            b = h * sb / sh
+        else:
+            art = treslag(typ, h, ost, nord)
+            b, rot = bredde(art, r[kol["radius"]], h), int(u01(ost, nord, 2) * 360)
         antall[art] += 1
         traer += [round(r[kol["x"]], 2), round(r[kol["z"]], 2), round(r[kol["y_bakke"]], 2), round(h, 1),
-                  round(bredde(art, r[kol["radius"]], h), 1), ARTER.index(art), int(u01(ost, nord, 2) * 360), typ]
+                  round(b, 1), ARTER.index(art), int(rot), typ]
     kratt = []
-    for r in d["kratt"]["rader"]:
+    for nr, r in enumerate(d["kratt"]["rader"]):
         ost, nord, h, dekning = r[kk["ost"]], r[kk["nord"]], r[kk["hoyde"]], r[kk["dekning"]]
-        art = krattslag(h, ost, nord)
+        if scene:
+            if nr not in fra_scene["kratt"]:
+                utelatt["kratt"] += 1
+                continue
+            a_nr, x, z, h, b, rot = fra_scene["kratt"][nr]
+            assert abs(x - r[kk["x"]]) < 0.7 and abs(z - r[kk["z"]]) < 0.7, f"krattrute {nr} står et annet sted i scenen"
+            art = ARTER[int(a_nr)]
+        else:
+            art = krattslag(h, ost, nord)
+            # Punktene ligger i et rutenett på 2 m. De flyttes inntil 0,6 m, så rutenettet ikke synes.
+            x, z = r[kk["x"]] + (u01(ost, nord, 4) - 0.5) * 1.2, r[kk["z"]] + (u01(ost, nord, 5) - 0.5) * 1.2
+            radius = 1.35 * np.sqrt(dekning) * (0.85 + 0.3 * u01(ost, nord, 6))
+            b, rot = bredde(art, radius, h), int(u01(ost, nord, 2) * 360)
         antall[art] += 1
-        # Punktene ligger i et rutenett på 2 m. De flyttes inntil 0,6 m, så rutenettet ikke synes.
-        dx, dz = (u01(ost, nord, 4) - 0.5) * 1.2, (u01(ost, nord, 5) - 0.5) * 1.2
-        radius = 1.35 * np.sqrt(dekning) * (0.85 + 0.3 * u01(ost, nord, 6))
-        kratt += [round(r[kk["x"]] + dx, 2), round(r[kk["z"]] + dz, 2), round(r[kk["y_bakke"]], 2), round(h, 1),
-                  round(bredde(art, radius, h), 1), ARTER.index(art), int(u01(ost, nord, 2) * 360)]
+        kratt += [round(x, 2), round(z, 2), round(r[kk["y_bakke"]], 2), round(h, 1), round(b, 1), ARTER.index(art), int(rot)]
     uv = lag_atlas()
     ut = {
         "_merknad": "Skrevet av docs/3d-geitevikja/tools/bygg_web_traer.py fra docs/3d-geitevikja/data/traer.json. "
-                    "Plassering, høyde og kronebredde er fra Kartverkets laserdata. Treslaget (art) er en tolkning, "
-                    "se treslag() i verktøyet. x øst, z sør, y kote for bakken, alt i meter som i GLB-filene. "
+                    "Plassering, høyde og kronebredde er fra Kartverkets laserdata. Treslaget (art) er en tolkning: "
+                    "det følger den kanoniske Blender-scenen (velg_art i tools/scene/vegetasjon.py), se treslag_fra. "
+                    "x øst, z sør, y kote for bakken, alt i meter som i GLB-filene. "
                     "hoyde er treets høyde, bredde er vannrett skala på tremodellen (1 m høy i fila), rot er grader. "
                     "type er tolkningen av kroneformen fra fase A: 0 usikker, 1 bartre, 2 løvtre.",
         "kilde": d.get("kilde"),
-        "fro": FRO,
+        "treslag_fra": ({"kilde": "Blender-scenen, docs/3d-geitevikja/data/treslag-scene.json", **scene["scene"], "utelatt": utelatt}
+                        if scene else {"kilde": "reserveregelen i bygg_web_traer.py", "fro": FRO}),
         "arter": ARTER,
         "bibliotek": {a: {"fil": bib[a]["fil"], "navn": bib[a]["navn"],
                           "fjern": dict(zip(("halvbredde", "hoyde"), kryssplan(a))), "fjern_uv": uv.get(a)} for a in ARTER},
@@ -202,7 +248,7 @@ def main():
         "antall": antall,
     }
     UT_JSON.write_text(json.dumps(ut, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print("trær", len(traer) // 8, "kratt", len(kratt) // 7, antall)
+    print("trær", len(traer) // 8, "kratt", len(kratt) // 7, antall, "utelatt", utelatt, "treslag fra", "scenen" if scene else "reserveregelen")
     print(UT_JSON.name, UT_JSON.stat().st_size, "byte;", UT_ATLAS.name, UT_ATLAS.stat().st_size, "byte")
 
 

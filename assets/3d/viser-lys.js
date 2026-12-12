@@ -59,11 +59,11 @@ const TONER = {
 const TREFARGE = [0.66, 0.47, 0.29];
 
 const INNSTILLING = {
-  eksponering: 0.82,
+  eksponering: 0.9,
   sol: 3.6,             /* styrken på retningslyset. Sola skal være klart sterkere enn himmelen, ellers blir bildet flatt */
   himmellys: 1.4,       /* hemisfærelyset, brukt til himmelens lys er lastet */
-  miljo: 1.0,           /* styrken på lyset fra himmelbildet (HDR), ved høy sol */
-  aoMin: 0.22,          /* så mye av himmellyset som er igjen der hjørnet er helt inneklemt */
+  miljo: 1.8,           /* styrken på lyset fra himmelbildet (HDR), ved høy sol. Løftet, så vegger i skygge ikke blir svarte */
+  aoMin: 0.3,           /* så mye av himmellyset som er igjen der hjørnet er helt inneklemt */
   bordbredde: 0.148,    /* meter. Illustrasjon: tegningene oppgir ikke bordbredde */
   sjoAlfa: 0.9,
   miljoMetning: 0.75,   /* himmellyset er svært blått. Så mye av fargen beholdes */
@@ -84,6 +84,8 @@ const FLATER = {
   mur: { bib: 'mur', normal: 0.9, tung: true },
   betong: { bib: 'betong' },
   plata: { bib: 'grus', normal: 0.9, tung: true, direkte: true },
+  /* Vegger på bygg utenfor tomta: malt kledning. Bordene vises, men veggfargen i filen beholdes. */
+  nabovegg: { bib: 'kledning', normal: 0.5, ruhetkart: true },
 };
 const TYPE = { terreng: 'terreng', fjernterreng: 'terreng', vegetasjon: 'vegetasjon', nabobygg: 'nabobygg',
   glass: 'glass', rekkverk: 'rekkverk', sjo: 'sjo' };
@@ -165,6 +167,7 @@ varying float vAo;
 #endif
 uniform float uAoMin;
 uniform float uBord;
+uniform vec4 uGraning;       /* fargen treet gråner mot, og om gråningen er på (0 eller 1) */
 uniform vec3 uBunn;
 uniform vec3 uVeg;
 uniform vec3 uVegLys;
@@ -322,6 +325,7 @@ const FARGE = {
   uv /= uFlate.x;
   vec3 t = texture2D(tFlate, uv).rgb;
   vec3 struktur = t / uFlateSnitt;
+  float graning = 0.0;
 #ifdef LYS_BORD
   if (abs(nV.y) < 0.6) {
     /* Trekledning: årer og fuger fra teksturen forsterkes, og hvert bord får sin egen tone. */
@@ -329,9 +333,13 @@ const FARGE = {
     float vegg = floor(tang.x * 3.0 + tang.z * 7.0);
     float tone = (lysHash(vec2(bord, vegg)) - 0.5) * 0.2 + (lysStoy(vec2(bord * 0.37, vVerden.y * 0.5)) - 0.5) * 0.1;
     struktur = pow(struktur, vec3(3.0)) * (1.0 + tone);
+    /* Gråning: ujevn over veggen og litt ulik fra bord til bord, som i Blender-scenen (tools/scene/hus.py). */
+    float vaer = lysStoy(vec2(uv.x * uFlate.x * 0.6 + vegg * 13.0, vVerden.y * 0.35));
+    graning = uGraning.a * (smoothstep(0.3, 0.75, vaer) * 0.32 + lysHash(vec2(bord + 17.0, vegg)) * 0.18);
   }
 #endif
   diffuseColor.rgb = mix(diffuseColor.rgb * struktur, t, uFlateDirekte);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uGraning.rgb * min(dot(struktur, vec3(0.3333)), 1.15), graning);
 #ifdef LYS_RUHETKART
   roughnessFactor = texture2D(tFlateR, uv).g;
 #else
@@ -436,6 +444,7 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     uHav: { value: -modell.modellorigo.kote },
     uAoMin: { value: INNSTILLING.aoMin },
     uBord: { value: INNSTILLING.bordbredde },
+    uGraning: { value: new T.Vector4(0.35, 0.31, 0.26, 0) },
     uBunn: { value: farge('bunn') },
     uVeg: { value: farge('vegetasjon') },
     uVegLys: { value: farge('vegetasjonLys') },
@@ -507,16 +516,22 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
   }
 
   /*
-   * Kledningen er tre. Fargen på treet leses fra modelldataene (materialer.kledning.tre.farge,
-   * lineært lys), så viseren og rendringene i Blender bruker samme farge. Står den ikke
+   * Kledningen er tre. Fargen på treet leses fra modelldataene (materialer.kledning.tre:
+   * farge er sRGB fra 0 til 1, farger_srgb.graning er fargen treet gråner mot, og
+   * bordbredde_mm er dekkmålet), så viseren og rendringene i Blender bruker samme farge.
+   * Feltet skrives av hovedscenen, se docs/3d-geitevikja/FASE-C-scene.md. Står det ikke
    * der, brukes TREFARGE over. Fyllfargen fra fasadetegningene (materialer.kledning.farge)
    * brukes ikke på treet: den er en arbeidsfarge, ikke en trefarge.
    */
-  const trefarge = () => {
-    const k = modell.materialer && modell.materialer.kledning;
-    const t = k && k.tre && Array.isArray(k.tre.farge) ? k.tre.farge : null;
-    return t || TREFARGE;
-  };
+  const tre = (modell.materialer && modell.materialer.kledning && modell.materialer.kledning.tre) || {};
+  const trefarge = () => (Array.isArray(tre.farge)
+    ? new T.Color().setRGB(tre.farge[0], tre.farge[1], tre.farge[2], 'srgb')
+    : new T.Color().setRGB(...TREFARGE));
+  if (tre.bordbredde_mm > 0) u.uBord.value = tre.bordbredde_mm / 1000;
+  if (tre.farger_srgb && Array.isArray(tre.farger_srgb.graning)) {
+    const g = new T.Color().setRGB(...tre.farger_srgb.graning.map((v) => v / 255), 'srgb');
+    u.uGraning.value.set(g.r, g.g, g.b, 1);
+  }
 
   /* Slår en kodebit i overflaten av eller på. Materialet bygges om ved neste tegning. */
   const sett = (m, navn, pa) => {
@@ -587,9 +602,8 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
       s.fragmentShader = f;
     };
     m.customProgramCacheKey = () => 'lys-' + (type || '');
-    if (type === 'flate' && flate.bib === 'kledning') {
-      const a = trefarge();
-      m.color.setRGB(a[0], a[1], a[2]);
+    if (type === 'flate' && flate === FLATER.kledning) {
+      m.color.copy(trefarge());
       m.roughness = 0.82;
     }
     if (type === 'flate' && flate.bib === 'mork') m.roughness = 0.6;
@@ -632,9 +646,16 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
         m = takmateriale;
         flatenavn = 'tak';
       }
+      /*
+       * Nabobygg fra egen fil (data-glb-nabobygg): veggene har fargen sin i filen og får kledning
+       * som struktur, takene får takbelegg, og vinduene er blanke, mørke flater.
+       */
+      const nabo = o.userData.naboflate;
+      if (nabo === 'vegg') flatenavn = 'nabovegg';
+      if (nabo === 'tak') flatenavn = 'tak';
+      if (nabo === 'vindu') { flatenavn = ''; m.roughness = 0.12; }
       const flate = FLATER[flatenavn];
-      /* Nabobygg fra egen fil (data-glb-nabobygg) som har farger eller bilder selv, beholder dem. */
-      const type = o.userData.egenFarge ? null : TYPE[navn];
+      const type = nabo === 'vindu' || o.userData.egenFarge ? null : TYPE[navn];
       utstyrMateriale(m, flate ? 'flate' : type, medAo, flate);
     });
   };
@@ -765,7 +786,9 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     const mat = json('materialer/materialer.json').then((d) => d.materialer);
     mat.catch(() => {});
 
-    const flater = [...new Set(materialer.filter((m) => m.userData.lys === 'flate').map((m) => m.userData.lysFlate))];
+    /* Én lasting per materiale i biblioteket, også når flere flater deler det (kledning og nabovegg). */
+    const flater = Object.values(FLATER).filter((f, i, alle) => alle.findIndex((g) => g.bib === f.bib) === i
+      && materialer.some((m) => m.userData.lys === 'flate' && m.userData.lysFlate.bib === f.bib));
     const hus = flater.map((f) => forsok(f.bib, async () => {
       const m = (await mat)[f.bib];
       const medNormal = f.normal && fin && (!f.tung || full);

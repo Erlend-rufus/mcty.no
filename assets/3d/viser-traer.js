@@ -41,9 +41,22 @@ const BUDSJETT = [
   { naer: 8, naerTrekanter: 90000, middels: 26, middelsTrekanter: 80000, skygge: [0, 130, 50] },
 ];
 /* Bladverket i biblioteket er mørkt, som i virkeligheten. Uten lys som slipper gjennom bladene blir det for mørkt her, så fargen løftes. */
-const LOFT = { furu: 2.1, gran: 2.2, bjork: 1.7, einer: 2.0, kratt: 1.8, lyng: 1.8 };
+const LOFT = { furu: 1.7, gran: 1.9, bjork: 1.45, einer: 1.7, kratt: 1.5, lyng: 1.6 };
 /* Atlasene heller mot blågrønt, og himmellyset er blått. Uten en varmere tone ser bartrærne rimfrosne ut. Rødt, grønt, blått. */
-const FARGETONE = { furu: [1.0, 1.0, 0.7], gran: [0.9, 1.0, 0.7], bjork: [1.0, 1.02, 0.74], einer: [0.95, 1.0, 0.72], kratt: [1.0, 1.0, 0.76], lyng: [1.0, 1.0, 0.8] };
+const FARGETONE = { furu: [0.94, 1.0, 0.62], gran: [0.9, 1.0, 0.7], bjork: [1.0, 1.02, 0.74], einer: [0.95, 1.0, 0.72], kratt: [0.98, 1.0, 0.72], lyng: [1.0, 1.0, 0.8] };
+
+/*
+ * Lyset fra himmelbildet er sterkt og blått (INNSTILLING.miljo i viser-lys.js), for at vegger i
+ * skygge skal lyses opp. På bladverk gir det en blek, rimfrossen tone, så trærne tar bare halvparten.
+ */
+const MILJO = /* glsl */`
+#if defined( RE_IndirectDiffuse )
+  iblIrradiance *= 0.5;
+#endif
+`;
+
+/* Høye busker tegnes som en klynge, se koble(). kroneradius er buskmodellenes radius ved 1 m bredde. */
+const KLYNGE = { arter: ['kratt', 'einer'], fra: 2.2, fire: 3.2, hovedbredde: 0.62, kroneradius: 0.45 };
 
 /*
  * Tynne kvister og nåler forsvinner i de små utgavene av bildet (mipmap), og treet blir
@@ -67,21 +80,6 @@ export async function koble(v) {
   const bib = data.bibliotek;
   const budsjett = () => BUDSJETT[kvalitet ? kvalitet().trinn : 2];
 
-  /* Plantene: trær først, så kratt. Flate tabeller, for dette leses før hver tegning. */
-  const kt = data.traer.kolonner.length;
-  const kk = data.kratt.kolonner.length;
-  const antTraer = data.traer.rader.length / kt;
-  const N = antTraer + data.kratt.rader.length / kk;
-  const px = new Float32Array(N); const py = new Float32Array(N); const pz = new Float32Array(N);
-  const ph = new Float32Array(N); const pb = new Float32Array(N); const pr = new Float32Array(N);
-  const part = new Uint8Array(N);
-  for (let i = 0; i < N; i += 1) {
-    const tre = i < antTraer;
-    const rad = tre ? data.traer.rader : data.kratt.rader;
-    const o = tre ? i * kt : (i - antTraer) * kk;
-    px[i] = rad[o]; pz[i] = rad[o + 1]; py[i] = rad[o + 2]; ph[i] = rad[o + 3]; pb[i] = rad[o + 4];
-    part[i] = rad[o + 5]; pr[i] = rad[o + 6] * Math.PI / 180;
-  }
   /* Lik tilfeldig variasjon hver gang: tallet avhenger bare av plantens nummer. */
   const slump = (i, salt) => {
     let t = (i * 2654435761 + salt * 40503) >>> 0;
@@ -89,6 +87,38 @@ export async function koble(v) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+
+  /*
+   * Plantene: trær først, så kratt. En krattrute er 2 x 2 m med vegetasjon på 2 til 5 m.
+   * Buskmodellene har få og store greiner, og ser ut som bregner når én modell skaleres
+   * opp til tre eller fire meter. Høye busker tegnes derfor som en klynge i ruta: en
+   * slankere hovedbusk med den målte høyden, og to eller tre lavere rundt den.
+   */
+  const kt = data.traer.kolonner.length;
+  const kk = data.kratt.kolonner.length;
+  const antTraer = data.traer.rader.length / kt;
+  const planter = [];
+  for (let o = 0; o < data.traer.rader.length; o += kt) planter.push(data.traer.rader.slice(o, o + 7));
+  for (let o = 0, nr = 0; o < data.kratt.rader.length; o += kk, nr += 1) {
+    const [x, z, y, h, b, art, rot] = data.kratt.rader.slice(o, o + 7);
+    if (!KLYNGE.arter.includes(arter[art]) || h < KLYNGE.fra) { planter.push([x, z, y, h, b, art, rot]); continue; }
+    planter.push([x, z, y, h, b * KLYNGE.hovedbredde, art, rot]);
+    const rundt = h >= KLYNGE.fire ? 3 : 2;
+    for (let j = 0; j < rundt; j += 1) {
+      const vinkel = rot * Math.PI / 180 + (j + (slump(nr, 11 + j) - 0.5) * 0.7) * 2 * Math.PI / rundt;
+      const ut = KLYNGE.kroneradius * b * (0.42 + 0.25 * slump(nr, 21 + j));
+      planter.push([x + Math.cos(vinkel) * ut, z + Math.sin(vinkel) * ut, y - 0.12, h * (0.5 + 0.28 * slump(nr, 31 + j)),
+        b * (0.48 + 0.16 * slump(nr, 41 + j)), art, (rot + 97 * (j + 1)) % 360]);
+    }
+  }
+  const N = planter.length;
+  const px = new Float32Array(N); const py = new Float32Array(N); const pz = new Float32Array(N);
+  const ph = new Float32Array(N); const pb = new Float32Array(N); const pr = new Float32Array(N);
+  const part = new Uint8Array(N);
+  planter.forEach((r, i) => {
+    px[i] = r[0]; pz[i] = r[1]; py[i] = r[2]; ph[i] = r[3]; pb[i] = r[4];
+    part[i] = r[5]; pr[i] = r[6] * Math.PI / 180;
+  });
   /* Litt ulik tone fra tre til tre, så en skog ikke ser stemplet ut. */
   const tone = new Float32Array(N * 3);
   for (let i = 0; i < N; i += 1) {
@@ -119,7 +149,8 @@ export async function koble(v) {
     m.onBeforeCompile = (s) => {
       s.fragmentShader = s.fragmentShader
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\nnormal *= faceDirection;\n#endif')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n' + TETTHET);
+        .replace('#include <map_fragment>', '#include <map_fragment>\n' + TETTHET)
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n' + MILJO);
     };
     m.customProgramCacheKey = () => nokkel;
     return m;
@@ -389,7 +420,7 @@ export async function koble(v) {
     forrige = '';
     tegn();
   };
-  const status = () => ({ planter: N, traer: antTraer, ...tall, modeller: klareArter, synlig, kronetakSkjult: kronetak.some((o) => !o.visible),
+  const status = () => ({ planter: N, traer: antTraer, krattruter: data.kratt.rader.length / kk, ...tall, modeller: klareArter, synlig, kronetakSkjult: kronetak.some((o) => !o.visible),
     skygger: skyggesett.reduce((sum, s) => sum + s.userData.skyggeantall, 0) });
   const klar = { resolve: null };
   const modeller = new Promise((ok) => { klar.resolve = ok; });
@@ -405,7 +436,6 @@ export async function koble(v) {
     const m = somKrone(noder[0].material, 'traer-' + art);
     m.name = 'tre-' + art;
     m.alphaTest = 0.3;
-    m.envMapIntensity = 0.7;
     const maks = antallAv(art);
     const nett = noder.map((node, n) => {
       const o = merk(new T.InstancedMesh(node.geometry, m, maks), 'traer-' + art + '-lod' + n);

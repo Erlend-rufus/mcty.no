@@ -135,16 +135,22 @@ function lastOmgivelser(T, laster, rot, scene, kamera, tegn, deler, lys) {
       const gamle = [];
       g.scene.traverse((o) => { if (o.isMesh && o.name.split('__')[2] === 'nabobygg') gamle.push(o); });
       gamle.forEach((o) => o.parent.remove(o));
-      nabo.scene.traverse((o) => { if (o.isMesh) o.userData.nabofil = true; });
+      /* Nodenavnene i nabofilen er nabobygg__ute__<vegg, tak eller vindu>__nabobygg. */
+      nabo.scene.traverse((o) => { if (o.isMesh) o.userData.nabofil = o.name.split('__')[2] || 'bygg'; });
       g.scene.add(nabo.scene);
     }
     g.scene.traverse((o) => {
       if (!o.isMesh) return;
       /* Nodenavnene er omgivelser__ute__<materiale>__<del i kildelaget>. */
-      const fraNabofil = o.userData.nabofil === true;
-      const del = fraNabofil ? 'nabobygg' : o.name.split('__')[2];
+      const naboflate = o.userData.nabofil || null;
+      const del = naboflate ? 'nabobygg' : o.name.split('__')[2];
       o.userData = { objekt: 'omgivelser', gruppe: 'ute', materiale: del, eget: o.material };
-      if (fraNabofil) { o.userData.kilde = 'nabobygg'; o.userData.egenFarge = !!(o.geometry.attributes.color || o.material.map); }
+      if (naboflate) {
+        /* Vegger og tak er målt i laserdataene. Vinduene er ikke målt, og har sin egen oppføring i kildelaget. */
+        o.userData.naboflate = naboflate;
+        o.userData.kilde = naboflate === 'vindu' ? 'nabovindu' : 'nabobygg';
+        o.userData.egenFarge = !!(o.geometry.attributes.color || o.material.map);
+      }
       nett.push(o);
       o.material.side = T.DoubleSide;
       o.castShadow = false;
