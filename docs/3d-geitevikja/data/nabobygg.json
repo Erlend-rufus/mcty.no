@@ -1,0 +1,4945 @@
+{
+ "_merknad": "Skrevet av tools/bygg_nabobygg.py. Nabobygg fra Kartverkets laserdata: takomriss, høyder og takform er målt i overflatemodellen (1 m ruter). Fotavtrykket er takomrisset flyttet inn med et antatt takutstikk. Veggfarge og vinduer er ikke målt og er illustrasjon. Koordinater i UTM, høyder som kote. Bygg kan være kommet til eller revet siden skanningen.",
+ "kilde": "Kartverket, Nasjonal høydemodell: nhm_dom_topo og nhm_dtm_topo, 1 m, via wcs.geonorge.no. CC BY 4.0",
+ "hentet": "2026-12-12",
+ "bygningspunkt": {
+  "kilde": "Kartverket, Matrikkelen - Bygningspunkt (WFS), via wcs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt",
+  "hentet": "2026-12-12",
+  "antall": 75
+ },
+ "koordinatsystem": "EPSG:25832",
+ "origo": {
+  "ost": 286185.0,
+  "nord": 6696655.0,
+  "kote": 0.0
+ },
+ "felt": {
+  "takplan.ligning": "kote = a * (øst - origo.ost) + b * (nord - origo.nord) + c, som [a, b, c]. Takflaten er det laveste av planene.",
+  "takplan.fallretning_grader": "retningen vannet renner, i grader fra nord med klokka",
+  "mone.retning_grader": "mønets retning, 0 til 180 grader fra nord",
+  "retning_grader": "veggenes retning, 0 til 90 grader fra nord",
+  "hoyder": "gesims er takflaten ved laveste takkant, møne er høyeste punkt på takflaten. Høydene i meter er regnet fra snittet av terrenget langs veggene.",
+  "restavvik": "overflatemodell minus tilpasset takflate, i rutene som ligger minst 0,7 m innenfor takkanten"
+ },
+ "antakelser": {
+  "takutstikk_m": 0.3,
+  "taktykkelse_m": 0.25,
+  "vegg_under_laveste_terreng_m": 0.5,
+  "veggfarger": "ikke målt. Fast palett med dempede farger, én farge per gruppe av sammenbygde deler",
+  "takfarge": "#454A50",
+  "vinduer": "ikke målt. Jevnt fordelte flater på deler der Matrikkelen har et boligpunkt (bygningstype 111 til 179)",
+  "vindu": {
+   "bredde": 1.1,
+   "hoyde": 1.2,
+   "brystning": 0.9,
+   "etasje": 2.7,
+   "avstand": 2.6,
+   "ut": 0.05,
+   "karm": 0.09
+  }
+ },
+ "palett": [
+  {
+   "navn": "hvit",
+   "hex": "#E7E4DC"
+  },
+  {
+   "navn": "lys grå",
+   "hex": "#C6C5BF"
+  },
+  {
+   "navn": "grå",
+   "hex": "#9B9C98"
+  },
+  {
+   "navn": "mørk grå",
+   "hex": "#5F6264"
+  },
+  {
+   "navn": "sand",
+   "hex": "#CBBEA6"
+  },
+  {
+   "navn": "blågrå",
+   "hex": "#8D9AA2"
+  },
+  {
+   "navn": "dempet rød",
+   "hex": "#8A4E44"
+  },
+  {
+   "navn": "oker",
+   "hex": "#BFA66F"
+  },
+  {
+   "navn": "brunsvart",
+   "hex": "#4B443E"
+  },
+  {
+   "navn": "grågrønn",
+   "hex": "#8C9484"
+  }
+ ],
+ "terskler": {
+  "plan_toleranse_m": 0.2,
+  "min_plan_ruter": 8,
+  "maks_takfall": 1.2,
+  "min_tak_over_terreng_m": 1.8,
+  "samme_plan_m": 0.15,
+  "mone_sprang_m": 0.15,
+  "min_kropp_ruter": 12,
+  "rute_fin_m": 0.5,
+  "kant_sok_m": 1.5,
+  "kant_inn_m": 0.7,
+  "trim_andel": 0.9,
+  "velg_faktor": 1.3,
+  "velg_tillegg_m": 0.03,
+  "velg_maks_m": 0.06,
+  "min_saltak_bredde_m": 4.0,
+  "min_pultfall": 0.035,
+  "uavklart_rms_m": 0.4,
+  "min_gesims_m": 1.8,
+  "min_bygg_m2": 10.0,
+  "min_floy_ruter": 16,
+  "maks_terrengsprang_m": 5.0,
+  "punkt_naer_m": 6.0,
+  "ubekreftet_rms_m": 0.15,
+  "ubekreftet_andel": 0.8,
+  "kant_utsnitt_m": 1.0
+ },
+ "kontroll": {
+  "fase7": {
+   "byggkandidater": 45,
+   "ruter_m2": 6498,
+   "stemmer_med_omgivelser_volumer": true
+  },
+  "takkropper": 56,
+  "deler_tilpasset": 63,
+  "deler_vist": 52,
+  "bygg_vist": 50,
+  "grupper_vist": 40,
+  "utelatt": {
+   "kuttet av kanten på utsnittet": 2,
+   "usikker fløy": 5,
+   "mindre enn 10 m2": 1,
+   "ikke bekreftet: uten bygningspunkt og med bratt grunn, bratt tak eller dårlig tilpasning": 3
+  },
+  "takform_bygg": {
+   "flatt": 13,
+   "saltak": 23,
+   "valmtak": 9,
+   "pulttak": 5
+  },
+  "takform_floyer": {
+   "saltak": 1,
+   "pulttak": 1
+  },
+  "sikkerhet": {
+   "høy": 34,
+   "middels": 11,
+   "lav": 7
+  },
+  "restavvik_m": {
+   "forklaring": "kvadratisk middel av overflatemodell minus takflate, per del. Trimmet: uten de 10 prosent dårligste rutene",
+   "trimmet_median": 0.053,
+   "trimmet_90_prosentil": 0.128,
+   "trimmet_storst": 0.343,
+   "alle_ruter_median": 0.151,
+   "alle_ruter_storst": 0.793,
+   "deler_innen_0_10": 41,
+   "deler_over_0_25": 3
+  },
+  "pa_tomta": {
+   "storste_andel_av_et_takomriss": 0.0,
+   "deler_som_berorer_tomta": 0
+  },
+  "i_sjoen": {
+   "storste_andel_av_et_takomriss": 0.152,
+   "deler_med_sjoruter": 2
+  },
+  "traer": {
+   "traer_i_et_veggliv": 0,
+   "deler_med_tre": []
+  },
+  "bygningspunkt": {
+   "punkter_i_utsnittet_uten_rand_15m": 51,
+   "innen_3m_fra_et_tak": 41,
+   "innen_6m": 44,
+   "uten_tak_innen_6m": [
+    {
+     "ost": 286069.0,
+     "nord": 6696701.0,
+     "bygningstype": 181,
+     "status": "TB",
+     "naermeste_tak_m": 13.1,
+     "hoyde_over_terreng_i_overflatemodellen_m": 4.1
+    },
+    {
+     "ost": 286142.0,
+     "nord": 6696801.0,
+     "bygningstype": 181,
+     "status": "TB",
+     "naermeste_tak_m": 8.0,
+     "hoyde_over_terreng_i_overflatemodellen_m": 1.8
+    },
+    {
+     "ost": 286153.1,
+     "nord": 6696490.1,
+     "bygningstype": 181,
+     "status": "IG",
+     "naermeste_tak_m": 9.2,
+     "hoyde_over_terreng_i_overflatemodellen_m": 1.0
+    },
+    {
+     "ost": 286162.0,
+     "nord": 6696717.0,
+     "bygningstype": 181,
+     "status": "TB",
+     "naermeste_tak_m": 9.3,
+     "hoyde_over_terreng_i_overflatemodellen_m": 1.5
+    },
+    {
+     "ost": 286169.0,
+     "nord": 6696621.0,
+     "bygningstype": 181,
+     "status": "TB",
+     "naermeste_tak_m": 39.8,
+     "hoyde_over_terreng_i_overflatemodellen_m": 0.0
+    },
+    {
+     "ost": 286175.0,
+     "nord": 6696619.0,
+     "bygningstype": 181,
+     "status": "TB",
+     "naermeste_tak_m": 35.6,
+     "hoyde_over_terreng_i_overflatemodellen_m": 9.2
+    },
+    {
+     "ost": 286257.5,
+     "nord": 6696517.6,
+     "bygningstype": 112,
+     "status": "IG",
+     "naermeste_tak_m": 34.2,
+     "hoyde_over_terreng_i_overflatemodellen_m": 0.2
+    }
+   ],
+   "grupper_vist_uten_punkt": 4
+  },
+  "vinduer": {
+   "flater": 721,
+   "deler_med_vinduer": 28
+  },
+  "adressepunkter": {
+   "adressepunkter_i_utsnittet": 45,
+   "pa_eller_innen_3m_fra_et_bygg": 41,
+   "innen_10m": 42,
+   "lengste_avstand_m": 68.4,
+   "bygg_over_60m2": 39,
+   "av_dem_med_adressepunkt_innen_5m": 32,
+   "fase7_til_sammenligning": {
+    "adressepunkter_i_utsnittet": 45,
+    "pa_eller_innen_3m_fra_et_bygg": 40,
+    "innen_10m": 41,
+    "lengste_avstand_m": 69.6,
+    "bygg_over_60m2": 27,
+    "av_dem_med_adressepunkt_innen_5m": 26
+   }
+  }
+ },
+ "bygg": [
+  {
+   "id": "N01",
+   "bygg": "N01",
+   "gruppe_fase7": 3,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 179.0,
+   "takareal_i_plan_m2": 196.5,
+   "retning_grader": 10,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286152.37, 6696461.07],
+    [286155.56, 6696480.1],
+    [286146.41, 6696481.63],
+    [286143.23, 6696462.6]
+   ],
+   "takomriss": [
+    [286152.62, 6696460.72],
+    [286155.9, 6696480.35],
+    [286146.17, 6696481.98],
+    [286142.88, 6696462.35]
+   ],
+   "hoyder": {
+    "terreng_min": 18.45,
+    "terreng_snitt": 19.67,
+    "terreng_maks": 21.47,
+    "gesims_kote": 25.39,
+    "mone_kote": 25.39,
+    "gesimshoyde_m": 5.72,
+    "monehoyde_m": 5.72
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 196.5,
+     "ligning": [0.0, 0.0, 25.39]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.042,
+    "rms_trimmet_m": 0.037,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.08,
+    "ruter": 158
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "IG",
+     "avstand_m": 3.3
+    },
+    {
+     "bygningstype": 112,
+     "status": "MB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "lys grå",
+    "hex": "#C6C5BF",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 22,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 17.95,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N02",
+   "bygg": "N02",
+   "gruppe_fase7": 4,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 181.2,
+   "takareal_i_plan_m2": 198.1,
+   "retning_grader": 74,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286196.36, 6696486.17],
+    [286193.27, 6696496.65],
+    [286177.36, 6696491.95],
+    [286180.45, 6696481.47]
+   ],
+   "takomriss": [
+    [286196.74, 6696485.97],
+    [286193.47, 6696497.02],
+    [286176.99, 6696492.15],
+    [286180.25, 6696481.1]
+   ],
+   "hoyder": {
+    "terreng_min": 5.36,
+    "terreng_snitt": 6.61,
+    "terreng_maks": 7.85,
+    "gesims_kote": 10.31,
+    "mone_kote": 14.64,
+    "gesimshoyde_m": 3.7,
+    "monehoyde_m": 8.03
+   },
+   "takplan": [
+    {
+     "fall_grader": 23.8,
+     "fallretning_grader": 254,
+     "areal_m2": 97.5,
+     "ligning": [0.42371, 0.12519, 35.005]
+    },
+    {
+     "fall_grader": 24.6,
+     "fallretning_grader": 74,
+     "areal_m2": 119.9,
+     "ligning": [-0.43914, -0.12975, -6.469]
+    }
+   ],
+   "mone": {
+    "fra": [286187.67, 6696483.29],
+    "til": [286184.4, 6696494.34],
+    "lengde_m": 11.5,
+    "kote": 14.64,
+    "retning_grader": 164
+   },
+   "restavvik": {
+    "rms_m": 0.093,
+    "rms_trimmet_m": 0.026,
+    "andel_innen_0_3_m": 0.98,
+    "storste_m": 0.65,
+    "ruter": 161
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 20,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 4.86,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N02b",
+   "bygg": "N02",
+   "gruppe_fase7": 4,
+   "floy": true,
+   "takform": "saltak",
+   "areal_m2": 31.0,
+   "takareal_i_plan_m2": 38.1,
+   "retning_grader": 74,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286179.94, 6696493.44],
+    [286178.52, 6696498.23],
+    [286172.58, 6696496.48],
+    [286174.0, 6696491.68]
+   ],
+   "takomriss": [
+    [286180.31, 6696493.24],
+    [286178.73, 6696498.61],
+    [286172.21, 6696496.68],
+    [286173.79, 6696491.31]
+   ],
+   "hoyder": {
+    "terreng_min": 7.79,
+    "terreng_snitt": 7.83,
+    "terreng_maks": 7.87,
+    "gesims_kote": 9.73,
+    "mone_kote": 11.81,
+    "gesimshoyde_m": 1.89,
+    "monehoyde_m": 3.98
+   },
+   "takplan": [
+    {
+     "fall_grader": 24.3,
+     "fallretning_grader": 254,
+     "areal_m2": 28.3,
+     "ligning": [0.4327, 0.12785, 35.504]
+    },
+    {
+     "fall_grader": 12.6,
+     "fallretning_grader": 74,
+     "areal_m2": 12.5,
+     "ligning": [-0.21401, -0.06323, 0.089]
+    }
+   ],
+   "mone": {
+    "fra": [286178.22, 6696492.62],
+    "til": [286176.63, 6696497.99],
+    "lengde_m": 5.6,
+    "kote": 11.81,
+    "retning_grader": 164
+   },
+   "restavvik": {
+    "rms_m": 0.2,
+    "rms_trimmet_m": 0.031,
+    "andel_innen_0_3_m": 0.91,
+    "storste_m": 0.79,
+    "ruter": 23
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 4,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 7.29,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N03",
+   "bygg": "N03",
+   "gruppe_fase7": 5,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 156.8,
+   "takareal_i_plan_m2": 172.4,
+   "retning_grader": 11,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286137.8, 6696500.5],
+    [286139.86, 6696510.82],
+    [286125.25, 6696513.74],
+    [286123.19, 6696503.42]
+   ],
+   "takomriss": [
+    [286138.04, 6696500.15],
+    [286140.21, 6696511.06],
+    [286125.01, 6696514.09],
+    [286122.84, 6696503.18]
+   ],
+   "hoyder": {
+    "terreng_min": 15.23,
+    "terreng_snitt": 15.64,
+    "terreng_maks": 17.66,
+    "gesims_kote": 19.75,
+    "mone_kote": 23.78,
+    "gesimshoyde_m": 4.1,
+    "monehoyde_m": 8.13
+   },
+   "takplan": [
+    {
+     "fall_grader": 29.8,
+     "fallretning_grader": 191,
+     "areal_m2": 85.2,
+     "ligning": [0.11215, 0.56174, 112.255]
+    },
+    {
+     "fall_grader": 34.1,
+     "fallretning_grader": 11,
+     "areal_m2": 56.9,
+     "ligning": [-0.13266, -0.66447, -80.881]
+    },
+    {
+     "fall_grader": 42.1,
+     "fallretning_grader": 281,
+     "areal_m2": 38.0,
+     "ligning": [0.88607, -0.1769, 47.971]
+    },
+    {
+     "fall_grader": 33.6,
+     "fallretning_grader": 101,
+     "areal_m2": 27.9,
+     "ligning": [-0.65075, 0.12992, 10.239]
+    }
+   ],
+   "mone": {
+    "fra": [286128.5, 6696508.77],
+    "til": [286134.75, 6696507.53],
+    "lengde_m": 6.4,
+    "kote": 23.78,
+    "retning_grader": 101
+   },
+   "restavvik": {
+    "rms_m": 0.515,
+    "rms_trimmet_m": 0.269,
+    "andel_innen_0_3_m": 0.8,
+    "storste_m": 1.91,
+    "ruter": 137
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "RA",
+     "avstand_m": 4.0
+    },
+    {
+     "bygningstype": 112,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "sand",
+    "hex": "#CBBEA6",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 9,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.73,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N04",
+   "bygg": "N04",
+   "gruppe_fase7": 6,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 59.4,
+   "takareal_i_plan_m2": 69.1,
+   "retning_grader": 8,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286147.32, 6696521.93],
+    [286148.62, 6696530.81],
+    [286142.06, 6696531.76],
+    [286140.77, 6696522.89]
+   ],
+   "takomriss": [
+    [286147.58, 6696521.59],
+    [286148.96, 6696531.06],
+    [286141.81, 6696532.1],
+    [286140.43, 6696522.64]
+   ],
+   "hoyder": {
+    "terreng_min": 14.78,
+    "terreng_snitt": 14.94,
+    "terreng_maks": 15.44,
+    "gesims_kote": 16.71,
+    "mone_kote": 18.85,
+    "gesimshoyde_m": 1.77,
+    "monehoyde_m": 3.91
+   },
+   "takplan": [
+    {
+     "fall_grader": 21.7,
+     "fallretning_grader": 278,
+     "areal_m2": 23.2,
+     "ligning": [0.39304, -0.05738, 27.282]
+    },
+    {
+     "fall_grader": 19.7,
+     "fallretning_grader": 98,
+     "areal_m2": 19.4,
+     "ligning": [-0.35459, 0.05176, 11.238]
+    },
+    {
+     "fall_grader": 20.8,
+     "fallretning_grader": 188,
+     "areal_m2": 15.5,
+     "ligning": [0.05478, 0.37523, 69.51]
+    },
+    {
+     "fall_grader": 35.5,
+     "fallretning_grader": 8,
+     "areal_m2": 18.1,
+     "ligning": [-0.10292, -0.70501, -74.383]
+    }
+   ],
+   "mone": {
+    "fra": [286144.69, 6696525.87],
+    "til": [286145.09, 6696528.59],
+    "lengde_m": 2.8,
+    "kote": 18.85,
+    "retning_grader": 8
+   },
+   "restavvik": {
+    "rms_m": 0.087,
+    "rms_trimmet_m": 0.043,
+    "andel_innen_0_3_m": 0.98,
+    "storste_m": 0.41,
+    "ruter": 48
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.28,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N05",
+   "bygg": "N05",
+   "gruppe_fase7": 7,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 172.2,
+   "takareal_i_plan_m2": 189.5,
+   "retning_grader": 90,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286300.73, 6696542.87],
+    [286300.68, 6696551.74],
+    [286281.28, 6696551.63],
+    [286281.33, 6696542.75]
+   ],
+   "takomriss": [
+    [286301.03, 6696542.57],
+    [286300.98, 6696552.04],
+    [286280.98, 6696551.93],
+    [286281.03, 6696542.45]
+   ],
+   "hoyder": {
+    "terreng_min": 21.29,
+    "terreng_snitt": 22.22,
+    "terreng_maks": 23.27,
+    "gesims_kote": 26.03,
+    "mone_kote": 28.18,
+    "gesimshoyde_m": 3.81,
+    "monehoyde_m": 5.96
+   },
+   "takplan": [
+    {
+     "fall_grader": 20.9,
+     "fallretning_grader": 180,
+     "areal_m2": 70.9,
+     "ligning": [-0.00224, 0.38116, 69.58]
+    },
+    {
+     "fall_grader": 23.4,
+     "fallretning_grader": 0,
+     "areal_m2": 85.2,
+     "ligning": [0.00255, -0.43285, -18.828]
+    },
+    {
+     "fall_grader": 20.3,
+     "fallretning_grader": 270,
+     "areal_m2": 25.9,
+     "ligning": [0.37052, 0.00218, -9.07]
+    },
+    {
+     "fall_grader": 21.4,
+     "fallretning_grader": 90,
+     "areal_m2": 22.2,
+     "ligning": [-0.39148, -0.0023, 71.534]
+    }
+   ],
+   "mone": {
+    "fra": [286286.18, 6696546.99],
+    "til": [286296.37, 6696547.05],
+    "lengde_m": 10.2,
+    "kote": 28.18,
+    "retning_grader": 90
+   },
+   "restavvik": {
+    "rms_m": 0.07,
+    "rms_trimmet_m": 0.031,
+    "andel_innen_0_3_m": 0.99,
+    "storste_m": 0.42,
+    "ruter": 144
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 20,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 20.79,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N06",
+   "bygg": "N06",
+   "gruppe_fase7": 8,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 133.9,
+   "takareal_i_plan_m2": 148.6,
+   "retning_grader": 5,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286141.58, 6696546.6],
+    [286142.83, 6696561.55],
+    [286133.93, 6696562.29],
+    [286132.69, 6696547.34]
+   ],
+   "takomriss": [
+    [286141.86, 6696546.28],
+    [286143.15, 6696561.82],
+    [286133.66, 6696562.61],
+    [286132.36, 6696547.07]
+   ],
+   "hoyder": {
+    "terreng_min": 15.41,
+    "terreng_snitt": 15.99,
+    "terreng_maks": 17.65,
+    "gesims_kote": 20.4,
+    "mone_kote": 22.13,
+    "gesimshoyde_m": 4.4,
+    "monehoyde_m": 6.14
+   },
+   "takplan": [
+    {
+     "fall_grader": 17.2,
+     "fallretning_grader": 275,
+     "areal_m2": 91.6,
+     "ligning": [0.30778, -0.02563, 33.833]
+    },
+    {
+     "fall_grader": 17.9,
+     "fallretning_grader": 95,
+     "areal_m2": 64.2,
+     "ligning": [-0.32219, 0.02683, 9.881]
+    }
+   ],
+   "mone": {
+    "fra": [286137.95, 6696546.6],
+    "til": [286139.25, 6696562.15],
+    "lengde_m": 15.6,
+    "kote": 22.13,
+    "retning_grader": 5
+   },
+   "restavvik": {
+    "rms_m": 0.624,
+    "rms_trimmet_m": 0.285,
+    "andel_innen_0_3_m": 0.69,
+    "storste_m": 2.65,
+    "ruter": 116
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "mørk grå",
+    "hex": "#5F6264",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 18,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.91,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N07",
+   "bygg": "N07",
+   "gruppe_fase7": 9,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 393.6,
+   "takareal_i_plan_m2": 419.3,
+   "retning_grader": 21,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286313.9, 6696574.24],
+    [286324.28, 6696600.62],
+    [286311.36, 6696605.71],
+    [286300.98, 6696579.32]
+   ],
+   "takomriss": [
+    [286314.07, 6696573.85],
+    [286324.67, 6696600.79],
+    [286311.19, 6696606.09],
+    [286300.59, 6696579.16]
+   ],
+   "hoyder": {
+    "terreng_min": 22.2,
+    "terreng_snitt": 22.46,
+    "terreng_maks": 22.67,
+    "gesims_kote": 25.58,
+    "mone_kote": 27.8,
+    "gesimshoyde_m": 3.12,
+    "monehoyde_m": 5.34
+   },
+   "takplan": [
+    {
+     "fall_grader": 15.8,
+     "fallretning_grader": 201,
+     "areal_m2": 73.4,
+     "ligning": [0.10341, 0.26276, 34.404]
+    },
+    {
+     "fall_grader": 5.3,
+     "fallretning_grader": 21,
+     "areal_m2": 350.2,
+     "ligning": [-0.0338, -0.08589, 25.647]
+    }
+   ],
+   "mone": {
+    "fra": [286302.37, 6696583.69],
+    "til": [286315.85, 6696578.39],
+    "lengde_m": 14.5,
+    "kote": 27.8,
+    "retning_grader": 111
+   },
+   "restavvik": {
+    "rms_m": 0.228,
+    "rms_trimmet_m": 0.085,
+    "andel_innen_0_3_m": 0.88,
+    "storste_m": 1.69,
+    "ruter": 359
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 32,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 21.7,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N08",
+   "bygg": "N08",
+   "gruppe_fase7": 10,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 21.0,
+   "takareal_i_plan_m2": 26.9,
+   "retning_grader": 0,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286188.67, 6696576.31],
+    [286188.67, 6696580.21],
+    [286183.3, 6696580.21],
+    [286183.3, 6696576.31]
+   ],
+   "takomriss": [
+    [286188.97, 6696576.01],
+    [286188.97, 6696580.51],
+    [286183.0, 6696580.51],
+    [286183.0, 6696576.01]
+   ],
+   "hoyder": {
+    "terreng_min": 23.0,
+    "terreng_snitt": 23.82,
+    "terreng_maks": 24.92,
+    "gesims_kote": 26.54,
+    "mone_kote": 26.54,
+    "gesimshoyde_m": 2.72,
+    "monehoyde_m": 2.72
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 26.9,
+     "ligning": [0.0, 0.0, 26.54]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.006,
+    "rms_trimmet_m": 0.006,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.01,
+    "ruter": 12
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": false,
+   "veggfarge": {
+    "navn": "dempet rød",
+    "hex": "#8A4E44",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 22.5,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N09",
+   "bygg": "N09",
+   "gruppe_fase7": 11,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 92.6,
+   "takareal_i_plan_m2": 106.6,
+   "retning_grader": 85,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286186.71, 6696584.98],
+    [286187.05, 6696581.04],
+    [286193.23, 6696581.59],
+    [286193.58, 6696577.6],
+    [286202.07, 6696578.34],
+    [286201.37, 6696586.31]
+   ],
+   "takomriss": [
+    [286186.38, 6696585.25],
+    [286186.78, 6696580.72],
+    [286192.96, 6696581.26],
+    [286193.31, 6696577.28],
+    [286202.4, 6696578.07],
+    [286201.65, 6696586.64]
+   ],
+   "hoyder": {
+    "terreng_min": 22.99,
+    "terreng_snitt": 24.88,
+    "terreng_maks": 26.56,
+    "gesims_kote": 32.86,
+    "mone_kote": 32.86,
+    "gesimshoyde_m": 7.98,
+    "monehoyde_m": 7.98
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 106.6,
+     "ligning": [0.0, 0.0, 32.86]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.098,
+    "rms_trimmet_m": 0.05,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.43,
+    "ruter": 74
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "grå",
+    "hex": "#9B9C98",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 36,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 22.49,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N10",
+   "bygg": "N10",
+   "gruppe_fase7": 12,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 54.5,
+   "takareal_i_plan_m2": 63.7,
+   "retning_grader": 16,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286246.67, 6696609.88],
+    [286248.62, 6696616.88],
+    [286241.4, 6696618.9],
+    [286239.44, 6696611.91]
+   ],
+   "takomriss": [
+    [286246.87, 6696609.51],
+    [286248.99, 6696617.09],
+    [286241.19, 6696619.27],
+    [286239.07, 6696611.7]
+   ],
+   "hoyder": {
+    "terreng_min": 17.84,
+    "terreng_snitt": 18.78,
+    "terreng_maks": 20.14,
+    "gesims_kote": 19.96,
+    "mone_kote": 22.07,
+    "gesimshoyde_m": 1.18,
+    "monehoyde_m": 3.29
+   },
+   "takplan": [
+    {
+     "fall_grader": 20.1,
+     "fallretning_grader": 286,
+     "areal_m2": 31.0,
+     "ligning": [0.35253, -0.09874, -2.623]
+    },
+    {
+     "fall_grader": 25.7,
+     "fallretning_grader": 106,
+     "areal_m2": 38.3,
+     "ligning": [-0.46256, 0.12956, 54.474]
+    }
+   ],
+   "mone": {
+    "fra": [286242.64, 6696610.7],
+    "til": [286244.76, 6696618.27],
+    "lengde_m": 7.9,
+    "kote": 22.07,
+    "retning_grader": 16
+   },
+   "restavvik": {
+    "rms_m": 0.124,
+    "rms_trimmet_m": 0.054,
+    "andel_innen_0_3_m": 0.98,
+    "storste_m": 0.63,
+    "ruter": 44
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "grågrønn",
+    "hex": "#8C9484",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 17.34,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N11",
+   "bygg": "N11",
+   "gruppe_fase7": 13,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 126.2,
+   "takareal_i_plan_m2": 141.0,
+   "retning_grader": 29,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286221.26, 6696624.03],
+    [286229.27, 6696638.57],
+    [286222.61, 6696642.24],
+    [286214.6, 6696627.7]
+   ],
+   "takomriss": [
+    [286221.38, 6696623.62],
+    [286229.67, 6696638.69],
+    [286222.49, 6696642.65],
+    [286214.19, 6696627.58]
+   ],
+   "hoyder": {
+    "terreng_min": 32.4,
+    "terreng_snitt": 32.66,
+    "terreng_maks": 32.7,
+    "gesims_kote": 33.55,
+    "mone_kote": 35.66,
+    "gesimshoyde_m": 0.89,
+    "monehoyde_m": 3.0
+   },
+   "takplan": [
+    {
+     "fall_grader": 27.7,
+     "fallretning_grader": 299,
+     "areal_m2": 75.7,
+     "ligning": [0.45915, -0.2528, 13.284]
+    },
+    {
+     "fall_grader": 26.2,
+     "fallretning_grader": 119,
+     "areal_m2": 82.5,
+     "ligning": [-0.43079, 0.23719, 56.661]
+    }
+   ],
+   "mone": {
+    "fra": [286217.61, 6696625.7],
+    "til": [286225.9, 6696640.76],
+    "lengde_m": 17.2,
+    "kote": 35.66,
+    "retning_grader": 29
+   },
+   "restavvik": {
+    "rms_m": 0.793,
+    "rms_trimmet_m": 0.343,
+    "andel_innen_0_3_m": 0.79,
+    "storste_m": 3.19,
+    "ruter": 107
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "blågrå",
+    "hex": "#8D9AA2",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 31.9,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N12",
+   "bygg": "N12",
+   "gruppe_fase7": 14,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 79.7,
+   "takareal_i_plan_m2": 91.7,
+   "retning_grader": 5,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286055.1, 6696637.46],
+    [286056.24, 6696651.09],
+    [286050.44, 6696651.57],
+    [286049.29, 6696637.95]
+   ],
+   "takomriss": [
+    [286055.37, 6696637.14],
+    [286056.57, 6696651.36],
+    [286050.16, 6696651.9],
+    [286048.97, 6696637.67]
+   ],
+   "hoyder": {
+    "terreng_min": -0.23,
+    "terreng_snitt": 1.29,
+    "terreng_maks": 2.8,
+    "gesims_kote": 2.94,
+    "mone_kote": 5.4,
+    "gesimshoyde_m": 1.65,
+    "monehoyde_m": 4.11
+   },
+   "takplan": [
+    {
+     "fall_grader": 36.6,
+     "fallretning_grader": 275,
+     "areal_m2": 53.3,
+     "ligning": [0.73911, -0.06205, 102.644]
+    },
+    {
+     "fall_grader": 35.6,
+     "fallretning_grader": 95,
+     "areal_m2": 60.2,
+     "ligning": [-0.71396, 0.05994, -88.535]
+    }
+   ],
+   "mone": {
+    "fra": [286051.96, 6696637.42],
+    "til": [286053.15, 6696651.65],
+    "lengde_m": 14.3,
+    "kote": 5.4,
+    "retning_grader": 5
+   },
+   "restavvik": {
+    "rms_m": 0.077,
+    "rms_trimmet_m": 0.054,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.24,
+    "ruter": 66
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 183,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "lys grå",
+    "hex": "#C6C5BF",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": -0.73,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.15
+  },
+  {
+   "id": "N13",
+   "bygg": "N13",
+   "gruppe_fase7": 15,
+   "floy": false,
+   "takform": "pulttak",
+   "areal_m2": 46.7,
+   "takareal_i_plan_m2": 55.3,
+   "retning_grader": 13,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286269.65, 6696649.71],
+    [286271.13, 6696655.97],
+    [286264.05, 6696657.64],
+    [286262.57, 6696651.38]
+   ],
+   "takomriss": [
+    [286269.88, 6696649.35],
+    [286271.49, 6696656.19],
+    [286263.83, 6696658.0],
+    [286262.21, 6696651.16]
+   ],
+   "hoyder": {
+    "terreng_min": 25.19,
+    "terreng_snitt": 25.35,
+    "terreng_maks": 26.01,
+    "gesims_kote": 27.87,
+    "mone_kote": 28.86,
+    "gesimshoyde_m": 2.52,
+    "monehoyde_m": 3.51
+   },
+   "takplan": [
+    {
+     "fall_grader": 7.2,
+     "fallretning_grader": 103,
+     "areal_m2": 55.8,
+     "ligning": [-0.12242, 0.02891, 38.425]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.277,
+    "rms_trimmet_m": 0.128,
+    "andel_innen_0_3_m": 0.86,
+    "storste_m": 1.0,
+    "ruter": 37
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 24.69,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N14",
+   "bygg": "N14",
+   "gruppe_fase7": 15,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 63.6,
+   "takareal_i_plan_m2": 73.5,
+   "retning_grader": 12,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286259.47, 6696641.25],
+    [286261.3, 6696649.71],
+    [286254.11, 6696651.26],
+    [286252.28, 6696642.81]
+   ],
+   "takomriss": [
+    [286259.7, 6696640.9],
+    [286261.65, 6696649.94],
+    [286253.88, 6696651.62],
+    [286251.93, 6696642.58]
+   ],
+   "hoyder": {
+    "terreng_min": 26.99,
+    "terreng_snitt": 27.38,
+    "terreng_maks": 27.55,
+    "gesims_kote": 29.48,
+    "mone_kote": 32.21,
+    "gesimshoyde_m": 2.09,
+    "monehoyde_m": 4.82
+   },
+   "takplan": [
+    {
+     "fall_grader": 34.5,
+     "fallretning_grader": 282,
+     "areal_m2": 44.6,
+     "ligning": [0.67114, -0.14527, -17.244]
+    },
+    {
+     "fall_grader": 32.7,
+     "fallretning_grader": 102,
+     "areal_m2": 43.7,
+     "ligning": [-0.62655, 0.13562, 78.374]
+    }
+   ],
+   "mone": {
+    "fra": [286255.81, 6696641.74],
+    "til": [286257.77, 6696650.78],
+    "lengde_m": 9.2,
+    "kote": 32.21,
+    "retning_grader": 12
+   },
+   "restavvik": {
+    "rms_m": 0.095,
+    "rms_trimmet_m": 0.055,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.3,
+    "ruter": 51
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 25.78,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N15",
+   "bygg": "N15",
+   "gruppe_fase7": 15,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 66.5,
+   "takareal_i_plan_m2": 76.8,
+   "retning_grader": 12,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286261.28, 6696649.92],
+    [286262.71, 6696656.44],
+    [286253.0, 6696658.58],
+    [286251.56, 6696652.05]
+   ],
+   "takomriss": [
+    [286261.51, 6696649.56],
+    [286263.07, 6696656.67],
+    [286252.77, 6696658.94],
+    [286251.2, 6696651.82]
+   ],
+   "hoyder": {
+    "terreng_min": 25.26,
+    "terreng_snitt": 26.4,
+    "terreng_maks": 27.48,
+    "gesims_kote": 30.38,
+    "mone_kote": 33.35,
+    "gesimshoyde_m": 3.98,
+    "monehoyde_m": 6.95
+   },
+   "takplan": [
+    {
+     "fall_grader": 33.2,
+     "fallretning_grader": 192,
+     "areal_m2": 42.4,
+     "ligning": [0.14049, 0.63959, 23.878]
+    },
+    {
+     "fall_grader": 37.1,
+     "fallretning_grader": 12,
+     "areal_m2": 51.9,
+     "ligning": [-0.1625, -0.73978, 44.305]
+    }
+   ],
+   "mone": {
+    "fra": [286251.93, 6696655.11],
+    "til": [286262.23, 6696652.84],
+    "lengde_m": 10.6,
+    "kote": 33.35,
+    "retning_grader": 102
+   },
+   "restavvik": {
+    "rms_m": 0.076,
+    "rms_trimmet_m": 0.055,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.22,
+    "ruter": 54
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 9,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 24.76,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N16",
+   "bygg": "N16",
+   "gruppe_fase7": 16,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 29.1,
+   "takareal_i_plan_m2": 36.1,
+   "retning_grader": 75,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286079.54, 6696651.47],
+    [286077.73, 6696658.29],
+    [286073.74, 6696657.23],
+    [286075.55, 6696650.41]
+   ],
+   "takomriss": [
+    [286079.9, 6696651.26],
+    [286077.94, 6696658.65],
+    [286073.38, 6696657.44],
+    [286075.34, 6696650.05]
+   ],
+   "hoyder": {
+    "terreng_min": 0.0,
+    "terreng_snitt": 1.11,
+    "terreng_maks": 2.17,
+    "gesims_kote": 3.4,
+    "mone_kote": 4.7,
+    "gesimshoyde_m": 2.29,
+    "monehoyde_m": 3.59
+   },
+   "takplan": [
+    {
+     "fall_grader": 8.1,
+     "fallretning_grader": 255,
+     "areal_m2": 16.0,
+     "ligning": [0.13792, 0.03656, 19.707]
+    },
+    {
+     "fall_grader": 26.0,
+     "fallretning_grader": 75,
+     "areal_m2": 22.6,
+     "ligning": [-0.4716, -0.125, -46.633]
+    }
+   ],
+   "mone": {
+    "fra": [286077.33, 6696650.58],
+    "til": [286075.37, 6696657.97],
+    "lengde_m": 7.7,
+    "kote": 4.7,
+    "retning_grader": 165
+   },
+   "restavvik": {
+    "rms_m": 0.276,
+    "rms_trimmet_m": 0.115,
+    "andel_innen_0_3_m": 0.86,
+    "storste_m": 0.84,
+    "ruter": 22
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 183,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "sand",
+    "hex": "#CBBEA6",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": -0.5,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.14
+  },
+  {
+   "id": "N17",
+   "bygg": "N17",
+   "gruppe_fase7": 17,
+   "floy": false,
+   "takform": "pulttak",
+   "areal_m2": 217.2,
+   "takareal_i_plan_m2": 237.0,
+   "retning_grader": 62,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286223.79, 6696662.92],
+    [286223.71, 6696663.08],
+    [286220.17, 6696661.23],
+    [286222.39, 6696656.97],
+    [286226.11, 6696658.91],
+    [286230.53, 6696650.45],
+    [286242.85, 6696656.88],
+    [286236.29, 6696669.45]
+   ],
+   "takomriss": [
+    [286223.92, 6696663.33],
+    [286223.84, 6696663.48],
+    [286219.76, 6696661.35],
+    [286222.26, 6696656.57],
+    [286225.98, 6696658.51],
+    [286230.4, 6696650.04],
+    [286243.26, 6696656.75],
+    [286236.42, 6696669.85]
+   ],
+   "hoyder": {
+    "terreng_min": 28.87,
+    "terreng_snitt": 31.01,
+    "terreng_maks": 32.7,
+    "gesims_kote": 35.31,
+    "mone_kote": 36.6,
+    "gesimshoyde_m": 4.3,
+    "monehoyde_m": 5.59
+   },
+   "takplan": [
+    {
+     "fall_grader": 4.9,
+     "fallretning_grader": 332,
+     "areal_m2": 237.9,
+     "ligning": [0.03988, -0.0764, 34.412]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.124,
+    "rms_trimmet_m": 0.011,
+    "andel_innen_0_3_m": 0.98,
+    "storste_m": 1.24,
+    "ruter": 191
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "MB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 16,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 28.37,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N18",
+   "bygg": "N18",
+   "gruppe_fase7": 18,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 140.2,
+   "takareal_i_plan_m2": 155.3,
+   "retning_grader": 52,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286157.73, 6696669.48],
+    [286148.37, 6696681.61],
+    [286141.12, 6696676.02],
+    [286150.49, 6696663.89]
+   ],
+   "takomriss": [
+    [286158.15, 6696669.43],
+    [286148.42, 6696682.03],
+    [286140.7, 6696676.07],
+    [286150.44, 6696663.47]
+   ],
+   "hoyder": {
+    "terreng_min": 20.07,
+    "terreng_snitt": 20.9,
+    "terreng_maks": 21.65,
+    "gesims_kote": 23.95,
+    "mone_kote": 25.84,
+    "gesimshoyde_m": 3.06,
+    "monehoyde_m": 4.95
+   },
+   "takplan": [
+    {
+     "fall_grader": 21.0,
+     "fallretning_grader": 232,
+     "areal_m2": 84.0,
+     "ligning": [0.30398, 0.23474, 32.473]
+    },
+    {
+     "fall_grader": 18.9,
+     "fallretning_grader": 52,
+     "areal_m2": 81.2,
+     "ligning": [-0.27083, -0.20914, 19.939]
+    }
+   ],
+   "mone": {
+    "fra": [286154.33, 6696666.48],
+    "til": [286144.6, 6696679.08],
+    "lengde_m": 15.9,
+    "kote": 25.84,
+    "retning_grader": 142
+   },
+   "restavvik": {
+    "rms_m": 0.208,
+    "rms_trimmet_m": 0.108,
+    "andel_innen_0_3_m": 0.9,
+    "storste_m": 1.09,
+    "ruter": 121
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 3,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 19.57,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N19",
+   "bygg": "N19",
+   "gruppe_fase7": 18,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 141.8,
+   "takareal_i_plan_m2": 158.4,
+   "retning_grader": 52,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286159.88, 6696690.98],
+    [286155.49, 6696696.59],
+    [286139.79, 6696684.32],
+    [286144.17, 6696678.71]
+   ],
+   "takomriss": [
+    [286160.3, 6696690.93],
+    [286155.55, 6696697.01],
+    [286139.37, 6696684.37],
+    [286144.12, 6696678.29]
+   ],
+   "hoyder": {
+    "terreng_min": 20.56,
+    "terreng_snitt": 20.96,
+    "terreng_maks": 21.71,
+    "gesims_kote": 22.66,
+    "mone_kote": 28.27,
+    "gesimshoyde_m": 1.7,
+    "monehoyde_m": 7.31
+   },
+   "takplan": [
+    {
+     "fall_grader": 22.5,
+     "fallretning_grader": 232,
+     "areal_m2": 58.6,
+     "ligning": [0.3267, 0.25528, 32.769]
+    },
+    {
+     "fall_grader": 22.5,
+     "fallretning_grader": 52,
+     "areal_m2": 112.9,
+     "ligning": [-0.32686, -0.2554, 23.762]
+    }
+   ],
+   "mone": {
+    "fra": [286149.65, 6696682.61],
+    "til": [286144.9, 6696688.69],
+    "lengde_m": 7.7,
+    "kote": 28.27,
+    "retning_grader": 142
+   },
+   "restavvik": {
+    "rms_m": 0.214,
+    "rms_trimmet_m": 0.027,
+    "andel_innen_0_3_m": 0.97,
+    "storste_m": 1.79,
+    "ruter": 120
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 20.06,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N19b",
+   "bygg": "N19",
+   "gruppe_fase7": 18,
+   "floy": true,
+   "takform": "pulttak",
+   "areal_m2": 22.8,
+   "takareal_i_plan_m2": 29.0,
+   "retning_grader": 52,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286161.93, 6696686.68],
+    [286159.47, 6696689.84],
+    [286154.98, 6696686.33],
+    [286157.44, 6696683.17]
+   ],
+   "takomriss": [
+    [286162.35, 6696686.63],
+    [286159.52, 6696690.26],
+    [286154.56, 6696686.38],
+    [286157.39, 6696682.75]
+   ],
+   "hoyder": {
+    "terreng_min": 21.53,
+    "terreng_snitt": 21.86,
+    "terreng_maks": 22.08,
+    "gesims_kote": 23.35,
+    "mone_kote": 25.02,
+    "gesimshoyde_m": 1.48,
+    "monehoyde_m": 3.16
+   },
+   "takplan": [
+    {
+     "fall_grader": 14.9,
+     "fallretning_grader": 52,
+     "areal_m2": 30.0,
+     "ligning": [-0.20993, -0.16404, 23.781]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.193,
+    "rms_trimmet_m": 0.156,
+    "andel_innen_0_3_m": 0.88,
+    "storste_m": 0.48,
+    "ruter": 16
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 20.97,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N20",
+   "bygg": "N20",
+   "gruppe_fase7": 19,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 60.2,
+   "takareal_i_plan_m2": 70.2,
+   "retning_grader": 16,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286352.42, 6696679.12],
+    [286355.16, 6696688.69],
+    [286349.35, 6696690.36],
+    [286346.6, 6696680.78]
+   ],
+   "takomriss": [
+    [286352.62, 6696678.74],
+    [286355.53, 6696688.89],
+    [286349.14, 6696690.73],
+    [286346.23, 6696680.58]
+   ],
+   "hoyder": {
+    "terreng_min": 15.25,
+    "terreng_snitt": 15.32,
+    "terreng_maks": 15.41,
+    "gesims_kote": 17.89,
+    "mone_kote": 17.89,
+    "gesimshoyde_m": 2.57,
+    "monehoyde_m": 2.57
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 70.2,
+     "ligning": [0.0, 0.0, 17.89]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.259,
+    "rms_trimmet_m": 0.101,
+    "andel_innen_0_3_m": 0.89,
+    "storste_m": 1.18,
+    "ruter": 47
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": false,
+   "veggfarge": {
+    "navn": "mørk grå",
+    "hex": "#5F6264",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.75,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N21",
+   "bygg": "N21",
+   "gruppe_fase7": 20,
+   "floy": false,
+   "takform": "pulttak",
+   "areal_m2": 93.7,
+   "takareal_i_plan_m2": 106.7,
+   "retning_grader": 58,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286179.61, 6696686.12],
+    [286177.07, 6696684.56],
+    [286179.44, 6696680.71],
+    [286181.98, 6696682.26],
+    [286183.59, 6696679.64],
+    [286192.38, 6696685.05],
+    [286188.31, 6696691.67],
+    [286179.52, 6696686.27]
+   ],
+   "takomriss": [
+    [286179.19, 6696686.22],
+    [286176.66, 6696684.66],
+    [286179.34, 6696680.29],
+    [286181.88, 6696681.85],
+    [286183.49, 6696679.23],
+    [286192.8, 6696684.95],
+    [286188.41, 6696692.09],
+    [286179.1, 6696686.37]
+   ],
+   "hoyder": {
+    "terreng_min": 23.21,
+    "terreng_snitt": 24.08,
+    "terreng_maks": 25.55,
+    "gesims_kote": 32.1,
+    "mone_kote": 33.72,
+    "gesimshoyde_m": 8.02,
+    "monehoyde_m": 9.63
+   },
+   "takplan": [
+    {
+     "fall_grader": 6.6,
+     "fallretning_grader": 58,
+     "areal_m2": 107.5,
+     "ligning": [-0.09908, -0.06087, 34.699]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.039,
+    "rms_trimmet_m": 0.018,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.19,
+    "ruter": 78
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 131,
+     "status": "MB",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 181,
+     "status": "IP",
+     "avstand_m": 4.6
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 32,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 22.71,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N22",
+   "bygg": "N22",
+   "gruppe_fase7": 20,
+   "floy": false,
+   "takform": "pulttak",
+   "areal_m2": 205.6,
+   "takareal_i_plan_m2": 223.5,
+   "retning_grader": 66,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286189.3, 6696692.3],
+    [286182.1, 6696708.17],
+    [286171.36, 6696703.3],
+    [286178.55, 6696687.43]
+   ],
+   "takomriss": [
+    [286189.69, 6696692.15],
+    [286182.25, 6696708.57],
+    [286170.96, 6696703.45],
+    [286178.4, 6696687.03]
+   ],
+   "hoyder": {
+    "terreng_min": 23.84,
+    "terreng_snitt": 26.07,
+    "terreng_maks": 27.23,
+    "gesims_kote": 33.07,
+    "mone_kote": 34.52,
+    "gesimshoyde_m": 7.01,
+    "monehoyde_m": 8.45
+   },
+   "takplan": [
+    {
+     "fall_grader": 6.6,
+     "fallretning_grader": 66,
+     "areal_m2": 225.0,
+     "ligning": [-0.10602, -0.04804, 35.354]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.672,
+    "rms_trimmet_m": 0.047,
+    "andel_innen_0_3_m": 0.92,
+    "storste_m": 4.77,
+    "ruter": 182
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 131,
+     "status": "MB",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 131,
+     "status": "MB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 48,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 23.34,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N23",
+   "bygg": "N23",
+   "gruppe_fase7": 21,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 84.9,
+   "takareal_i_plan_m2": 96.6,
+   "retning_grader": 76,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286048.98, 6696697.78],
+    [286046.31, 6696708.86],
+    [286039.07, 6696707.12],
+    [286041.73, 6696696.04]
+   ],
+   "takomriss": [
+    [286049.34, 6696697.56],
+    [286046.53, 6696709.23],
+    [286038.71, 6696707.34],
+    [286041.51, 6696695.68]
+   ],
+   "hoyder": {
+    "terreng_min": 13.44,
+    "terreng_snitt": 14.07,
+    "terreng_maks": 15.27,
+    "gesims_kote": 18.79,
+    "mone_kote": 20.86,
+    "gesimshoyde_m": 4.71,
+    "monehoyde_m": 6.79
+   },
+   "takplan": [
+    {
+     "fall_grader": 27.5,
+     "fallretning_grader": 256,
+     "areal_m2": 45.1,
+     "ligning": [0.50686, 0.12195, 86.554]
+    },
+    {
+     "fall_grader": 25.2,
+     "fallretning_grader": 76,
+     "areal_m2": 44.6,
+     "ligning": [-0.45746, -0.11006, -38.435]
+    },
+    {
+     "fall_grader": 23.6,
+     "fallretning_grader": 166,
+     "areal_m2": 17.8,
+     "ligning": [-0.10238, 0.42553, -13.02]
+    }
+   ],
+   "mone": {
+    "fra": [286044.37, 6696700.78],
+    "til": [286042.57, 6696708.27],
+    "lengde_m": 7.7,
+    "kote": 20.86,
+    "retning_grader": 166
+   },
+   "restavvik": {
+    "rms_m": 0.115,
+    "rms_trimmet_m": 0.047,
+    "andel_innen_0_3_m": 0.95,
+    "storste_m": 0.57,
+    "ruter": 62
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "dempet rød",
+    "hex": "#8A4E44",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 12,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 12.94,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N24",
+   "bygg": "N24",
+   "gruppe_fase7": 21,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 62.2,
+   "takareal_i_plan_m2": 72.0,
+   "retning_grader": 75,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286055.91, 6696704.37],
+    [286054.01, 6696711.59],
+    [286045.96, 6696709.48],
+    [286047.86, 6696702.25]
+   ],
+   "takomriss": [
+    [286056.28, 6696704.16],
+    [286054.22, 6696711.96],
+    [286045.59, 6696709.69],
+    [286047.64, 6696701.89]
+   ],
+   "hoyder": {
+    "terreng_min": 13.78,
+    "terreng_snitt": 14.48,
+    "terreng_maks": 15.46,
+    "gesims_kote": 18.01,
+    "mone_kote": 20.32,
+    "gesimshoyde_m": 3.53,
+    "monehoyde_m": 5.84
+   },
+   "takplan": [
+    {
+     "fall_grader": 26.6,
+     "fallretning_grader": 165,
+     "areal_m2": 26.3,
+     "ligning": [-0.1273, 0.48433, -21.7]
+    },
+    {
+     "fall_grader": 27.6,
+     "fallretning_grader": 345,
+     "areal_m2": 34.4,
+     "ligning": [0.13288, -0.50556, 64.187]
+    },
+    {
+     "fall_grader": 26.9,
+     "fallretning_grader": 75,
+     "areal_m2": 20.2,
+     "ligning": [-0.48968, -0.12871, -38.559]
+    }
+   ],
+   "mone": {
+    "fra": [286046.72, 6696705.42],
+    "til": [286051.2, 6696706.6],
+    "lengde_m": 4.6,
+    "kote": 20.32,
+    "retning_grader": 75
+   },
+   "restavvik": {
+    "rms_m": 0.15,
+    "rms_trimmet_m": 0.053,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.73,
+    "ruter": 50
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "dempet rød",
+    "hex": "#8A4E44",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 1,
+   "sokkel_kote": 13.28,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N25",
+   "bygg": "N25",
+   "gruppe_fase7": 22,
+   "floy": false,
+   "takform": "pulttak",
+   "areal_m2": 40.0,
+   "takareal_i_plan_m2": 48.2,
+   "retning_grader": 46,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286186.37, 6696715.15],
+    [286180.88, 6696720.87],
+    [286177.23, 6696717.37],
+    [286182.72, 6696711.65]
+   ],
+   "takomriss": [
+    [286186.79, 6696715.14],
+    [286180.88, 6696721.29],
+    [286176.81, 6696717.38],
+    [286182.72, 6696711.23]
+   ],
+   "hoyder": {
+    "terreng_min": 27.18,
+    "terreng_snitt": 27.79,
+    "terreng_maks": 28.67,
+    "gesims_kote": 29.73,
+    "mone_kote": 30.34,
+    "gesimshoyde_m": 1.94,
+    "monehoyde_m": 2.55
+   },
+   "takplan": [
+    {
+     "fall_grader": 4.1,
+     "fallretning_grader": 316,
+     "areal_m2": 48.3,
+     "ligning": [0.04977, -0.05181, 33.371]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.15,
+    "rms_trimmet_m": 0.024,
+    "andel_innen_0_3_m": 0.93,
+    "storste_m": 0.62,
+    "ruter": 30
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": false,
+   "veggfarge": {
+    "navn": "grå",
+    "hex": "#9B9C98",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 26.68,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N26",
+   "bygg": "N26",
+   "gruppe_fase7": 23,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 89.4,
+   "takareal_i_plan_m2": 101.4,
+   "retning_grader": 79,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286090.8, 6696714.7],
+    [286088.62, 6696726.23],
+    [286081.13, 6696724.81],
+    [286083.31, 6696713.28]
+   ],
+   "takomriss": [
+    [286091.15, 6696714.46],
+    [286088.86, 6696726.58],
+    [286080.78, 6696725.05],
+    [286083.07, 6696712.93]
+   ],
+   "hoyder": {
+    "terreng_min": 15.46,
+    "terreng_snitt": 16.17,
+    "terreng_maks": 16.94,
+    "gesims_kote": 19.86,
+    "mone_kote": 22.4,
+    "gesimshoyde_m": 3.7,
+    "monehoyde_m": 6.23
+   },
+   "takplan": [
+    {
+     "fall_grader": 29.4,
+     "fallretning_grader": 259,
+     "areal_m2": 63.7,
+     "ligning": [0.55304, 0.10455, 70.179]
+    },
+    {
+     "fall_grader": 26.2,
+     "fallretning_grader": 79,
+     "areal_m2": 51.1,
+     "ligning": [-0.48332, -0.09137, -19.36]
+    }
+   ],
+   "mone": {
+    "fra": [286087.49, 6696713.77],
+    "til": [286085.2, 6696725.89],
+    "lengde_m": 12.3,
+    "kote": 22.4,
+    "retning_grader": 169
+   },
+   "restavvik": {
+    "rms_m": 0.173,
+    "rms_trimmet_m": 0.059,
+    "andel_innen_0_3_m": 0.93,
+    "storste_m": 0.95,
+    "ruter": 75
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "grågrønn",
+    "hex": "#8C9484",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 16,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.96,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N27",
+   "bygg": "N27",
+   "gruppe_fase7": 24,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 30.0,
+   "takareal_i_plan_m2": 36.9,
+   "retning_grader": 83,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286071.53, 6696719.23],
+    [286070.87, 6696724.66],
+    [286065.44, 6696724.0],
+    [286066.1, 6696718.57]
+   ],
+   "takomriss": [
+    [286071.87, 6696718.96],
+    [286071.13, 6696725.0],
+    [286065.1, 6696724.27],
+    [286065.83, 6696718.23]
+   ],
+   "hoyder": {
+    "terreng_min": 14.42,
+    "terreng_snitt": 15.82,
+    "terreng_maks": 16.61,
+    "gesims_kote": 18.62,
+    "mone_kote": 19.25,
+    "gesimshoyde_m": 2.8,
+    "monehoyde_m": 3.43
+   },
+   "takplan": [
+    {
+     "fall_grader": 11.6,
+     "fallretning_grader": 263,
+     "areal_m2": 19.1,
+     "ligning": [0.20294, 0.02457, 41.253]
+    },
+    {
+     "fall_grader": 11.6,
+     "fallretning_grader": 83,
+     "areal_m2": 18.6,
+     "ligning": [-0.20415, -0.02472, -2.881]
+    }
+   ],
+   "mone": {
+    "fra": [286068.89, 6696718.6],
+    "til": [286068.16, 6696724.63],
+    "lengde_m": 6.1,
+    "kote": 19.25,
+    "retning_grader": 173
+   },
+   "restavvik": {
+    "rms_m": 0.079,
+    "rms_trimmet_m": 0.027,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.36,
+    "ruter": 24
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "IG",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 181,
+     "status": "GR",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "blågrå",
+    "hex": "#8D9AA2",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 13.92,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N28",
+   "bygg": "N28",
+   "gruppe_fase7": 25,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 113.6,
+   "takareal_i_plan_m2": 126.9,
+   "retning_grader": 41,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286158.54, 6696726.08],
+    [286166.54, 6696735.23],
+    [286159.5, 6696741.38],
+    [286151.5, 6696732.23]
+   ],
+   "takomriss": [
+    [286158.57, 6696725.66],
+    [286166.96, 6696735.26],
+    [286159.47, 6696741.8],
+    [286151.08, 6696732.2]
+   ],
+   "hoyder": {
+    "terreng_min": 19.65,
+    "terreng_snitt": 20.95,
+    "terreng_maks": 22.4,
+    "gesims_kote": 25.08,
+    "mone_kote": 29.87,
+    "gesimshoyde_m": 4.12,
+    "monehoyde_m": 8.92
+   },
+   "takplan": [
+    {
+     "fall_grader": 43.9,
+     "fallretning_grader": 311,
+     "areal_m2": 88.2,
+     "ligning": [0.72511, -0.63369, 98.594]
+    },
+    {
+     "fall_grader": 43.9,
+     "fallretning_grader": 131,
+     "areal_m2": 87.9,
+     "ligning": [-0.72471, 0.63335, -38.807]
+    }
+   ],
+   "mone": {
+    "fra": [286154.83, 6696728.92],
+    "til": [286163.22, 6696738.52],
+    "lengde_m": 12.7,
+    "kote": 29.87,
+    "retning_grader": 41
+   },
+   "restavvik": {
+    "rms_m": 0.174,
+    "rms_trimmet_m": 0.089,
+    "andel_innen_0_3_m": 0.93,
+    "storste_m": 0.84,
+    "ruter": 96
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "lys grå",
+    "hex": "#C6C5BF",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 22,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 19.15,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N29",
+   "bygg": "N29",
+   "gruppe_fase7": 26,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 384.3,
+   "takareal_i_plan_m2": 412.1,
+   "retning_grader": 32,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286017.56, 6696759.18],
+    [286013.32, 6696752.4],
+    [286017.75, 6696749.63],
+    [286011.51, 6696739.64],
+    [286024.31, 6696731.64],
+    [286030.53, 6696741.59],
+    [286035.23, 6696738.64],
+    [286039.33, 6696745.2],
+    [286034.62, 6696748.14],
+    [286034.83, 6696748.47],
+    [286022.02, 6696756.47],
+    [286021.99, 6696756.41]
+   ],
+   "takomriss": [
+    [286017.46, 6696759.6],
+    [286012.9, 6696752.3],
+    [286017.33, 6696749.53],
+    [286011.09, 6696739.55],
+    [286024.41, 6696731.23],
+    [286030.62, 6696741.17],
+    [286035.33, 6696738.23],
+    [286039.74, 6696745.29],
+    [286035.03, 6696748.23],
+    [286035.24, 6696748.57],
+    [286021.93, 6696756.89],
+    [286021.89, 6696756.83]
+   ],
+   "hoyder": {
+    "terreng_min": 17.18,
+    "terreng_snitt": 17.34,
+    "terreng_maks": 17.43,
+    "gesims_kote": 23.4,
+    "mone_kote": 23.4,
+    "gesimshoyde_m": 6.06,
+    "monehoyde_m": 6.06
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 412.1,
+     "ligning": [0.0, 0.0, 23.4]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.097,
+    "rms_trimmet_m": 0.044,
+    "andel_innen_0_3_m": 0.99,
+    "storste_m": 1.22,
+    "ruter": 347
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 136,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 72,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 16.68,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N30",
+   "bygg": "N30",
+   "gruppe_fase7": 27,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 116.6,
+   "takareal_i_plan_m2": 130.0,
+   "retning_grader": 0,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286112.7, 6696741.3],
+    [286112.7, 6696753.7],
+    [286103.3, 6696753.7],
+    [286103.3, 6696741.3]
+   ],
+   "takomriss": [
+    [286113.0, 6696741.0],
+    [286113.0, 6696754.0],
+    [286103.0, 6696754.0],
+    [286103.0, 6696741.0]
+   ],
+   "hoyder": {
+    "terreng_min": 14.78,
+    "terreng_snitt": 14.84,
+    "terreng_maks": 14.89,
+    "gesims_kote": 21.02,
+    "mone_kote": 21.02,
+    "gesimshoyde_m": 6.18,
+    "monehoyde_m": 6.18
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 130.0,
+     "ligning": [0.0, 0.0, 21.02]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.212,
+    "rms_trimmet_m": 0.042,
+    "andel_innen_0_3_m": 0.97,
+    "storste_m": 1.34,
+    "ruter": 88
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 121,
+     "status": "FA",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 121,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "sand",
+    "hex": "#CBBEA6",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 36,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.28,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N31",
+   "bygg": "N31",
+   "gruppe_fase7": 28,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 100.5,
+   "takareal_i_plan_m2": 112.9,
+   "retning_grader": 9,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286144.12, 6696740.96],
+    [286145.96, 6696752.04],
+    [286137.13, 6696753.5],
+    [286135.29, 6696742.43]
+   ],
+   "takomriss": [
+    [286144.37, 6696740.62],
+    [286146.31, 6696752.28],
+    [286136.88, 6696753.85],
+    [286134.95, 6696742.18]
+   ],
+   "hoyder": {
+    "terreng_min": 16.52,
+    "terreng_snitt": 17.52,
+    "terreng_maks": 18.28,
+    "gesims_kote": 21.02,
+    "mone_kote": 23.11,
+    "gesimshoyde_m": 3.5,
+    "monehoyde_m": 5.59
+   },
+   "takplan": [
+    {
+     "fall_grader": 20.7,
+     "fallretning_grader": 279,
+     "areal_m2": 47.9,
+     "ligning": [0.37367, -0.06204, 45.397]
+    },
+    {
+     "fall_grader": 18.6,
+     "fallretning_grader": 99,
+     "areal_m2": 45.0,
+     "ligning": [-0.33239, 0.05519, 3.289]
+    },
+    {
+     "fall_grader": 24.9,
+     "fallretning_grader": 189,
+     "areal_m2": 28.1,
+     "ligning": [0.07603, 0.45794, -15.101]
+    }
+   ],
+   "mone": {
+    "fra": [286140.44, 6696745.84],
+    "til": [286141.64, 6696753.06],
+    "lengde_m": 7.3,
+    "kote": 23.11,
+    "retning_grader": 9
+   },
+   "restavvik": {
+    "rms_m": 0.231,
+    "rms_trimmet_m": 0.065,
+    "andel_innen_0_3_m": 0.91,
+    "storste_m": 1.13,
+    "ruter": 81
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 13,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 2,
+   "sokkel_kote": 16.02,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N32",
+   "bygg": "N32",
+   "gruppe_fase7": 28,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 55.3,
+   "takareal_i_plan_m2": 64.6,
+   "retning_grader": 13,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286140.35, 6696750.51],
+    [286142.02, 6696757.49],
+    [286134.52, 6696759.28],
+    [286132.85, 6696752.3]
+   ],
+   "takomriss": [
+    [286140.57, 6696750.15],
+    [286142.38, 6696757.71],
+    [286134.3, 6696759.64],
+    [286132.49, 6696752.08]
+   ],
+   "hoyder": {
+    "terreng_min": 17.0,
+    "terreng_snitt": 17.86,
+    "terreng_maks": 18.38,
+    "gesims_kote": 21.26,
+    "mone_kote": 23.16,
+    "gesimshoyde_m": 3.4,
+    "monehoyde_m": 5.3
+   },
+   "takplan": [
+    {
+     "fall_grader": 19.8,
+     "fallretning_grader": 193,
+     "areal_m2": 19.0,
+     "ligning": [0.0838, 0.35069, -7.717]
+    },
+    {
+     "fall_grader": 23.6,
+     "fallretning_grader": 13,
+     "areal_m2": 28.6,
+     "ligning": [-0.10137, -0.42421, 60.512]
+    },
+    {
+     "fall_grader": 22.3,
+     "fallretning_grader": 283,
+     "areal_m2": 22.2,
+     "ligning": [0.39903, -0.09535, 51.482]
+    }
+   ],
+   "mone": {
+    "fra": [286137.76, 6696754.34],
+    "til": [286141.37, 6696753.48],
+    "lengde_m": 3.7,
+    "kote": 23.16,
+    "retning_grader": 103
+   },
+   "restavvik": {
+    "rms_m": 0.154,
+    "rms_trimmet_m": 0.056,
+    "andel_innen_0_3_m": 0.93,
+    "storste_m": 0.6,
+    "ruter": 40
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 2,
+   "sokkel_kote": 16.3,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N33",
+   "bygg": "N33",
+   "gruppe_fase7": 29,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 67.0,
+   "takareal_i_plan_m2": 77.2,
+   "retning_grader": 3,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286093.14, 6696758.52],
+    [286093.58, 6696766.48],
+    [286085.19, 6696766.94],
+    [286084.75, 6696758.98]
+   ],
+   "takomriss": [
+    [286093.42, 6696758.2],
+    [286093.89, 6696766.77],
+    [286084.91, 6696767.26],
+    [286084.44, 6696758.7]
+   ],
+   "hoyder": {
+    "terreng_min": 17.11,
+    "terreng_snitt": 17.78,
+    "terreng_maks": 18.04,
+    "gesims_kote": 19.47,
+    "mone_kote": 22.63,
+    "gesimshoyde_m": 1.69,
+    "monehoyde_m": 4.85
+   },
+   "takplan": [
+    {
+     "fall_grader": 35.8,
+     "fallretning_grader": 273,
+     "areal_m2": 46.3,
+     "ligning": [0.72113, -0.03966, 96.098]
+    },
+    {
+     "fall_grader": 29.7,
+     "fallretning_grader": 93,
+     "areal_m2": 45.6,
+     "ligning": [-0.56943, 0.03132, -35.386]
+    }
+   ],
+   "mone": {
+    "fra": [286088.81, 6696758.46],
+    "til": [286089.28, 6696767.02],
+    "lengde_m": 8.6,
+    "kote": 22.63,
+    "retning_grader": 3
+   },
+   "restavvik": {
+    "rms_m": 0.199,
+    "rms_trimmet_m": 0.125,
+    "andel_innen_0_3_m": 0.89,
+    "storste_m": 0.54,
+    "ruter": 55
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 2,
+   "sokkel_kote": 16.61,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N34",
+   "bygg": "N34",
+   "gruppe_fase7": 29,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 64.4,
+   "takareal_i_plan_m2": 75.2,
+   "retning_grader": 4,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286085.3, 6696746.1],
+    [286086.17, 6696757.89],
+    [286080.73, 6696758.29],
+    [286079.87, 6696746.49]
+   ],
+   "takomriss": [
+    [286085.58, 6696745.78],
+    [286086.49, 6696758.17],
+    [286080.45, 6696758.61],
+    [286079.55, 6696746.22]
+   ],
+   "hoyder": {
+    "terreng_min": 17.94,
+    "terreng_snitt": 18.48,
+    "terreng_maks": 19.21,
+    "gesims_kote": 23.24,
+    "mone_kote": 24.57,
+    "gesimshoyde_m": 4.76,
+    "monehoyde_m": 6.1
+   },
+   "takplan": [
+    {
+     "fall_grader": 24.3,
+     "fallretning_grader": 274,
+     "areal_m2": 40.3,
+     "ligning": [0.44935, -0.03286, 73.625]
+    },
+    {
+     "fall_grader": 19.7,
+     "fallretning_grader": 94,
+     "areal_m2": 40.9,
+     "ligning": [-0.35794, 0.02618, -14.5]
+    }
+   ],
+   "mone": {
+    "fra": [286082.49, 6696746.0],
+    "til": [286083.4, 6696758.39],
+    "lengde_m": 12.4,
+    "kote": 24.57,
+    "retning_grader": 4
+   },
+   "restavvik": {
+    "rms_m": 0.125,
+    "rms_trimmet_m": 0.085,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.4,
+    "ruter": 45
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 9,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 2,
+   "sokkel_kote": 17.44,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N35",
+   "bygg": "N35",
+   "gruppe_fase7": 29,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 24.2,
+   "takareal_i_plan_m2": 30.8,
+   "retning_grader": 3,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286080.15, 6696746.71],
+    [286080.45, 6696753.6],
+    [286076.95, 6696753.76],
+    [286076.64, 6696746.87]
+   ],
+   "takomriss": [
+    [286080.43, 6696746.4],
+    [286080.77, 6696753.89],
+    [286076.66, 6696754.07],
+    [286076.33, 6696746.58]
+   ],
+   "hoyder": {
+    "terreng_min": 18.67,
+    "terreng_snitt": 19.04,
+    "terreng_maks": 19.47,
+    "gesims_kote": 22.71,
+    "mone_kote": 24.64,
+    "gesimshoyde_m": 3.67,
+    "monehoyde_m": 5.6
+   },
+   "takplan": [
+    {
+     "fall_grader": 24.2,
+     "fallretning_grader": 183,
+     "areal_m2": 15.9,
+     "ligning": [0.01997, 0.44852, -15.855]
+    },
+    {
+     "fall_grader": 26.0,
+     "fallretning_grader": 3,
+     "areal_m2": 18.1,
+     "ligning": [-0.02166, -0.4866, 68.575]
+    }
+   ],
+   "mone": {
+    "fra": [286076.49, 6696750.12],
+    "til": [286080.59, 6696749.94],
+    "lengde_m": 4.1,
+    "kote": 24.64,
+    "retning_grader": 93
+   },
+   "restavvik": {
+    "rms_m": 0.05,
+    "rms_trimmet_m": 0.034,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.16,
+    "ruter": 18
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 18.17,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N36",
+   "bygg": "N36",
+   "gruppe_fase7": 29,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 23.3,
+   "takareal_i_plan_m2": 29.5,
+   "retning_grader": 6,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286089.75, 6696752.53],
+    [286090.29, 6696757.98],
+    [286086.06, 6696758.4],
+    [286085.52, 6696752.95]
+   ],
+   "takomriss": [
+    [286090.02, 6696752.2],
+    [286090.62, 6696758.25],
+    [286085.79, 6696758.72],
+    [286085.19, 6696752.68]
+   ],
+   "hoyder": {
+    "terreng_min": 17.93,
+    "terreng_snitt": 18.08,
+    "terreng_maks": 18.29,
+    "gesims_kote": 22.56,
+    "mone_kote": 24.28,
+    "gesimshoyde_m": 4.48,
+    "monehoyde_m": 6.2
+   },
+   "takplan": [
+    {
+     "fall_grader": 18.1,
+     "fallretning_grader": 186,
+     "areal_m2": 13.0,
+     "ligning": [0.0322, 0.32457, -5.038]
+    },
+    {
+     "fall_grader": 25.9,
+     "fallretning_grader": 6,
+     "areal_m2": 19.1,
+     "ligning": [-0.04802, -0.4841, 68.013]
+    }
+   ],
+   "mone": {
+    "fra": [286085.44, 6696755.21],
+    "til": [286090.27, 6696754.73],
+    "lengde_m": 4.9,
+    "kote": 24.28,
+    "retning_grader": 96
+   },
+   "restavvik": {
+    "rms_m": 0.07,
+    "rms_trimmet_m": 0.061,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.17,
+    "ruter": 19
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "lav",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 2,
+   "sokkel_kote": 17.43,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N37",
+   "bygg": "N37",
+   "gruppe_fase7": 30,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 385.8,
+   "takareal_i_plan_m2": 413.1,
+   "retning_grader": 66,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286037.11, 6696767.26],
+    [286037.33, 6696766.78],
+    [286033.67, 6696765.11],
+    [286036.95, 6696757.9],
+    [286040.61, 6696759.57],
+    [286045.32, 6696749.24],
+    [286059.54, 6696755.72],
+    [286054.71, 6696766.33],
+    [286059.74, 6696768.62],
+    [286056.38, 6696775.99]
+   ],
+   "takomriss": [
+    [286036.71, 6696767.41],
+    [286036.93, 6696766.93],
+    [286033.27, 6696765.26],
+    [286036.8, 6696757.51],
+    [286040.47, 6696759.18],
+    [286045.17, 6696748.85],
+    [286059.94, 6696755.58],
+    [286055.11, 6696766.18],
+    [286060.13, 6696768.47],
+    [286056.53, 6696776.38]
+   ],
+   "hoyder": {
+    "terreng_min": 17.22,
+    "terreng_snitt": 17.82,
+    "terreng_maks": 17.95,
+    "gesims_kote": 23.96,
+    "mone_kote": 23.96,
+    "gesimshoyde_m": 6.14,
+    "monehoyde_m": 6.14
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 413.1,
+     "ligning": [0.0, 0.0, 23.96]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.183,
+    "rms_trimmet_m": 0.044,
+    "andel_innen_0_3_m": 0.97,
+    "storste_m": 1.88,
+    "ruter": 351
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 136,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "mørk grå",
+    "hex": "#5F6264",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 70,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 16.72,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N38",
+   "bygg": "N38",
+   "gruppe_fase7": 31,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 375.7,
+   "takareal_i_plan_m2": 408.0,
+   "retning_grader": 16,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286007.16, 6696761.68],
+    [286010.27, 6696772.54],
+    [286017.53, 6696770.46],
+    [286019.82, 6696778.44],
+    [286012.97, 6696780.4],
+    [286012.14, 6696777.52],
+    [285996.66, 6696781.95],
+    [285997.69, 6696785.54],
+    [285991.28, 6696787.38],
+    [285988.96, 6696779.32],
+    [285995.53, 6696777.44],
+    [285992.23, 6696765.96]
+   ],
+   "takomriss": [
+    [286007.36, 6696761.31],
+    [286010.48, 6696772.17],
+    [286017.73, 6696770.09],
+    [286020.19, 6696778.64],
+    [286012.76, 6696780.77],
+    [286011.93, 6696777.89],
+    [285997.03, 6696782.16],
+    [285998.06, 6696785.75],
+    [285991.07, 6696787.75],
+    [285988.59, 6696779.12],
+    [285995.15, 6696777.24],
+    [285991.86, 6696765.75]
+   ],
+   "hoyder": {
+    "terreng_min": 17.55,
+    "terreng_snitt": 17.71,
+    "terreng_maks": 17.79,
+    "gesims_kote": 20.86,
+    "mone_kote": 20.86,
+    "gesimshoyde_m": 3.15,
+    "monehoyde_m": 3.15
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 408.0,
+     "ligning": [0.0, 0.0, 20.86]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.152,
+    "rms_trimmet_m": 0.061,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 1.22,
+    "ruter": 334
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 136,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 41,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 17.05,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N39",
+   "bygg": "N39",
+   "gruppe_fase7": 32,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 154.2,
+   "takareal_i_plan_m2": 171.0,
+   "retning_grader": 12,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286151.96, 6696763.35],
+    [286156.02, 6696782.32],
+    [286148.24, 6696783.98],
+    [286144.18, 6696765.01]
+   ],
+   "takomriss": [
+    [286152.19, 6696762.99],
+    [286156.37, 6696782.55],
+    [286148.01, 6696784.34],
+    [286143.83, 6696764.78]
+   ],
+   "hoyder": {
+    "terreng_min": 20.56,
+    "terreng_snitt": 20.88,
+    "terreng_maks": 21.65,
+    "gesims_kote": 23.8,
+    "mone_kote": 27.93,
+    "gesimshoyde_m": 2.92,
+    "monehoyde_m": 7.05
+   },
+   "takplan": [
+    {
+     "fall_grader": 27.3,
+     "fallretning_grader": 282,
+     "areal_m2": 62.3,
+     "ligning": [0.50488, -0.10805, 58.366]
+    },
+    {
+     "fall_grader": 26.5,
+     "fallretning_grader": 102,
+     "areal_m2": 61.2,
+     "ligning": [-0.48815, 0.10447, -1.503]
+    },
+    {
+     "fall_grader": 44.3,
+     "fallretning_grader": 192,
+     "areal_m2": 37.2,
+     "ligning": [0.20419, 0.95411, -72.534]
+    },
+    {
+     "fall_grader": 32.2,
+     "fallretning_grader": 12,
+     "areal_m2": 40.5,
+     "ligning": [-0.13202, -0.61686, 99.219]
+    }
+   ],
+   "mone": {
+    "fra": [286148.9, 6696768.02],
+    "til": [286151.0, 6696777.85],
+    "lengde_m": 10.1,
+    "kote": 27.93,
+    "retning_grader": 12
+   },
+   "restavvik": {
+    "rms_m": 0.197,
+    "rms_trimmet_m": 0.112,
+    "andel_innen_0_3_m": 0.88,
+    "storste_m": 1.12,
+    "ruter": 133
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "FA",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 181,
+     "status": "FA",
+     "avstand_m": 1.9
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "dempet rød",
+    "hex": "#8A4E44",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 17,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 20.06,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N40",
+   "bygg": "N40",
+   "gruppe_fase7": 33,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 125.5,
+   "takareal_i_plan_m2": 139.4,
+   "retning_grader": 82,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286118.02, 6696768.73],
+    [286116.13, 6696781.37],
+    [286106.41, 6696779.92],
+    [286108.3, 6696767.28]
+   ],
+   "takomriss": [
+    [286118.36, 6696768.48],
+    [286116.38, 6696781.71],
+    [286106.07, 6696780.17],
+    [286108.05, 6696766.94]
+   ],
+   "hoyder": {
+    "terreng_min": 14.84,
+    "terreng_snitt": 14.95,
+    "terreng_maks": 15.18,
+    "gesims_kote": 20.98,
+    "mone_kote": 20.98,
+    "gesimshoyde_m": 6.03,
+    "monehoyde_m": 6.03
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 139.4,
+     "ligning": [0.0, 0.0, 20.98]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.461,
+    "rms_trimmet_m": 0.041,
+    "andel_innen_0_3_m": 0.92,
+    "storste_m": 3.42,
+    "ruter": 108
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 121,
+     "status": "FA",
+     "avstand_m": 0.0
+    },
+    {
+     "bygningstype": 121,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "grå",
+    "hex": "#9B9C98",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 36,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 14.34,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N41",
+   "bygg": "N41",
+   "gruppe_fase7": 35,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 57.0,
+   "takareal_i_plan_m2": 66.5,
+   "retning_grader": 88,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286090.3, 6696773.45],
+    [286090.1, 6696779.84],
+    [286081.2, 6696779.56],
+    [286081.41, 6696773.17]
+   ],
+   "takomriss": [
+    [286090.61, 6696773.16],
+    [286090.39, 6696780.15],
+    [286080.89, 6696779.85],
+    [286081.11, 6696772.86]
+   ],
+   "hoyder": {
+    "terreng_min": 16.97,
+    "terreng_snitt": 17.65,
+    "terreng_maks": 18.02,
+    "gesims_kote": 20.39,
+    "mone_kote": 23.14,
+    "gesimshoyde_m": 2.73,
+    "monehoyde_m": 5.48
+   },
+   "takplan": [
+    {
+     "fall_grader": 29.2,
+     "fallretning_grader": 268,
+     "areal_m2": 39.4,
+     "ligning": [0.55881, 0.01766, 76.358]
+    },
+    {
+     "fall_grader": 29.4,
+     "fallretning_grader": 88,
+     "areal_m2": 36.8,
+     "ligning": [-0.56263, -0.01778, -30.446]
+    }
+   ],
+   "mone": {
+    "fra": [286086.03, 6696773.01],
+    "til": [286085.81, 6696780.01],
+    "lengde_m": 7.0,
+    "kote": 23.14,
+    "retning_grader": 178
+   },
+   "restavvik": {
+    "rms_m": 0.047,
+    "rms_trimmet_m": 0.03,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.18,
+    "ruter": 40
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "blågrå",
+    "hex": "#8D9AA2",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 16.47,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N42",
+   "bygg": "N42",
+   "gruppe_fase7": 36,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 128.6,
+   "takareal_i_plan_m2": 144.4,
+   "retning_grader": 64,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286027.0, 6696807.66],
+    [286030.12, 6696801.4],
+    [286033.97, 6696803.32],
+    [286037.35, 6696796.54],
+    [286043.39, 6696799.55],
+    [286036.88, 6696812.62]
+   ],
+   "takomriss": [
+    [286026.6, 6696807.8],
+    [286029.99, 6696801.0],
+    [286033.84, 6696802.92],
+    [286037.22, 6696796.14],
+    [286043.79, 6696799.42],
+    [286037.01, 6696813.02]
+   ],
+   "hoyder": {
+    "terreng_min": 16.52,
+    "terreng_snitt": 17.46,
+    "terreng_maks": 18.02,
+    "gesims_kote": 26.93,
+    "mone_kote": 26.93,
+    "gesimshoyde_m": 9.47,
+    "monehoyde_m": 9.47
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 144.4,
+     "ligning": [0.0, 0.0, 26.93]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.11,
+    "rms_trimmet_m": 0.044,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.59,
+    "ruter": 102
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": false,
+   "veggfarge": {
+    "navn": "lys grå",
+    "hex": "#C6C5BF",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 16.02,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N43",
+   "bygg": "N43",
+   "gruppe_fase7": 36,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 147.5,
+   "takareal_i_plan_m2": 163.7,
+   "retning_grader": 64,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286051.12, 6696786.56],
+    [286046.86, 6696795.11],
+    [286035.59, 6696789.48],
+    [286039.58, 6696781.47],
+    [286044.21, 6696783.78],
+    [286046.24, 6696779.71],
+    [286053.11, 6696783.14],
+    [286051.35, 6696786.67]
+   ],
+   "takomriss": [
+    [286051.26, 6696786.96],
+    [286047.0, 6696795.51],
+    [286035.18, 6696789.62],
+    [286039.44, 6696781.07],
+    [286044.08, 6696783.38],
+    [286046.11, 6696779.31],
+    [286053.51, 6696783.0],
+    [286051.48, 6696787.07]
+   ],
+   "hoyder": {
+    "terreng_min": 16.36,
+    "terreng_snitt": 17.45,
+    "terreng_maks": 17.94,
+    "gesims_kote": 26.93,
+    "mone_kote": 26.93,
+    "gesimshoyde_m": 9.48,
+    "monehoyde_m": 9.48
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 163.7,
+     "ligning": [0.0, 0.0, 26.93]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.174,
+    "rms_trimmet_m": 0.058,
+    "andel_innen_0_3_m": 0.94,
+    "storste_m": 0.86,
+    "ruter": 123
+   },
+   "bygningspunkt": [],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": false,
+   "veggfarge": {
+    "navn": "lys grå",
+    "hex": "#C6C5BF",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 15.86,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N44",
+   "bygg": "N44",
+   "gruppe_fase7": 37,
+   "floy": false,
+   "takform": "valmtak",
+   "areal_m2": 137.8,
+   "takareal_i_plan_m2": 152.6,
+   "retning_grader": 30,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286128.43, 6696789.99],
+    [286133.14, 6696798.03],
+    [286120.4, 6696805.5],
+    [286115.68, 6696797.46]
+   ],
+   "takomriss": [
+    [286128.54, 6696789.58],
+    [286133.56, 6696798.14],
+    [286120.29, 6696805.91],
+    [286115.27, 6696797.35]
+   ],
+   "hoyder": {
+    "terreng_min": 18.13,
+    "terreng_snitt": 18.35,
+    "terreng_maks": 18.51,
+    "gesims_kote": 20.73,
+    "mone_kote": 22.91,
+    "gesimshoyde_m": 2.38,
+    "monehoyde_m": 4.56
+   },
+   "takplan": [
+    {
+     "fall_grader": 22.4,
+     "fallretning_grader": 210,
+     "areal_m2": 58.8,
+     "ligning": [0.20875, 0.35626, -15.398]
+    },
+    {
+     "fall_grader": 20.4,
+     "fallretning_grader": 30,
+     "areal_m2": 48.0,
+     "ligning": [-0.18837, -0.32147, 57.473]
+    },
+    {
+     "fall_grader": 23.5,
+     "fallretning_grader": 300,
+     "areal_m2": 29.8,
+     "ligning": [0.3757, -0.22014, 78.263]
+    },
+    {
+     "fall_grader": 21.2,
+     "fallretning_grader": 120,
+     "areal_m2": 27.8,
+     "ligning": [-0.33464, 0.19608, -24.367]
+    }
+   ],
+   "mone": {
+    "fra": [286122.22, 6696799.31],
+    "til": [286126.74, 6696796.66],
+    "lengde_m": 5.2,
+    "kote": 22.91,
+    "retning_grader": 120
+   },
+   "restavvik": {
+    "rms_m": 0.152,
+    "rms_trimmet_m": 0.042,
+    "andel_innen_0_3_m": 0.96,
+    "storste_m": 0.96,
+    "ruter": 118
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "brunsvart",
+    "hex": "#4B443E",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 17.63,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N45",
+   "bygg": "N45",
+   "gruppe_fase7": 38,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 116.3,
+   "takareal_i_plan_m2": 129.7,
+   "retning_grader": 42,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286137.0, 6696807.7],
+    [286145.08, 6696816.64],
+    [286137.92, 6696823.11],
+    [286129.84, 6696814.17]
+   ],
+   "takomriss": [
+    [286137.02, 6696807.27],
+    [286145.5, 6696816.66],
+    [286137.9, 6696823.53],
+    [286129.42, 6696814.15]
+   ],
+   "hoyder": {
+    "terreng_min": 22.55,
+    "terreng_snitt": 23.16,
+    "terreng_maks": 24.1,
+    "gesims_kote": 27.71,
+    "mone_kote": 29.81,
+    "gesimshoyde_m": 4.56,
+    "monehoyde_m": 6.65
+   },
+   "takplan": [
+    {
+     "fall_grader": 22.1,
+     "fallretning_grader": 312,
+     "areal_m2": 70.7,
+     "ligning": [0.3007, -0.27165, 87.658]
+    },
+    {
+     "fall_grader": 21.6,
+     "fallretning_grader": 132,
+     "areal_m2": 69.0,
+     "ligning": [-0.29411, 0.2657, -26.77]
+    }
+   ],
+   "mone": {
+    "fra": [286133.26, 6696810.67],
+    "til": [286141.74, 6696820.06],
+    "lengde_m": 12.6,
+    "kote": 29.81,
+    "retning_grader": 42
+   },
+   "restavvik": {
+    "rms_m": 0.077,
+    "rms_trimmet_m": 0.034,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.29,
+    "ruter": 101
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "sand",
+    "hex": "#CBBEA6",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 18,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 22.05,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N46",
+   "bygg": "N46",
+   "gruppe_fase7": 39,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 177.0,
+   "takareal_i_plan_m2": 193.9,
+   "retning_grader": 21,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286115.35, 6696814.65],
+    [286119.08, 6696824.11],
+    [286102.89, 6696830.49],
+    [286099.16, 6696821.02]
+   ],
+   "takomriss": [
+    [286115.52, 6696814.26],
+    [286119.47, 6696824.28],
+    [286102.72, 6696830.88],
+    [286098.77, 6696820.85]
+   ],
+   "hoyder": {
+    "terreng_min": 18.69,
+    "terreng_snitt": 20.23,
+    "terreng_maks": 22.16,
+    "gesims_kote": 23.84,
+    "mone_kote": 26.04,
+    "gesimshoyde_m": 3.61,
+    "monehoyde_m": 5.81
+   },
+   "takplan": [
+    {
+     "fall_grader": 21.6,
+     "fallretning_grader": 201,
+     "areal_m2": 101.0,
+     "ligning": [0.14534, 0.36903, -24.696]
+    },
+    {
+     "fall_grader": 21.6,
+     "fallretning_grader": 21,
+     "areal_m2": 107.6,
+     "ligning": [-0.14489, -0.36787, 76.625]
+    }
+   ],
+   "mone": {
+    "fra": [286100.68, 6696825.7],
+    "til": [286117.43, 6696819.11],
+    "lengde_m": 18.0,
+    "kote": 26.04,
+    "retning_grader": 111
+   },
+   "restavvik": {
+    "rms_m": 0.077,
+    "rms_trimmet_m": 0.021,
+    "andel_innen_0_3_m": 0.97,
+    "storste_m": 0.5,
+    "ruter": 153
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 112,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "hvit",
+    "hex": "#E7E4DC",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 4,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 18.19,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N47",
+   "bygg": "N47",
+   "gruppe_fase7": 40,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 34.4,
+   "takareal_i_plan_m2": 41.8,
+   "retning_grader": 0,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [285991.7, 6696817.32],
+    [285991.7, 6696823.72],
+    [285986.33, 6696823.72],
+    [285986.33, 6696817.32]
+   ],
+   "takomriss": [
+    [285992.0, 6696817.02],
+    [285992.0, 6696824.02],
+    [285986.03, 6696824.02],
+    [285986.03, 6696817.02]
+   ],
+   "hoyder": {
+    "terreng_min": 16.94,
+    "terreng_snitt": 17.34,
+    "terreng_maks": 18.13,
+    "gesims_kote": 19.62,
+    "mone_kote": 19.62,
+    "gesimshoyde_m": 2.27,
+    "monehoyde_m": 2.27
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 41.8,
+     "ligning": [0.0, 0.0, 19.615]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.102,
+    "rms_trimmet_m": 0.074,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.28,
+    "ruter": 20
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "oker",
+    "hex": "#BFA66F",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 16.44,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N48",
+   "bygg": "N48",
+   "gruppe_fase7": 41,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 51.9,
+   "takareal_i_plan_m2": 61.0,
+   "retning_grader": 37,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286171.7, 6696816.58],
+    [286175.94, 6696822.15],
+    [286170.04, 6696826.65],
+    [286165.8, 6696821.08]
+   ],
+   "takomriss": [
+    [286171.75, 6696816.16],
+    [286176.36, 6696822.21],
+    [286169.98, 6696827.07],
+    [286165.38, 6696821.03]
+   ],
+   "hoyder": {
+    "terreng_min": 26.19,
+    "terreng_snitt": 27.14,
+    "terreng_maks": 28.14,
+    "gesims_kote": 29.18,
+    "mone_kote": 32.03,
+    "gesimshoyde_m": 2.05,
+    "monehoyde_m": 4.89
+   },
+   "takplan": [
+    {
+     "fall_grader": 35.0,
+     "fallretning_grader": 307,
+     "areal_m2": 37.7,
+     "ligning": [0.55619, -0.42396, 110.487]
+    },
+    {
+     "fall_grader": 32.0,
+     "fallretning_grader": 127,
+     "areal_m2": 35.4,
+     "ligning": [-0.49787, 0.37951, -38.203]
+    }
+   ],
+   "mone": {
+    "fra": [286168.61, 6696818.56],
+    "til": [286173.22, 6696824.6],
+    "lengde_m": 7.6,
+    "kote": 32.03,
+    "retning_grader": 37
+   },
+   "restavvik": {
+    "rms_m": 0.082,
+    "rms_trimmet_m": 0.045,
+    "andel_innen_0_3_m": 0.98,
+    "storste_m": 0.39,
+    "ruter": 41
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 181,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "mørk grå",
+    "hex": "#5F6264",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 0,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 25.69,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N49",
+   "bygg": "N49",
+   "gruppe_fase7": 43,
+   "floy": false,
+   "takform": "flatt",
+   "areal_m2": 207.0,
+   "takareal_i_plan_m2": 224.8,
+   "retning_grader": 78,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286032.59, 6696821.7],
+    [286029.36, 6696837.59],
+    [286016.85, 6696835.05],
+    [286020.08, 6696819.16]
+   ],
+   "takomriss": [
+    [286032.95, 6696821.47],
+    [286029.59, 6696837.95],
+    [286016.5, 6696835.28],
+    [286019.85, 6696818.81]
+   ],
+   "hoyder": {
+    "terreng_min": 17.75,
+    "terreng_snitt": 17.89,
+    "terreng_maks": 17.96,
+    "gesims_kote": 26.93,
+    "mone_kote": 26.93,
+    "gesimshoyde_m": 9.04,
+    "monehoyde_m": 9.04
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 224.8,
+     "ligning": [0.0, 0.0, 26.93]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.49,
+    "rms_trimmet_m": 0.073,
+    "andel_innen_0_3_m": 0.9,
+    "storste_m": 2.89,
+    "ruter": 185
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 142,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "høy",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "dempet rød",
+    "hex": "#8A4E44",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 66,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 17.25,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  },
+  {
+   "id": "N50",
+   "bygg": "N50",
+   "gruppe_fase7": 45,
+   "floy": false,
+   "takform": "saltak",
+   "areal_m2": 139.9,
+   "takareal_i_plan_m2": 155.0,
+   "retning_grader": 45,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286171.58, 6696829.44],
+    [286177.85, 6696835.8],
+    [286166.68, 6696846.8],
+    [286160.42, 6696840.45]
+   ],
+   "takomriss": [
+    [286171.59, 6696829.02],
+    [286178.27, 6696835.8],
+    [286166.68, 6696847.23],
+    [286159.99, 6696840.44]
+   ],
+   "hoyder": {
+    "terreng_min": 26.76,
+    "terreng_snitt": 27.54,
+    "terreng_maks": 28.6,
+    "gesims_kote": 31.79,
+    "mone_kote": 35.21,
+    "gesimshoyde_m": 4.25,
+    "monehoyde_m": 7.67
+   },
+   "takplan": [
+    {
+     "fall_grader": 31.1,
+     "fallretning_grader": 225,
+     "areal_m2": 91.1,
+     "ligning": [0.42272, 0.42896, -36.654]
+    },
+    {
+     "fall_grader": 35.9,
+     "fallretning_grader": 45,
+     "areal_m2": 95.0,
+     "ligning": [-0.50736, -0.51485, 121.464]
+    }
+   ],
+   "mone": {
+    "fra": [286163.36, 6696843.86],
+    "til": [286174.95, 6696832.43],
+    "lengde_m": 16.3,
+    "kote": 35.21,
+    "retning_grader": 135
+   },
+   "restavvik": {
+    "rms_m": 0.384,
+    "rms_trimmet_m": 0.185,
+    "andel_innen_0_3_m": 0.8,
+    "storste_m": 1.88,
+    "ruter": 121
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 111,
+     "status": "TB",
+     "avstand_m": 0.0
+    }
+   ],
+   "sikkerhet": "middels",
+   "gruppen_har_bygningspunkt": true,
+   "veggfarge": {
+    "navn": "grågrønn",
+    "hex": "#8C9484",
+    "malt": false
+   },
+   "vinduer": {
+    "flater": 20,
+    "malt": false
+   },
+   "skjoter_mot_nabodel": 0,
+   "sokkel_kote": 26.26,
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
+  }
+ ],
+ "utelatt": [
+  {
+   "gruppe_fase7": 1,
+   "grunn": "kuttet av kanten på utsnittet",
+   "floy": false,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 43.4,
+   "takareal_i_plan_m2": 53.1,
+   "retning_grader": 4,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286292.08, 6696455.11],
+    [286292.3, 6696458.75],
+    [286280.43, 6696459.48],
+    [286280.2, 6696455.84]
+   ],
+   "takomriss": [
+    [286292.36, 6696454.79],
+    [286292.62, 6696459.03],
+    [286280.14, 6696459.8],
+    [286279.88, 6696455.56]
+   ],
+   "hoyder": {
+    "terreng_min": 11.03,
+    "terreng_snitt": 12.43,
+    "terreng_maks": 13.05,
+    "gesims_kote": 15.56,
+    "mone_kote": 17.96,
+    "gesimshoyde_m": 3.13,
+    "monehoyde_m": 5.53
+   },
+   "takplan": [
+    {
+     "fall_grader": 29.5,
+     "fallretning_grader": 4,
+     "areal_m2": 61.0,
+     "ligning": [-0.03462, -0.56493, -91.423]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.243,
+    "rms_trimmet_m": 0.183,
+    "andel_innen_0_3_m": 0.81,
+    "storste_m": 0.58,
+    "ruter": 31
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 2,
+   "grunn": "kuttet av kanten på utsnittet",
+   "floy": false,
+   "takform_tilpasset": "saltak",
+   "areal_m2": 61.5,
+   "takareal_i_plan_m2": 71.3,
+   "retning_grader": 46,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286107.06, 6696458.9],
+    [286101.1, 6696465.05],
+    [286095.94, 6696460.06],
+    [286101.91, 6696453.9]
+   ],
+   "takomriss": [
+    [286107.49, 6696458.89],
+    [286101.1, 6696465.48],
+    [286095.52, 6696460.07],
+    [286101.9, 6696453.48]
+   ],
+   "hoyder": {
+    "terreng_min": 1.65,
+    "terreng_snitt": 3.29,
+    "terreng_maks": 5.32,
+    "gesims_kote": 5.42,
+    "mone_kote": 8.66,
+    "gesimshoyde_m": 2.13,
+    "monehoyde_m": 5.37
+   },
+   "takplan": [
+    {
+     "fall_grader": 38.1,
+     "fallretning_grader": 226,
+     "areal_m2": 48.2,
+     "ligning": [0.5639, 0.54625, 162.356]
+    },
+    {
+     "fall_grader": 37.7,
+     "fallretning_grader": 46,
+     "areal_m2": 42.3,
+     "ligning": [-0.55431, -0.53696, -142.427]
+    }
+   ],
+   "mone": {
+    "fra": [286104.87, 6696456.35],
+    "til": [286098.48, 6696462.94],
+    "lengde_m": 9.2,
+    "kote": 8.66,
+    "retning_grader": 136
+   },
+   "restavvik": {
+    "rms_m": 0.08,
+    "rms_trimmet_m": 0.061,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.26,
+    "ruter": 49
+   },
+   "bygningspunkt": [
+    {
+     "bygningstype": 183,
+     "status": "FA",
+     "avstand_m": 0.0
+    }
+   ]
+  },
+  {
+   "gruppe_fase7": 9,
+   "grunn": "usikker fløy",
+   "floy": true,
+   "takform_tilpasset": "flatt",
+   "areal_m2": 31.1,
+   "takareal_i_plan_m2": 43.1,
+   "retning_grader": 21,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286315.93, 6696572.96],
+    [286322.38, 6696589.33],
+    [286320.74, 6696589.98],
+    [286314.29, 6696573.6]
+   ],
+   "takomriss": [
+    [286316.1, 6696572.57],
+    [286322.77, 6696589.5],
+    [286320.57, 6696590.37],
+    [286313.9, 6696573.43]
+   ],
+   "hoyder": {
+    "terreng_min": 22.34,
+    "terreng_snitt": 22.41,
+    "terreng_maks": 22.48,
+    "gesims_kote": 27.17,
+    "mone_kote": 27.17,
+    "gesimshoyde_m": 4.76,
+    "monehoyde_m": 4.76
+   },
+   "takplan": [
+    {
+     "fall_grader": 0.0,
+     "fallretning_grader": null,
+     "areal_m2": 43.1,
+     "ligning": [0.0, 0.0, 27.175]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.464,
+    "rms_trimmet_m": 0.39,
+    "andel_innen_0_3_m": 0.56,
+    "storste_m": 1.08,
+    "ruter": 16
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 13,
+   "grunn": "usikker fløy",
+   "floy": true,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 18.6,
+   "takareal_i_plan_m2": 24.3,
+   "retning_grader": 29,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286219.18, 6696637.67],
+    [286221.92, 6696642.65],
+    [286219.05, 6696644.22],
+    [286216.31, 6696639.25]
+   ],
+   "takomriss": [
+    [286219.3, 6696637.27],
+    [286222.33, 6696642.76],
+    [286218.93, 6696644.63],
+    [286215.91, 6696639.14]
+   ],
+   "hoyder": {
+    "terreng_min": 32.7,
+    "terreng_snitt": 32.7,
+    "terreng_maks": 32.7,
+    "gesims_kote": 34.65,
+    "mone_kote": 37.32,
+    "gesimshoyde_m": 1.95,
+    "monehoyde_m": 4.62
+   },
+   "takplan": [
+    {
+     "fall_grader": 34.6,
+     "fallretning_grader": 299,
+     "areal_m2": 29.5,
+     "ligning": [0.60484, -0.33302, 10.672]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.191,
+    "rms_trimmet_m": 0.143,
+    "andel_innen_0_3_m": 0.83,
+    "storste_m": 0.46,
+    "ruter": 12
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 18,
+   "grunn": "mindre enn 10 m2",
+   "floy": false,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 9.2,
+   "takareal_i_plan_m2": 13.6,
+   "retning_grader": 53,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286142.42, 6696687.81],
+    [286141.3, 6696689.32],
+    [286137.37, 6696686.4],
+    [286138.48, 6696684.9]
+   ],
+   "takomriss": [
+    [286142.84, 6696687.75],
+    [286141.36, 6696689.74],
+    [286136.95, 6696686.46],
+    [286138.42, 6696684.48]
+   ],
+   "hoyder": {
+    "terreng_min": 20.04,
+    "terreng_snitt": 20.51,
+    "terreng_maks": 20.63,
+    "gesims_kote": 22.99,
+    "mone_kote": 25.19,
+    "gesimshoyde_m": 2.48,
+    "monehoyde_m": 4.68
+   },
+   "takplan": [
+    {
+     "fall_grader": 21.8,
+     "fallretning_grader": 233,
+     "areal_m2": 14.7,
+     "ligning": [0.32095, 0.23802, 30.928]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.087,
+    "rms_trimmet_m": 0.044,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.24,
+    "ruter": 10
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 21,
+   "grunn": "usikker fløy",
+   "floy": true,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 11.5,
+   "takareal_i_plan_m2": 16.0,
+   "retning_grader": 75,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286044.05, 6696708.1],
+    [286043.34, 6696710.81],
+    [286039.37, 6696709.76],
+    [286040.08, 6696707.05]
+   ],
+   "takomriss": [
+    [286044.41, 6696707.88],
+    [286043.55, 6696711.17],
+    [286039.0, 6696709.98],
+    [286039.87, 6696706.69]
+   ],
+   "hoyder": {
+    "terreng_min": 14.3,
+    "terreng_snitt": 14.63,
+    "terreng_maks": 15.05,
+    "gesims_kote": 16.74,
+    "mone_kote": 20.96,
+    "gesimshoyde_m": 2.11,
+    "monehoyde_m": 6.33
+   },
+   "takplan": [
+    {
+     "fall_grader": 51.1,
+     "fallretning_grader": 345,
+     "areal_m2": 25.5,
+     "ligning": [0.31539, -1.19997, 128.759]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.333,
+    "rms_trimmet_m": 0.297,
+    "andel_innen_0_3_m": 0.64,
+    "storste_m": 0.58,
+    "ruter": 11
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 28,
+   "grunn": "usikker fløy",
+   "floy": true,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 11.6,
+   "takareal_i_plan_m2": 16.0,
+   "retning_grader": 9,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286145.37, 6696751.55],
+    [286146.02, 6696755.45],
+    [286143.13, 6696755.93],
+    [286142.49, 6696752.03]
+   ],
+   "takomriss": [
+    [286145.62, 6696751.21],
+    [286146.36, 6696755.69],
+    [286142.89, 6696756.27],
+    [286142.14, 6696751.78]
+   ],
+   "hoyder": {
+    "terreng_min": 17.95,
+    "terreng_snitt": 18.18,
+    "terreng_maks": 18.29,
+    "gesims_kote": 21.63,
+    "mone_kote": 22.88,
+    "gesimshoyde_m": 3.45,
+    "monehoyde_m": 4.7
+   },
+   "takplan": [
+    {
+     "fall_grader": 19.5,
+     "fallretning_grader": 99,
+     "areal_m2": 17.0,
+     "ligning": [-0.34962, 0.05805, 2.281]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.072,
+    "rms_trimmet_m": 0.072,
+    "andel_innen_0_3_m": 1.0,
+    "storste_m": 0.17,
+    "ruter": 9
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 28,
+   "grunn": "usikker fløy",
+   "floy": true,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 8.1,
+   "takareal_i_plan_m2": 11.9,
+   "retning_grader": 13,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286143.36, 6696753.98],
+    [286144.15, 6696757.28],
+    [286141.84, 6696757.84],
+    [286141.05, 6696754.53]
+   ],
+   "takomriss": [
+    [286143.59, 6696753.62],
+    [286144.52, 6696757.51],
+    [286141.62, 6696758.2],
+    [286140.69, 6696754.31]
+   ],
+   "hoyder": {
+    "terreng_min": 18.0,
+    "terreng_snitt": 18.23,
+    "terreng_maks": 18.37,
+    "gesims_kote": 21.16,
+    "mone_kote": 23.02,
+    "gesimshoyde_m": 2.94,
+    "monehoyde_m": 4.79
+   },
+   "takplan": [
+    {
+     "fall_grader": 24.9,
+     "fallretning_grader": 13,
+     "areal_m2": 13.1,
+     "ligning": [-0.10769, -0.45066, 62.998]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.168,
+    "rms_trimmet_m": 0.168,
+    "andel_innen_0_3_m": 0.83,
+    "storste_m": 0.37,
+    "ruter": 6
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 36,
+   "grunn": "ikke bekreftet: uten bygningspunkt og med bratt grunn, bratt tak eller dårlig tilpasning",
+   "floy": false,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 21.4,
+   "takareal_i_plan_m2": 27.3,
+   "retning_grader": 72,
+   "retning_fra": "fotavtrykk",
+   "fotavtrykk": [
+    [286044.53, 6696794.0],
+    [286043.12, 6696798.22],
+    [286038.57, 6696796.7],
+    [286039.98, 6696792.48]
+   ],
+   "takomriss": [
+    [286044.91, 6696793.81],
+    [286043.31, 6696798.6],
+    [286038.19, 6696796.89],
+    [286039.79, 6696792.1]
+   ],
+   "hoyder": {
+    "terreng_min": 16.62,
+    "terreng_snitt": 16.95,
+    "terreng_maks": 17.27,
+    "gesims_kote": 25.31,
+    "mone_kote": 27.15,
+    "gesimshoyde_m": 8.36,
+    "monehoyde_m": 10.2
+   },
+   "takplan": [
+    {
+     "fall_grader": 20.0,
+     "fallretning_grader": 342,
+     "areal_m2": 29.0,
+     "ligning": [0.11568, -0.34572, 91.345]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.444,
+    "rms_trimmet_m": 0.339,
+    "andel_innen_0_3_m": 0.69,
+    "storste_m": 1.19,
+    "ruter": 16
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 42,
+   "grunn": "ikke bekreftet: uten bygningspunkt og med bratt grunn, bratt tak eller dårlig tilpasning",
+   "floy": false,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 20.1,
+   "takareal_i_plan_m2": 25.9,
+   "retning_grader": 81,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286188.4, 6696820.68],
+    [286187.71, 6696825.05],
+    [286183.21, 6696824.33],
+    [286183.91, 6696819.96]
+   ],
+   "takomriss": [
+    [286188.75, 6696820.43],
+    [286187.96, 6696825.39],
+    [286182.87, 6696824.58],
+    [286183.66, 6696819.62]
+   ],
+   "hoyder": {
+    "terreng_min": 36.05,
+    "terreng_snitt": 41.08,
+    "terreng_maks": 44.32,
+    "gesims_kote": 40.84,
+    "mone_kote": 46.32,
+    "gesimshoyde_m": -0.24,
+    "monehoyde_m": 5.23
+   },
+   "takplan": [
+    {
+     "fall_grader": 46.7,
+     "fallretning_grader": 261,
+     "areal_m2": 37.8,
+     "ligning": [1.04945, 0.167, 14.757]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.269,
+    "rms_trimmet_m": 0.18,
+    "andel_innen_0_3_m": 0.77,
+    "storste_m": 0.74,
+    "ruter": 13
+   },
+   "bygningspunkt": []
+  },
+  {
+   "gruppe_fase7": 44,
+   "grunn": "ikke bekreftet: uten bygningspunkt og med bratt grunn, bratt tak eller dårlig tilpasning",
+   "floy": false,
+   "takform_tilpasset": "pulttak",
+   "areal_m2": 28.2,
+   "takareal_i_plan_m2": 34.9,
+   "retning_grader": 1,
+   "retning_fra": "takfall",
+   "fotavtrykk": [
+    [286336.72, 6696828.74],
+    [286336.83, 6696833.89],
+    [286331.35, 6696834.0],
+    [286331.25, 6696828.85]
+   ],
+   "takomriss": [
+    [286337.02, 6696828.44],
+    [286337.13, 6696834.19],
+    [286331.06, 6696834.31],
+    [286330.94, 6696828.56]
+   ],
+   "hoyder": {
+    "terreng_min": 21.78,
+    "terreng_snitt": 22.96,
+    "terreng_maks": 24.23,
+    "gesims_kote": 23.94,
+    "mone_kote": 26.65,
+    "gesimshoyde_m": 0.98,
+    "monehoyde_m": 3.69
+   },
+   "takplan": [
+    {
+     "fall_grader": 24.0,
+     "fallretning_grader": 91,
+     "areal_m2": 38.3,
+     "ligning": [-0.4461, 0.00905, 90.181]
+    }
+   ],
+   "mone": null,
+   "restavvik": {
+    "rms_m": 0.299,
+    "rms_trimmet_m": 0.21,
+    "andel_innen_0_3_m": 0.75,
+    "storste_m": 0.72,
+    "ruter": 20
+   },
+   "bygningspunkt": []
+  }
+ ]
+}
