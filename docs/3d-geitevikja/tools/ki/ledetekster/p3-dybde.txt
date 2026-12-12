@@ -1,0 +1,17 @@
+Image 1 is the render to rework. Image 2 is the depth map of exactly the same view (white is near, black is sky). Use the depth map as a strict geometry reference: the output must match image 1 and the depth map in layout, pixel for pixel. Output a single photograph, not a depth map.
+
+Photorealistic rework of this 3D render of a real, surveyed building site on the coast of Western Norway. The result must look like a photograph taken from exactly the same camera position at the same moment.
+
+Change ONLY surface appearance and light: materials, textures, fine detail, colour and atmosphere.
+
+Do NOT change geometry or layout. Every building, retaining wall, tree, bush, rock outcrop, terrain contour and the horizon line must stay at exactly the same position in the frame, with the same size, shape and silhouette. Do not add, remove or move anything. No new trees, rocks, paths, roads, fences, people, cars or boats. Same framing, same aspect ratio, no crop, no zoom.
+
+Surfaces:
+- Ground: where the render shows grey rock, weathered grey gneiss bedrock with lichen and cracks. Where it shows green and brown vegetation, heather, crowberry, moss and coarse grass typical of coastal heath. Keep the rock and vegetation patches where they are.
+- Trees: the same trees in the same places with the same crown outlines, as natural Scots pine and birch.
+- The plain box volumes around the site are neighbouring buildings. Keep their exact outlines and render them as simple matt light grey houses without adding detail.
+- The two houses in the centre and their concrete retaining walls: keep exactly as they are, light vertical timber cladding, dark window frames and bands, grey concrete.
+- Water, where visible: calm fjord water, same shoreline.
+- Sky: natural clear late afternoon sky with thin high clouds.
+
+Light: low late afternoon sun from the same direction as in the render, same shadow directions, soft natural contrast. Natural colours, no stylisation, no lens flare, no depth of field blur, no vignette.
