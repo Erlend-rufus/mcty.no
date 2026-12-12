@@ -1,0 +1,205 @@
+"""Bygger inngang, boligkjøperside og grunneierside for Geitevikja fra inngangssiden."""
+import re, pathlib
+rot = pathlib.Path(__file__).resolve().parents[3]
+p = rot / 'prosjekter/geitevikja/index.html'
+s = p.read_text()
+
+hode = s[:s.index('<main class="side">')]
+fot = s[s.index('<footer class="site">'):s.index('</footer>') + len('</footer>')]
+viser = s[s.index('  <section class="viser"'):]
+viser = viser[:viser.index('</section>') + len('</section>')]
+viser_script = '<script type="module" src="/assets/3d/viser.js"></script>'
+
+def side(tittel, beskrivelse, kropp, skript=''):
+    h = re.sub(r'<title>.*?</title>', f'<title>{tittel} | MCTY</title>', hode)
+    h = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{beskrivelse}">', h)
+    return h + '<main class="side">\n<div class="wrap">\n' + kropp + '</div>\n</main>\n' + fot + '\n' + skript + '\n</body>\n</html>\n'
+
+def skjema(navn, pre, felt, knapp, tittel_id):
+    rader = []
+    for fid, label, typ, attr in felt:
+        if typ == 'textarea':
+            rader.append(f'      <label for="{pre}-{fid}">{label}</label>\n      <textarea id="{pre}-{fid}" name="{fid}" rows="4"{attr}></textarea>')
+        else:
+            rader.append(f'      <label for="{pre}-{fid}">{label}</label>\n      <input id="{pre}-{fid}" name="{fid}" type="{typ}"{attr} />')
+    return (f'    <form class="skjema skjema--lys-side" name="{navn}" method="POST" action="/takk/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="{tittel_id}" style="max-width:480px; margin-top:1.4rem;">\n'
+            f'      <input type="hidden" name="form-name" value="{navn}" />\n'
+            '      <p hidden><label>Ikke fyll ut: <input name="bot-field" /></label></p>\n'
+            + '\n'.join(rader) +
+            f'\n      <button class="btn btn--primar" type="submit">{knapp}</button>\n'
+            '      <p class="gdpr">Vi lagrer henvendelsen kun så lenge det er nødvendig. <a href="/personvern/">Personvern</a>.</p>\n'
+            '    </form>\n')
+
+andre_vei = lambda href, tekst: f'  <p class="andre-vei"><a class="lenke" href="{href}">{tekst}</a> &middot; <a class="lenke" href="/prosjekter/geitevikja/">Tilbake til prosjektet</a></p>\n'
+
+# ---------- Inngang ----------
+veivalg = '''
+  <section class="veivalg" aria-labelledby="veivalg-tittel">
+    <h2 class="serif" id="veivalg-tittel">Hva ser du etter</h2>
+    <div class="veivalg-kort">
+      <a class="veikort" href="/prosjekter/geitevikja/bolig/" data-vei="bolig">
+        <span class="eyebrow">For boligkjøper</span>
+        <span class="veikort-tittel">Jeg ser på bolig</span>
+        <span class="veikort-tekst">Planløsning etasje for etasje, sol og beliggenhet, og skjema for å melde interesse.</span>
+        <span class="veikort-sist" hidden>Sist besøkt</span>
+      </a>
+      <a class="veikort" href="/prosjekter/geitevikja/grunneier/" data-vei="grunneier">
+        <span class="eyebrow">For grunneier</span>
+        <span class="veikort-tittel">Jeg har en tomt eller bolig å selge</span>
+        <span class="veikort-tekst">Hvordan tomta i Geitevikja er løst, og hvordan vi kan samarbeide om din eiendom.</span>
+        <span class="veikort-sist" hidden>Sist besøkt</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="nokkeltall" aria-labelledby="nokkeltall-tittel">
+    <h2 class="serif" id="nokkeltall-tittel">Nøkkeltall fra tegningene</h2>
+    <dl>
+      <div><dt>Boliger</dt><dd>4</dd></div>
+      <div><dt>Bygg</dt><dd>2 tomannsboliger</dd></div>
+      <div><dt>Etasjer</dt><dd>2</dd></div>
+      <div><dt>Fotavtrykk per bygg</dt><dd>14,4 × 8,4 m</dd></div>
+      <div><dt>Gesims over planert terreng</dt><dd>6,49 m</dd></div>
+      <div><dt>Takhøyde 1. og 2. etasje</dt><dd>2,41 og 2,70 m</dd></div>
+    </dl>
+    <p class="film-tekst">Tallene er lest fra arkitektens tegninger i byggemeldingsfasen. Arealer per bolig, pris og ferdigstillelse er ikke med.</p>
+    <span class="ph-note">Pris, ferdigstillelse og arealer legges inn når de er bekreftet</span>
+  </section>
+'''
+a = s.index('    <span class="ph-note">Pris, ferdigstillelse og arealer')
+b = s.index('</div>', a) + len('</div>')
+if 'class="veivalg"' not in s:
+    s = s[:a].rstrip() + '\n  </div>\n' + veivalg + s[b:]
+vei_script = '''<script>
+(function () {
+  var nokkel = 'geitevikja-vei', sist = null;
+  try { sist = localStorage.getItem(nokkel); } catch (e) {}
+  document.querySelectorAll('[data-vei]').forEach(function (kort) {
+    if (kort.dataset.vei === sist) kort.querySelector('.veikort-sist').hidden = false;
+    kort.addEventListener('click', function () {
+      try { localStorage.setItem(nokkel, kort.dataset.vei); } catch (e) {}
+    });
+  });
+})();
+</script>
+'''
+if 'geitevikja-vei' not in s:
+    s = s.replace('</body>', vei_script + '</body>')
+p.write_text(s)
+
+# ---------- Boligkjøper ----------
+fig = lambda fn, alt, cap: f'      <figure><img src="/assets/3d/stills/{fn}.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: {alt}"><figcaption>{cap}</figcaption></figure>\n'
+bolig = '''  <div class="side-hode">
+    <p class="brodsmule"><a href="/prosjekter/">Prosjekter</a> / <a href="/prosjekter/geitevikja/">Geitevikja</a> / Bolig</p>
+    <span class="eyebrow">For boligkjøper</span>
+    <h1 class="serif">Bolig i Geitevikja</h1>
+  </div>
+
+''' + viser + '''
+
+  <div class="smal" style="margin-top:3rem;">
+    <p>Geitevikja er to tomannsboliger, altså fire boliger. Hver bolig går over to etasjer, med inngang, carport og soverom i 1. etasje og stue, kjøkken og terrasse i 2. etasje. Velg en etasje i 3D-visningen over for å se rommene.</p>
+  </div>
+
+  <section class="stillbilder" aria-labelledby="plan-tittel">
+    <h2 class="serif" id="plan-tittel">Planløsning</h2>
+    <div class="stillbilder-rutenett">
+      <div>
+''' + fig('plan-1-etasje', '1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot terrassesiden, gang, bad og trapp i midten, og carport på hver side.', '1. etasje, vist uten etasjen over') + '''        <h3 class="romliste-tittel">1. etasje</h3>
+        <ul class="romliste"><li>Gang med trapp</li><li>To soverom</li><li>Bad</li><li>Sportsbod</li><li>Carport</li></ul>
+      </div>
+      <div>
+''' + fig('plan-2-etasje', '2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen.', '2. etasje, vist uten tak') + '''        <h3 class="romliste-tittel">2. etasje</h3>
+        <ul class="romliste"><li>Stue og kjøkken i ett rom</li><li>Soverom</li><li>Bad</li><li>Toalett</li><li>Terrasse</li></ul>
+      </div>
+    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Rominndelingen er lest fra arkitektens plantegninger. Møbler og kjøkkeninnredning i bildene er lagt inn for å vise størrelsen på rommene og er ikke hentet fra tegningene.</p>
+    <span class="ph-note">Arealer legges inn når de er kontrollert mot NS 3940:2023</span>
+  </section>
+
+  <section class="stillbilder" aria-labelledby="inne-tittel">
+    <h2 class="serif" id="inne-tittel">Stue og kjøkken</h2>
+    <div class="stillbilder-rutenett">
+''' + fig('inne-stue', 'stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen.', 'Stue mot terrassen, 2. etasje') + fig('inne-kjokken', 'åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene.', 'Stue og kjøkken, 2. etasje') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret fra modellen og bearbeidet med KI for materialer og lys. Det du ser gjennom vinduene er ikke utsikten fra boligen.</p>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="sol-tittel">
+    <h2 class="serif" id="sol-tittel">Sol og utsikt</h2>
+    <p>Det nedre huset har terrassen mot vest. Det øvre huset er dreid og har terrassen mot nordvest. Det øvre huset står omkring én meter høyere enn det nedre.</p>
+    <p>Filmen og bildene på prosjektsiden er rendret med sola der den står over tomta klokka 17 en dag midt i juni, i vest-sørvest og 39 grader over horisonten. Det er ett tidspunkt, ikke en solstudie for hele året.</p>
+    <p>Utsikten er ikke med i modellen. Tegningene viser at terrenget faller mot sjøen i vest.</p>
+    <span class="ph-note">Solforhold og utsikt beskrives nærmere når de er dokumentert på stedet</span>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="sted-tittel">
+    <h2 class="serif" id="sted-tittel">Beliggenhet</h2>
+    <p>Geitevikja ligger i Øygarden kommune, vest for Bergen.</p>
+    <p><span class="ph">[Adresse, avstander og nærområde legges inn når MCTY har bekreftet dem]</span></p>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="videre-tittel">
+    <h2 class="serif" id="videre-tittel">Hva som skjer videre</h2>
+    <p>Prosjektet er i byggemeldingsfasen. Meld interesse under, så tar vi kontakt når det er nytt å fortelle om boligene.</p>
+    <p><span class="ph">[Framdrift, salgsstart og pris legges inn når MCTY har bekreftet dem]</span></p>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="interesse-tittel">
+    <h2 class="serif" id="interesse-tittel">Meld interesse</h2>
+    <p>Skjemaet er uforpliktende. Vi bruker opplysningene bare til å kontakte deg om Geitevikja.</p>
+''' + skjema('interesse-geitevikja', 'i', [
+    ('navn', 'Navn', 'text', ' autocomplete="name" required'),
+    ('epost', 'E-post', 'email', ' autocomplete="email" required'),
+    ('telefon', 'Telefon (valgfritt)', 'tel', ' autocomplete="tel"'),
+    ('melding', 'Melding (valgfritt)', 'textarea', ''),
+], 'Meld interesse', 'interesse-tittel') + '''  </section>
+
+''' + andre_vei('/prosjekter/geitevikja/grunneier/', 'Har du en tomt eller bolig å selge')
+(rot / 'prosjekter/geitevikja/bolig').mkdir(exist_ok=True)
+(rot / 'prosjekter/geitevikja/bolig/index.html').write_text(side('Bolig i Geitevikja', 'Bolig i Geitevikja i Øygarden: planløsning etasje for etasje i en målriktig 3D-modell, og skjema for å melde interesse.', bolig, viser_script))
+
+# ---------- Grunneier ----------
+grunn = '''  <div class="side-hode">
+    <p class="brodsmule"><a href="/prosjekter/">Prosjekter</a> / <a href="/prosjekter/geitevikja/">Geitevikja</a> / Grunneier</p>
+    <span class="eyebrow">For grunneier</span>
+    <h1 class="serif">Slik er tomta i Geitevikja løst</h1>
+  </div>
+
+  <div class="smal">
+    <p>Geitevikja er en skrå tomt ved sjøen i Øygarden. Den som eier en tomt lurer gjerne på det samme: hva skjer med terrenget, og hvor mye kan bygges. Her er det tegningene i byggemeldingen viser.</p>
+  </div>
+
+  <section class="stillbilder" aria-labelledby="terreng-tittel">
+    <h2 class="serif" id="terreng-tittel">Terrenget før og etter</h2>
+    <div class="stillbilder-rutenett">
+''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene. Vist i arbeidsfarger.', 'Tomta med to platåer og støttemurer, modellen uten bearbeiding') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre.', 'Husene på hvert sitt platå. Landskapet utenfor tomta er ikke gjengitt slik det er') + '''    </div>
+    <ul class="punkter">
+      <li>Det opprinnelige terrenget faller omkring ti meter over tomta, fra omkring kote 31 i øst til omkring kote 21 i vest.</li>
+      <li>Husene står på to platåer. Det nedre er planert på kote 23,30 og det øvre på kote 24,30.</li>
+      <li>Sju støttemurer holder platåene. De er fra 0,3 til 2,4 meter høye og har spilegjerde på toppen.</li>
+      <li>To tomannsboliger gir fire boliger, hver med carport under 2. etasje og terrasse.</li>
+      <li>Parkeringen ligger i nordøst, der terrenget er høyest.</li>
+    </ul>
+    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="modeller-tittel">
+    <h2 class="serif" id="modeller-tittel">Tre måter å gjøre det på</h2>
+    <p>Vi kjøper tomter og boliger i hele Norge. Det finnes tre måter å gjøre det på: direktekjøp, opsjonsavtale og samarbeidsprosjekt.</p>
+    <p><a class="btn btn--primar" href="/vi-kjoper/">Les om de tre modellene</a></p>
+  </section>
+
+  <section class="tekstblokk" aria-labelledby="grunneier-tittel">
+    <h2 class="serif" id="grunneier-tittel">Fortell oss om eiendommen</h2>
+    <p>Skjemaet er uforpliktende. Vi tar kontakt for en prat om hva som er mulig.</p>
+''' + skjema('grunneier-geitevikja', 'g', [
+    ('navn', 'Navn', 'text', ' autocomplete="name" required'),
+    ('kontakt', 'Telefon eller e-post', 'text', ' required'),
+    ('eiendom', 'Adresse eller gårds- og bruksnummer (valgfritt)', 'text', ''),
+    ('melding', 'Kort om eiendommen (valgfritt)', 'textarea', ''),
+], 'Send', 'grunneier-tittel') + '''  </section>
+
+''' + andre_vei('/prosjekter/geitevikja/bolig/', 'Ser du etter bolig')
+(rot / 'prosjekter/geitevikja/grunneier').mkdir(exist_ok=True)
+(rot / 'prosjekter/geitevikja/grunneier/index.html').write_text(side('Geitevikja for grunneier', 'Slik er den skrå tomta i Geitevikja løst med to platåer og støttemurer, og hvordan MCTY samarbeider med grunneiere.', grunn))
+print('ok')

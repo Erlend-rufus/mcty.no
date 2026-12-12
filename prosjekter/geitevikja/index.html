@@ -134,8 +134,40 @@
   <div class="smal" style="margin-top:3rem;">
     <p>Geitevikja ligger i Øygarden. Prosjektet er to tomannsboliger, altså fire boliger, i to etasjer med flatt tak og terrasse i 2. etasje. Tomta faller mot sjøen i vest.</p>
     <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som enkle volumer for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Vegetasjon er ikke med. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
-    <span class="ph-note">Pris, ferdigstillelse og arealer legges inn når de er bekreftet</span>
   </div>
+
+  <section class="veivalg" aria-labelledby="veivalg-tittel">
+    <h2 class="serif" id="veivalg-tittel">Hva ser du etter</h2>
+    <div class="veivalg-kort">
+      <a class="veikort" href="/prosjekter/geitevikja/bolig/" data-vei="bolig">
+        <span class="eyebrow">For boligkjøper</span>
+        <span class="veikort-tittel">Jeg ser på bolig</span>
+        <span class="veikort-tekst">Planløsning etasje for etasje, sol og beliggenhet, og skjema for å melde interesse.</span>
+        <span class="veikort-sist" hidden>Sist besøkt</span>
+      </a>
+      <a class="veikort" href="/prosjekter/geitevikja/grunneier/" data-vei="grunneier">
+        <span class="eyebrow">For grunneier</span>
+        <span class="veikort-tittel">Jeg har en tomt eller bolig å selge</span>
+        <span class="veikort-tekst">Hvordan tomta i Geitevikja er løst, og hvordan vi kan samarbeide om din eiendom.</span>
+        <span class="veikort-sist" hidden>Sist besøkt</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="nokkeltall" aria-labelledby="nokkeltall-tittel">
+    <h2 class="serif" id="nokkeltall-tittel">Nøkkeltall fra tegningene</h2>
+    <dl>
+      <div><dt>Boliger</dt><dd>4</dd></div>
+      <div><dt>Bygg</dt><dd>2 tomannsboliger</dd></div>
+      <div><dt>Etasjer</dt><dd>2</dd></div>
+      <div><dt>Fotavtrykk per bygg</dt><dd>14,4 × 8,4 m</dd></div>
+      <div><dt>Gesims over planert terreng</dt><dd>6,49 m</dd></div>
+      <div><dt>Takhøyde 1. og 2. etasje</dt><dd>2,41 og 2,70 m</dd></div>
+    </dl>
+    <p class="film-tekst">Tallene er lest fra arkitektens tegninger i byggemeldingsfasen. Arealer per bolig, pris og ferdigstillelse er ikke med.</p>
+    <span class="ph-note">Pris, ferdigstillelse og arealer legges inn når de er bekreftet</span>
+  </section>
+
 
   <section class="prosjektfilm" aria-labelledby="film-tittel">
     <h2 class="serif" id="film-tittel">Film</h2>
@@ -284,6 +316,18 @@
       }, { threshold: 0.4 }).observe(flate);
     }
   })();
+</script>
+<script>
+(function () {
+  var nokkel = 'geitevikja-vei', sist = null;
+  try { sist = localStorage.getItem(nokkel); } catch (e) {}
+  document.querySelectorAll('[data-vei]').forEach(function (kort) {
+    if (kort.dataset.vei === sist) kort.querySelector('.veikort-sist').hidden = false;
+    kort.addEventListener('click', function () {
+      try { localStorage.setItem(nokkel, kort.dataset.vei); } catch (e) {}
+    });
+  });
+})();
 </script>
 </body>
 </html>

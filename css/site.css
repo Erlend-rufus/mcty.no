@@ -404,3 +404,27 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .stillbilder figure { margin: 0; }
 .stillbilder img { display: block; width: 100%; height: auto; border: 1px solid var(--linje); background: var(--flate); }
 .stillbilder figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--note); }
+
+/* Geitevikja: veivalg, nøkkeltall og undersider. */
+.veivalg, .nokkeltall, .tekstblokk { margin-top: 4rem; }
+.veivalg h2, .nokkeltall h2, .tekstblokk h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.2rem; }
+.tekstblokk { max-width: 46rem; }
+.veivalg-kort { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+@media (max-width: 700px) { .veivalg-kort { grid-template-columns: 1fr; } }
+.veikort { display: flex; flex-direction: column; gap: 0.5rem; background: var(--kort); border: 1px solid var(--linje); padding: 1.8rem; color: inherit; text-decoration: none; }
+.veikort:hover { border-color: var(--sand-mork); }
+.veikort:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.veikort .eyebrow { margin-bottom: 0.2rem; }
+.veikort-tittel { font-family: "Playfair Display", "Didot", Georgia, serif; font-size: 1.5rem; line-height: 1.2; color: var(--lys); }
+.veikort-tekst { font-size: 0.95rem; }
+.veikort-sist { align-self: flex-start; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--note); border: 1px solid var(--linje); padding: 0.15rem 0.5rem; margin-top: 0.4rem; }
+.nokkeltall dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; background: var(--linje); border: 1px solid var(--linje); }
+@media (max-width: 700px) { .nokkeltall dl { grid-template-columns: 1fr 1fr; } }
+.nokkeltall dl > div { background: var(--flate); padding: 1.3rem 1rem; }
+.nokkeltall dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--note); }
+.nokkeltall dd { margin: 0.35rem 0 0; font-family: "Playfair Display", "Didot", Georgia, serif; font-size: 1.5rem; line-height: 1.2; color: var(--lys); font-variant-numeric: tabular-nums; }
+.romliste-tittel { font-size: 1.05rem; margin: 1.2rem 0 0.5rem; }
+.romliste, .punkter { margin: 0; padding-left: 1.2rem; font-size: 0.96rem; }
+.punkter { margin-top: 1.6rem; max-width: 46rem; }
+.punkter li, .romliste li { margin-bottom: 0.4rem; }
+.andre-vei { margin-top: 4rem; font-size: 0.95rem; }

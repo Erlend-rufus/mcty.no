@@ -3581,7 +3581,9 @@
    "avstand_m": 24,
    "kote": 72,
    "_merknad": "Kameraet viseren går til når en etasje velges, høyt nok til å se ned i rommene."
-  }
+  },
+  "vis_areal": false,
+  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort."
  },
  "film": {
   "_merknad": "Leses av tools/render_film.py. Kameraene følger samme mønster som 'viser': type 'bane' er retning i grader fra nord, avstand og kote fra midten av bebyggelsen, type 'bygg' er punkter i husets lokale aksesystem i millimeter. Solretningen regnes ut for tomtas posisjon på tidspunktet under.",
