@@ -38,6 +38,8 @@ etterprøvbare. KI brukes bare til overflater og lys, aldri til hva som står hv
   klassifiseringskartet.
 - Resultat: `docs/3d-geitevikja/data/traer.json` med posisjon, høyde, kronebredde, type
   og sikkerhet.
+- Status: gjort, se `FASEA-traer.md`. 933 trær og 1 715 krattpunkter. 78 prosent av
+  trærne har type usikker.
 
 ### Fase B: Ressursbibliotek (utseende)
 
