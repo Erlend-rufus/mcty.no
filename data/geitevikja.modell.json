@@ -3611,12 +3611,22 @@
   "stills": [
    {
     "id": "fra-sjosiden",
-    "navn": "Begge husene sett fra sjøsiden",
+    "navn": "Terrassesiden på begge husene, sett fra vest",
     "type": "bane",
-    "retning_grader": 262,
-    "avstand_m": 62,
-    "kote": 36,
-    "ser_mot_kote": 27
+    "retning_grader": 275,
+    "avstand_m": 55,
+    "kote": 29,
+    "ser_mot_kote": 25
+   },
+   {
+    "id": "fra-vika",
+    "navn": "Husene sett fra vika i sørvest",
+    "type": "bane",
+    "retning_grader": 235,
+    "avstand_m": 150,
+    "kote": 30,
+    "ser_mot_kote": 5,
+    "bildevinkel_grader": 40
    },
    {
     "id": "fra-parkeringen",
@@ -3629,11 +3639,12 @@
    },
    {
     "id": "fugleperspektiv",
-    "navn": "Fugleperspektiv med terrenget",
+    "navn": "Fugleperspektiv fra sørøst, med vika i vest",
     "type": "bane",
-    "retning_grader": 235,
-    "avstand_m": 70,
-    "kote": 64
+    "retning_grader": 120,
+    "avstand_m": 110,
+    "kote": 85,
+    "ser_mot_kote": 15
    },
    {
     "id": "fra-sor",

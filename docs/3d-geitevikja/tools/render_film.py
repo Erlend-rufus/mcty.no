@@ -56,6 +56,7 @@ def main() -> int:
     ap.add_argument("--prove", action="store_true", help="få stråler og hvert 48. bilde, for å se på utsnittene")
     ap.add_argument("--kun", help="bare stillbilder der id-en begynner slik")
     ap.add_argument("--maske", action="store_true", help="hvit maske av alt bygget, svart terreng, til sammensetting etter bildebearbeiding")
+    ap.add_argument("--omgivelser", type=Path, help="høydedata rundt tomta (hent_hoyde.py). Gir terreng og havflate i stedet for en nøytral flate")
     ap.add_argument("--fra", type=int, default=1)
     ap.add_argument("--til", type=int, default=0)
     a = ap.parse_args()
@@ -124,15 +125,83 @@ def main() -> int:
     bg.inputs["Strength"].default_value = film["sol"]["himmel_styrke"]
     sc.world = verden
 
-    # Nøytral flate under terrengutsnittet, så kanten ikke står mot åpen himmel.
-    lavest = min((o.matrix_world @ Vector(c)).z for o in nett for c in o.bound_box)
-    bpy.ops.mesh.primitive_circle_add(vertices=64, radius=600, fill_type="NGON", location=(midt.x, midt.y, lavest - 0.05))
-    bakke = bpy.context.object
-    mat = bpy.data.materials.new("omgivelser")
-    mat.use_nodes = True
-    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*modell["materialer"]["terreng"]["farge"], 1)
-    mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
-    bakke.data.materials.append(mat)
+    def enkelt(navn, farge, ruhet):
+        m = bpy.data.materials.new(navn)
+        m.use_nodes = True
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*farge, 1)
+        m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = ruhet
+        return m
+
+    omgivelser = []          # alt som ikke er bygget og ikke er modellens eget terreng
+    if a.omgivelser:
+        # Terrenget rundt tomta fra Kartverkets høydemodell, og havflaten på kote 0.
+        # Rutenettene ligger utenpå hverandre, det fineste nærmest tomta.
+        from mathutils.bvhtree import BVHTree
+        hd = json.loads(a.omgivelser.read_text(encoding="utf-8"))
+        tomt_v, tomt_f = [], []
+        for o in nett:
+            if o.name.split("__")[-1].split(".")[0] in ("terreng", "plata"):
+                n0 = len(tomt_v)
+                tomt_v += [o.matrix_world @ v.co for v in o.data.vertices]
+                tomt_f += [[n0 + i for i in f.vertices] for f in o.data.polygons]
+        tre = BVHTree.FromPolygons(tomt_v, tomt_f)
+        flatt = BVHTree.FromPolygons([Vector((v.x, v.y, 0)) for v in tomt_v], tomt_f)
+        tyngdepunkt = [sum((Vector((tomt_v[i].x, tomt_v[i].y, 0)) for i in f), Vector()) / len(f) for f in tomt_f]
+        ce, cn = hd["senter_utm"]
+        OVERGANG_M = 12.0
+        ruter = sorted(hd["rutenett"], key=lambda g: -g["steg_m"])
+        land = enkelt("omgivelser", modell["materialer"]["terreng"]["farge"], 1.0)
+        for nr, g in enumerate(ruter):
+            steg, halv = g["steg_m"], g["halv_m"]
+            indre = ruter[nr + 1]["halv_m"] if nr + 1 < len(ruter) else -1
+            n = len(g["z_dm"])
+            vs, fs = [], []
+            for i in range(n):
+                for j in range(n):
+                    p = fra_utm(ce - halv + j * steg, cn - halv + i * steg, g["z_dm"][i][j] / 10)
+                    treff = tre.ray_cast(Vector((p.x, p.y, 500)), Vector((0, 0, -1)))[0]
+                    if treff is not None:          # under tomtas eget terreng: legg høydemodellen rett under
+                        p.z = treff.z - 0.05
+                    elif steg <= 5:
+                        # Like utenfor: jevn overgang fra kanten av tomtas terreng til høydemodellen,
+                        # så det nye terrenget ikke står som en hylle over det gamle.
+                        nær, _, flate, avst = flatt.find_nearest(Vector((p.x, p.y, 0)), OVERGANG_M)
+                        if nær is not None:
+                            inn = nær.lerp(tyngdepunkt[flate], 0.02)      # litt inn på flaten, så strålen treffer
+                            kant = tre.ray_cast(Vector((inn.x, inn.y, 500)), Vector((0, 0, -1)))[0]
+                            if kant is not None:
+                                w = avst / OVERGANG_M
+                                w = w * w * (3 - 2 * w)
+                                p.z = kant.z * (1 - w) + p.z * w
+                    vs.append(p)
+            for i in range(n - 1):
+                for j in range(n - 1):
+                    x0, y0 = -halv + j * steg, -halv + i * steg
+                    if max(abs(x0), abs(x0 + steg), abs(y0), abs(y0 + steg)) <= indre - steg:
+                        continue                   # dekkes av et finere rutenett
+                    fs.append((i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j))
+            for i in range(n):                     # senk det grove nettet under det fine, så skjøten ikke gir glipe
+                for j in range(n):
+                    if max(abs(-halv + j * steg), abs(-halv + i * steg)) < indre:
+                        vs[i * n + j].z -= 1.0
+            me = bpy.data.meshes.new(f"omgivelser-{steg}")
+            me.from_pydata(vs, [], fs)
+            for f in me.polygons:
+                f.use_smooth = True
+            me.materials.append(land)
+            o = bpy.data.objects.new(me.name, me)
+            sc.collection.objects.link(o)
+            omgivelser.append(o)
+        bpy.ops.mesh.primitive_circle_add(vertices=96, radius=20000, fill_type="NGON", location=(midt.x, midt.y, 0.0))
+        bakke = bpy.context.object
+        bakke.data.materials.append(enkelt("hav", (0.05, 0.14, 0.2), 0.12))
+    else:
+        # Nøytral flate under terrengutsnittet, så kanten ikke står mot åpen himmel.
+        lavest = min((o.matrix_world @ Vector(c)).z for o in nett for c in o.bound_box)
+        bpy.ops.mesh.primitive_circle_add(vertices=64, radius=600, fill_type="NGON", location=(midt.x, midt.y, lavest - 0.05))
+        bakke = bpy.context.object
+        bakke.data.materials.append(enkelt("omgivelser", modell["materialer"]["terreng"]["farge"], 1.0))
+    omgivelser.append(bakke)
 
     # Himlinger til interiørbildene. De skjules ellers, så en kan se ned i rommene.
     himlinger = []
@@ -154,7 +223,7 @@ def main() -> int:
     kam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
     kam.data.sensor_fit = "VERTICAL"
     kam.data.angle_y = math.radians(film["bildevinkel_grader"])
-    kam.data.clip_start, kam.data.clip_end = 0.3, 2000
+    kam.data.clip_start, kam.data.clip_end = 0.3, 30000
     sc.collection.objects.link(kam)
     sc.camera = kam
 
@@ -197,8 +266,9 @@ def main() -> int:
             grunn = o.name.split("__")[-1].split(".")[0] in ("terreng", "plata")
             o.data.materials.clear()
             o.data.materials.append(svart_m if grunn else hvit_m)
-        bakke.data.materials.clear()
-        bakke.data.materials.append(svart_m)
+        for o in omgivelser:
+            o.data.materials.clear()
+            o.data.materials.append(svart_m)
         bg.inputs["Strength"].default_value = 0
         sol.data.energy = 0
         sc.cycles.use_denoising = False
