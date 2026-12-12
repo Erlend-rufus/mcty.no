@@ -4229,12 +4229,20 @@
     "merknad": "Flo, fjære og bølger er ikke med. Krusninger og speiling i vannflaten er illustrasjon."
    },
    "vegetasjon": {
-    "navn": "Vegetasjon utenfor tomta",
+    "navn": "Kronetak utenfor tomta, brukt i solstudien",
     "klasse": "kartverket",
     "tegning": [],
-    "tekst": "Hentet fra Kartverket: det som står 2 m eller mer over terrenget i overflatemodellen og ikke er regnet som bygg. Vist som et glattet kronetak, ikke som enkelttrær.",
+    "tekst": "Hentet fra Kartverket: det som står 2 m eller mer over terrenget i overflatemodellen og ikke er regnet som bygg, som et glattet kronetak. Kronetaket vises ikke når trærne er lastet, se «Trær og kratt utenfor tomta». Soltidene for terrassene regnes mot kronetaket.",
     "begrunnelse": "Overflatemodell minus terrengmodell, klassifisert etter form i tools/bygg_omgivelser.py. Ikke hentet fra et register.",
     "merknad": "Høyden er glattet over 2,5 m og kanten er rundet av over 3 m, så enkelttopper og smale trær er lavere enn målt. Trær kan være felt siden skanningen."
+   },
+   "traer": {
+    "navn": "Trær og kratt utenfor tomta",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: hvert tre står der laserdataene viser en trekrone, med målt høyde og kronebredde. Kratt er vegetasjon på 2 til 5 m som ikke lar seg skille i enkelttrær.",
+    "begrunnelse": "Trekronene er funnet i overflatemodellen minus terrengmodellen med tools/finn_traer.py. Se docs/3d-geitevikja/FASEA-traer.md og FASE-C-web.md.",
+    "merknad": "Treslaget er tolket ut fra kroneform og høyde, og kan være feil. Trærne som tegnes, er illustrasjoner fra et bibliotek, ikke oppmålte trær. Trær kan være felt eller ha vokst siden skanningen. Vegetasjon lavere enn 2 m er ikke med."
    },
    "nabobygg": {
     "navn": "Bygg utenfor tomta",
@@ -4249,7 +4257,22 @@
    {
     "navn": "Farger",
     "klasse": "antatt",
-    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene. NCS- eller RAL-koder er ikke oppgitt."
+    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene, bortsett fra kledningen, som er vist som tre. NCS- eller RAL-koder er ikke oppgitt."
+   },
+   {
+    "navn": "Trekledning",
+    "klasse": "antatt",
+    "tekst": "Kledningen er vist som tre. Tresort, bordbredde og farge er illustrasjon og ikke et materialvalg."
+   },
+   {
+    "navn": "Treslag",
+    "klasse": "antatt",
+    "tekst": "Laserdataene viser hvor trærne står og hvor høye og brede de er, ikke hvilket treslag det er. Treslaget er tolket ut fra kroneform og høyde, og fordelt etter en fast regel der formen ikke avgjør det."
+   },
+   {
+    "navn": "Veggfarger på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. De er valgt for at byggene skal kunne skilles fra hverandre."
    },
    {
     "navn": "Speiling",

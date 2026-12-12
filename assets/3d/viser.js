@@ -6,6 +6,10 @@
  *
  * Ingenting tungt lastes før besøkende trykker på startknappen. Uten WebGL blir
  * posterbildet stående, med en setning som forklarer hvorfor.
+ *
+ * Lastingen går i steg. Først husene, og da kan modellen brukes. Så omgivelsene, og
+ * til slutt det som gjør stedet troverdig: teksturer, himmel og trær (viser-lys.js og
+ * viser-traer.js). Faller et steg ut, står det forrige.
  */
 const VENDOR = new URL('./vendor/three-viser.min.js', import.meta.url).href;
 const DRACO = new URL('./vendor/draco/', import.meta.url).href;
@@ -37,9 +41,45 @@ const TEKST = {
   utsikt: 'Utsikt fra boligen',
   velgUtsikt: 'Velg bolig og sted',
   utsiktHjelp: 'Utsikten vises fra øyehøyde, 1,6 meter over gulvet. Dra, eller bruk piltastene, for å se deg rundt. '
-    + 'Velg et utsiktspunkt over for å komme ut igjen. Terreng, sjø, bygg og vegetasjon utenfor tomta vises slik de sto da '
-    + 'området ble laserskannet, og alt som er lavere enn 2 meter mangler. Utsikten kan være en annen i dag.',
+    + 'Velg et utsiktspunkt over for å komme ut igjen. Terreng, sjø, bygg og trær utenfor tomta vises slik de sto da '
+    + 'området ble laserskannet, og alt som er lavere enn 2 meter mangler. Trærne står der laserdataene viser trær, men '
+    + 'treslaget er tolket. Utsikten kan være en annen i dag.',
 };
+
+/*
+ * Kvalitetsprofiler. Profilen velges etter enheten når viseren starter, og senkes ett
+ * trinn hvis målt bildetid viser at maskinen ikke henger med. Den heves aldri igjen i
+ * samme besøk. data-kvalitet="hoy|middels|lav" på elementet låser profilen.
+ *   hoy      alle teksturer og normalkart, hele tremodeller nær kameraet
+ *   middels  normalkart på de viktigste flatene, enklere trær. Valgt for mobil og nettbrett
+ *   lav      bare fargeteksturer, færre trær som modell, lavere oppløsning. Også valgt når
+ *            nettleseren tegner uten skjermkort
+ * piksler er taket for skjermens pikseltetthet. Hva trærne får bruke, står i viser-traer.js.
+ */
+const PROFILER = [
+  { navn: 'lav', trinn: 0, piksler: 1.5 },
+  { navn: 'middels', trinn: 1, piksler: 2 },
+  { navn: 'hoy', trinn: 2, piksler: 2 },
+];
+/* Tregere enn dette (millisekunder mellom bildene, median av 20) senker profilen. */
+const TREG_BILDETID = 45;
+
+function velgProfil(rot, gl) {
+  const fast = PROFILER.find((p) => p.navn === rot.dataset.kvalitet);
+  if (fast) return { profil: fast, last: true };
+  /* Uten skjermkort tegnes alt av prosessoren. Da er laveste profil den eneste som flyter. */
+  const utvidelse = gl.getExtension('WEBGL_debug_renderer_info');
+  const kort = String((utvidelse && gl.getParameter(utvidelse.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(kort)) return { profil: PROFILER[0], last: false };
+  const n = navigator;
+  const mobil = window.matchMedia('(pointer: coarse)').matches || Math.min(window.screen.width, window.screen.height) < 700;
+  const minne = n.deviceMemory || 8;
+  const kjerner = n.hardwareConcurrency || 8;
+  const spar = !!(n.connection && n.connection.saveData);
+  let trinn = mobil ? 1 : 2;
+  if (spar || minne <= 2 || kjerner <= 2 || (mobil && (minne <= 4 || kjerner <= 4))) trinn = 0;
+  return { profil: PROFILER[trinn], last: false };
+}
 
 const tall = (v, desimaler) => v.toLocaleString('nb-NO', { minimumFractionDigits: desimaler, maximumFractionDigits: desimaler });
 
@@ -72,18 +112,34 @@ function velg(gruppe, aktiv) {
  * tools/bygg_omgivelser.py. Lastes ved siden av hovedmodellen og er ikke nødvendig for
  * at viseren skal virke. Nodenavnene slutter på terreng, fjernterreng, sjo, vegetasjon
  * eller nabobygg.
+ *
+ * Kronetaket (vegetasjon) skjules av viser-traer.js når trærne er på plass. Finnes
+ * data-glb-nabobygg, erstatter byggene i den filen volumene i omgivelsesfilen.
  */
 function lastOmgivelser(T, laster, rot, scene, kamera, tegn, deler, lys) {
   const url = rot.dataset.glbOmgivelser;
   if (!url) return Promise.resolve(null);
-  return laster.loadAsync(url).then((g) => {
+  const nabofil = !rot.dataset.glbNabobygg ? Promise.resolve(null) : laster.loadAsync(rot.dataset.glbNabobygg).catch((e) => {
+    console.warn('Nabobyggene kunne ikke lastes. De vises som enkle volumer.', e);
+    return null;
+  });
+  return Promise.all([laster.loadAsync(url), nabofil]).then(([g, nabo]) => {
     let ytterst = 0;
     const nett = [];
+    if (nabo) {
+      const gamle = [];
+      g.scene.traverse((o) => { if (o.isMesh && o.name.split('__')[2] === 'nabobygg') gamle.push(o); });
+      gamle.forEach((o) => o.parent.remove(o));
+      nabo.scene.traverse((o) => { if (o.isMesh) o.userData.nabofil = true; });
+      g.scene.add(nabo.scene);
+    }
     g.scene.traverse((o) => {
       if (!o.isMesh) return;
       /* Nodenavnene er omgivelser__ute__<materiale>__<del i kildelaget>. */
-      const del = o.name.split('__')[2];
+      const fraNabofil = o.userData.nabofil === true;
+      const del = fraNabofil ? 'nabobygg' : o.name.split('__')[2];
       o.userData = { objekt: 'omgivelser', gruppe: 'ute', materiale: del, eget: o.material };
+      if (fraNabofil) { o.userData.kilde = 'nabobygg'; o.userData.egenFarge = !!(o.geometry.attributes.color || o.material.map); }
       nett.push(o);
       o.material.side = T.DoubleSide;
       o.castShadow = false;
@@ -162,8 +218,15 @@ async function last(rot, flate) {
 
   const lerret = rot.querySelector('canvas');
   const renderer = new T.WebGLRenderer({ canvas: lerret, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const kvalitet = { ...velgProfil(rot, renderer.getContext()), bildetid: null, senket: 0 };
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, kvalitet.profil.piksler));
   renderer.shadowMap.enabled = true;
+  /*
+   * Skyggekartet tegnes bare på nytt når noe som kaster skygge er endret, se skyggesjekk
+   * under. Da koster det ingenting å dreie modellen.
+   */
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
 
   const scene = new T.Scene();
   scene.background = new T.Color(farge('--flate', '#131110'));
@@ -216,7 +279,35 @@ async function last(rot, flate) {
    * fra himmelen, tonemapping og sjø. Retningslyset "sol" over eies ikke av den filen. Den
    * leser solretningen fra scenen før hver tegning, så himmel og sjø følger sola når den flyttes.
    */
-  const lys = await lysmodul.then((m) => m && m.koble({ T, rot, modell, renderer, scene, kamera, deler }));
+  const lys = await lysmodul.then((m) => m && m.koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet: () => kvalitet.profil }));
+
+  /*
+   * Hva som kaster skygge akkurat nå, som ett tall: lyset, kartet og hvert synlige nett
+   * som kaster. Endres tallet, tegnes skyggekartet på nytt. Sjekken går gjennom scenen
+   * slik rendereren gjør, og hopper over det som er skjult.
+   */
+  let skyggetall = 0;
+  const skyggesjekk = () => {
+    let h = 17;
+    const med = (x) => { h = (Math.imul(h, 31) + (x | 0)) | 0; };
+    const ga = (o) => {
+      if (!o.visible) return;
+      if (o.isLight && o.castShadow) {
+        const c = o.shadow.camera;
+        [o.position.x, o.position.y, o.position.z, o.target.position.x, o.target.position.y, o.target.position.z,
+          c.left, c.right, c.top, c.bottom, c.near, c.far, o.shadow.bias * 1e7, o.shadow.normalBias * 1e3].forEach((x) => med(x * 100));
+        med(o.shadow.mapSize.x); med(o.intensity > 0 ? 1 : 0);
+      } else if (o.isMesh && o.castShadow) {
+        med(o.id);
+        med(o.userData.skyggeantall || 0);
+        med(o.material.shadowSide === null ? 3 : o.material.shadowSide);
+        med(o.material.id);
+      }
+      for (let i = 0; i < o.children.length; i += 1) ga(o.children[i]);
+    };
+    ga(scene);
+    if (h !== skyggetall) { skyggetall = h; renderer.shadowMap.needsUpdate = true; }
+  };
 
   const styring = new T.OrbitControls(kamera, lerret);
   styring.enableDamping = false;
@@ -240,7 +331,40 @@ async function last(rot, flate) {
   let ventende = 0;
   const tegn = () => {
     if (ventende) return;
-    ventende = requestAnimationFrame(() => { ventende = 0; renderer.render(scene, kamera); });
+    ventende = requestAnimationFrame((na) => { ventende = 0; renderer.render(scene, kamera); maal(na); });
+  };
+  /*
+   * Bildetid. Kommer to bilder rett etter hverandre, er avstanden mellom dem tiden ett
+   * bilde tar. Lengre opphold er pauser, ikke treghet. Median av 20 bilder avgjør.
+   */
+  let forrigeBilde = 0;
+  let maaler = false;
+  const bildetider = [];
+  const settKvalitet = (trinn) => {
+    kvalitet.profil = PROFILER[Math.max(0, Math.min(trinn, PROFILER.length - 1))];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, kvalitet.profil.piksler));
+    rot.dispatchEvent(new CustomEvent('viser:kvalitet', { detail: { ...kvalitet.profil } }));
+    tegn();
+  };
+  const maal = (na) => {
+    const d = na - forrigeBilde;
+    forrigeBilde = na;
+    if (!maaler || d > 400) { bildetider.length = 0; return; }
+    bildetider.push(d);
+    if (bildetider.length < 20) return;
+    kvalitet.bildetid = bildetider.slice().sort((a, b) => a - b)[10];
+    bildetider.length = 0;
+    if (!kvalitet.last && kvalitet.bildetid > TREG_BILDETID && kvalitet.profil.trinn > 0) {
+      kvalitet.senket += 1;
+      settKvalitet(kvalitet.profil.trinn - 1);
+    }
+  };
+  rot.viserKvalitet = () => ({ ...kvalitet.profil, laast: kvalitet.last, bildetid: kvalitet.bildetid, senket: kvalitet.senket });
+  /* Sist i rekken av det som skjer før hvert bilde: da er lys og sider satt. */
+  const forBilde = scene.onBeforeRender;
+  scene.onBeforeRender = function skyggerFoerTegning(...a) {
+    if (forBilde) forBilde.apply(this, a);
+    skyggesjekk();
   };
   rot.omgivelser = lastOmgivelser(T, laster, rot, scene, kamera, tegn, deler, lys);
   const grense = helboks.clone().expandByScalar(4);
@@ -310,6 +434,7 @@ async function last(rot, flate) {
       kamera.updateProjectionMatrix();
       styring.update();
       renderer.render(scene, kamera);
+      maal(na);
       if (t < 1) animasjon = requestAnimationFrame(steg);
       else ferdig();
     };
@@ -577,12 +702,28 @@ async function last(rot, flate) {
 
   /* Koblingspunkt for tillegg, i dag assets/3d/viser-kommentar.js. */
   rot.viserTillegg = { ...rot.viser, T, rot, modell, lerret, tegn, etasjer: ETASJER, etasje: () => aktivEtasje, rom: () => valgtRom,
-    sol, midt, radius, deler, fraBygg, friKamera, oye: () => oye };
+    sol, midt, radius, deler, fraBygg, friKamera, oye: () => oye, kvalitet: () => kvalitet.profil, settKvalitet };
   rot.dispatchEvent(new CustomEvent('viser:klar', { detail: rot.viserTillegg }));
   /* Kildelaget ligger i egen fil og kobles på her. */
   /* Sol og skygge ligger i egen fil. Den styrer retningslyset og skyggekartet. */
   import('./viser-sol.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
   import('./viser-kilder.js').then((m) => m.koble({ T, rot, modell, kamera, lerret, deler, inne, tegn })).catch((e) => console.error(e));
+
+  /*
+   * Steg to og tre. Modellen kan brukes nå. Teksturer og himmel hentes ved siden av
+   * omgivelsene, og trærne når omgivelsene er på plass. rot.viserAlt er ferdig når alt er
+   * lastet, eller har falt ut. Bildetiden måles først da, så lasting ikke regnes som treghet.
+   */
+  const detaljer = lys ? lys.detaljer(tegn).catch((e) => console.warn('Teksturene kunne ikke lastes.', e)) : Promise.resolve();
+  const traer = !rot.dataset.traer ? Promise.resolve() : rot.omgivelser
+    .then(() => import('./viser-traer.js'))
+    .then((m) => m.koble({ T, rot, modell, renderer, scene, kamera, deler, tegn, laster, lys, midt, sol, kvalitet: () => kvalitet.profil }))
+    .then((t) => t.modeller)
+    .catch((e) => console.warn('Trærne kunne ikke lastes. Vegetasjonen vises som kronetak.', e));
+  rot.viserAlt = Promise.all([rot.omgivelser, detaljer, traer]).then(() => {
+    tegn();
+    setTimeout(() => { maaler = true; }, 1500);
+  });
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);
