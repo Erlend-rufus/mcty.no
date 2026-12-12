@@ -55,6 +55,7 @@ def main() -> int:
     ap.add_argument("--bare", choices=["stills", "film"])
     ap.add_argument("--prove", action="store_true", help="få stråler og hvert 48. bilde, for å se på utsnittene")
     ap.add_argument("--kun", help="bare stillbilder der id-en begynner slik")
+    ap.add_argument("--maske", action="store_true", help="hvit maske av alt bygget, svart terreng, til sammensetting etter bildebearbeiding")
     ap.add_argument("--fra", type=int, default=1)
     ap.add_argument("--til", type=int, default=0)
     a = ap.parse_args()
@@ -178,6 +179,32 @@ def main() -> int:
     sc.view_settings.exposure = film["sol"]["eksponering"]
     r.image_settings.file_format = "PNG"
     r.threads_mode = "AUTO"
+
+    if a.maske:
+        # Alt som er bygget blir hvitt, terreng og platåer svart. Brukes til å låse
+        # bygningene når landskapet bearbeides i et bildeverktøy.
+        def flat(navn, verdi):
+            m = bpy.data.materials.new(navn)
+            m.use_nodes = True
+            nt = m.node_tree
+            nt.nodes.clear()
+            e, ut = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+            e.inputs["Color"].default_value = (verdi, verdi, verdi, 1)
+            nt.links.new(e.outputs["Emission"], ut.inputs["Surface"])
+            return m
+        hvit_m, svart_m = flat("maske-bygg", 1.0), flat("maske-terreng", 0.0)
+        for o in nett:
+            grunn = o.name.split("__")[-1].split(".")[0] in ("terreng", "plata")
+            o.data.materials.clear()
+            o.data.materials.append(svart_m if grunn else hvit_m)
+        bakke.data.materials.clear()
+        bakke.data.materials.append(svart_m)
+        bg.inputs["Strength"].default_value = 0
+        sol.data.energy = 0
+        sc.cycles.use_denoising = False
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        film = dict(film, stills_stråler=8, sol=dict(film["sol"], eksponering=0))
 
     if a.bare != "film":
         r.resolution_x, r.resolution_y = film["stills_px"]
