@@ -52,8 +52,8 @@ const TEKST = {
  * samme besøk. data-kvalitet="hoy|middels|lav" på elementet låser profilen.
  *   hoy      alle teksturer og normalkart, hele tremodeller nær kameraet
  *   middels  normalkart på de viktigste flatene, enklere trær. Valgt for mobil og nettbrett
- *   lav      bare fargeteksturer, færre trær som modell, lavere oppløsning. Også valgt når
- *            nettleseren tegner uten skjermkort
+ *   lav      bare fargeteksturer, halvkulelys i stedet for HDR-himmel, trær som kryssplan,
+ *            lavere oppløsning. Også valgt når nettleseren tegner uten skjermkort
  * piksler er taket for skjermens pikseltetthet. Hva trærne får bruke, står i viser-traer.js.
  */
 const PROFILER = [
@@ -61,6 +61,11 @@ const PROFILER = [
   { navn: 'middels', trinn: 1, piksler: 2 },
   { navn: 'hoy', trinn: 2, piksler: 2 },
 ];
+/*
+ * Uten skjermkort koster hvert bildepunkt mye. Da tegnes bildet i to tredels oppløsning og
+ * strekkes ut: litt mykere bilde, men omtrent dobbelt så mange bilder i sekundet.
+ */
+const PROGRAMVARE_PIKSLER = 0.67;
 /* Tregere enn dette (millisekunder mellom bildene, median av 20) senker profilen. */
 const TREG_BILDETID = 45;
 
@@ -70,7 +75,7 @@ function velgProfil(rot, gl) {
   /* Uten skjermkort tegnes alt av prosessoren. Da er laveste profil den eneste som flyter. */
   const utvidelse = gl.getExtension('WEBGL_debug_renderer_info');
   const kort = String((utvidelse && gl.getParameter(utvidelse.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
-  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(kort)) return { profil: PROFILER[0], last: false };
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(kort)) return { profil: { ...PROFILER[0], piksler: PROGRAMVARE_PIKSLER, programvare: true }, last: false };
   const n = navigator;
   const mobil = window.matchMedia('(pointer: coarse)').matches || Math.min(window.screen.width, window.screen.height) < 700;
   const minne = n.deviceMemory || 8;

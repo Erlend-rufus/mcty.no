@@ -835,7 +835,12 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
       klare.add('himmel');
       materialer.forEach((m) => { if (SPEIL[m.userData.lys]) sett(m, 'LYS_HIMMELBILDE', true); });
       tegnIgjen();
-      /* Lyset fra himmelen: de små HDR-bildene gjøres om til omgivelseslys. Sola er klippet ut av dem. */
+      /*
+       * Lyset fra himmelen: de små HDR-bildene gjøres om til omgivelseslys. Sola er klippet ut av dem.
+       * Laveste profil beholder halvkulelyset: omgivelseslyset koster flere oppslag per bildepunkt
+       * på alle flater, og det er den dyreste enkeltdelen på en svak maskin.
+       */
+      if (trinn < 1) return;
       const hdr = new T.HDRLoader();
       hdr.setDataType(1015);        /* FloatType: tallene skal regnes på under */
       const [la, lb] = await Promise.all([a, b].map((h) => hdr.loadAsync(BIB + 'himmel/' + h.lys)));
