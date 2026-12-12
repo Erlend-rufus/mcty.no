@@ -234,7 +234,8 @@ def main() -> int:
     def vis(skjul_grupper, bare_bygg=None, med_himling=False):
         for o in nett:
             skjult = o["gruppe"] in skjul_grupper and (bare_bygg is None or o["objekt"] == bare_bygg)
-            o.hide_render = skjult
+            # Himlingene i interiørfilen er til webviseren. Her brukes himlingene under.
+            o.hide_render = skjult or o["gruppe"].startswith("himling")
         for o in himlinger:
             o.hide_render = not med_himling
 

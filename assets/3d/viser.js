@@ -313,6 +313,14 @@ async function last(rot, flate) {
     }).catch((e) => { console.error(e); si(TEKST.romFeil); });
   };
 
+  /* «Gå inn»: førstepersonsvisning inne i boligen. Ligger i egen fil, se viser-inne.js. */
+  if (rot.dataset.glbInterior && romdata.size) {
+    import('./viser-inne.js').then((m) => m.default({
+      T, rot, flate, lerret, modell, scene, kamera, renderer, styring, deler, inne, lastInterior, fraBygg, tegn, rolig, si, velgRom,
+      stans: () => cancelAnimationFrame(animasjon),
+    })).catch((e) => console.error(e));
+  }
+
   /* Knappene */
   const punktgruppe = rot.querySelector('[data-viser-utsikt]');
   const etasjegruppe = rot.querySelector('[data-viser-etasjer]');
