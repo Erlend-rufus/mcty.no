@@ -391,6 +391,10 @@ async function last(rot, flate) {
 
   /* Brukes av tools/poster.mjs for å ta posterbildet fra samme modell. */
   rot.viser = { renderer, scene, kamera, styring, gaTil, punkter, inne, velgRom };
+
+  /* Koblingspunkt for tillegg, i dag assets/3d/viser-kommentar.js. */
+  rot.viserTillegg = { ...rot.viser, T, modell, lerret, tegn, etasjer: ETASJER, etasje: () => aktivEtasje, rom: () => valgtRom };
+  rot.dispatchEvent(new CustomEvent('viser:klar', { detail: rot.viserTillegg }));
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);

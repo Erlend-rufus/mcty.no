@@ -113,6 +113,43 @@
     </div>
     <p class="viser-status" role="status" aria-live="polite"></p>
     <noscript><p class="viser-status">3D-modellen krever JavaScript. Bildet viser prosjektet fra samme modell.</p></noscript>
+    <div class="viser-kommentar" data-viser-kommentar hidden>
+      <div class="vk-linje">
+        <button class="viser-valg" type="button" data-vk-modus aria-pressed="false" aria-describedby="vk-hjelp">Kommenter</button>
+        <p class="vk-hjelp" id="vk-hjelp">Ser du noe som er feil eller uklart? Slå på Kommenter og trykk på stedet i modellen. Med tastatur: flytt siktet med Shift og piltastene, og trykk Enter.</p>
+      </div>
+      <p class="vk-status" data-vk-status role="status" aria-live="polite"></p>
+      <form class="vk-skjema" name="kommentar-geitevikja" method="POST" action="/takk/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="vk-tittel" hidden>
+        <input type="hidden" name="form-name" value="kommentar-geitevikja" />
+        <p hidden><label>Ikke fyll ut: <input name="bot-field" /></label></p>
+        <h3 class="vk-tittel" id="vk-tittel">Kommentar til punktet</h3>
+        <p class="vk-sted" data-vk-sted></p>
+        <label for="vk-kommentar">Hva er feil eller uklart</label>
+        <textarea id="vk-kommentar" name="kommentar" rows="3" maxlength="2000" required aria-describedby="vk-om"></textarea>
+        <label for="vk-navn">Navn (valgfritt)</label>
+        <input id="vk-navn" name="navn" type="text" autocomplete="name" maxlength="80" />
+        <input type="hidden" name="punkt" />
+        <input type="hidden" name="punkt_utm" />
+        <input type="hidden" name="del" />
+        <input type="hidden" name="rom" />
+        <input type="hidden" name="kamera" />
+        <input type="hidden" name="kamera_mal" />
+        <input type="hidden" name="kamera_retning" />
+        <input type="hidden" name="side" />
+        <input type="hidden" name="visning" />
+        <input type="hidden" name="skjerm" />
+        <input type="hidden" name="lenke" />
+        <p class="vk-om" id="vk-om">Kommentaren sendes til oss. Den vises ikke for andre. Sammen med teksten sender vi hvor i modellen du trykket og hvordan modellen ble vist, så vi kan se det samme som deg.</p>
+        <div class="vk-knapper">
+          <button class="btn btn--primar" type="submit">Send kommentar</button>
+          <button class="viser-valg" type="button" data-vk-avbryt>Avbryt</button>
+        </div>
+      </form>
+      <div class="vk-egne" data-vk-egne hidden>
+        <h3 class="vk-tittel" id="vk-egne-tittel">Kommentarer du har sendt fra denne nettleseren</h3>
+        <ol class="vk-liste" data-vk-liste aria-labelledby="vk-egne-tittel"></ol>
+      </div>
+    </div>
     <div class="viser-kontroller" hidden>
       <div class="viser-gruppe" role="group" aria-labelledby="viser-utsikt-navn">
         <span class="viser-navn" id="viser-utsikt-navn">Utsiktspunkt</span>
@@ -308,5 +345,6 @@
   </div>
 </footer>
 <script type="module" src="/assets/3d/viser.js"></script>
+<script type="module" src="/assets/3d/viser-kommentar.js"></script>
 </body>
 </html>

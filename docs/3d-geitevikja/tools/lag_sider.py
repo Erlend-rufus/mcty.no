@@ -8,7 +8,7 @@ hode = s[:s.index('<main class="side">')]
 fot = s[s.index('<footer class="site">'):s.index('</footer>') + len('</footer>')]
 viser = s[s.index('  <section class="viser"'):]
 viser = viser[:viser.index('</section>') + len('</section>')]
-viser_script = '<script type="module" src="/assets/3d/viser.js"></script>'
+viser_script = '<script type="module" src="/assets/3d/viser.js"></script>' + '\n<script type="module" src="/assets/3d/viser-kommentar.js"></script>'
 
 def side(tittel, beskrivelse, kropp, skript=''):
     h = re.sub(r'<title>.*?</title>', f'<title>{tittel} | MCTY</title>', hode)

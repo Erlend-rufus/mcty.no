@@ -1,0 +1,39 @@
+/* Kommentarer i 3D-viseren. Lastes av /assets/3d/viser-kommentar.js. Bare farger fra site.css. */
+.viser-kommentar { margin-top: 0.4rem; }
+.viser-kommentar[hidden], .vk-skjema[hidden], .vk-egne[hidden] { display: none; }
+.vk-linje { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.vk-hjelp { flex: 1 1 16rem; margin: 0; font-size: 0.82rem; color: var(--note); max-width: none; }
+.vk-status { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--lys); max-width: none; }
+.vk-skjema, .vk-egne { margin-top: 0.8rem; padding: 1.2rem; background: var(--kort); border: 1px solid var(--linje); max-width: 40rem; }
+.vk-tittel { margin: 0 0 0.5rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--note); }
+.vk-sted { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--dus); max-width: none; }
+.vk-skjema label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--note); margin: 0.9rem 0 0.35rem; }
+.vk-skjema textarea, .vk-skjema input[type="text"] { display: block; width: 100%; box-sizing: border-box; background: var(--flate); border: 1px solid var(--linje); color: var(--lys); font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; min-height: 44px; }
+.vk-skjema textarea { resize: vertical; }
+.vk-skjema textarea:focus-visible, .vk-skjema input:focus-visible { outline: 3px solid var(--sand); outline-offset: 1px; }
+.vk-om { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--note); max-width: none; }
+.vk-knapper { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.vk-knapper .btn { min-height: 44px; }
+.vk-knapper .btn:disabled { opacity: 0.7; cursor: progress; }
+.vk-liste { margin: 0; padding: 0 0 0 1.4rem; color: var(--lys); }
+.vk-liste li { padding: 0.6rem 0.4rem; border-top: 1px solid var(--linje); }
+.vk-liste li:first-child { border-top: 0; }
+.vk-liste li:focus { outline: none; }
+.vk-liste li.vk-valgt, .vk-liste li:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+.vk-liste-sted { margin: 0; font-size: 0.78rem; color: var(--note); max-width: none; }
+.vk-liste-tekst { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--lys); max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vk-liste .vk-knapper { margin-top: 0.5rem; }
+
+.viser--kommenterer .viser-flate canvas, .viser--kommenterer .viser-flate canvas:active { cursor: crosshair; }
+.vk-markorer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.vk-markor { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; display: grid; place-items: center; margin: 0; padding: 0; border: 0; background: transparent; font: inherit; pointer-events: none; }
+.vk-markor[hidden] { display: none; }
+button.vk-markor { pointer-events: auto; cursor: pointer; }
+.vk-markor span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sand); color: #1A1712; border: 2px solid var(--bakgrunn); font-size: 0.75rem; font-weight: 700; line-height: 1; }
+.vk-markor--utkast span { width: 18px; height: 18px; background: var(--lys); border: 3px solid var(--sand); box-shadow: 0 0 0 2px var(--bakgrunn); }
+.vk-markor--lenke span { width: 18px; height: 18px; background: transparent; border: 3px solid var(--lys); box-shadow: 0 0 0 2px var(--bakgrunn), inset 0 0 0 2px var(--bakgrunn); }
+button.vk-markor:focus-visible { outline: none; }
+button.vk-markor:focus-visible span { outline: 3px solid var(--lys); outline-offset: 2px; }
+.vk-sikte { display: none; position: absolute; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; pointer-events: none; border: 2px solid var(--lys); border-radius: 50%; box-shadow: 0 0 0 2px var(--bakgrunn); }
+.vk-sikte::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--lys); }
+.viser--kommenterer canvas:focus-visible ~ .vk-sikte { display: block; }
