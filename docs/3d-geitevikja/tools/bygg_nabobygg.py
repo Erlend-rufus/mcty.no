@@ -8,10 +8,11 @@ skille mellom bygg og vegetasjon. Tallene kontrolleres mot data/omgivelser-volum
 så skriptene ikke kan skli fra hverandre uten at det merkes.
 
 Bruk:
-    pip install numpy scipy shapely mapbox_earcut matplotlib pillow
+    pip install numpy scipy shapely mapbox_earcut matplotlib pillow pymupdf
     python3 bygg_nabobygg.py ../../../data/geitevikja.modell.json --data ../data \
         -o /tmp/nabobygg.glb --full /home/user/mcty-ressurser/nabobygg/nabobygg.glb \
-        --kart ../kontroll/faseC-nabobygg-ovenfra.png --detaljer ../kontroll/faseC-nabobygg-takflater.png
+        --kart ../kontroll/faseC-nabobygg-ovenfra.jpg --detaljer ../kontroll/faseC-nabobygg-restavvik.jpg \
+        --perspektiv ../kontroll/faseC-nabobygg-perspektiv.jpg --adresser
     npx @gltf-transform/cli@4.5.1 draco --quantize-position 16 /tmp/nabobygg.glb ../../../assets/3d/geitevikja-nabobygg.glb
 
     --hent      henter bygningspunktene fra Matrikkelen på nytt (krever nett), ellers leses
@@ -99,7 +100,7 @@ KANT_UTSNITT_M = 1.0       # tak som ligger nærmere kanten av rutenettet enn de
 TAKUTSTIKK_M = 0.30        # antatt. Laseren måler takkanten, veggen står innenfor
 TAKTYKKELSE_M = 0.25       # antatt. Gir en synlig takkant mellom vegg og tak
 VEGG_NED_M = 0.5           # veggene føres så langt under laveste terrengpunkt, som i fase 7
-VINDU = {"bredde": 1.1, "hoyde": 1.2, "brystning": 0.9, "etasje": 2.7, "avstand": 2.6, "ut": 0.05}
+VINDU = {"bredde": 1.1, "hoyde": 1.2, "brystning": 0.9, "etasje": 2.7, "avstand": 2.6, "ut": 0.05, "karm": 0.09}
 
 # Veggfarger. Ikke målt: laserdata har ingen farge. Lavmettede toner som er vanlige på norske
 # boliger, fordelt etter byggets plassering (fast, ikke tilfeldig per kjøring). Illustrasjon.
@@ -108,6 +109,7 @@ PALETT = [("hvit", "#E7E4DC"), ("hvit", "#E7E4DC"), ("lys grå", "#C6C5BF"), ("g
           ("grågrønn", "#8C9484")]
 TAKFARGE = "#454A50"        # mørk grå, antrasitt
 VINDUFARGE = "#1E2A33"
+KARMFARGE = "#E9E7E1"       # hvite karmer, bare i filen til Blender
 BOLIGTYPER = range(100, 200)   # Matrikkelens bygningstyper 1xx er boliger (og garasjer, uthus og naust: 18x)
 UTEN_VINDU = range(180, 190)
 
@@ -727,7 +729,7 @@ def bygg_geometri(d: dict, felt: Felt, origo: dict, farge, vinduer: bool) -> dic
     def retn(du, dv):                                                 # vannrett retning i rammen til modellkoordinater
         return np.array([du * ram.c - dv * ram.s, 0.0, -(du * ram.s + dv * ram.c)])
 
-    vegg, tak, vindu = Nett(), Nett(), Nett()
+    vegg, tak, vindu, karm = Nett(), Nett(), Nett(), Nett()
     z_tak = lambda u, v: flate(planer, np.asarray(u, float), np.asarray(v, float))
     # ----- tak: overside, underside og takkant
     for f, k in takflater(omriss, planer):
@@ -816,15 +818,22 @@ def bygg_geometri(d: dict, felt: Felt, origo: dict, farge, vinduer: bool) -> dic
                     a2, b2 = a_ + ut * VINDU["ut"], b_ + ut * VINDU["ut"]
                     vindu.legg(mod([a2[0], b2[0], b2[0], a2[0]], [a2[1], b2[1], b2[1], a2[1]], [z0, z0, z1, z1]),
                                [(0, 0), (1, 0), (1, 1), (0, 1)], [(0, 1, 2), (0, 2, 3)], retn(*ut))
+                    # Karm rundt glasset, bare i filen til Blender: fire smale flater like utenfor glasset.
+                    k_ = VINDU["karm"]
+                    a3, b3 = a_ - langs * k_ + ut * (VINDU["ut"] + 0.01), b_ + langs * k_ + ut * (VINDU["ut"] + 0.01)
+                    a4, b4 = a_ + ut * (VINDU["ut"] + 0.01), b_ + ut * (VINDU["ut"] + 0.01)
+                    for (p0, p1, y0, y1) in ((a3, b3, z0 - k_, z0), (a3, b3, z1, z1 + k_), (a3, a4, z0, z1), (b4, b3, z0, z1)):
+                        karm.legg(mod([p0[0], p1[0], p1[0], p0[0]], [p0[1], p1[1], p1[1], p0[1]], [y0, y0, y1, y1]),
+                                  [(0, 0), (1, 0), (1, 1), (0, 1)], [(0, 1, 2), (0, 2, 3)], retn(*ut))
                     antall += 1
-    return {"vegg": vegg.data(), "tak": tak.data(), "vindu": vindu.data(), "vinduer": antall, "bunn": bunn}
+    return {"vegg": vegg.data(), "tak": tak.data(), "vindu": vindu.data(), "karm": karm.data(), "vinduer": antall, "bunn": bunn}
 
 
 def skriv_glb(noder: list, sti: Path, merknad: str):
     """Skriver GLB med posisjon, normal, UV og eventuelt hjørnefarge. Én node per innslag, ett primitiv per materiale."""
     bin_, visninger, aksessorer, nett, ut_noder, materialer, mat_nr = bytearray(), [], [], [], [], [], {}
     MATR = {"vegg": {"farge": [1.0, 1.0, 1.0], "ruhet": 0.8}, "tak": {"farge": lin(TAKFARGE), "ruhet": 0.85},
-            "vindu": {"farge": lin(VINDUFARGE), "ruhet": 0.2}}
+            "vindu": {"farge": lin(VINDUFARGE), "ruhet": 0.2}, "karm": {"farge": lin(KARMFARGE), "ruhet": 0.5}}
 
     def legg(data: np.ndarray, mal, typ, komponent, minmaks=False):
         while len(bin_) % 4:
@@ -1209,6 +1218,56 @@ def tegn_detaljer(sti: Path, felt: Felt, vist: list):
     plt.close(fig)
 
 
+PERSPEKTIV = [  # (tekst, kamera, mål, synsvinkel) i modellkoordinater: x øst, y nord, z kote
+    ("Oversikt fra sørøst", (70, -80, 110), (-25, 45, 25), 45),
+    ("Naboene nordvest for tomta", (0, -5, 60), (-35, 35, 30), 40),
+    ("Naboene øst for tomta", (45, -35, 45), (75, -5, 22), 35),
+    ("Bebyggelsen i nord", (-20, 120, 50), (-45, 95, 30), 35),
+]
+
+
+def tegn_perspektiv(sti: Path, vist: list, meta: dict, dtm, origo: dict):
+    """Fire enkle perspektiver med flat skyggelegging: byggene over terrengmodellen, uten vegetasjon.
+    Bruker rasteriseren i render.py, så bildet kan lages uten Blender. Illustrasjon."""
+    from PIL import ImageDraw, ImageFont
+    import render as rn
+
+    def srgb(c):
+        c = np.asarray(c, float)
+        return list(np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055))
+
+    vest, sor = meta["vest"], meta["sor"]
+    trinn = 3
+    g = dtm[::trinn, ::trinn]
+    rr, cc = np.mgrid[0:g.shape[0], 0:g.shape[1]]
+    v = np.column_stack([(vest + cc * trinn + 0.5 - origo["utm"][0]).ravel(), g.ravel() - origo["kote"], -(sor + rr * trinn + 0.5 - origo["utm"][1]).ravel()])
+    i = (rr[:-1, :-1] * g.shape[1] + cc[:-1, :-1]).ravel()
+    f = np.vstack([np.column_stack([i, i + 1, i + g.shape[1]]), np.column_stack([i + 1, i + g.shape[1] + 1, i + g.shape[1]])])
+    hav = g.ravel()[f].max(axis=1) < 0.25
+    mat = {"terreng": {"farge": [0.42, 0.47, 0.36]}, "sjo": {"farge": [0.35, 0.47, 0.55]}, "tak": {"farge": srgb(np.array(lin(TAKFARGE)) * 2.2)},
+           "vindu": {"farge": srgb(np.array(lin(VINDUFARGE)) * 1.5)}}
+    deler = {"terreng": (v, f[~hav], "terreng"), "sjo": (v, f[hav], "sjo")}
+    for d in vist:
+        mat["vegg_" + d["id"]] = {"farge": srgb(lin(d["farge"][1]))}
+        for navn in ("vegg", "tak", "vindu"):
+            if d["geo"][navn] is not None:
+                deler[d["id"] + navn] = (d["geo"][navn]["p"].astype(float), d["geo"][navn]["f"].astype(int), "vegg_" + d["id"] if navn == "vegg" else navn)
+    b, h = 900, 520
+    ark = Image.new("RGB", (2 * b, 2 * h), "white")
+    try:
+        skrift = ImageFont.truetype("DejaVuSans.ttf", 17)
+    except OSError:
+        skrift = ImageFont.load_default()
+    for nr, (tekst, fra, til, vinkel) in enumerate(PERSPEKTIV):
+        im = rn.rasteriser(deler, mat, (fra[0], fra[2], -fra[1]), (til[0], til[2], -til[1]), bredde=b, hoyde=h, fov=vinkel, ss=2)
+        t = ImageDraw.Draw(im)
+        t.rectangle((0, h - 30, b, h), fill=(20, 20, 20))
+        t.text((10, h - 26), f"Illustrasjon. {tekst}. Veggfarger og vinduer er ikke målt. Uten vegetasjon.", fill=(240, 240, 235), font=skrift)
+        ark.paste(im, ((nr % 2) * b, (nr // 2) * h))
+    sti.parent.mkdir(parents=True, exist_ok=True)
+    ark.save(sti, quality=86)
+
+
 # ------------------------------------------------------------------ 9. hovedprogram
 
 def analyser(modell: dict, meta: dict, dtm, dom):
@@ -1238,6 +1297,7 @@ def main() -> int:
     ap.add_argument("--json", type=Path, help="datafil (standard: <data>/nabobygg.json)")
     ap.add_argument("--kart", type=Path, help="kontrollbilde ovenfra")
     ap.add_argument("--detaljer", type=Path, help="kontrollbilde med restavvik per bygningsdel")
+    ap.add_argument("--perspektiv", type=Path, help="kontrollbilde i perspektiv, enkel skyggelegging uten Blender (krever pymupdf, som render.py)")
     ap.add_argument("--hent", action="store_true", help="hent bygningspunktene fra Matrikkelen på nytt (krever nett)")
     ap.add_argument("--adresser", action="store_true", help="kontroller mot adressepunktene i Kartverkets adresse-API (krever nett)")
     a = ap.parse_args()
@@ -1283,7 +1343,7 @@ def main() -> int:
         skriv_glb([{"navn": f"nabobygg__ute__{mat}__nabobygg", "deler": [(mat, sla_sammen([d["geo"][mat] for d in vist]))]} for mat in ("vegg", "tak", "vindu")],
                   a.ut, merknad)
     if a.full:
-        skriv_glb([{"navn": f"nabobygg_{d['id']}", "deler": [(mat, d["geo"][mat]) for mat in ("vegg", "tak", "vindu")],
+        skriv_glb([{"navn": f"nabobygg_{d['id']}", "deler": [(mat, d["geo"][mat]) for mat in ("vegg", "tak", "vindu", "karm")],
                     "extras": {"id": d["id"], "bygg": d["bygg"], "takform": d["modell"]["form"], "sikkerhet": d["sikkerhet"],
                                "veggfarge": d["farge"][1], "veggfarge_navn": d["farge"][0], "illustrasjon": "veggfarge og vinduer er ikke målt"}}
                    for d in vist], a.full, merknad)
@@ -1346,7 +1406,8 @@ def main() -> int:
         if vis:
             ut.update({"sikkerhet": d["sikkerhet"], "gruppen_har_bygningspunkt": bool(d["har_punkt"]), "veggfarge": {"navn": d["farge"][0], "hex": d["farge"][1], "malt": False},
                        "vinduer": {"flater": d["geo"]["vinduer"], "malt": False}, "skjoter_mot_nabodel": d["skjoter"],
-                       "sokkel_kote": round(d["geo"]["bunn"], 2), "traer_i_vegglivet": d["traer"]})
+                       "sokkel_kote": round(d["geo"]["bunn"], 2), "traer_i_vegglivet": d["traer"],
+                       "andel_av_takomrisset_over_sjoruter": round(d["sjo_andel"], 2)})
         return ut
 
     ut = {
@@ -1397,6 +1458,8 @@ def main() -> int:
             tegn_kart(a.kart, meta, dtm, dom, modell, vist, utelatt, punkter, traer, adresser)
         if a.detaljer:
             tegn_detaljer(a.detaljer, felt, vist)
+    if a.perspektiv:
+        tegn_perspektiv(a.perspektiv, vist, meta, dtm, origo)
 
     # ----- utskrift -----
     print(f"Fase 7: {her['bygg']} byggkandidater, {her['bygg_m2']} m2. Takkropper: {len(kropper)}. Deler tilpasset: {len(deler)}. Vist: {len(vist)} deler i {kontroll['bygg_vist']} bygg.")

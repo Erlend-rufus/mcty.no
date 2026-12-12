@@ -34,7 +34,8 @@
    "brystning": 0.9,
    "etasje": 2.7,
    "avstand": 2.6,
-   "ut": 0.05
+   "ut": 0.05,
+   "karm": 0.09
   }
  },
  "palett": [
@@ -318,7 +319,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 17.95,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N02",
@@ -399,7 +401,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 4.86,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N02b",
@@ -474,7 +477,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 7.29,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N03",
@@ -572,7 +576,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.73,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N04",
@@ -665,7 +670,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.28,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N05",
@@ -758,7 +764,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 20.79,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N06",
@@ -839,7 +846,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.91,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N07",
@@ -920,7 +928,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 21.7,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N08",
@@ -983,7 +992,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 22.5,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N09",
@@ -1056,7 +1066,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 22.49,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N10",
@@ -1137,7 +1148,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 17.34,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N11",
@@ -1218,7 +1230,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 31.9,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N12",
@@ -1299,7 +1312,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": -0.73,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.15
   },
   {
    "id": "N13",
@@ -1362,7 +1376,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 24.69,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N14",
@@ -1437,7 +1452,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 25.78,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N15",
@@ -1518,7 +1534,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 24.76,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N16",
@@ -1599,7 +1616,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": -0.5,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.14
   },
   {
    "id": "N17",
@@ -1676,7 +1694,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 28.37,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N18",
@@ -1757,7 +1776,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 19.57,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N19",
@@ -1832,7 +1852,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 20.06,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N19b",
@@ -1895,7 +1916,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 20.97,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N20",
@@ -1958,7 +1980,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.75,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N21",
@@ -2040,7 +2063,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 22.71,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N22",
@@ -2114,7 +2138,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 23.34,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N23",
@@ -2201,7 +2226,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 12.94,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N24",
@@ -2282,7 +2308,8 @@
    },
    "skjoter_mot_nabodel": 1,
    "sokkel_kote": 13.28,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N25",
@@ -2345,7 +2372,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 26.68,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N26",
@@ -2426,7 +2454,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.96,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N27",
@@ -2512,7 +2541,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 13.92,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N28",
@@ -2593,7 +2623,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 19.15,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N29",
@@ -2678,7 +2709,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 16.68,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N30",
@@ -2752,7 +2784,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.28,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N31",
@@ -2839,7 +2872,8 @@
    },
    "skjoter_mot_nabodel": 2,
    "sokkel_kote": 16.02,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N32",
@@ -2920,7 +2954,8 @@
    },
    "skjoter_mot_nabodel": 2,
    "sokkel_kote": 16.3,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N33",
@@ -2995,7 +3030,8 @@
    },
    "skjoter_mot_nabodel": 2,
    "sokkel_kote": 16.61,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N34",
@@ -3076,7 +3112,8 @@
    },
    "skjoter_mot_nabodel": 2,
    "sokkel_kote": 17.44,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N35",
@@ -3151,7 +3188,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 18.17,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N36",
@@ -3226,7 +3264,8 @@
    },
    "skjoter_mot_nabodel": 2,
    "sokkel_kote": 17.43,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N37",
@@ -3307,7 +3346,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 16.72,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N38",
@@ -3392,7 +3432,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 17.05,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N39",
@@ -3490,7 +3531,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 20.06,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N40",
@@ -3564,7 +3606,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 14.34,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N41",
@@ -3645,7 +3688,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 16.47,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N42",
@@ -3712,7 +3756,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 16.02,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N43",
@@ -3783,7 +3828,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 15.86,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N44",
@@ -3876,7 +3922,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 17.63,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N45",
@@ -3957,7 +4004,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 22.05,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N46",
@@ -4038,7 +4086,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 18.19,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N47",
@@ -4107,7 +4156,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 16.44,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N48",
@@ -4188,7 +4238,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 25.69,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N49",
@@ -4257,7 +4308,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 17.25,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   },
   {
    "id": "N50",
@@ -4338,7 +4390,8 @@
    },
    "skjoter_mot_nabodel": 0,
    "sokkel_kote": 26.26,
-   "traer_i_vegglivet": []
+   "traer_i_vegglivet": [],
+   "andel_av_takomrisset_over_sjoruter": 0.0
   }
  ],
  "utelatt": [

@@ -3,7 +3,7 @@
 Nabobyggene i Blender: import, materialer og kontrollbilder.
 
 Leser den fulle filen fra bygg_nabobygg.py (--full): én node per bygningsdel, navn
-nabobygg_<id>, med materialene «vegg», «tak» og «vindu», UV i meter og veggfargen som
+nabobygg_<id>, med materialene «vegg», «tak», «vindu» og «karm», UV i meter og veggfargen som
 hjørnefarge (COLOR_0). Filen er ikke Draco-komprimert, så Blender leser den direkte.
 
 Fra et annet skript (hovedscenen):
@@ -34,6 +34,7 @@ KLEDNING_FLIS_M, KLEDNING_TONE = 1.184, (0.938, 0.8, 0.67)
 TAK_FLIS_M, TAK_TONE = 2.0, (0.18, 0.18, 0.18)
 TAKFARGE = (0.0595, 0.0685, 0.0802)       # #454A50 i lineært lys, som i bygg_nabobygg.py
 VINDUFARGE = (0.013, 0.023, 0.033)        # #1E2A33
+KARMFARGE = (0.815, 0.799, 0.753)         # #E9E7E1
 GAMMEL_NODE = "omgivelser__ute__nabobygg__nabobygg"
 
 
@@ -101,7 +102,7 @@ def _flate(nt, farge_ut, kart, ruhet, normalstyrke=0.6):
 
 
 def lag_materialer(teksturer, fargelag="Color"):
-    """Tre materialer: NB_vegg (hjørnefarge ganger kledningsstruktur), NB_tak og NB_vindu."""
+    """Fire materialer: NB_vegg (hjørnefarge ganger kledningsstruktur), NB_tak, NB_vindu og NB_karm."""
     m_vegg, nt = _materiale("NB_vegg")
     f = nt.nodes.new("ShaderNodeAttribute")
     f.attribute_name = fargelag
@@ -116,7 +117,11 @@ def lag_materialer(teksturer, fargelag="Color"):
     pb = _flate(nt, c.outputs[0], {}, 0.08)
     if "Specular IOR Level" in pb.inputs:
         pb.inputs["Specular IOR Level"].default_value = 0.8
-    return {"vegg": m_vegg, "tak": m_tak, "vindu": m_vindu}
+    m_karm, nt = _materiale("NB_karm")
+    c = nt.nodes.new("ShaderNodeRGB")
+    c.outputs[0].default_value = (*KARMFARGE, 1)
+    _flate(nt, c.outputs[0], {}, 0.5)
+    return {"vegg": m_vegg, "tak": m_tak, "vindu": m_vindu, "karm": m_karm}
 
 
 def importer(glb, teksturer=None, samling="nabobygg"):
