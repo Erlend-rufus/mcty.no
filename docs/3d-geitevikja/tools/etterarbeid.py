@@ -46,7 +46,7 @@ def merke(bredde: int, høyde: int) -> Image.Image:
 
 
 def lagre_jpeg(bilde: Image.Image, sti: Path, tak: int):
-    for kvalitet in range(86, 50, -4):
+    for kvalitet in range(86, 34, -4):
         bilde.save(sti, "JPEG", quality=kvalitet, optimize=True, progressive=True)
         if sti.stat().st_size <= tak:
             return

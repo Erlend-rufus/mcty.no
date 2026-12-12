@@ -120,8 +120,8 @@ bolig = '''  <div class="side-hode">
   <section class="stillbilder" aria-labelledby="ute-tittel">
     <h2 class="serif" id="ute-tittel">Husene på tomta</h2>
     <div class="stillbilder-rutenett">
-''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene, og svaberg ned mot sjøen i forgrunnen.', 'Begge husene sett ovenfra, fra sørvest') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Sjøen ligger til venstre i bildet.', 'Husene på hvert sitt platå, sett fra sør') + '''    </div>
-    <p class="film-tekst" style="margin-top:1.4rem;">Husene, platåene og støttemurene er rendret fra modellen. Landskapet rundt er laget med KI. Sjøen ligger i vest, men bildene viser ikke riktig avstand eller høyde ned til vannet: platåene ligger 23 og 24 meter over havet. Svaberg, vegetasjon og strandlinje er ikke hentet fra stedet.</p>
+''' + fig('fra-sjosiden', 'terrassesiden på begge tomannsboligene sett fra vest, med lys trekledning, terrasser med glassrekkverk i 2. etasje og støttemur i forkant. Lyng og svaberg i forgrunnen.', 'Terrassesiden sett fra vest') + fig('fra-parkeringen', 'husene sett fra nordøst, med inngangssiden og carportene. Bak husene ligger vika, med land på den andre siden.', 'Sett fra parkeringen i nordøst, med vika bak') + fig('fugleperspektiv', 'tomta sett ovenfra fra sørøst, med begge husene, platåene og støttemurene. Vika ligger vest for husene, øverst til venstre i bildet.', 'Fugleperspektiv fra sørøst') + fig('fra-vika', 'husene sett på avstand fra sørvest, over vika. Husene står på en hylle i terrenget, og en bratt bergskråning går ned til sjøen.', 'Husene sett fra vika i sørvest') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Husene, platåene og støttemurene er rendret fra modellen. Terrengformen og strandlinjen i bildene er hentet fra Kartverkets høydedata. Bergoverflate, vegetasjon, lys og himmel er laget med KI. Bebyggelse, veier og annet som ligger rundt tomta i dag, er ikke vist. Terrengdata: © Kartverket.</p>
   </section>
 
   <section class="stillbilder" aria-labelledby="inne-tittel">
@@ -135,7 +135,7 @@ bolig = '''  <div class="side-hode">
     <h2 class="serif" id="sol-tittel">Sol og utsikt</h2>
     <p>Det nedre huset har terrassen mot vest. Det øvre huset er dreid og har terrassen mot nordvest. Det øvre huset står omkring én meter høyere enn det nedre.</p>
     <p>Filmen og bildene på prosjektsiden er rendret med sola der den står over tomta klokka 17 en dag midt i juni, i vest-sørvest og 39 grader over horisonten. Det er ett tidspunkt, ikke en solstudie for hele året.</p>
-    <p>Utsikten er ikke med i modellen. Tegningene viser at terrenget faller mot sjøen i vest.</p>
+    <p>Tegningene viser at terrenget faller mot sjøen i vest. Bildene over viser terrenget og strandlinjen fra Kartverkets høydedata, men ikke utsikten fra den enkelte boligen.</p>
     <span class="ph-note">Solforhold og utsikt beskrives nærmere når de er dokumentert på stedet</span>
   </section>
 
@@ -179,7 +179,7 @@ grunn = '''  <div class="side-hode">
   <section class="stillbilder" aria-labelledby="terreng-tittel">
     <h2 class="serif" id="terreng-tittel">Terrenget før og etter</h2>
     <div class="stillbilder-rutenett">
-''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene, og svaberg ned mot sjøen i forgrunnen.', 'Tomta med to platåer og støttemurer') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Sjøen ligger til venstre i bildet.', 'Husene på hvert sitt platå') + '''    </div>
+''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørøst, med begge husene, platåene og støttemurene. Vika ligger vest for husene, øverst til venstre i bildet.', 'Tomta med to platåer og støttemurer') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Svaberg i forgrunnen og en kolle bak husene.', 'Husene på hvert sitt platå') + '''    </div>
     <ul class="punkter">
       <li>Det opprinnelige terrenget faller omkring ti meter over tomta, fra omkring kote 31 i øst til omkring kote 21 i vest.</li>
       <li>Husene står på to platåer. Det nedre er planert på kote 23,30 og det øvre på kote 24,30.</li>
@@ -187,7 +187,7 @@ grunn = '''  <div class="side-hode">
       <li>To tomannsboliger gir fire boliger, hver med carport under 2. etasje og terrasse.</li>
       <li>Parkeringen ligger i nordøst, der terrenget er høyest.</li>
     </ul>
-    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. I bildene er bygningene og murene låst til modellen, mens landskapet er laget med KI. Strandlinjen og høyden ned til sjøen er ikke gjengitt slik de er: platåene ligger 23 og 24 meter over havet. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
+    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. I bildene er bygningene og murene låst til modellen. Terrengformen og strandlinjen i bildene er hentet fra Kartverkets høydedata. Bergoverflate, vegetasjon, lys og himmel er laget med KI. Bebyggelse, veier og annet som ligger rundt tomta i dag, er ikke vist. Terrengdata: © Kartverket. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
   </section>
 
   <section class="tekstblokk" aria-labelledby="modeller-tittel">

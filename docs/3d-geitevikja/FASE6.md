@@ -68,6 +68,10 @@ MCTY må gjøre eller bekrefte dette:
 9. Kartlisens fra Norkart hvis kartet skal brukes som bakketekstur.
 10. Én prøveinnsending fra hvert skjema.
 11. Punktene i sjekklisten i `README.md`, og til slutt `robots.txt`.
+12. Eksteriørbildene: om avstanden til sjøen kan oppgis (57 m fra det nedre huset og
+    76 m fra det øvre, målt i Kartverkets høydemodell), og om nabobebyggelse, veier og
+    industriområdet i nærheten skal vises eller omtales. Bildene viser i dag bare
+    terreng og sjø. Se `FASE4.md`.
 
 To ting bør avgjøres uavhengig av lansering:
 
