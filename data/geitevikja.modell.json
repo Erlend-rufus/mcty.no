@@ -3545,7 +3545,7 @@
   "kilde": "A20-02 og A20-03, symboler. Stoler, sanitærutstyr og hvitevarer utover kjøleskapet er ikke med."
  },
  "viser": {
-  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er utelatt i fase 2: omgivelsene utenfor tomta er ikke modellert, så utsikten ville vært en tom flate.",
+  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er ikke lagt inn som utsiktspunkt. Omgivelsene utenfor tomta ligger i en egen fil, se docs/3d-geitevikja/FASE7-omgivelser.md.",
   "standard": "fugl",
   "utsiktspunkt": [
    {
@@ -3563,7 +3563,7 @@
     "retning_grader": 270,
     "avstand_m": 58,
     "kote": 31,
-    "kilde": "A10-01: sjøen ligger vest for tomta. Kameraet står på kote 31, like over midten av bebyggelsen, ikke ved vannflaten, fordi terrenget mellom tomta og sjøen ikke er modellert."
+    "kilde": "A10-01: sjøen ligger vest for tomta. Kameraet står på kote 31, like over midten av bebyggelsen, ikke ved vannflaten."
    },
    {
     "id": "parkering",

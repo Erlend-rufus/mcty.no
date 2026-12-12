@@ -61,6 +61,49 @@ function velg(gruppe, aktiv) {
   gruppe.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === aktiv)));
 }
 
+/*
+ * Omgivelsene: terrenget rundt tomta, sjøen på kote 0, og bygg og vegetasjon som enkle
+ * volumer. Egen fil (data-glb-omgivelser), bygget av Kartverkets høydedata med
+ * tools/bygg_omgivelser.py. Lastes ved siden av hovedmodellen og er ikke nødvendig for
+ * at viseren skal virke. Nodenavnene slutter på terreng, fjernterreng, sjo, vegetasjon
+ * eller nabobygg.
+ */
+function lastOmgivelser(T, laster, rot, scene, kamera, tegn) {
+  const url = rot.dataset.glbOmgivelser;
+  if (!url) return Promise.resolve(null);
+  return laster.loadAsync(url).then((g) => {
+    let ytterst = 0;
+    g.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const del = o.name.split('__').pop();
+      o.userData = { objekt: 'omgivelser', gruppe: 'ute', materiale: del };
+      o.material.side = T.DoubleSide;
+      o.castShadow = false;
+      o.receiveShadow = del === 'terreng';
+      /* Filen har ikke normaler. Terreng og kronetak skal være myke, byggene kantete. */
+      if (del !== 'nabobygg' && del !== 'sjo') {
+        o.geometry.computeVertexNormals();
+        o.material.flatShading = false;
+      }
+      o.geometry.computeBoundingSphere();
+      ytterst = Math.max(ytterst, o.geometry.boundingSphere.center.length() + o.geometry.boundingSphere.radius);
+    });
+    scene.add(g.scene);
+    /*
+     * Kameraet må se ut til kanten av terrenget, og kanten skal gå i ett med bakgrunnen.
+     * Fog-klassen er ikke med i vendor-pakken. Rendereren leser bare disse fire feltene.
+     */
+    kamera.far = Math.max(kamera.far, ytterst * 1.5);
+    kamera.updateProjectionMatrix();
+    scene.fog = { isFog: true, color: scene.background, near: ytterst * 0.25, far: ytterst * 0.7 };
+    tegn();
+    return g.scene;
+  }).catch((e) => {
+    console.warn('Omgivelsene kunne ikke lastes. Modellen vises uten.', e);
+    return null;
+  });
+}
+
 function init(rot) {
   const flate = rot.querySelector('.viser-flate');
   const start = rot.querySelector('.viser-start');
@@ -170,6 +213,7 @@ async function last(rot, flate) {
     if (ventende) return;
     ventende = requestAnimationFrame(() => { ventende = 0; renderer.render(scene, kamera); });
   };
+  rot.omgivelser = lastOmgivelser(T, laster, rot, scene, kamera, tegn);
   const grense = helboks.clone().expandByScalar(4);
   styring.addEventListener('change', () => {
     styring.target.clamp(grense.min, grense.max);
