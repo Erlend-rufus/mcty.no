@@ -289,13 +289,14 @@ Gzip, nivå 9. Tak: 1 500 kB før modellen kan brukes, 5 000 kB med alle detalje
 |---|---|---|
 | Før fase C | | 528 kB |
 | Nå, det som må til før bruk (kode, Draco, modelldata, husfil) | 390 kB | |
-| Nå, målt i nettleseren, profil `lav` (valgt automatisk uten skjermkort) | 513 kB | 1 834 kB |
-| Nå, målt i nettleseren, profil `hoy` | 1 232 kB | 2 262 kB |
+| Nå, målt i nettleseren, profil `lav` (valgt automatisk uten skjermkort) | 513 til 1 005 kB | 1 834 kB |
+| Nå, målt i nettleseren, profil `hoy` | 513 til 1 232 kB | 2 262 kB |
 
 «Målt i nettleseren» er alt 3D-visningen har hentet fra trykket til modellen kan
 brukes, medregnet filer som lastes parallelt og ikke trengs for å komme i gang
-(omgivelser, nabobygg). Tallet for `hoy` er en øvre grense: uten skjermkort tar det
-lang tid før første bilde er tegnet, og flere filer rekker å komme imens.
+(omgivelser, nabobygg). Tallet før bruk er en øvre grense og varierer mellom kjøringer:
+uten skjermkort tar det lang tid før første bilde er tegnet, og flere av filene i neste
+steg rekker å komme imens. I alle kjøringer er det under taket.
 
 Posterbildet, som hentes med siden før trykk, er 152 kB (før 100 kB). Det har flere
 detaljer og komprimeres dårligere.
@@ -352,7 +353,7 @@ Lesning:
 
 | Profil | Trekanter | Tegnekall | Tid uten skjermkort |
 |---|---|---|---|
-| `lav`, mobil-emulering | 299 018 | 99 | 245 ms |
+| `lav`, mobil-emulering | 299 018 | 99 | 245 til 259 ms |
 | `middels`, mobil-emulering | 346 550 | 102 | 892 ms |
 | `middels`, skrivebord | 353 922 | 103 | 1 434 ms |
 | `hoy`, skrivebord | 469 262 | 107 | 2 165 ms |
@@ -380,8 +381,7 @@ Spredningen for `hoy` kommer av at flere målinger er tatt mens maskinen gjorde 
 
 ## Tester
 
-Kjørt på `c6146a9` mot lokal server. Etter det er bare posterbildet, dokumentasjon og
-kontrollbilder endret.
+Kjørt på `3cb0d0e` mot lokal server. Etter det er bare dette dokumentet endret.
 
 | Test | Resultat |
 |---|---|
