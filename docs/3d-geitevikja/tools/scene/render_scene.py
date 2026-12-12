@@ -149,11 +149,18 @@ def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), 
     sekunder = round(time.time() - t0, 1)
     rot = os.path.splitext(ut)[0]
     if exr:
-        r.image_settings.file_format = "OPEN_EXR_MULTILAYER"
-        r.image_settings.color_depth = "32"
+        ims = r.image_settings
+        ims.media_type = "MULTI_LAYER_IMAGE"          # Blender 5: flerlags EXR er en egen medietype
+        ims.file_format = "OPEN_EXR_MULTILAYER"
+        ims.color_depth = "32"
         bpy.data.images["Render Result"].save_render(rot + ".exr", scene=sc)
-        r.image_settings.file_format = "PNG"
-        r.image_settings.color_depth = "8"
+        ims.media_type = "IMAGE"
+        ims.file_format = "OPEN_EXR"
+        ims.color_depth = "32"
+        bpy.data.images["Render Result"].save_render(rot + ".lin.exr", scene=sc)
+        ims.file_format = "PNG"
+        ims.color_depth = "8"
+        ims.color_mode = "RGB"
     for navn in maske or ():
         _maske(sc, navn, f"{rot}-maske-{navn}.png")
     if merk:

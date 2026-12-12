@@ -27,8 +27,23 @@ import terreng as T
 import vegetasjon as V
 
 RESSURSER = "/home/user/mcty-ressurser"
-NABOBYGG_GLB = os.path.join(ROT, "assets", "3d", "geitevikja-nabobygg.glb")
 EKSPONERING = -2.8      # blendertrinn. Himmelen er fysisk, så bildet må mørknes som i et kamera
+
+
+def finn_nabobygg(ressurser, glb=None):
+    """Finner den fulle nabobyggfilen (ikke Draco), dataene og importmodulen fra bygg_nabobygg.py og blender_nabobygg.py.
+    Returnerer (None, None, None) når noe mangler, og da brukes volumene fra fase 7."""
+    import importlib
+    glb = glb or os.path.join(ressurser, "nabobygg", "nabobygg.glb")
+    if not os.path.exists(glb):
+        return None, None, None
+    data = next((p for p in (os.path.join(felles.DATA, "nabobygg.json"), os.path.join(os.path.dirname(glb), "nabobygg.json")) if os.path.exists(p)), None)
+    for mappe in (felles.VERKTOY, os.path.dirname(glb)):
+        if os.path.exists(os.path.join(mappe, "blender_nabobygg.py")):
+            if mappe not in sys.path:
+                sys.path.append(mappe)
+            return (glb, data, importlib.import_module("blender_nabobygg")) if data else (None, None, None)
+    return None, None, None
 
 
 def render_oppsett(sc):
@@ -94,7 +109,9 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
     # ---- felt og kart
     t = time.time()
     felt = T.Felt(mod)
-    nabo = O.les_nabobygg(mod)
+    # nabobygg: målte takformer fra bygg_nabobygg.py når den fulle filen finnes, ellers volumene fra fase 7
+    nabo_glb, nabo_json, nabo_modul = finn_nabobygg(ressurser, nabobygg_glb)
+    nabo = O.les_nabobygg_takform(nabo_json, mod) if nabo_glb else O.les_nabobygg(mod)
     ox, oy = mod["modellorigo"]["utm"]
     murlinjer = [np.array(k["punkter"], float)[:, :2] - [ox, oy] for k in mod["tomt"]["murlinjer"]]
     logg["terrengandeler"] = felt.lag_kart(kartmappe, nabo, H.husflater(mod), murlinjer)
@@ -121,10 +138,11 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
     t = time.time()
     naer, tomt, plata, fjern = T.bygg_terreng(felt, mats)
     T.bygg_sjo(mats["sjo"])
-    glb = nabobygg_glb or (NABOBYGG_GLB if os.path.exists(NABOBYGG_GLB) else None)
-    if glb:
-        nb = O.bygg_nabobygg_glb(glb, mats, mod)
-        logg["nabobygg"] = {"kilde": os.path.relpath(glb, ROT), "antall": len(nb)}
+    if nabo_glb:
+        nb = nabo_modul.importer(nabo_glb, os.path.join(ressurser, "materialer", "mcty"))
+        for o in nb:
+            o["mcty_kilde"] = "Kartverket NHM DOM 1 m: fotavtrykk, høyder og takform (bygg_nabobygg.py). Farge og vinduer er illustrasjon"
+        logg["nabobygg"] = {"kilde": nabo_glb, "data": nabo_json, "antall": len(nb)}
     else:
         nb = O.bygg_nabobygg(nabo, mats)
         logg["nabobygg"] = {"kilde": "docs/3d-geitevikja/data/omgivelser-volumer.json", "antall": len(nb)}
@@ -173,7 +191,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--ressurser", default=RESSURSER)
     ap.add_argument("--ut")
-    ap.add_argument("--nabobygg", help="GLB med nabobygg med målte takformer. Standard: assets/3d/geitevikja-nabobygg.glb hvis den finnes")
+    ap.add_argument("--nabobygg", help="GLB med nabobygg med målte takformer, uten Draco. Standard: <ressurser>/nabobygg/nabobygg.glb hvis den finnes")
     ap.add_argument("--soltid", default=O.SOLTID, help="tidspunkt for solas plass, ISO 8601 med tidssone")
     a = ap.parse_args()
     bygg(a.ressurser, a.ut, a.nabobygg, a.soltid)

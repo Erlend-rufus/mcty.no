@@ -147,6 +147,20 @@ def les_nabobygg(mod):
     return ut
 
 
+def les_nabobygg_takform(sti, mod):
+    """Omrissene fra nabobygg.json (bygg_nabobygg.py): takomriss per bygningsdel, til maskene."""
+    d = les_json(sti)
+    ox, oy = mod["modellorigo"]["utm"]
+    k0 = mod["modellorigo"]["kote"]
+    ut = []
+    for i, b in enumerate(d["bygg"]):
+        fot = np.array(b.get("takomriss") or b["fotavtrykk"], float) - [ox, oy]
+        h = b.get("hoyder", {})
+        ut.append({"nr": i, "id": b.get("id", str(i)), "fot": fot, "topp": h.get("mone_kote", 0.0) - k0,
+                   "bakke": h.get("terreng_maks", 0.0) - k0, "areal": b.get("areal_m2", 0.0), "form": b.get("takform", "")})
+    return ut
+
+
 def mat_nabovegg():
     """Malt trekledning i byggets egen farge (objektegenskapen mcty_farge), med vinduer som enkel tekstur.
     UV: x teller vindusfelt bortover veggen, y teller etasjer. Felt uten vindu har UV (0, 0)."""

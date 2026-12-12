@@ -46,9 +46,13 @@ def husflater(mod):
 
 # ------------------------------------------------------------------ materialer
 
-def mat_kledning():
+def mat_kledning(tre=None):
     """Stående trekledning: lys furu eller gran som har begynt å gråne. Bordene deles i husets egne akser, så de
-    står loddrett og følger veggen rundt hjørnene."""
+    står loddrett og følger veggen rundt hjørnene. tre: feltet materialer.kledning.tre i modelldataene."""
+    tre = tre or {}
+    BORD_M, SPALTE_M = tre.get("bordbredde_mm", 148) / 1000.0, tre.get("spalte_mm", 9) / 1000.0
+    fs = tre.get("farger_srgb", {})
+    KLEDNING_LYS, KLEDNING_MORK, KLEDNING_GRA = (tuple(fs.get(k, s)) for k, s in (("lys", globals()["KLEDNING_LYS"]), ("mork", globals()["KLEDNING_MORK"]), ("graning", globals()["KLEDNING_GRA"])))
     m = Mat("MCTY_kledning")
     ok = m.objektkoord()
     p = m.xyz(ok)
@@ -188,7 +192,7 @@ def husmaterialer(mod, res):
     toner = {k: v["farge"] for k, v in mod["materialer"].items() if isinstance(v, dict) and "farge" in v}
     lin = lambda k, f=1.0: (*[c ** 2.2 * f for c in toner[k]], 1.0)
     mats = {
-        "kledning": mat_kledning(),
+        "kledning": mat_kledning(mod["materialer"]["kledning"].get("tre")),
         "mork": mat_enkel("mork", srgb(34, 34, 36), 0.5, stoy=0.08),
         "karm": mat_enkel("karm", srgb(28, 29, 31), 0.38, stoy=0.03),
         "beslag": mat_enkel("beslag", srgb(70, 72, 75), 0.32, metall=1.0, stoy=0.04),
