@@ -57,7 +57,7 @@ Kjente avvik i bildene som er brukt:
 Filmen er ikke bearbeidet. Bildemodeller holder ikke geometrien fast når kameraet
 flytter seg, så filmen viser modellen i arbeidsfarger.
 
-Kostnad: 11 bilder i Seedream 5.5 og ett i GPT Image 2.6.
+Kostnad: 12 bilder i Seedream 5.5 og ett i GPT Image 2.6.
 
 ## Slik bygges det på nytt
 
