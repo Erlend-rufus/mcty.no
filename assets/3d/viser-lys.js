@@ -633,7 +633,9 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
         flatenavn = 'tak';
       }
       const flate = FLATER[flatenavn];
-      utstyrMateriale(m, flate ? 'flate' : TYPE[navn], medAo, flate);
+      /* Nabobygg fra egen fil (data-glb-nabobygg) som har farger eller bilder selv, beholder dem. */
+      const type = o.userData.egenFarge ? null : TYPE[navn];
+      utstyrMateriale(m, flate ? 'flate' : type, medAo, flate);
     });
   };
   utstyr(deler);
