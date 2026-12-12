@@ -280,6 +280,7 @@ function kobleTil(rot, blokk, skjema, v, lenke) {
       const valgt = [...g.querySelectorAll('button[aria-pressed="true"]')].map((b) => b.textContent.trim());
       if (navn && valgt.length) ut.push(navn.textContent.trim() + ': ' + valgt.join(', '));
     });
+    if (rot.viser360 && rot.viser360.aktiv()) ut.push('360-bilde: ' + rot.viser360.aktiv().navn); /* se viser-360.js */
     ut.push('etasje-id: ' + v.etasje().id);
     if (v.rom()) ut.push('valgt rom: ' + v.rom());
     return ut.join('; ');

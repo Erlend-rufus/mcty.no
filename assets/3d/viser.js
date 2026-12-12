@@ -583,6 +583,8 @@ async function last(rot, flate) {
   /* Sol og skygge ligger i egen fil. Den styrer retningslyset og skyggekartet. */
   import('./viser-sol.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
   import('./viser-kilder.js').then((m) => m.koble({ T, rot, modell, kamera, lerret, deler, inne, tegn })).catch((e) => console.error(e));
+  /* 360-bilder ligger i egen fil. Bildene lastes først når besøkende velger et ståsted. */
+  if (modell.viser.panorama) import('./viser-360.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);

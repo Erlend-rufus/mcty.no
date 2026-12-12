@@ -3783,6 +3783,30 @@
    "hus-nedre": "Nedre hus",
    "hus-ovre": "Øvre hus"
   },
+  "panorama": {
+   "_merknad": "360-bilder i fotokvalitet. Leses av assets/3d/viser-360.js og av docs/3d-geitevikja/tools/scene/rendre_360.py, se docs/3d-geitevikja/FASE-D-360.md. Alle utsiktspunkt i øyehøyde får et 360-bilde. 'ute' er ståsteder utenfor boligene: UTM og kote for kameraet, eller over_bakken_m for et punkt som står på terrenget. ser_mot_grader og helning_grader er retningen bildet åpnes i, i rutenettets kompassretning. 'utsiktspunkt' peker på utsiktspunktet i 3D-visningen som står på samme sted. Posisjonene for fugl og sjo er regnet ut med samme formel som viseren bruker for type 'bane'. 'manifest' er listen over bildefilene, som skrives av fremkall_360.py og lastes først når besøkende velger et ståsted.",
+   "manifest": "/assets/3d/360/360.json",
+   "ute": [
+    {
+     "id": "ute-fugl",
+     "navn": "Fugleperspektiv",
+     "utsiktspunkt": "fugl",
+     "utm": [286131.08, 6696615.44],
+     "kote": 64,
+     "ser_mot_grader": 55.0,
+     "helning_grader": -27.6
+    },
+    {
+     "id": "ute-sjo",
+     "navn": "Fra sjøsiden",
+     "utsiktspunkt": "sjo",
+     "utm": [286130.42, 6696655.59],
+     "kote": 31,
+     "ser_mot_grader": 90.0,
+     "helning_grader": -3.6
+    }
+   ]
+  },
   "sol": {
    "_merknad": "Leses av assets/3d/viser-sol.js. Målepunktene for sol på terrassen står malehoyde_mm over dekket. Skyggekartet dekker skygge_radius_m til hver side for midten av bebyggelsen.",
    "malehoyde_mm": 1000,

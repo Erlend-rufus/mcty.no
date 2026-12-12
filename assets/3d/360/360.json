@@ -1,0 +1,50 @@
+{
+ "_merknad": "360-bilder til assets/3d/viser-360.js. Skrives av docs/3d-geitevikja/tools/scene/fremkall_360.py. pos er x øst, y nord og kote i meter fra modellorigo. midt_retning er kompassretningen i rutenettet midt i bildet, og retningen øker mot høyre. Bildene er illustrasjoner.",
+ "versjon": 1,
+ "oppdatert": "2026-12-12",
+ "bilder": [
+  {
+   "id": "hus-nedre-a-terrasse",
+   "navn": "Bolig A, fra terrassen",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": "hus-nedre-a-terrasse",
+   "inne": false,
+   "pos": [
+    -13.302,
+    1.458,
+    28.036
+   ],
+   "midt_retning": 270.0,
+   "start_retning": 270.0,
+   "start_helning": 0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-terrasse-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 24528,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 119906,
+     "kvalitet": 90
+    }
+   ],
+   "test": true,
+   "rendret": "2026-12-12",
+   "kvalitet": "middels",
+   "straler": 48,
+   "sekunder": 131.6,
+   "eksponering": -0.8,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "som": {
+    "sprang": 0.0195,
+    "nabokolonner": 0.052
+   }
+  }
+ ]
+}

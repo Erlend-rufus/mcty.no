@@ -1,0 +1,32 @@
+/* 360-bilder i 3D-viseren. Lastes av /assets/3d/viser-360.js. Bare farger fra site.css. */
+.viser-360 { grid-column: 1 / -1; }
+.viser-360 .viser-knapper { align-items: center; }
+.viser-360 .viser-note { margin-top: 0.6rem; }
+.viser-360 [hidden], .v360-topp[hidden], .v360-fot[hidden], .v360-tilbud[hidden], .v360-laster[hidden], .v360-niva[hidden] { display: none; }
+
+/* Lerretet med 360-bildet ligger rett over 3D-lerretet. Pekeren går gjennom til 3D-lerretet,
+   som tar imot drag, tastatur og kommentarpunkt. */
+.viser-flate canvas.v360-lerret { pointer-events: none; cursor: default; }
+.viser--360 .viser-flate canvas { cursor: grab; }
+.viser--360 .viser-flate canvas:active { cursor: grabbing; }
+.viser--360.viser--kommenterer .viser-flate canvas, .viser--360.viser--kommenterer .viser-flate canvas:active { cursor: crosshair; }
+
+.v360-topp { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; max-width: calc(100% - 9rem); pointer-events: none; }
+.v360-sted { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.4rem 0.7rem; max-width: none; }
+.v360-fot { position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.8rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; pointer-events: none; }
+.v360-merke { margin: 0; font-size: 0.75rem; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.35rem 0.6rem; max-width: 22rem; }
+.v360-verktoy { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem; margin-left: auto; }
+.v360-retning, .v360-niva { margin: 0; font-size: 0.75rem; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.35rem 0.6rem; max-width: none; }
+.v360-niva { color: var(--dus); }
+.v360-topp .viser-valg, .v360-fot .viser-valg, .v360-tilbud { pointer-events: auto; background: rgba(11,10,9,0.72); color: var(--lys); border-color: rgba(242,240,234,0.35); }
+.v360-topp .viser-valg:hover, .v360-fot .viser-valg:hover, .v360-tilbud:hover { border-color: var(--sand); }
+.v360-fot .viser-valg[aria-pressed="true"] { background: var(--sand); color: #1A1712; border-color: var(--sand); }
+.v360-zoom { min-width: 44px; padding: 0; font-size: 1.25rem; line-height: 1; letter-spacing: 0; }
+.v360-tilbud { position: absolute; left: 0.8rem; bottom: 0.8rem; z-index: 2; }
+.v360-laster { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.5rem 0.9rem; pointer-events: none; max-width: none; }
+/* «Gå inn» har sine egne knapper nederst i bildet. */
+.viser--inne .v360-tilbud { display: none; }
+@media (max-width: 700px) {
+  .v360-merke { max-width: 100%; font-size: 0.7rem; }
+  .v360-topp { max-width: calc(100% - 7.5rem); }
+}
