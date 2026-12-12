@@ -265,17 +265,19 @@ export function koble(v) {
   el('p', { class: 'viser-note', id: 'v360-om-' + nr, text: TEKST.om }, gruppe);
   kontroller.insertBefore(gruppe, kontroller.querySelector(':scope > .viser-hjelp'));
 
-  /* I bildet: eget lerret rett over 3D-lerretet, under markører og knapper. */
+  /* I bildet: eget lerret rett over 3D-lerretet, under markører og knapper. Lerretet står bare
+     i siden mens et 360-bilde vises, så viseren ellers har ett lerret som før. */
   let pano = el('canvas', { class: 'v360-lerret', 'aria-hidden': 'true', hidden: '' });
-  lerret.after(pano);
   const topp = el('div', { class: 'v360-topp', hidden: '' }, flate);
-  const stedtekst = el('p', { class: 'v360-sted' }, topp);
+  const stedboks = el('div', { class: 'v360-boks' }, topp);
+  const stedtekst = el('p', { class: 'v360-sted' }, stedboks);
+  const retningstekst = el('p', { class: 'v360-retning', 'aria-hidden': 'true' }, stedboks);
   const lukkeknapp = el('button', { type: 'button', class: 'viser-valg', text: TEKST.tilbake }, topp);
   const fot = el('div', { class: 'v360-fot', hidden: '' }, flate);
-  const merke = el('p', { class: 'v360-merke', text: TEKST.merke }, fot);
+  const tekster = el('div', { class: 'v360-tekst' }, fot);
+  const nivatekst = el('p', { class: 'v360-niva', 'aria-hidden': 'true', text: TEKST.skarpere, hidden: '' }, tekster);
+  const merke = el('p', { class: 'v360-merke', text: TEKST.merke }, tekster);
   const verktoy = el('div', { class: 'v360-verktoy', role: 'group', 'aria-label': TEKST.bilde }, fot);
-  const retningstekst = el('p', { class: 'v360-retning', 'aria-hidden': 'true' }, verktoy);
-  const nivatekst = el('p', { class: 'v360-niva', 'aria-hidden': 'true', text: TEKST.skarpere, hidden: '' }, verktoy);
   const harGyro = 'DeviceOrientationEvent' in window && window.matchMedia('(pointer: coarse)').matches;
   const gyroknapp = harGyro ? el('button', { type: 'button', class: 'viser-valg v360-gyro', 'aria-pressed': 'false', text: TEKST.gyro }, verktoy) : null;
   const utzoom = el('button', { type: 'button', class: 'viser-valg v360-zoom', 'aria-label': TEKST.zoomUt, text: '−' }, verktoy);
@@ -526,6 +528,8 @@ export function koble(v) {
 
   const settVisning = (pa) => {
     pano.hidden = !pa;
+    if (!pa) pano.remove();
+    else if (!pano.isConnected) lerret.after(pano);
     topp.hidden = !pa;
     fot.hidden = !pa;
     utknapp.hidden = !pa;
@@ -679,9 +683,8 @@ export function koble(v) {
         lag = [];
         if (tilstand !== 'av') { forsok += 1; gjenopprett(true); si(TEKST.tapt); }
         /* Et lerret som har mistet grafikkminnet, byttes ut før neste forsøk. */
-        const nytt = pano.cloneNode(false);
-        pano.replaceWith(nytt);
-        pano = nytt;
+        pano.remove();
+        pano = pano.cloneNode(false);
       }, { once: true });
     }
     const forhand = b.nivaer.filter((n) => n.bredde <= tegner.storst)[0];
@@ -917,7 +920,7 @@ export function koble(v) {
 
   /* Tastatur på lerretet. Kommenteringen bruker Shift med piltaster, Enter og mellomrom. */
   flate.addEventListener('keydown', (e) => {
-    if (tilstand === 'av' || e.target !== lerret) return;
+    if (tilstand === 'av' || e.target !== lerret || e.defaultPrevented) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (kommenterer() && (e.shiftKey || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); lukk(); return; }

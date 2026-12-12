@@ -103,7 +103,7 @@ const midt = async (p, fx = 0.5, fy = 0.5) => { const b = await p.locator('.vise
   const p2 = await ctx.newPage(); p2.on('console', mm => { if (mm.type() === 'error') feil.push('p2: ' + mm.text()); }); p2.on('pageerror', e => feil.push('p2: ' + e.message));
   await p2.goto(B + '/prosjekter/geitevikja/'); await start(p2);
   ok('egne kommentarer vises ved gjenbesøk (annen side)', await p2.locator('.vk-markor--sendt').count() === 2 && await p2.locator('[data-vk-liste] li').count() === 2);
-  await p2.locator('[data-vk-liste] li button').nth(0).click(); await p2.waitForTimeout(300);
+  await p2.locator('[data-vk-liste] li button').nth(0).click(); await p2.waitForTimeout(1500); // siden ruller mykt til modellen
   { const b = await p2.locator('.vk-markor--sendt').first().boundingBox(); const c = await p2.locator('.viser-flate canvas').boundingBox();
     ok('Vis i modellen: kamera gjenskapt og markør synlig på samme sted', !!b && Math.abs((b.x + 22 - c.x) / c.width - 0.5) < 0.01 && Math.abs((b.y + 22 - c.y) / c.height - 0.5) < 0.01, b ? `${((b.x+22-c.x)/c.width).toFixed(3)},${((b.y+22-c.y)/c.height).toFixed(3)}` : 'skjult'); }
   await p2.screenshot({ path: path.join(UT, '5-gjenbesok.png'), fullPage: false });
