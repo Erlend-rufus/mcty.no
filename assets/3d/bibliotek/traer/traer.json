@@ -1,0 +1,198 @@
+{
+ "furu": {
+  "navn": "Furu",
+  "latin": "Pinus sylvestris",
+  "fil": "furu.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 896,
+  "typisk_hoyde_m": 9.0,
+  "kroneradius_ved_1m": 0.314,
+  "krone_starter_ved": 0.438,
+  "lod": {
+   "LOD0": {
+    "node": "furu_LOD0",
+    "trekanter": 772
+   },
+   "LOD1": {
+    "node": "furu_LOD1",
+    "trekanter": 304
+   },
+   "LOD2": {
+    "node": "furu_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "furu_1",
+   "furu_2",
+   "furu_3"
+  ],
+  "cycles_trekanter": [
+   284300,
+   225916,
+   215532
+  ]
+ },
+ "gran": {
+  "navn": "Gran",
+  "latin": "Picea abies",
+  "fil": "gran.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 640,
+  "typisk_hoyde_m": 13.0,
+  "kroneradius_ved_1m": 0.179,
+  "krone_starter_ved": 0.068,
+  "lod": {
+   "LOD0": {
+    "node": "gran_LOD0",
+    "trekanter": 756
+   },
+   "LOD1": {
+    "node": "gran_LOD1",
+    "trekanter": 280
+   },
+   "LOD2": {
+    "node": "gran_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "gran_1",
+   "gran_2"
+  ],
+  "cycles_trekanter": [
+   168692,
+   166204
+  ]
+ },
+ "bjork": {
+  "navn": "Bjørk",
+  "latin": "Betula pubescens",
+  "fil": "bjork.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 768,
+  "typisk_hoyde_m": 8.0,
+  "kroneradius_ved_1m": 0.367,
+  "krone_starter_ved": 0.295,
+  "lod": {
+   "LOD0": {
+    "node": "bjork_LOD0",
+    "trekanter": 916
+   },
+   "LOD1": {
+    "node": "bjork_LOD1",
+    "trekanter": 264
+   },
+   "LOD2": {
+    "node": "bjork_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "bjork_1",
+   "bjork_2"
+  ],
+  "cycles_trekanter": [
+   218242,
+   218242
+  ]
+ },
+ "einer": {
+  "navn": "Einer",
+  "latin": "Juniperus communis",
+  "fil": "einer.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 768,
+  "typisk_hoyde_m": 2.0,
+  "kroneradius_ved_1m": 0.456,
+  "krone_starter_ved": 0.2,
+  "lod": {
+   "LOD0": {
+    "node": "einer_LOD0",
+    "trekanter": 928
+   },
+   "LOD1": {
+    "node": "einer_LOD1",
+    "trekanter": 128
+   },
+   "LOD2": {
+    "node": "einer_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "einer_1",
+   "einer_2"
+  ],
+  "cycles_trekanter": [
+   24048,
+   23040
+  ]
+ },
+ "kratt": {
+  "navn": "Løvkratt (vier, ung bjørk)",
+  "latin": "Salix spp., Betula pubescens",
+  "fil": "kratt.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 896,
+  "typisk_hoyde_m": 2.5,
+  "kroneradius_ved_1m": 0.449,
+  "krone_starter_ved": 0.251,
+  "lod": {
+   "LOD0": {
+    "node": "kratt_LOD0",
+    "trekanter": 736
+   },
+   "LOD1": {
+    "node": "kratt_LOD1",
+    "trekanter": 112
+   },
+   "LOD2": {
+    "node": "kratt_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "kratt_1",
+   "kratt_2"
+  ],
+  "cycles_trekanter": [
+   98432,
+   97210
+  ]
+ },
+ "lyng": {
+  "navn": "Lyngtue (røsslyng, krekling)",
+  "latin": "Calluna vulgaris, Empetrum nigrum",
+  "fil": "lyng.glb",
+  "hoyde_i_fil_m": 1.0,
+  "atlas_px": 768,
+  "typisk_hoyde_m": 0.4,
+  "kroneradius_ved_1m": 1.19,
+  "krone_starter_ved": 0.177,
+  "lod": {
+   "LOD0": {
+    "node": "lyng_LOD0",
+    "trekanter": 240
+   },
+   "LOD1": {
+    "node": "lyng_LOD1",
+    "trekanter": 80
+   },
+   "LOD2": {
+    "node": "lyng_LOD2",
+    "trekanter": 8
+   }
+  },
+  "cycles": [
+   "lyng_1",
+   "lyng_2",
+   "lyng_3"
+  ],
+  "cycles_trekanter": [
+   26024,
+   24848,
+   24848
+  ]
+ }
+}
