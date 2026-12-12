@@ -3545,7 +3545,7 @@
   "kilde": "A20-02 og A20-03, symboler. Stoler, sanitærutstyr og hvitevarer utover kjøleskapet er ikke med."
  },
  "viser": {
-  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er ikke lagt inn som utsiktspunkt. Omgivelsene utenfor tomta ligger i en egen fil, se docs/3d-geitevikja/FASE7-omgivelser.md.",
+  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. Med 'oyehoyde' står kameraet fast i punktet og besøkende ser seg rundt: lokal_mm er øyet, ser_mot_lokal_mm gir blikkretningen, 'interior' er gruppene i interiørfilen som vises. Omgivelsene utenfor tomta ligger i en egen fil, se docs/3d-geitevikja/FASE7-omgivelser.md. Sol og utsikt er beskrevet i docs/3d-geitevikja/FASE8-sol-utsikt.md.",
   "standard": "fugl",
   "utsiktspunkt": [
    {
@@ -3573,6 +3573,190 @@
     "avstand_m": 44,
     "kote": 35,
     "kilde": "A10-01: parkeringen ligger nordøst på tomta. Terrenget der er eksisterende terreng, se FUNN.md punkt 11."
+   },
+   {
+    "id": "hus-nedre-a-terrasse",
+    "navn": "Bolig A, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2000,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2000,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-nedre-a-stue",
+    "navn": "Bolig A, fra stua",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2220,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2220,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 1645)."
+   },
+   {
+    "id": "hus-nedre-b-terrasse",
+    "navn": "Bolig B, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12400,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12400,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-nedre-b-stue",
+    "navn": "Bolig B, fra stua",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12180,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12180,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 12755)."
+   },
+   {
+    "id": "hus-ovre-a-terrasse",
+    "navn": "Bolig A, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2000,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2000,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-ovre-a-stue",
+    "navn": "Bolig A, fra stua",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2220,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2220,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 1645)."
+   },
+   {
+    "id": "hus-ovre-b-terrasse",
+    "navn": "Bolig B, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12400,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12400,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-ovre-b-stue",
+    "navn": "Bolig B, fra stua",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12180,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12180,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 12755)."
    }
   ],
   "etasjevisning": {
@@ -3583,7 +3767,16 @@
    "_merknad": "Kameraet viseren går til når en etasje velges, høyt nok til å se ned i rommene."
   },
   "vis_areal": false,
-  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort."
+  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort.",
+  "bygg_navn": {
+   "hus-nedre": "Nedre hus",
+   "hus-ovre": "Øvre hus"
+  },
+  "sol": {
+   "_merknad": "Leses av assets/3d/viser-sol.js. Målepunktene for sol på terrassen står malehoyde_mm over dekket. Skyggekartet dekker skygge_radius_m til hver side for midten av bebyggelsen.",
+   "malehoyde_mm": 1000,
+   "skygge_radius_m": 110
+  }
  },
  "film": {
   "_merknad": "Leses av tools/render_film.py. Kameraene følger samme mønster som 'viser': type 'bane' er retning i grader fra nord, avstand og kote fra midten av bebyggelsen, type 'bygg' er punkter i husets lokale aksesystem i millimeter. Solretningen regnes ut for tomtas posisjon på tidspunktet under.",

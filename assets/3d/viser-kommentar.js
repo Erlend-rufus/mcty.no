@@ -181,6 +181,7 @@ function kobleTil(rot, blokk, skjema, v, lenke) {
     if (k.rom && romnavn.has(k.rom) && v.etasje().inne.length) v.velgRom(k.rom);
     if (k.kamera && k.sikte) {
       styring.dispatchEvent({ type: 'start' }); /* stopper kamerabevegelsen etasjevalget startet */
+      if (v.friKamera) v.friKamera(); /* ut av øyehøyde, der kameraet ellers er låst til ett punkt */
       kamera.position.set(k.kamera[0], k.kamera[1], k.kamera[2]);
       styring.target.set(k.sikte[0], k.sikte[1], k.sikte[2]);
       styring.update();
