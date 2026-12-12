@@ -1,0 +1,83 @@
+{
+ "_merknad": "Laget av docs/3d-geitevikja/tools/bibliotek/lag_himmel.py. sol.u er solas plass i bildet (0 til 1 fra venstre). sol.blender_retning er retningen mot sola i Blender (z opp) med himmelen urotert. Roter himmelen om loddlinja til sola står der sol-modulen sier, og legg sola inn som retningslys med oppgitt styrke (bestråling, samme enhet som _lys.hdr).",
+ "himler": {
+  "overskyet": {
+   "beskrivelse": "Helt overskyet, mykt lys uten skygger",
+   "kilde": "Poly Haven: overcast_soil_puresky (CC0)",
+   "lys": "overskyet_lys.hdr",
+   "bakgrunn": "overskyet_bakgrunn.webp",
+   "bakgrunn_eksponering": 0.55,
+   "cycles": "himmel/overcast_soil_puresky/overcast_soil_puresky_4k.hdr",
+   "himmellys_vannrett_rgb": [
+    4.7,
+    4.66,
+    4.68
+   ],
+   "sol": null
+  },
+  "lettskyet": {
+   "beskrivelse": "Lett skyet med høy sol, klart sommerlys",
+   "kilde": "Poly Haven: kloofendal_48d_partly_cloudy_puresky (CC0)",
+   "lys": "lettskyet_lys.hdr",
+   "bakgrunn": "lettskyet_bakgrunn.webp",
+   "bakgrunn_eksponering": 0.55,
+   "cycles": "himmel/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+   "himmellys_vannrett_rgb": [
+    1.36,
+    1.56,
+    2.23
+   ],
+   "sol": {
+    "u": 0.5952,
+    "hoyde_grader": 47.9,
+    "blender_retning": [
+     0.5543,
+     -0.3775,
+     0.7417
+    ],
+    "styrke_rgb": [
+     4.34,
+     4.38,
+     3.98
+    ],
+    "farge": [
+     0.991,
+     1.0,
+     0.909
+    ]
+   }
+  },
+  "ettermiddag": {
+   "beskrivelse": "Lav ettermiddagssol, varmt lys og lange skygger",
+   "kilde": "Poly Haven: qwantani_late_afternoon_puresky (CC0)",
+   "lys": "ettermiddag_lys.hdr",
+   "bakgrunn": "ettermiddag_bakgrunn.webp",
+   "bakgrunn_eksponering": 0.55,
+   "cycles": "himmel/qwantani_late_afternoon_puresky/qwantani_late_afternoon_puresky_4k.hdr",
+   "himmellys_vannrett_rgb": [
+    1.07,
+    1.37,
+    1.82
+   ],
+   "sol": {
+    "u": 0.6004,
+    "hoyde_grader": 19.1,
+    "blender_retning": [
+     0.7633,
+     -0.5572,
+     0.3268
+    ],
+    "styrke_rgb": [
+     9.18,
+     7.4,
+     5.25
+    ],
+    "farge": [
+     1.0,
+     0.806,
+     0.571
+    ]
+   }
+  }
+ }
+}

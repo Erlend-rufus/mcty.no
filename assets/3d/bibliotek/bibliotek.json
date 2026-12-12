@@ -1,0 +1,91 @@
+{
+ "_merknad": "Ressursbibliotek for 3D-scenene. Laget av docs/3d-geitevikja/tools/bibliotek/bygg_bibliotek.sh. Kilder og lisenser står i docs/3d-geitevikja/RESSURSER.md. Alt her er CC0 fra Poly Haven eller egenprodusert.",
+ "oversikter": {
+  "traer": "traer/traer.json",
+  "materialer": "materialer/materialer.json",
+  "himmel": "himmel/himmel.json",
+  "terreng": "terreng/terreng.json"
+ },
+ "terrengoppskrift": "terreng/terrengoppskrift.js",
+ "bytes_totalt": 2255456,
+ "grupper": {
+  "himmel": {
+   "bytes": 279013,
+   "filer": {
+    "ettermiddag_bakgrunn.webp": 10162,
+    "ettermiddag_lys.hdr": 73776,
+    "himmel.json": 2127,
+    "lettskyet_bakgrunn.webp": 30314,
+    "lettskyet_lys.hdr": 73776,
+    "overskyet_bakgrunn.webp": 15082,
+    "overskyet_lys.hdr": 73776
+   }
+  },
+  "materialer": {
+   "bytes": 861382,
+   "filer": {
+    "berg_farge.webp": 21204,
+    "berg_normal.webp": 16178,
+    "berg_ruhet.webp": 6230,
+    "betong_farge.webp": 2662,
+    "betong_normal.webp": 772,
+    "betong_ruhet.webp": 178,
+    "dekke_farge.webp": 8486,
+    "dekke_normal.webp": 2568,
+    "dekke_ruhet.webp": 1048,
+    "fjaere_farge.webp": 22264,
+    "fjaere_normal.webp": 67702,
+    "fjaere_ruhet.webp": 2096,
+    "gress_farge.webp": 35802,
+    "gress_normal.webp": 91124,
+    "gress_ruhet.webp": 3822,
+    "grus_farge.webp": 70988,
+    "grus_normal.webp": 115290,
+    "grus_ruhet.webp": 836,
+    "kledning_farge.webp": 2650,
+    "kledning_normal.webp": 5282,
+    "kledning_ruhet.webp": 2764,
+    "lyng_farge.webp": 34824,
+    "lyng_normal.webp": 85426,
+    "lyng_ruhet.webp": 422,
+    "materialer.json": 6546,
+    "mork_farge.webp": 1898,
+    "mork_normal.webp": 5924,
+    "mork_ruhet.webp": 3320,
+    "mose_farge.webp": 18098,
+    "mose_normal.webp": 31444,
+    "mose_ruhet.webp": 2266,
+    "mur_farge.webp": 22602,
+    "mur_normal.webp": 92694,
+    "mur_ruhet.webp": 562,
+    "sjo_normal.webp": 2320,
+    "sokkel_farge.webp": 6222,
+    "sokkel_normal.webp": 61692,
+    "sokkel_ruhet.webp": 562,
+    "tak_farge.webp": 2356,
+    "tak_normal.webp": 1992,
+    "tak_ruhet.webp": 266
+   }
+  },
+  "terreng": {
+   "bytes": 205424,
+   "filer": {
+    "terreng-splat.png": 201837,
+    "terreng.json": 688,
+    "terrengoppskrift.js": 2899
+   }
+  },
+  "traer": {
+   "bytes": 909637,
+   "filer": {
+    "bjork.glb": 149024,
+    "einer.glb": 154724,
+    "furu.glb": 150144,
+    "gran.glb": 138728,
+    "kratt.glb": 155000,
+    "lyng.glb": 158788,
+    "traer.json": 3229
+   }
+  }
+ }
+}
