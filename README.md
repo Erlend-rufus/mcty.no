@@ -17,6 +17,7 @@ Nettside for MCTY (MCTY Eiendom AS, org.nr 935 896 134). Statisk site, ingen bui
 - [ ] Legg inn Google Search Console + cookiefri analyse (f.eks. Plausible)
 - [ ] Opprett Google Business Profile og LinkedIn-side
 - [ ] Erstatt «Etter»-illustrasjonen med ferdigfoto når prosjektet står klart (behold «Illustrasjon»-merking på renders)
+- [ ] Geitevikja: gå gjennom listen «Det som gjenstår før lansering» i `docs/3d-geitevikja/FASE6.md`
 
 ## Struktur
 

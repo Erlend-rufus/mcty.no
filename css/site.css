@@ -428,3 +428,7 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .punkter { margin-top: 1.6rem; max-width: 46rem; }
 .punkter li, .romliste li { margin-bottom: 0.4rem; }
 .andre-vei { margin-top: 4rem; font-size: 0.95rem; }
+
+/* Kontrast: menyknappen arvet lys tekst fra menylenkene, og personvernlinjen i mørke skjema var for mørk. */
+nav.hoved a.btn--primar, nav.hoved a.btn--primar:hover { color: #1A1712; }
+.skjema--lys-side .gdpr { color: var(--note); }
