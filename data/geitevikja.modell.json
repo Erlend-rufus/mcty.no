@@ -3795,6 +3795,285 @@
   ],
   "glass_alfa": 0.2
  },
+ "kilder": {
+  "_merknad": "Kildelaget i webviseren (assets/3d/viser-kilder.js). Hver del av geometrien har én oppføring i 'deler'. Nøkkelen er det fjerde leddet i nodenavnet i GLB-filene: <objekt>__<gruppe>__<materiale>__<del>. tools/bygg_modell.py avbryter hvis en del mangler her. En del uten dokumentert kilde skal ha klassen 'udokumentert', aldri 'tegning'. 'tekst' vises i klartekst til besøkende, 'begrunnelse' sier hvorfor delen har fått klassen sin, 'merknad' er det som bør kontrolleres. Se docs/3d-geitevikja/FASE7-kildelag.md.",
+  "klasser": {
+   "tegning": {
+    "navn": "Målt på arkitekttegning",
+    "farge": "#56B4E9",
+    "forklaring": "Målsatt på tegningen, eller målt i tegningens vektorlinjer. Tegningsnummeret står på hver del."
+   },
+   "kartverket": {
+    "navn": "Hentet fra Kartverket",
+    "farge": "#F0E442",
+    "forklaring": "Høydedata fra Kartverket."
+   },
+   "antatt": {
+    "navn": "Antatt eller tolket",
+    "farge": "#D55E00",
+    "forklaring": "Står ikke på tegningene, eller er tolket ut fra dem. Bør kontrolleres."
+   },
+   "udokumentert": {
+    "navn": "Ikke dokumentert",
+    "farge": "#CC79A7",
+    "forklaring": "Kilden er ikke oppgitt i modelldataene."
+   }
+  },
+  "deler": {
+   "yttervegg": {
+    "navn": "Yttervegger",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A30-01"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: ytre mål 14 400 × 8 400 mm er målsatt. Høydene er fra snitt A30-01.",
+    "begrunnelse": "Ytre mål er målsatt i plan, og etasjehøydene er målsatt i snitt. Se typologi.ytre_mal, typologi.hoyder og typologi.vegg."
+   },
+   "apninger": {
+    "navn": "Vinduer og ytterdører",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A40-01",
+     "A40-02"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: bredde og høyde er påskrevet hver åpning. Plasseringen er lest av fasadene A40-01 og A40-02.",
+    "begrunnelse": "Størrelsene er påskrevet. Plassering, losholt og karmbredde er målt i tegningens vektorlinjer. Se kilde per åpning i typologi.apninger.",
+    "merknad": "Karmbredden er lest av tegningene og er ikke målsatt. Ett vindu i 1. etasje på terrassefasaden er tegnet 44 mm høyere enn de tre andre på A40-02, og modellen bruker samme brystning på alle fire. Hvor dypt karm og glass står i veggen, er ikke hentet fra tegningene."
+   },
+   "sokkel": {
+    "navn": "Sokkel",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-02",
+     "A30-01"
+    ],
+    "tekst": "Målt på A40-02: det lyse feltet mellom kledning og terreng. Overkanten er gulvet i 1. etasje fra A30-01.",
+    "begrunnelse": "Feltet er lest av fasadetegningen. Gulv og planert terreng er målsatt i snitt. Se typologi.hoyder og materialer.sokkel.",
+    "merknad": "Underkanten, 60 mm under planert terreng, har ingen oppgitt kilde."
+   },
+   "carport": {
+    "navn": "Carport: søyle og dekke",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A40-01"
+    ],
+    "tekst": "Målt på A20-02: 3 000 mm bred, 4 713 mm under bygget og 1 357 mm foran. Søylen i ytre hjørne er lest av A40-01.",
+    "begrunnelse": "Aksemålene er målsatt i plan. Søylen er målt i tegningens vektorlinjer. Se typologi.carport.",
+    "merknad": "Tykkelsen på dekket har ingen oppgitt kilde. Arealet på carporten er oppgitt ulikt på A10-01 og A20-02, og er ikke avklart."
+   },
+   "terrasse": {
+    "navn": "Terrasse: gulv, rekkverk, skillevegg og søyler",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-03",
+     "A40-02"
+    ],
+    "tekst": "Målt på A20-03: dybden 1 257 mm er målsatt. Rekkverk, skillevegg og søyler er lest av A40-02.",
+    "begrunnelse": "Dybden er målsatt. Resten er målt i fyllflatene på fasadetegningen. Se typologi.terrasse.",
+    "merknad": "Rekkverk, skillevegg og søyler er ikke målsatt."
+   },
+   "band": {
+    "navn": "Etasjeskiller med mørkt bånd",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02",
+     "A30-01"
+    ],
+    "tekst": "Målt på A40-01 og A40-02: båndet er 400 mm høyt og går ut til terrassekanten. Høyden over gulv følger snitt A30-01.",
+    "begrunnelse": "Båndet er målt i fyllflatene på fasadetegningene, etasjeskilleren er målsatt i snitt. Se typologi.band og typologi.hoyder."
+   },
+   "hjornebord": {
+    "navn": "Mørke hjørnebord og midtfelt",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01"
+    ],
+    "tekst": "Målt på A40-01: mørke loddrette felt, 300 mm brede, i hjørnene i 2. etasje og midt på bakveggen.",
+    "begrunnelse": "Feltene er målt i fyllflatene på fasadetegningen. Se typologi.hjornebord.",
+    "merknad": "Feltene er ikke målsatt. Tykkelsen ut fra veggen har ingen oppgitt kilde."
+   },
+   "tak": {
+    "navn": "Tak og gesims",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02",
+     "A30-01",
+     "A30-02"
+    ],
+    "tekst": "Målt på A40-01 og A40-02: gesimskassen er 600 mm høy, med utstikk hele veien rundt. Topp gesims er kontrollert mot A30-01 og A30-02.",
+    "begrunnelse": "Gesimskassen er målt i fyllflatene på fasadetegningene. Gesimskoten er målsatt og kontrolleres av byggeskriptet. Se typologi.tak og bygg.",
+    "merknad": "Takfall og sluk står ikke på tegningene. Taket er bygget flatt."
+   },
+   "piper": {
+    "navn": "Lufterør på taket",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02"
+    ],
+    "tekst": "Lest av A40-01 og A40-02. Diameter og høyde er ikke målsatt.",
+    "begrunnelse": "Målt i tegningens vektorlinjer. Se typologi.piper_kilde.",
+    "merknad": "Diameter og høyde bør bekreftes."
+   },
+   "mur": {
+    "navn": "Støttemurer",
+    "klasse": "tegning",
+    "tegning": [
+     "A30-03",
+     "A10-01"
+    ],
+    "tekst": "Målt på A30-03 for høyder og A10-01 for plassering.",
+    "begrunnelse": "Høydene er målsatt på murtegningen, planlinjene er lest maskinelt fra situasjonsplanen. Se murer og tomt.murlinjer.",
+    "merknad": "Mur 2 og Mur 6 har avvik mellom målsatt lengde og planlinje, og Mur 5 er ikke målsatt. Murtykkelsen og dybden under terreng har ingen oppgitt kilde."
+   },
+   "gjerde": {
+    "navn": "Gjerde på murene",
+    "klasse": "tegning",
+    "tegning": [
+     "A30-03"
+    ],
+    "tekst": "Lest av A30-03, som viser spilegjerde på alle murene. Høyden 1 000 mm er ikke målsatt.",
+    "begrunnelse": "Høyden er målt i tegningens vektorlinjer. Se murer.gjerde_kilde.",
+    "merknad": "Gjerdet er bygget som en tett plate. Spilene er ikke modellert, og tykkelsen har ingen oppgitt kilde."
+   },
+   "plata": {
+    "navn": "Planert terreng på tomta",
+    "klasse": "antatt",
+    "tegning": [
+     "A30-02"
+    ],
+    "tekst": "Tolket: kotene 23,30 og 24,30 står på A30-02, men tegningene viser bare fire profiler. Utstrekningen av platåene mellom profilene er en tolkning.",
+    "begrunnelse": "Modelldataene sier selv at regelen for nytt terreng er en tolkning av profilene, ikke en innmålt flate. Se terreng.",
+    "merknad": "Grensen mellom øvre og nedre platå og skjæringen bak husene bør kontrolleres mot utomhusplanen."
+   },
+   "terreng": {
+    "navn": "Terreng rundt platåene",
+    "klasse": "antatt",
+    "tegning": [
+     "A30-02"
+    ],
+    "tekst": "Tolket: interpolert mellom de fire terrengprofilene på A30-02. Utenfor tomta er terrenget ekstrapolert og kan bare brukes som bakgrunn.",
+    "begrunnelse": "Bare fire profiler finnes. Flaten mellom dem er regnet ut, ikke målt. Se terreng og tomt.profiler.",
+    "merknad": "Profil 5 mangler på A30-02, så terrenget ved parkeringen i nordøst er ikke dokumentert. Terrenget i 3D-visningen er ikke hentet fra Kartverket."
+   },
+   "innervegg": {
+    "navn": "Innervegger",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A30-01"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: veggflatene er lest maskinelt fra plantegningene. Takhøydene er fra A30-01, og innerdørene er påskrevet 9x21.",
+    "begrunnelse": "Veggflatene er vektorflater i plantegningene. Høydene er målsatt i snitt. Se interior.",
+    "merknad": "Veggene rundt trapperommet i 2. etasje er bygget i full høyde. Tegningen oppgir ikke om de er lave rekkverksvegger."
+   },
+   "romgulv": {
+    "navn": "Romflater",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: hvert rom er soneflaten fra plantegningen.",
+    "begrunnelse": "Soneflatene er vektorflater i plantegningene, og byggeskriptet kontrollerer flatene mot påskriften. Se kilde per rom i interior.",
+    "merknad": "Terrassen er bygget som hele dekket mellom skillevegg og gavl, som er noe større enn flaten på tegningen. Fargene i vanlig visning er sonefarger fra plantegningene, ikke materialvalg."
+   },
+   "mobler": {
+    "navn": "Møbler og kjøkkeninnredning",
+    "klasse": "antatt",
+    "tegning": [
+     "A20-02",
+     "A20-03"
+    ],
+    "tekst": "Antatt: møbler og kjøkken er ikke en del av tegningsgrunnlaget. Plasseringen følger symbolene på A20-02 og A20-03, og høydene er vanlige standardmål.",
+    "begrunnelse": "Symbolene på plantegningene er arkitektens illustrasjon og har ingen høyder. Se mobler.",
+    "merknad": "Illustrasjon, ikke en leveransebeskrivelse. Bolig B er speilet om skilleveggen."
+   },
+   "trapp": {
+    "navn": "Trapp",
+    "klasse": "antatt",
+    "tegning": [
+     "A20-03",
+     "A20-02"
+    ],
+    "tekst": "Antatt: tegningene oppgir ikke antall opptrinn. Modellen har 16 opptrinn à 180,4 mm. Inntrinnene på 198 mm er lest av A20-03.",
+    "begrunnelse": "Antall opptrinn er ikke målsatt, og snittene skjærer ikke gjennom trappa. Se interior.trapp.antakelse.",
+    "merknad": "Alternativet er 17 opptrinn à 169,8 mm. Inntrinn på 198 mm er grunnere enn vanlig i en boligtrapp. Trinnene er bygget som massive blokker, uten vanger og rekkverk. Bør bekreftes med Aasebø Sag."
+   }
+  },
+  "generelt": [
+   {
+    "navn": "Farger",
+    "klasse": "antatt",
+    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene. NCS- eller RAL-koder er ikke oppgitt."
+   },
+   {
+    "navn": "Speiling",
+    "klasse": "antatt",
+    "tekst": "Begge husene er plassert uten speiling. Tegningene avgjør ikke om de to husene er speilvendte."
+   },
+   {
+    "navn": "Plassering og høyde",
+    "klasse": "tegning",
+    "tekst": "Husenes plassering og dreining er lest av situasjonsplanen A10-01. Gulvkotene 23,55 og 24,55 følger av A30-02."
+   }
+  ],
+  "udokumenterte_verdier": [
+   {
+    "del": "mur",
+    "verdi": "Murtykkelse 150 mm",
+    "sted": "murer.tykkelse"
+   },
+   {
+    "del": "mur",
+    "verdi": "Muren går 0,3 m under eksisterende terreng",
+    "sted": "tools/bygg_modell.py, murer()"
+   },
+   {
+    "del": "gjerde",
+    "verdi": "Gjerdet er en tett plate, 40 mm tykk",
+    "sted": "tools/bygg_modell.py, murer()"
+   },
+   {
+    "del": "sokkel",
+    "verdi": "Underkant sokkel 310 mm under gulv, 60 mm under planert terreng",
+    "sted": "typologi.hoyder.underkant_sokkel"
+   },
+   {
+    "del": "carport",
+    "verdi": "Dekket i carporten er 30 mm tykt",
+    "sted": "tools/bygg_modell.py, bygg_hus()"
+   },
+   {
+    "del": "hjornebord",
+    "verdi": "Hjørnebordene står 15 mm ut fra kledningen",
+    "sted": "tools/bygg_modell.py, bygg_hus()"
+   },
+   {
+    "del": "apninger",
+    "verdi": "Karm står 40 til 140 mm og glass 80 til 100 mm innenfor kledningsflaten",
+    "sted": "tools/bygg_modell.py, vegg()"
+   },
+   {
+    "del": "terreng",
+    "verdi": "Overgangssone på 2 m mot eksisterende terreng der grensen ikke har mur, og margin på 8 m rundt tomta",
+    "sted": "terreng.overgang_ved_grense_m og terreng.margin_m"
+   },
+   {
+    "del": "generelt",
+    "verdi": "Fargene på dekke, mur, terreng og platå har ingen kilde per farge",
+    "sted": "materialer"
+   }
+  ]
+ },
  "avvik": [
   "Gesims: tegningenes 6 490 er målt fra planert terreng, ikke fra gulv. Over gulv 1. etasje er gesimsen 6 240.",
   "Profil 4 oppgir gesims 30,69 på øvre hus, profil 2 oppgir 30,79. Modellen bruker 30,79, som følger av gulv 24,55 pluss 6,24.",
