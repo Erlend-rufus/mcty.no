@@ -27,7 +27,7 @@ const TEKST = {
   utenWebgl: 'Nettleseren din kan ikke vise 3D-modellen. Bildet viser prosjektet fra samme modell.',
   feil: 'Modellen kunne ikke lastes. Bildet viser prosjektet fra samme modell.',
   lasterRom: 'Laster rommene.',
-  romKlar: 'Trykk på et rom, eller velg det i listen, for å se areal og takhøyde.',
+  romKlar: 'Trykk på et rom, eller velg det i listen, for å se mer om rommet.',
   romFeil: 'Rommene kunne ikke lastes. Bygget vises uten innvendige vegger.',
   velgRom: 'Velg rom',
   bolig: 'Bolig',
@@ -265,9 +265,9 @@ async function last(rot, flate) {
       const d = romdata.get(valgtRom);
       rominfo.textContent = !d ? '' : [
         d.rom.navn + ', ' + TEKST.bolig.toLowerCase() + ' ' + d.rom.bolig + ', ' + d.etasje.navn.toLowerCase() + '.',
-        TEKST.areal + ' ' + tall(d.rom.areal_tegning, 1) + ' m² ' + TEKST.arealKilde + '.',
+        modell.viser && modell.viser.vis_areal === true ? TEKST.areal + ' ' + tall(d.rom.areal_tegning, 1) + ' m² ' + TEKST.arealKilde + '.' : '',
         d.rom.takhoyde ? TEKST.takhoyde + ' ' + tall(d.rom.takhoyde / 1000, 2) + ' m.' : '',
-      ].join(' ').trim();
+      ].filter(Boolean).join(' ');
     }
     tegn();
   };
