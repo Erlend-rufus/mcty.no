@@ -546,7 +546,7 @@
    ],
    "kilde": "A40-02 fyllfarge",
    "tre": {
-    "_merknad": "Eierens beslutning: kledningen vises som stående trekledning. Tresort, overflate og farge er valgt som illustrasjon og er ikke et materialvalg. Feltet leses av docs/3d-geitevikja/tools/scene/hus.py (Cycles). Webviseren og AR bruker fortsatt 'farge' over og kan følge etter.",
+    "_merknad": "Eierens beslutning: kledningen vises som stående trekledning. Tresort, overflate og farge er valgt som illustrasjon og er ikke et materialvalg. Feltet leses av docs/3d-geitevikja/tools/scene/hus.py (Cycles) og av webviseren (assets/3d/viser-lys.js). AR-filene bruker fortsatt 'farge' over.",
     "status": "illustrasjon, ikke materialvalg",
     "type": "stående trekledning, lys furu eller gran som har begynt å gråne",
     "retning": "stående",
