@@ -21,7 +21,9 @@
   "min_bygg_m2": 20,
   "min_planandel": 0.35,
   "min_vegetasjon_m2": 6,
-  "overgang_m": 12.0
+  "overgang_m": 12.0,
+  "vegetasjon_glattet_over_m": 2.5,
+  "vegetasjon_kant_avrundet_over_m": 3.0
  },
  "kontroll": {
   "tomta_i_dag": {
@@ -95,7 +97,7 @@
    "fjernterreng": 26368,
    "sjo": 2,
    "vegetasjon": 26012,
-   "nabobygg": 5897
+   "nabobygg": 2157
   }
  },
  "bygg": [
@@ -130,8 +132,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    16.73,
-    17.3
+    17.14,
+    17.14
    ]
   },
   {
@@ -169,8 +171,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    5.5,
-    8.05
+    6.85,
+    6.85
    ]
   },
   {
@@ -212,8 +214,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    25.33,
-    25.47
+    25.39,
+    25.39
    ]
   },
   {
@@ -271,8 +273,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    10.0,
-    14.4
+    12.71,
+    12.71
    ]
   },
   {
@@ -306,8 +308,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    21.08,
-    23.38
+    22.4,
+    22.4
    ]
   },
   {
@@ -341,8 +343,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    17.9,
-    18.53
+    18.3,
+    18.3
    ]
   },
   {
@@ -392,8 +394,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    26.74,
-    27.89
+    27.48,
+    27.48
    ]
   },
   {
@@ -435,8 +437,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    21.28,
-    22.07
+    21.74,
+    21.74
    ]
   },
   {
@@ -510,8 +512,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    25.79,
-    28.14
+    26.96,
+    26.96
    ]
   },
   {
@@ -545,8 +547,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    26.54,
-    26.58
+    26.55,
+    26.55
    ]
   },
   {
@@ -592,8 +594,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    32.82,
-    33.0
+    32.86,
+    32.86
    ]
   },
   {
@@ -631,8 +633,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.43,
-    21.87
+    21.53,
+    21.53
    ]
   },
   {
@@ -702,8 +704,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    33.33,
-    37.05
+    35.27,
+    35.27
    ]
   },
   {
@@ -753,8 +755,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    1.98,
-    5.12
+    4.28,
+    4.28
    ]
   },
   {
@@ -808,8 +810,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    28.26,
-    33.1
+    31.46,
+    31.46
    ]
   },
   {
@@ -851,8 +853,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    3.31,
-    4.66
+    4.17,
+    4.17
    ]
   },
   {
@@ -906,8 +908,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    35.46,
-    36.48
+    35.92,
+    35.92
    ]
   },
   {
@@ -1037,8 +1039,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    23.04,
-    28.02
+    25.31,
+    25.31
    ]
   },
   {
@@ -1080,8 +1082,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    17.83,
-    18.01
+    17.94,
+    17.94
    ]
   },
   {
@@ -1175,8 +1177,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    32.31,
-    34.47
+    33.59,
+    33.59
    ]
   },
   {
@@ -1218,8 +1220,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    18.91,
-    20.65
+    19.85,
+    19.85
    ]
   },
   {
@@ -1257,8 +1259,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    29.94,
-    30.23
+    30.11,
+    30.11
    ]
   },
   {
@@ -1312,8 +1314,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    19.2,
-    22.26
+    21.71,
+    21.71
    ]
   },
   {
@@ -1347,8 +1349,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    18.43,
-    19.18
+    19.07,
+    19.07
    ]
   },
   {
@@ -1414,8 +1416,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    25.91,
-    29.36
+    27.93,
+    27.93
    ]
   },
   {
@@ -1513,8 +1515,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    23.34,
-    23.52
+    23.41,
+    23.41
    ]
   },
   {
@@ -1548,8 +1550,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.96,
-    21.14
+    21.02,
+    21.02
    ]
   },
   {
@@ -1599,8 +1601,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.95,
-    22.93
+    22.48,
+    22.48
    ]
   },
   {
@@ -1666,8 +1668,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.62,
-    24.59
+    23.84,
+    23.84
    ]
   },
   {
@@ -1753,8 +1755,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    23.88,
-    24.59
+    23.97,
+    23.97
    ]
   },
   {
@@ -1832,8 +1834,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.58,
-    21.0
+    20.85,
+    20.85
    ]
   },
   {
@@ -1891,8 +1893,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    23.53,
-    27.77
+    26.85,
+    26.85
    ]
   },
   {
@@ -1942,8 +1944,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.95,
-    21.06
+    20.99,
+    20.99
    ]
   },
   {
@@ -1977,8 +1979,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    32.34,
-    34.57
+    33.78,
+    33.78
    ]
   },
   {
@@ -2012,8 +2014,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    20.33,
-    22.86
+    22.25,
+    22.25
    ]
   },
   {
@@ -2087,8 +2089,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    24.87,
-    26.99
+    26.93,
+    26.93
    ]
   },
   {
@@ -2154,8 +2156,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    21.15,
-    22.88
+    22.04,
+    22.04
    ]
   },
   {
@@ -2221,8 +2223,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    28.37,
-    29.72
+    29.12,
+    29.12
    ]
   },
   {
@@ -2268,8 +2270,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    23.21,
-    25.87
+    25.26,
+    25.26
    ]
   },
   {
@@ -2311,8 +2313,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    19.37,
-    19.74
+    19.61,
+    19.61
    ]
   },
   {
@@ -2358,8 +2360,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    29.71,
-    31.62
+    30.85,
+    30.85
    ]
   },
   {
@@ -2405,8 +2407,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    39.16,
-    45.39
+    41.63,
+    41.63
    ]
   },
   {
@@ -2460,8 +2462,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    26.38,
-    27.09
+    26.94,
+    26.94
    ]
   },
   {
@@ -2515,8 +2517,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    24.01,
-    28.16
+    25.6,
+    25.6
    ]
   },
   {
@@ -2578,8 +2580,8 @@
    ],
    "pa_tomta": false,
    "tak_i_modellen_kote": [
-    32.24,
-    34.86
+    34.23,
+    34.23
    ]
   }
  ]

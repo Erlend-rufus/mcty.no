@@ -68,15 +68,18 @@ function velg(gruppe, aktiv) {
  * at viseren skal virke. Nodenavnene slutter på terreng, fjernterreng, sjo, vegetasjon
  * eller nabobygg.
  */
-function lastOmgivelser(T, laster, rot, scene, kamera, tegn) {
+function lastOmgivelser(T, laster, rot, scene, kamera, tegn, deler, lys) {
   const url = rot.dataset.glbOmgivelser;
   if (!url) return Promise.resolve(null);
   return laster.loadAsync(url).then((g) => {
     let ytterst = 0;
+    const nett = [];
     g.scene.traverse((o) => {
       if (!o.isMesh) return;
-      const del = o.name.split('__').pop();
-      o.userData = { objekt: 'omgivelser', gruppe: 'ute', materiale: del };
+      /* Nodenavnene er omgivelser__ute__<materiale>__<del i kildelaget>. */
+      const del = o.name.split('__')[2];
+      o.userData = { objekt: 'omgivelser', gruppe: 'ute', materiale: del, eget: o.material };
+      nett.push(o);
       o.material.side = T.DoubleSide;
       o.castShadow = false;
       o.receiveShadow = del === 'terreng';
@@ -95,7 +98,10 @@ function lastOmgivelser(T, laster, rot, scene, kamera, tegn) {
      */
     kamera.far = Math.max(kamera.far, ytterst * 1.5);
     kamera.updateProjectionMatrix();
-    scene.fog = { isFog: true, color: scene.background, near: ytterst * 0.25, far: ytterst * 0.7 };
+    if (lys) { lys.utstyr(nett); lys.dis(ytterst); } else scene.fog = { isFog: true, color: scene.background, near: ytterst * 0.25, far: ytterst * 0.7 };
+    /* Kildelaget skal kjenne omgivelsene, se viser-kilder.js. */
+    deler.push(...nett);
+    rot.dispatchEvent(new CustomEvent('viser:omgivelser'));
     tegn();
     return g.scene;
   }).catch((e) => {
@@ -135,6 +141,8 @@ function init(rot) {
 }
 
 async function last(rot, flate) {
+  /* Lys og materialer ligger i egen fil. Uten den vises modellen i arbeidsfarger som før. */
+  const lysmodul = import('./viser-lys.js').catch((e) => { console.warn('Lys og materialer kunne ikke lastes.', e); return null; });
   const [T, modell] = await Promise.all([
     import(VENDOR),
     fetch(rot.dataset.modell).then((r) => {
@@ -198,6 +206,12 @@ async function last(rot, flate) {
   sol.shadow.bias = -0.0006;
   sol.shadow.normalBias = 0.05;
   scene.add(sol, sol.target);
+  /*
+   * Koblingspunkt mot viser-lys.js, som eier materialer, bakt omgivelseslys, himmel, lyset
+   * fra himmelen, tonemapping og sjø. Retningslyset "sol" over eies ikke av den filen. Den
+   * leser solretningen fra scenen før hver tegning, så himmel og sjø følger sola når den flyttes.
+   */
+  const lys = await lysmodul.then((m) => m && m.koble({ T, rot, modell, renderer, scene, kamera, deler }));
 
   const styring = new T.OrbitControls(kamera, lerret);
   styring.enableDamping = false;
@@ -213,7 +227,7 @@ async function last(rot, flate) {
     if (ventende) return;
     ventende = requestAnimationFrame(() => { ventende = 0; renderer.render(scene, kamera); });
   };
-  rot.omgivelser = lastOmgivelser(T, laster, rot, scene, kamera, tegn);
+  rot.omgivelser = lastOmgivelser(T, laster, rot, scene, kamera, tegn, deler, lys);
   const grense = helboks.clone().expandByScalar(4);
   styring.addEventListener('change', () => {
     styring.target.clamp(grense.min, grense.max);
@@ -293,6 +307,7 @@ async function last(rot, flate) {
           o.visible = false;
           inne.push(o);
         });
+        if (lys) lys.utstyr(inne);
         rot.dispatchEvent(new CustomEvent('viser:interior')); /* kildelaget, se viser-kilder.js */
       });
     }
