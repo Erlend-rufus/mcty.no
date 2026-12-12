@@ -70,7 +70,7 @@ def main() -> int:
     sc = bpy.context.scene
     nett = [o for o in sc.objects if o.type == "MESH"]
     for o in nett:
-        # Navnene er <objekt>__<gruppe>__<materiale>, som i webviseren.
+        # Navnene er <objekt>__<gruppe>__<materiale>__<del>, som i webviseren.
         d = o.name.split("__")
         o["objekt"], o["gruppe"] = d[0], d[1] if len(d) > 1 else "ute"
         for m in o.data.materials:
@@ -140,7 +140,7 @@ def main() -> int:
         hd = json.loads(a.omgivelser.read_text(encoding="utf-8"))
         tomt_v, tomt_f = [], []
         for o in nett:
-            if o.name.split("__")[-1].split(".")[0] in ("terreng", "plata"):
+            if o.name.split("__")[2].split(".")[0] in ("terreng", "plata"):
                 n0 = len(tomt_v)
                 tomt_v += [o.matrix_world @ v.co for v in o.data.vertices]
                 tomt_f += [[n0 + i for i in f.vertices] for f in o.data.polygons]
@@ -263,7 +263,7 @@ def main() -> int:
             return m
         hvit_m, svart_m = flat("maske-bygg", 1.0), flat("maske-terreng", 0.0)
         for o in nett:
-            grunn = o.name.split("__")[-1].split(".")[0] in ("terreng", "plata")
+            grunn = o.name.split("__")[2].split(".")[0] in ("terreng", "plata")
             o.data.materials.clear()
             o.data.materials.append(svart_m if grunn else hvit_m)
         for o in omgivelser:

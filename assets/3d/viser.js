@@ -249,6 +249,7 @@ async function last(rot, flate) {
           o.visible = false;
           inne.push(o);
         });
+        rot.dispatchEvent(new CustomEvent('viser:interior')); /* kildelaget, se viser-kilder.js */
       });
     }
     return interior;
@@ -391,6 +392,9 @@ async function last(rot, flate) {
 
   /* Brukes av tools/poster.mjs for å ta posterbildet fra samme modell. */
   rot.viser = { renderer, scene, kamera, styring, gaTil, punkter, inne, velgRom };
+
+  /* Kildelaget ligger i egen fil og kobles på her. */
+  import('./viser-kilder.js').then((m) => m.koble({ T, rot, modell, kamera, lerret, deler, inne, tegn })).catch((e) => console.error(e));
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);
