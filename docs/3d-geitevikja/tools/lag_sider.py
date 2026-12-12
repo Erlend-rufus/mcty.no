@@ -172,7 +172,7 @@ grunn = '''  <div class="side-hode">
   <section class="stillbilder" aria-labelledby="terreng-tittel">
     <h2 class="serif" id="terreng-tittel">Terrenget før og etter</h2>
     <div class="stillbilder-rutenett">
-''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene. Vist i arbeidsfarger.', 'Tomta med to platåer og støttemurer, modellen uten bearbeiding') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre.', 'Husene på hvert sitt platå. Landskapet utenfor tomta er ikke gjengitt slik det er') + '''    </div>
+''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest, med begge husene, de to platåene og støttemurene, og svaberg ned mot sjøen i forgrunnen.', 'Tomta med to platåer og støttemurer') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Sjøen ligger til venstre i bildet.', 'Husene på hvert sitt platå') + '''    </div>
     <ul class="punkter">
       <li>Det opprinnelige terrenget faller omkring ti meter over tomta, fra omkring kote 31 i øst til omkring kote 21 i vest.</li>
       <li>Husene står på to platåer. Det nedre er planert på kote 23,30 og det øvre på kote 24,30.</li>
@@ -180,7 +180,7 @@ grunn = '''  <div class="side-hode">
       <li>To tomannsboliger gir fire boliger, hver med carport under 2. etasje og terrasse.</li>
       <li>Parkeringen ligger i nordøst, der terrenget er høyest.</li>
     </ul>
-    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
+    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. I bildene er bygningene og murene låst til modellen, mens landskapet er laget med KI. Strandlinjen og høyden ned til sjøen er ikke gjengitt slik de er: platåene ligger 23 og 24 meter over havet. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
   </section>
 
   <section class="tekstblokk" aria-labelledby="modeller-tittel">
