@@ -131,6 +131,27 @@ def jevn_ut(lin, styrke, maks_trinn=3.5):
     return lin * np.exp2(loft)[..., None], loft
 
 
+def glod(lin, eksponering=0.0, styrke=0.12, terskel=3.0, tak=40.0):
+    """Svak glød rundt det lyseste i bildet: sola og blanke reflekser.
+
+    Scenens egen glød regnes i bildeplanet og henger ikke sammen over sømmen. Denne gjør det.
+    Terskel og styrke er scenens (MCTY_etterbehandling, noden «glod»), og terskelen gjelder
+    lysheten etter eksponering, som i scenen. Taket hindrer at ett lite, svært sterkt punkt
+    (sola, eller speilbildet av den i et vindu) bestemmer hele gløden.
+    """
+    from scipy.ndimage import gaussian_filter
+    f = 2.0 ** (-float(eksponering))
+    lum = lin @ LUMA
+    over = np.clip(lum - terskel * f, 0.0, tak * f)
+    kilde = lin * (over / np.maximum(lum, 1e-6))[..., None]
+    b = lin.shape[1]
+    sum_ = np.zeros_like(lin)
+    for sigma, vekt in ((b / 512.0, 0.5), (b / 170.0, 0.3), (b / 57.0, 0.2)):
+        for k in range(3):
+            sum_[..., k] += vekt * gaussian_filter(kilde[..., k], sigma, mode=["nearest", "wrap"])
+    return lin + styrke * sum_
+
+
 # ---------------------------------------------------------------- skalering og lagring
 
 def skaler(bilde, bredde):
@@ -214,10 +235,10 @@ def utsnitt(bilde, midt_retning, retning, helning, synsfelt, b=800, h=600):
     return cv2.remap(bilde, u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 
 
-def kontrollbilder(byte, meta, navn):
+def kontrollbilder(byte, meta, navn, mappe=KONTROLL):
     """Flatt bilde med himmelretninger, og seks utsnitt: fire retninger, opp og ned."""
     import cv2
-    os.makedirs(KONTROLL, exist_ok=True)
+    os.makedirs(mappe, exist_ok=True)
     midt = meta["midt_retning"]
     flat = cv2.resize(byte, (1600, 800), interpolation=cv2.INTER_AREA)
     flat = np.ascontiguousarray(flat[..., ::-1])
@@ -228,7 +249,7 @@ def kontrollbilder(byte, meta, navn):
         cv2.putText(flat, tekst, (min(x + 6, 1570), 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
     cv2.rectangle(flat, (0, 768), (150, 800), (9, 10, 11), -1)
     cv2.putText(flat, "Illustrasjon", (12, 790), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (234, 240, 242), 1, cv2.LINE_AA)
-    sti_flat = os.path.join(KONTROLL, f"faseD-{navn}-flat.jpg")
+    sti_flat = os.path.join(mappe, f"faseD-{navn}-flat.jpg")
     cv2.imwrite(sti_flat, flat, [cv2.IMWRITE_JPEG_QUALITY, 82])
     ruter = []
     for tekst, retning, helning in [("mot vest", 270, 0), ("mot nord", 0, 0), ("mot ost", 90, 0), ("mot sor", 180, 0),
@@ -238,7 +259,7 @@ def kontrollbilder(byte, meta, navn):
         cv2.putText(u, tekst, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
         ruter.append(u)
     ark = np.concatenate([np.concatenate(ruter[:3], axis=1), np.concatenate(ruter[3:], axis=1)], axis=0)
-    sti_ark = os.path.join(KONTROLL, f"faseD-{navn}-utsnitt.jpg")
+    sti_ark = os.path.join(mappe, f"faseD-{navn}-utsnitt.jpg")
     cv2.imwrite(sti_ark, ark, [cv2.IMWRITE_JPEG_QUALITY, 80])
     return sti_flat, sti_ark
 
@@ -266,6 +287,7 @@ def fremkall_ett(inn, pid, a):
     lin = np.nan_to_num(lin, nan=0.0, posinf=1e4, neginf=0.0)
     som, nabo = somkontroll(lin)
     visning = dict(meta.get("visning") or {})
+    scene_eksponering = float(visning.get("eksponering", 0.0))
     if a.eksponering is not None:
         visning["eksponering"] = a.eksponering
     styrke = a.utjevning if a.utjevning is not None else (meta.get("utjevning", 0.55) if meta.get("inne") else 0.0)
@@ -273,6 +295,9 @@ def fremkall_ett(inn, pid, a):
     if styrke > 0:
         lin, l = jevn_ut(lin, styrke)
         loft = float(np.percentile(l, 50))
+    if meta.get("glod") == "egen":
+        # etter utjevningen, så gløden rundt et vindu ikke løftes sammen med det mørke rommet
+        lin = glod(lin, scene_eksponering)
     visning["eksponering"] = float(visning.get("eksponering", 0.0)) + float(meta.get("ekstra_eksponering", 0.0))
     bilde = agx(lin, visning)
     del lin
@@ -290,7 +315,7 @@ def fremkall_ett(inn, pid, a):
         print(f"  {fil}: {len(data) / 1000:.0f} kB, kvalitet {q}")
         if n["bredde"] == min(2048, b):
             kontroll = byte
-    stier = kontrollbilder(kontroll, meta, pid + ("-test" if a.test else ""))
+    stier = kontrollbilder(kontroll, meta, pid + ("-test" if a.test else ""), a.kontroll)
     x, y, z = meta["pos_scene"]
     return {
         "id": pid,
@@ -371,6 +396,7 @@ def main():
     f.add_argument("--test", action="store_true", help="merk bildene som foreløpige testbilder")
     f.add_argument("--eksponering", type=float, help="overstyr eksponeringen i blendertrinn")
     f.add_argument("--utjevning", type=float, help="overstyr utjevningen mellom inne og ute, 0 til 1")
+    f.add_argument("--kontroll", default=KONTROLL, help="mappe for kontrollbildene")
     f.set_defaults(kjor=fremkall)
     l = s.add_parser("liste", help="vis hva som er rendret")
     l.add_argument("--inn", default=EXR)

@@ -6,14 +6,20 @@ Ett likesidet 360-bilde (ekvirektangulært) per punkt: de åtte utsiktspunktene 
 (`viser.panorama.ute` i samme fil). Scenen er den kanoniske Blender-scenen, se
 docs/3d-geitevikja/FASE-C-scene.md. Hva som er målt og hva som er illustrasjon står der.
 
-Skriptet gjør tre ting som et vanlig stillbilde ikke trenger:
+Selve renderingen gjør render_scene.render() i den kanoniske scenen, så lys, dis, materialer og
+bunnvegetasjon er de samme som i stillbildene. Dette skriptet legger til det et 360-bilde
+trenger i tillegg:
 
-1. Kameraet står vannrett. Midten av bildet peker i punktets blikkretning, og retningen
-   skrives ved siden av bildet, så visningen vet hvor nord er.
-2. Bildet rendres litt bredere enn 360 grader. Overlappet skjæres bort etter at støyen er
-   fjernet, så det ikke blir en søm der bildet møter seg selv.
-3. Utfilen er lineær (OpenEXR). Eksponering og tonekurve legges på etterpå av
+1. Ståstedet regnes fra modelldataene, på samme måte som i viser.js, så bildet og
+   3D-visningen står i samme punkt. Kameraet står vannrett.
+2. Sømmen, der bildet møter seg selv, legges så langt som mulig fra både blikkretningen og
+   sola. Retningen midt i bildet skrives ved siden av bildet, så visningen vet hvor nord er.
+3. Bildet rendres litt bredere enn 360 grader. Overlappet skjæres bort etter at støyen er
+   fjernet, så sømmen ikke synes.
+4. Utfilen er lineær (OpenEXR). Eksponering og tonekurve legges på etterpå av
    fremkall_360.py, så et rom og utsikten gjennom vinduet kan fremkalles hver for seg.
+
+Uten render_scene.py (testscenen fra fase B) rendrer skriptet selv, med egne innstillinger.
 
 Bruk, fra repo-roten. Alt over to minutter skal gå under låsen, og køen tar låsen selv:
 
@@ -41,10 +47,11 @@ LAS = os.path.join(RESSURSER, "render.lock")
 
 # Kvalitetsnivåer. px er bredden på 360 grader. «straler» er taket: adaptiv sampling stopper
 # før når støyen er under terskelen. Tallene er målt, se FASE-D-360.md.
+# «kanon» er endringene fra samme nivå i render_scene.KVALITET når den kanoniske scenen brukes.
 KVALITET = {
-    "prove": {"px": 1024, "straler": 24, "terskel": 0.12, "min": 8},
-    "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12},
-    "full": {"px": 4096, "straler": 128, "terskel": 0.03, "min": 24},
+    "prove": {"px": 1024, "straler": 24, "terskel": 0.12, "min": 8, "kanon": {}},
+    "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12, "kanon": {}},
+    "full": {"px": 4096, "straler": 128, "terskel": 0.03, "min": 24, "kanon": {}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
 
@@ -107,22 +114,41 @@ def punkter(modell, bakke=None):
 
 # ---------------------------------------------------------------- scenen
 
-def apne(blend):
-    """Åpner scenen. Bruker render_scene.apne() når den finnes, så scenens egne forberedelser blir med."""
+def apne(blend, scenekode=None):
+    """Åpner scenen. Returnerer (scene, render_scene). render_scene er None når modulen ikke finnes."""
     import bpy
-    sys.path.insert(0, HER)
+    for mappe in (scenekode, os.environ.get("MCTY_SCENEKODE"), HER):
+        if mappe and os.path.exists(os.path.join(mappe, "render_scene.py")):
+            if mappe not in sys.path:
+                sys.path.insert(0, mappe)
+            break
     try:
-        import render_scene  # noqa: F401  (grensesnittet i FASE-C-scene.md)
+        import render_scene  # grensesnittet i FASE-C-scene.md
     except ImportError:
         render_scene = None
-    if render_scene is not None and hasattr(render_scene, "apne"):
-        try:
-            render_scene.apne(blend)
-        except TypeError:
-            render_scene.apne()
+    if render_scene is not None:
+        render_scene.apne(blend)
     else:
         bpy.ops.wm.open_mainfile(filepath=blend)
     return bpy.context.scene, render_scene
+
+
+def vinkel(a, b):
+    """Minste vinkel fra a til b i grader, med fortegn."""
+    return (b - a + 180.0) % 360.0 - 180.0
+
+
+def midtretning(blikk, sol=None):
+    """Retningen midt i bildet. Sømmen ligger 180 grader fra den.
+
+    Sømmen legges midt i den største buen mellom blikkretningen og sola, altså så langt som
+    mulig fra begge: gløden rundt sola og utsikten skal ikke krysse sømmen.
+    """
+    if sol is None:
+        return blikk % 360.0
+    d = (sol - blikk) % 360.0                 # buen med klokka fra blikket til sola
+    som = blikk + d / 2 if d >= 180.0 else blikk + d + (360.0 - d) / 2
+    return (som + 180.0) % 360.0
 
 
 def bakkefunksjon(sc):
@@ -219,51 +245,118 @@ def rendre(a):
     k = KVALITET[a.kvalitet]
     px = a.px or k["px"]
     modell = les_modell()
-    sc, render_scene = apne(a.blend)
+    a.blend = os.path.abspath(a.blend)
+    sc, render_scene = apne(a.blend, a.scenekode)
     ps = {p["id"]: p for p in punkter(modell, bakkefunksjon(sc))}
     if a.punkt not in ps:
         sys.exit("Ukjent punkt: %s. Kjente: %s" % (a.punkt, ", ".join(ps)))
     p = ps[a.punkt]
     if "pos" not in p:
         sys.exit("Fant ikke terrenget under " + p["id"])
+    if a.flytt:
+        p["pos"] = tuple(float(v) for v in a.flytt.split(","))
     # Modelldataene er fasit for ståstedet, for 3D-visningen står i samme punkt. Scenens eget
-    # kamera for utsiktspunktet brukes bare til å oppdage at scenen og modelldataene er ute av takt.
-    sk = bpy.data.objects.get(p.get("kamera", ""))
-    if sk is not None:
+    # kamera for utsiktspunktet brukes til eksponeringen og til å oppdage at scenen og
+    # modelldataene er ute av takt.
+    sk = bpy.data.objects.get("viser." + p["utsiktspunkt"]) if p.get("utsiktspunkt") else None
+    if sk is not None and not a.flytt:
         avvik = math.dist(tuple(sk.matrix_world.translation), p["pos"])
         if avvik > 0.02:
             print("ADVARSEL: scenens kamera %s står %.3f m fra punktet regnet fra modelldataene" % (sk.name, avvik), flush=True)
+    blikk = p["retning"]
+    sol = sc.get("mcty_sol_asimut")
+    p = dict(p, retning=midtretning(blikk, None if sol is None else float(sol)))
     b, h, kant = sett_kamera(sc, p, px)
-    innstillinger(sc, k, p["inne"], a.straler, a.terskel)
-    if render_scene is not None and hasattr(render_scene, "for_kamera"):
-        # Bunnvegetasjonen i scenen følger kameraet, se FASE-C-scene.md.
-        render_scene.for_kamera(sc.camera)
     os.makedirs(a.ut, exist_ok=True)
     sti = os.path.join(a.ut, p["id"] + ".exr")
-    sc.render.filepath = sti
-    if a.lagre_blend:
-        bpy.ops.wm.save_as_mainfile(filepath=a.lagre_blend, copy=True)
-    t0 = time.time()
-    bpy.ops.render.render(write_still=True)
-    sek = round(time.time() - t0, 1)
     info = {
         "id": p["id"], "navn": p["navn"], "gruppe": p["gruppe"], "inne": p["inne"],
         "utsiktspunkt": p.get("utsiktspunkt"),
         "pos_scene": [round(v, 3) for v in p["pos"]],
         "midt_retning": round(p["retning"], 3),
-        "start_retning": round(p["retning"], 3), "start_helning": round(p.get("helning", 0.0), 1),
+        "start_retning": round(blikk, 3), "start_helning": round(p.get("helning", 0.0), 1),
         "px": [b, h], "kant": kant, "kvalitet": a.kvalitet,
+    }
+    if render_scene is not None:
+        sek = _rendre_kanonisk(a, sc, render_scene, p, sk, (b, h), sti, info)
+    else:
+        innstillinger(sc, k, p["inne"], a.straler, a.terskel)
+        sc.render.filepath = sti
+        if a.lagre_blend:
+            bpy.ops.wm.save_as_mainfile(filepath=a.lagre_blend, copy=True)
+        t0 = time.time()
+        bpy.ops.render.render(write_still=True)
+        sek = round(time.time() - t0, 1)
+        info["visning"] = {"transform": sc.view_settings.view_transform, "look": sc.view_settings.look,
+                           "eksponering": round(sc.view_settings.exposure, 3)}
+    info.update({
         "straler": sc.cycles.samples, "terskel": round(sc.cycles.adaptive_threshold, 4),
         "sprett": [sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.transparent_max_bounces],
-        "sekunder": sek, "kjerner": os.cpu_count(), "scene": os.path.abspath(a.blend),
+        "sekunder": sek, "kjerner": os.cpu_count(), "scene": a.blend,
         "scene_endret": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(os.path.getmtime(a.blend))),
+        "scene_bygget": str(sc.get("mcty_bygget", "")), "soltid": str(sc.get("mcty_soltid", "")),
+        "sol_asimut": None if sol is None else round(float(sol), 2),
         "rendret": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "visning": {"transform": sc.view_settings.view_transform, "look": sc.view_settings.look,
-                    "eksponering": round(sc.view_settings.exposure, 3)},
-    }
+    })
     with open(os.path.join(a.ut, p["id"] + ".json"), "w", encoding="utf-8") as f:
         json.dump(info, f, indent=1, ensure_ascii=False)
     print("rendret %s: %d x %d, %.0f s" % (sti, b, h, sek), flush=True)
+
+
+def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
+    """Rendrer med render_scene.render(), og lagrer resultatet lineært ved siden av."""
+    import bpy
+    kam = sc.camera                                    # panorama-360 fra sett_kamera()
+    for o in list(kam.users_collection):
+        o.objects.unlink(kam)
+    bpy.data.collections["kameraer"].objects.link(kam)
+    # Egenskapene render() leser fra kameraet: eksponering som scenens kamera i samme punkt.
+    kam["mcty_eksponering"] = float(sk.get("mcty_eksponering", 0.0)) if sk is not None else 0.0
+    kam["mcty_skjul"] = ""
+    kam["mcty_inne"] = bool(p["inne"])
+    kam.data.clip_start = sk.data.clip_start if (sk is not None and p.get("bygg")) else 0.05
+    bpy.context.view_layer.update()
+    # Kvalitetsnivået er scenens eget, med endringene som er målt for 360-bilder.
+    q = dict(rs.KVALITET[a.kvalitet], **KVALITET[a.kvalitet].get("kanon", {}))
+    if a.straler:
+        q["straler"] = a.straler
+    if a.terskel:
+        q["terskel"] = a.terskel
+    rs.KVALITET["360"] = q
+    vs = sc.view_settings
+    eksponering = float(sc.get("mcty_eksponering", vs.exposure)) + float(kam["mcty_eksponering"]) + a.eksponering
+    kanon = os.path.splitext(sti)[0] + ".kanon.png"
+    # Gløden i scenens etterbehandling regnes i bildeplanet. I et 360-bilde henger den ikke sammen
+    # over sømmen. Den slås derfor av her, og fremkall_360.py legger på en glød med samme terskel
+    # og styrke som henger sammen rundt hele bildet.
+    g = getattr(sc, "compositing_node_group", None)
+    glod = g.nodes.get("glod") if g is not None else None
+    if glod is not None and a.glod != "kanon":
+        glod.mute = True
+    info["glod"] = a.glod if glod is not None else "ingen"
+    r = sc.render
+    if a.utsnitt:
+        # Bare en del av bildet, for å måle tid og støy i full oppløsning. Brøker av bildet fra øverste venstre hjørne.
+        x0, x1, y0, y1 = (float(v) for v in a.utsnitt.split(","))
+        r.use_border, r.use_crop_to_border = True, True
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1.0 - y1, 1.0 - y0
+        info["utsnitt"] = [x0, x1, y0, y1]
+    else:
+        r.use_border = False
+    if a.lagre_blend:
+        bpy.ops.wm.save_as_mainfile(filepath=a.lagre_blend, copy=True)
+    sek = rs.render(kam.name, px=px, kvalitet="360", ut=kanon, panorama=True, eksponering=a.eksponering, blend=a.blend)
+    # Resultatet ligger fortsatt i minnet. Lagres lineært (uten tonekurve) for fremkall_360.py.
+    im = sc.render.image_settings
+    for_ = (im.file_format, im.color_mode, im.color_depth)
+    im.file_format, im.color_mode, im.color_depth, im.exr_codec = "OPEN_EXR", "RGB", "16", "ZIP"
+    bpy.data.images["Render Result"].save_render(sti, scene=sc)
+    im.file_format = for_[0]
+    im.color_mode, im.color_depth = for_[1], for_[2]
+    info["visning"] = {"transform": vs.view_transform, "look": vs.look, "eksponering": round(eksponering, 3)}
+    info["kanon"] = {k: q[k] for k in sorted(q)}
+    info["kanon_bilde"] = os.path.basename(kanon)
+    return sek
 
 
 # ---------------------------------------------------------------- kø
@@ -286,7 +379,8 @@ def ko(a):
                 continue
         kmd = ["flock", LAS, sys.executable, os.path.abspath(__file__), "rendre", "--punkt", i,
                "--kvalitet", a.kvalitet, "--blend", a.blend, "--ut", a.ut]
-        for flagg, verdi in (("--px", a.px), ("--straler", a.straler), ("--terskel", a.terskel)):
+        for flagg, verdi in (("--px", a.px), ("--straler", a.straler), ("--terskel", a.terskel),
+                             ("--scenekode", a.scenekode), ("--eksponering", a.eksponering), ("--glod", a.glod)):
             if verdi:
                 kmd += [flagg, str(verdi)]
         t0 = time.time()
@@ -395,11 +489,17 @@ def main():
         s.add_argument("--px", type=int, help="bredde på 360 grader, overstyrer kvalitetsnivået")
         s.add_argument("--straler", type=int)
         s.add_argument("--terskel", type=float)
+        s.add_argument("--eksponering", type=float, default=0.0, help="legges til scenens eksponering (blendertrinn)")
+        s.add_argument("--scenekode", help="mappe med render_scene.py, hvis den ikke ligger ved siden av dette skriptet")
+        s.add_argument("--glod", choices=("egen", "kanon"), default="egen",
+                       help="egen: scenens glød slås av og legges på av fremkall_360.py. kanon: scenens egen glød")
 
     r = sub.add_parser("rendre", help="ett punkt")
     felles(r)
     r.add_argument("--punkt", required=True)
     r.add_argument("--lagre-blend", help="lagre en kopi av scenen slik den rendres, til feilsøking")
+    r.add_argument("--flytt", help="x,y,z i scenens akser: prøv et annet ståsted uten å endre modelldataene")
+    r.add_argument("--utsnitt", help="x0,x1,y0,y1 som brøker av bildet: rendre bare en del, for å måle tid og støy")
     r.set_defaults(f=rendre)
     q = sub.add_parser("ko", help="alle punktene, ett om gangen under låsen")
     felles(q)
