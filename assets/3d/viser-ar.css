@@ -1,0 +1,10 @@
+/* «Se i AR» ved 3D-visningen. Lastes av viser-ar.js. */
+.viser-ar { margin-top: 0.6rem; }
+.viser-ar[hidden] { display: none; }
+.viser-ar a.viser-valg { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.viser-ar a.viser-valg img { width: 28px; height: 28px; object-fit: cover; display: block; }
+.viser-ar .viser-hjelp { margin-top: 0.6rem; }
+.viser-ar-status:empty { display: none; }
+.viser-ar-status { font-size: 0.85rem; color: var(--lys); margin: 0.6rem 0 0; max-width: none; }
+.viser-ar-merknad { margin-top: 0.2rem; }
+.viser-ar-merknad[hidden] { display: none; }

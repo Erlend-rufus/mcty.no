@@ -113,6 +113,16 @@
     </div>
     <p class="viser-status" role="status" aria-live="polite"></p>
     <noscript><p class="viser-status">3D-modellen krever JavaScript. Bildet viser prosjektet fra samme modell.</p></noscript>
+    <div class="viser-ar" data-viser-ar data-ar-fil="/assets/3d/ar/geitevikja" data-ar-tittel="Geitevikja. Illustrasjon" hidden>
+      <span class="viser-navn" id="viser-ar-navn">Se i AR</span>
+      <div class="viser-knapper" role="group" aria-labelledby="viser-ar-navn">
+        <a class="viser-valg" data-ar-variant="bord">Bordmodell, 1:100</a>
+        <a class="viser-valg" data-ar-variant="full" data-ar-last-storrelse>Full størrelse, 1:1</a>
+      </div>
+      <p class="viser-ar-status" role="status" data-ar-status="AR kunne ikke åpnes på denne enheten. 3D-modellen over virker i nettleseren."></p>
+      <p class="viser-hjelp">Åpner modellen gjennom kameraet på telefonen eller nettbrettet. Du plasserer og dreier modellen selv. Den finner ikke riktig sted på tomta av seg selv. I full størrelse er hvert hus 14,4 m langt, så det krever god plass ute. Modellen er en illustrasjon i arbeidsfarger, uten omgivelsene rundt tomta.</p>
+    </div>
+    <p class="viser-hjelp viser-ar-merknad" data-viser-ar-merknad hidden>Modellen kan også vises i AR, gjennom kameraet på iPhone, iPad og Android-telefoner som støtter det. Åpne siden på mobilen for å prøve.</p>
     <div class="viser-kommentar" data-viser-kommentar hidden>
       <div class="vk-linje">
         <button class="viser-valg" type="button" data-vk-modus aria-pressed="false" aria-describedby="vk-hjelp">Kommenter</button>
@@ -347,5 +357,6 @@
 </footer>
 <script type="module" src="/assets/3d/viser.js"></script>
 <script type="module" src="/assets/3d/viser-kommentar.js"></script>
+<script type="module" src="/assets/3d/viser-ar.js"></script>
 </body>
 </html>
