@@ -55,6 +55,11 @@ KVALITET = {
              "kanon": {"straler": 128, "terskel": 0.03, "minst": 64}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
+# Scenen forskyver berg og bakke (displacement) i småflater som måles i piksler i kamerabildet.
+# Et 360-kamera ser hele scenen på én gang, så scenens tall for stillbilder (1,2 piksler i full
+# kvalitet) gir langt mer geometri enn maskinen har minne til. Tallet er minste kantlengde i piksler
+# når 360 grader er 4096 piksler, og følger bredden. Målt, se FASE-D-360.md.
+DICING_4096 = 4.0
 
 
 # ---------------------------------------------------------------- punktene
@@ -311,6 +316,11 @@ def rendre(a):
         "sol_asimut": None if sol is None else round(float(sol), 2),
         "rendret": time.strftime("%Y-%m-%dT%H:%M:%S"),
     })
+    try:
+        import resource
+        info["minne_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)   # største minnebruk
+    except (ImportError, ValueError):
+        pass
     with open(os.path.join(a.ut, navn + ".json"), "w", encoding="utf-8") as f:
         json.dump(info, f, indent=1, ensure_ascii=False)
     print("rendret %s: %d x %d%s, %.0f s" % (sti, b, h, " (strimmel %d av %d)" % (strimmel[0] + 1, strimmel[1]) if strimmel else "", sek), flush=True)
@@ -368,10 +378,20 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     bpy.context.view_layer.update()
     # Kvalitetsnivået er scenens eget, med endringene som er målt for 360-bilder.
     q = dict(rs.KVALITET[a.kvalitet], **KVALITET[a.kvalitet].get("kanon", {}))
+    if "dicing" in q:
+        q["dicing"] = round(max(float(q["dicing"]), DICING_4096 * (px[0] - 2 * info["kant"]) / 4096.0), 2)
     if a.straler:
         q["straler"] = a.straler
     if a.terskel:
         q["terskel"] = a.terskel
+    if a.kanon:
+        # Enkelttall i scenens kvalitetsnivå, til målinger: navn=verdi,navn=verdi
+        import ast
+        for par in a.kanon.split(","):
+            navn, verdi = par.split("=", 1)
+            if navn.strip() not in q:
+                sys.exit("--kanon: ukjent navn %s. Kjente: %s" % (navn.strip(), ", ".join(sorted(q))))
+            q[navn.strip()] = ast.literal_eval(verdi.strip())
     rs.KVALITET["360"] = q
     if "minst" in q:                                   # eldre render_scene.py setter ikke denne selv
         sc.cycles.adaptive_min_samples = min(int(q["minst"]), int(q["straler"]))
@@ -470,7 +490,8 @@ def ko(a):
             kmd += ["--strimmel", "%d/%d" % (k, n)]
         for flagg, verdi in (("--px", a.px), ("--straler", a.straler), ("--terskel", a.terskel),
                              ("--scenekode", a.scenekode), ("--eksponering", a.eksponering), ("--glod", a.glod),
-                             ("--cycles", a.cycles), ("--glass", a.glass)):
+                             ("--cycles", a.cycles), ("--glass", a.glass), ("--kanon", a.kanon),
+                             ("--minnetak", a.minnetak)):
             if verdi:
                 kmd += [flagg, str(verdi)]
         t0 = time.time()
@@ -585,6 +606,9 @@ def main():
         s.add_argument("--glod", choices=("egen", "kanon"), default="egen",
                        help="egen: scenens glød slås av og legges på av fremkall_360.py. kanon: scenens egen glød")
         s.add_argument("--cycles", help="navn=verdi,navn=verdi: enkeltinnstillinger i Cycles, til målinger")
+        s.add_argument("--kanon", help="navn=verdi,navn=verdi: enkelttall i scenens kvalitetsnivå, f.eks. dicing=2.4")
+        s.add_argument("--minnetak", type=int, help="MB: prosessen stopper selv hvis den ber om mer minne enn dette, "
+                                                    "i stedet for at maskinens felles grense rammer andres arbeid")
         s.add_argument("--glass", choices=("symmetrisk", "kanon"), default="symmetrisk",
                        help="symmetrisk: glasset speiler likt fra begge sider, se symmetrisk_glass(). kanon: som i scenen")
 
@@ -608,6 +632,10 @@ def main():
     li = sub.add_parser("liste", help="punktene med ståsted og blikkretning")
     li.set_defaults(f=liste)
     a = ap.parse_args()
+    if getattr(a, "minnetak", None) and a.kommando == "rendre":
+        import resource
+        tak = int(a.minnetak) * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (tak, tak))
     a.f(a)
 
 

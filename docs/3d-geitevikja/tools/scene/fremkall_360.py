@@ -3,8 +3,9 @@
 
 Leser det rendre_360.py skriver (<id>.exr og <id>.json), og gjør dette med hvert bilde:
 
- 1. Skjærer bort overlappen på hver side. Den er rendret med for at støyfjerneren skal
-    se forbi sømmen ved 0 og 360 grader.
+ 1. Setter sammen strimler, hvis bildet er rendret i loddrette strimler, og skjærer bort
+    overlappen på hver side. Overlappen er rendret med for at støyfjerneren skal se forbi
+    sømmen ved 0 og 360 grader, og de to versjonene tones over i hverandre nærmest sømmen.
  2. Jevner ut lysforskjellen mellom inne og ute der kameraet står innendørs. Det gjøres
     i lineært lys før fargeomformingen: en kantbevarende, glattet lyshet deler bildet i
     «rom» og «vindu», og de mørke delene løftes mot nivået ute. Kantene i bildet røres
@@ -12,14 +13,16 @@ Leser det rendre_360.py skriver (<id>.exr og <id>.json), og gjør dette med hver
  3. Bruker scenens visningsinnstillinger (AgX, eksponering) gjennom Blender, så
     360-bildene får samme fargeomforming som stillbildene og filmen.
  4. Skalerer til 4096, 2048 og 1024 piksler i bredden, og lagrer WebP med kvaliteten
-    som akkurat holder vektgrensen for hver størrelse.
+    som akkurat holder vektgrensen for hver størrelse. Er bildet rendret 8192 piksler bredt,
+    lagres det i tillegg som et detaljnivå i 4 x 2 fliser.
  5. Skriver assets/3d/360/360.json, som viseren (assets/3d/viser-360.js) leser først
     når besøkende velger et ståsted.
 
 Bruk:
   python3 fremkall_360.py fremkall --inn <mappe med exr> [--punkt id ...] [--test]
-  python3 fremkall_360.py kontroll --inn <mappe med exr> [--punkt id ...]
-  python3 fremkall_360.py liste
+  python3 fremkall_360.py liste --inn <mappe med exr>
+
+Kontrollbildene (hele bildet flatt, og utsnitt slik visningen viser dem) skrives av «fremkall».
 
 Se docs/3d-geitevikja/FASE-D-360.md.
 """
@@ -49,6 +52,9 @@ NIVAER = [
     {"bredde": 2048, "maks": 390_000, "q": (55, 90)},
     {"bredde": 1024, "maks": 70_000, "q": (40, 80)},
 ]
+# Detaljnivået, for bilder som er rendret minst så brede: bildet deles i fliser, så ingen fil blir stor, og
+# visningen henter det først når skjermen viser flere piksler enn 4096-bildet har. Grensene gjelder én flis og summen.
+FLISNIVA = {"bredde": 8192, "kolonner": 4, "rader": 2, "maks_flis": 760_000, "maks_samlet": 3_000_000, "q": (55, 90)}
 LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 
 
@@ -202,15 +208,47 @@ def til_byte(bilde, fro=7):
     return np.clip(np.rint(bilde * 255.0 + stoy), 0, 255).astype(np.uint8)
 
 
-def webp(byte, maks, q_omrade):
-    """WebP-data med høyeste kvalitet som holder vektgrensen. Gir (data, kvalitet)."""
+def webp_data(byte, q):
     from PIL import Image
-    im = Image.fromarray(byte, "RGB")
+    ut = io.BytesIO()
+    Image.fromarray(byte, "RGB").save(ut, "WEBP", quality=q, method=6)
+    return ut.getvalue()
+
+
+def fliser(byte, n=FLISNIVA):
+    """Deler bildet i fliser og koder alle med samme kvalitet, den høyeste som holder grensene. Gir (liste av data, kvalitet)."""
+    kol, rad = n["kolonner"], n["rader"]
+    fb, fh = byte.shape[1] // kol, byte.shape[0] // rad
+    deler = [np.ascontiguousarray(byte[y * fh:(y + 1) * fh, x * fb:(x + 1) * fb]) for y in range(rad) for x in range(kol)]
 
     def kod(q):
-        ut = io.BytesIO()
-        im.save(ut, "WEBP", quality=q, method=6)
-        return ut.getvalue()
+        data = [webp_data(d, q) for d in deler]
+        return data, (max(len(d) for d in data) <= n["maks_flis"] and sum(len(d) for d in data) <= n["maks_samlet"])
+
+    lav, hoy = n["q"]
+    data, holder = kod(hoy)
+    if holder:
+        return data, hoy
+    beste = None
+    while lav <= hoy:
+        q = (lav + hoy) // 2
+        data, holder = kod(q)
+        if holder:
+            beste = (data, q)
+            lav = q + 1
+        else:
+            hoy = q - 1
+    if beste is None:
+        data, _ = kod(n["q"][0])
+        print(f"  ADVARSEL: flisene er {sum(len(d) for d in data)} byte ved laveste kvalitet {n['q'][0]}, over grensen", file=sys.stderr)
+        return data, n["q"][0]
+    return beste
+
+
+def webp(byte, maks, q_omrade):
+    """WebP-data med høyeste kvalitet som holder vektgrensen. Gir (data, kvalitet)."""
+    def kod(q):
+        return webp_data(byte, q)
 
     lav, hoy = q_omrade
     beste = None
@@ -424,6 +462,21 @@ def fremkall_ett(inn, pid, a):
     del lin
     os.makedirs(a.ut, exist_ok=True)
     nivaer = []
+    skrevet = set()
+    if b >= FLISNIVA["bredde"] and not a.uten_fliser:
+        fn = FLISNIVA
+        data, q = fliser(til_byte(skaler(bilde, fn["bredde"])), fn)
+        filer = []
+        for i, d in enumerate(data):
+            fil = f"{pid}-{fn['bredde']}-{i // fn['kolonner']}-{i % fn['kolonner']}.webp"
+            with open(os.path.join(a.ut, fil), "wb") as f:
+                f.write(d)
+            filer.append(fil)
+        skrevet.update(filer)
+        nivaer.append({"bredde": fn["bredde"], "hoyde": fn["bredde"] // 2, "byte": sum(len(d) for d in data), "kvalitet": q,
+                       "fliser": {"kolonner": fn["kolonner"], "rader": fn["rader"], "filer": filer}})
+        print(f"  {pid}-{fn['bredde']}: {len(data)} fliser, {sum(len(d) for d in data) / 1000:.0f} kB til sammen, "
+              f"største {max(len(d) for d in data) / 1000:.0f} kB, kvalitet {q}")
     for n in NIVAER:
         if n["bredde"] > b:
             continue
@@ -432,10 +485,14 @@ def fremkall_ett(inn, pid, a):
         fil = f"{pid}-{n['bredde']}.webp"
         with open(os.path.join(a.ut, fil), "wb") as f:
             f.write(data)
+        skrevet.add(fil)
         nivaer.append({"fil": fil, "bredde": n["bredde"], "hoyde": n["bredde"] // 2, "byte": len(data), "kvalitet": q})
         print(f"  {fil}: {len(data) / 1000:.0f} kB, kvalitet {q}")
         if n["bredde"] == min(2048, b):
             kontroll = byte
+    for f in os.listdir(a.ut):      # filer fra en tidligere fremkalling av samme bilde som ikke lenger er i bruk
+        if re.fullmatch(re.escape(pid) + r"-\d+(-\d+-\d+)?\.webp", f) and f not in skrevet:
+            os.remove(os.path.join(a.ut, f))
     stier = kontrollbilder(kontroll, meta, pid + ("-test" if a.test else ""), a.kontroll)
     x, y, z = meta["pos_scene"]
     return {
@@ -525,6 +582,7 @@ def main():
     f.add_argument("--utjevning", type=float, help="overstyr utjevningen mellom inne og ute, 0 til 1")
     f.add_argument("--hvitbalanse", type=float, help="overstyr hvitbalansen i de løftede delene, 0 til 1")
     f.add_argument("--kontroll", default=KONTROLL, help="mappe for kontrollbildene")
+    f.add_argument("--uten-fliser", action="store_true", help="ikke lag detaljnivået i fliser, selv om bildet er bredt nok")
     f.set_defaults(kjor=fremkall)
     l = s.add_parser("liste", help="vis hva som er rendret")
     l.add_argument("--inn", default=EXR)

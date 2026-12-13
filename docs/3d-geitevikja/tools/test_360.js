@@ -10,6 +10,9 @@
  * at 3D-kameraet står i samme punkt og ser samme vei inn og ut, tastatur, mus, berøring,
  * bevegelsesstyring, redusert bevegelse, kommentarer i 360-bildet, og vekten.
  * Bildene selv (motiv, lys, kvalitet) må vurderes med øynene, se FASE-D-360.md.
+ *
+ * Med PANO_MAPPE=<mappe> i miljøet hentes manifestet og bildene fra den mappen i stedet for
+ * assets/3d/360/ på nettstedet, så nye bilder kan prøves i visningen før de legges inn.
  */
 const { chromium, devices } = require('playwright');
 const zlib = require('node:zlib');
@@ -17,6 +20,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const B = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const UT = process.argv[3] || '.';
+const MAPPE = process.env.PANO_MAPPE || '';
 fs.mkdirSync(UT, { recursive: true });
 const ARGS = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 let antallFeil = 0;
@@ -27,6 +31,7 @@ const vinkel = (a, b) => ((((b - a) % 360) + 540) % 360) - 180;
 
 async function apne(br, opt, sti = '/prosjekter/geitevikja/') {
   const ctx = await br.newContext(opt);
+  if (MAPPE) await ctx.route('**/assets/3d/360/**', (r) => r.fulfill({ path: path.join(MAPPE, path.basename(new URL(r.request().url()).pathname)) }));
   const p = await ctx.newPage();
   const feil = [];
   const hentet = [];
@@ -55,7 +60,7 @@ const kamera = (p) => p.evaluate(() => {
 const ventPa = (p, t = 'pa', grense = 30000) => p.waitForFunction((t) => document.querySelector('[data-viser]').viser360.tilstand().tilstand === t, t, { timeout: grense });
 const ventNiva = (p, bredde, grense = 30000) => p.waitForFunction((b) => { const t = document.querySelector('[data-viser]').viser360.tilstand(); return t.niva >= b && t.lag === 1; }, bredde, { timeout: grense });
 const bilde = async (p, navn) => { await p.waitForTimeout(500); await p.locator('.viser-flate').screenshot({ path: path.join(UT, navn), type: 'jpeg', quality: 86 }); };
-const hentManifest = async () => (await fetch(B + '/assets/3d/360/360.json')).json();
+const hentManifest = async () => (MAPPE ? JSON.parse(fs.readFileSync(path.join(MAPPE, '360.json'), 'utf8')) : (await fetch(B + '/assets/3d/360/360.json')).json());
 
 /*
  * Tegner viseren det bildefilen sier? For et rutenett av punkter i bildet regnes retningen
@@ -68,13 +73,20 @@ const tegnetMotFil = (p, retning, helning, synsfelt) => p.evaluate(async ([retni
   const m = await (await fetch('/assets/3d/360/360.json')).json();
   const b = m.bilder.find((x) => x.id === t.sted);
   const niva = b.nivaer.find((n) => n.bredde === t.niva);
-  const img = new Image();
-  img.src = '/assets/3d/360/' + niva.fil;
-  await img.decode();
   const c = document.createElement('canvas');
-  c.width = img.naturalWidth; c.height = img.naturalHeight;
   const g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(img, 0, 0);
+  const last = async (fil) => { const img = new Image(); img.src = '/assets/3d/360/' + fil; await img.decode(); return img; };
+  if (niva.fliser) {
+    /* Flisene settes sammen i halv størrelse. Det holder for sammenligningen, og sparer minne. */
+    const { kolonner, rader, filer } = niva.fliser;
+    c.width = niva.bredde / 2; c.height = niva.hoyde / 2;
+    const fb = c.width / kolonner; const fh = c.height / rader;
+    for (let i = 0; i < filer.length; i += 1) g.drawImage(await last(filer[i]), (i % kolonner) * fb, Math.floor(i / kolonner) * fh, fb, fh);
+  } else {
+    const img = await last(niva.fil);
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    g.drawImage(img, 0, 0);
+  }
   const kilde = g.getImageData(0, 0, c.width, c.height).data;
   api.settBlikk(retning, helning, synsfelt);
   const lerret = api.lerret();
@@ -137,7 +149,9 @@ const somITegningen = (p) => p.evaluate(async () => {
   const manifest = await hentManifest();
   const bilder = manifest.bilder;
   const forste = bilder[0];
-  const storste = (b) => b.nivaer[b.nivaer.length - 1];
+  const hele = (b) => b.nivaer.filter((n) => !n.fliser);          /* nivåene som er ett bilde */
+  const storste = (b) => hele(b)[hele(b).length - 1];
+  const detalj = (b) => b.nivaer.find((n) => n.fliser);           /* detaljnivået i fliser, hvis bildet har det */
   console.log('manifest:', bilder.length, 'bilder:', bilder.map((b) => b.id + (b.test ? ' (test)' : '')).join(', '));
 
   /* ---------------- Skrivebord ---------------- */
@@ -180,7 +194,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     ok('først manifestet, så forhåndsvisningen', rekke[0] === '/assets/3d/360/360.json' && rekke[1] === '/assets/3d/360/' + forste.nivaer[0].fil, rekke.join(' '));
     await ventNiva(p, storste(forste).bredde);
     const rekke2 = hentet.filter((u) => u.includes('/assets/3d/360/'));
-    ok('så full oppløsning, og ingenting annet', rekke2.length === (forste.nivaer.length > 1 ? 3 : 2) && rekke2[rekke2.length - 1].endsWith(storste(forste).fil), rekke2.join(' '));
+    ok('så full oppløsning, og ingenting annet', rekke2.length === (hele(forste).length > 1 ? 3 : 2) && rekke2[rekke2.length - 1].endsWith(storste(forste).fil), rekke2.join(' '));
     let t = await tilstand(p);
     let k = await kamera(p);
     console.log('     åpnet på', apnet, 'ms (med programvaregrafikk), nivå', t.niva);
@@ -447,7 +461,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     ok('ingenting under assets/3d/360/ er hentet før valg', !hentet.some((u) => u.includes('/assets/3d/360/')));
     await p.selectOption('.viser-360 select', forste.id);
     await ventPa(p);
-    const mobilniva = forste.nivaer.filter((n) => n.bredde <= 2048).pop();
+    const mobilniva = hele(forste).filter((n) => n.bredde <= 2048).pop();
     await ventNiva(p, mobilniva.bredde);
     await p.waitForTimeout(600);
     let rekke = hentet.filter((u) => /\.webp$/.test(u));
@@ -494,6 +508,10 @@ const somITegningen = (p) => p.evaluate(async () => {
     await finger('touchEnd', []);
     await p.waitForTimeout(600);
     ok('to fingre zoomer inn', (await tilstand(p)).synsfelt < 45, (await tilstand(p)).synsfelt.toFixed(1));
+    if (detalj(forste)) {
+      await p.waitForTimeout(1500);
+      ok('detaljnivået i fliser hentes ikke på mobil, heller ikke etter zoom', !hentet.some((u) => detalj(forste).fliser.filer.some((f) => u.endsWith(f))) && (await tilstand(p)).niva <= storste(forste).bredde);
+    }
 
     /* Bevegelsesstyring: valgfri, slås på med knapp. */
     ok('bevegelsesstyring er av til knappen trykkes', m.gyro && (await tilstand(p)).gyro === false);
@@ -531,6 +549,78 @@ const somITegningen = (p) => p.evaluate(async () => {
     await ctx.close();
   }
 
+  /* ---------------- Detaljnivået i fliser ---------------- */
+  {
+    const b = bilder.find((x) => detalj(x));
+    if (!b) console.log('\nDetaljnivå i fliser: ingen bilder har det, hoppes over');
+    else {
+      const d = detalj(b);
+      const erFlis = (u) => d.fliser.filer.some((f) => u.endsWith(f));
+      console.log(`\nDetaljnivå i fliser (${b.id}, ${d.bredde} piksler i ${d.fliser.filer.length} fliser)`);
+      {
+        const { ctx, p, feil, hentet } = await apne(br, { viewport: { width: 1280, height: 900 } });
+        const storst = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl'); return g ? g.getParameter(g.MAX_TEXTURE_SIZE) : 0; });
+        await p.selectOption('.viser-360 select', b.id);
+        await ventPa(p);
+        await ventNiva(p, storste(b).bredde);
+        await p.waitForTimeout(1200);
+        ok('uten zoom på en vanlig skjerm hentes ikke detaljnivået', !hentet.some(erFlis) && (await tilstand(p)).niva === storste(b).bredde);
+        if (storst < d.bredde) console.log(`     grafikken i testen tar bare teksturer på ${storst} piksler, resten av delen hoppes over`);
+        else {
+          await p.focus('.viser-flate canvas');
+          for (let i = 0; i < 4; i += 1) await p.keyboard.press('+');
+          await ventNiva(p, d.bredde, 60000);
+          const fliser = hentet.filter(erFlis);
+          ok('zoom inn henter detaljnivået, hver flis én gang', fliser.length === d.fliser.filer.length && new Set(fliser).size === fliser.length, `${fliser.length} hentet`);
+          ok('teksten om lasting er borte igjen', await p.evaluate(() => document.querySelector('.v360-niva').hidden));
+          /* Midt i bildet møtes fire fliser. Sjekk der, i skjøtene til siden, og mot sømmen. */
+          for (const [r, h, sf] of [[b.midt_retning, 0, 35], [b.midt_retning + 90, 0, 35], [b.midt_retning - 90, 20, 50], [b.midt_retning + 180, -10, 35], [b.midt_retning + 45, 60, 65]]) {
+            const a = await tegnetMotFil(p, r, h, sf);
+            ok(`detaljnivået tegnes riktig i retning ${Math.round(r)}, helning ${h}`, a.niva === d.bredde && a.median < 3 && a.p90 < 16, `median ${a.median.toFixed(1)}, 90 % under ${a.p90.toFixed(1)}`);
+          }
+          const som = await somITegningen(p);
+          ok('ingen søm i detaljnivået', som.ved <= Math.max(som.storst, som.median * 3), `sprang ${som.ved.toFixed(2)} mot ${som.median.toFixed(2)}`);
+          await p.evaluate((x) => document.querySelector('[data-viser]').viser360.settBlikk(x.start_retning, 0, 35), b);
+          await bilde(p, 'faseD-skrivebord-detalj.jpg');
+          /* Ut og inn igjen: detaljnivået hentes ikke før det trengs på nytt, og 3D-visningen står urørt. */
+          await p.keyboard.press('Escape');
+          await ventPa(p, 'av');
+          ok('ut igjen etter detaljnivået', (await kamera(p)).styring === true);
+        }
+        ok('ingen feil eller advarsler i konsollen', feil.length === 0, feil.slice(0, 4).join(' | '));
+        await ctx.close();
+      }
+      {
+        /* Tett skjerm (to piksler per CSS-piksel): bildet er for lite allerede uten zoom. */
+        const { ctx, p, feil, hentet } = await apne(br, { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+        const storst = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl'); return g ? g.getParameter(g.MAX_TEXTURE_SIZE) : 0; });
+        await p.selectOption('.viser-360 select', b.id);
+        await ventPa(p);
+        if (storst >= d.bredde) {
+          await ventNiva(p, d.bredde, 90000);
+          const rekke = hentet.filter((u) => /\.webp$/.test(u));
+          ok('på en tett skjerm hentes detaljnivået av seg selv, etter det hele bildet', rekke.filter(erFlis).length === d.fliser.filer.length && rekke.findIndex(erFlis) > rekke.findIndex((u) => u.endsWith(storste(b).fil)), `${rekke.length} bilder hentet`);
+          /* Bytte ståsted mens fliser lastes skal ikke etterlate noe. */
+          const annet = bilder.find((x) => x.id !== b.id);
+          if (annet) {
+            await p.selectOption('.viser-360 select', annet.id);
+            await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, annet.id, { timeout: 30000 });
+            await p.selectOption('.viser-360 select', b.id);
+            await p.selectOption('.viser-360 select', annet.id);
+            await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, annet.id, { timeout: 30000 });
+            await ventNiva(p, storste(annet).bredde, 60000);
+            await p.waitForTimeout(1500);
+            const t = await tilstand(p);
+            ok('bytte av ståsted mens fliser lastes gir riktig bilde til slutt', t.sted === annet.id && t.tilstand === 'pa' && t.niva >= storste(annet).bredde, `${t.sted} nivå ${t.niva}`);
+          }
+        }
+        await p.keyboard.press('Escape');
+        ok('ingen feil eller advarsler i konsollen', feil.length === 0, feil.slice(0, 4).join(' | '));
+        await ctx.close();
+      }
+    }
+  }
+
   /* ---------------- Vekt ---------------- */
   {
     console.log('\nVekt');
@@ -539,10 +629,15 @@ const somITegningen = (p) => p.evaluate(async () => {
     const js = gz(path.join(rot, 'assets/3d/viser-360.js'));
     const css = gz(path.join(rot, 'assets/3d/viser-360.css'));
     ok('koden for 360-visningen er under 17 kB komprimert', js + css < 17000, `${js} + ${css} byte`);
+    const mappe = MAPPE || path.join(rot, 'assets/3d/360');
     for (const b of bilder) {
-      const s = Object.fromEntries(b.nivaer.map((n) => [n.bredde, fs.statSync(path.join(rot, 'assets/3d/360', n.fil)).size]));
+      const s = Object.fromEntries(hele(b).map((n) => [n.bredde, fs.statSync(path.join(mappe, n.fil)).size]));
       const greit = (s[4096] === undefined || s[4096] <= 1000000) && (s[2048] === undefined || s[2048] <= 400000) && (s[1024] === undefined || s[1024] <= 80000);
       ok(`${b.id}: bildene holder vektgrensene`, greit, Object.entries(s).map(([k, v]) => `${k}: ${Math.round(v / 1000)} kB`).join(', '));
+      if (detalj(b)) {
+        const f = detalj(b).fliser.filer.map((n) => fs.statSync(path.join(mappe, n)).size);
+        ok(`${b.id}: ingen flis i detaljnivået er over 1 MB`, Math.max(...f) < 1000000, `${f.length} fliser, ${Math.round(f.reduce((x, y) => x + y, 0) / 1000)} kB til sammen, største ${Math.round(Math.max(...f) / 1000)} kB`);
+      }
     }
   }
 

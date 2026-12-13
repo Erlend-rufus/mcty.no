@@ -29,6 +29,7 @@ const TASTESTEG = 7.5;      /* grader per tastetrykk, som i viseren */
 const OVERGANG = 450;       /* millisekunder for overgangen mellom 3D og 360 */
 const NAER = 0.25;          /* meter: så nær ståstedet regnes 3D-kameraet som framme */
 const LITEN_SKJERM = 600;   /* korteste skjermkant i CSS-piksler som regnes som mobil */
+const DETALJ_TERSKEL = 1.15; /* detaljnivået hentes når skjermen viser så mange ganger flere piksler enn bildet har */
 
 const TEKST = {
   gruppe: '360-bilder',
@@ -151,6 +152,20 @@ function lagTegner(lerret) {
   gl.clearColor(0.043, 0.039, 0.035, 1);
   const skarp = gl.getExtension('EXT_texture_filter_anisotropic');
   const m = new Float32Array(9);
+  /* Gjentakelse og filtrering for teksturen som er bundet. */
+  const innstill = (b, h) => {
+    /* Bildene er 2:1 med sider i toerpotenser, så de kan gjentas vannrett også i WebGL 1. */
+    const toer = (n) => (n & (n - 1)) === 0;
+    const hel = toer(b) && toer(h);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, hel ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (hel) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (skarp) gl.texParameterf(gl.TEXTURE_2D, skarp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(skarp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  };
 
   return {
     gl,
@@ -160,18 +175,24 @@ function lagTegner(lerret) {
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, bilde);
-      /* Bildene er 2:1 med sider i toerpotenser, så de kan gjentas vannrett også i WebGL 1. */
-      const toer = (n) => (n & (n - 1)) === 0;
-      const hel = toer(bilde.naturalWidth || bilde.width) && toer(bilde.naturalHeight || bilde.height);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, hel ? gl.REPEAT : gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      if (hel) {
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        if (skarp) gl.texParameterf(gl.TEXTURE_2D, skarp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(skarp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-      } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      innstill(bilde.naturalWidth || bilde.width, bilde.naturalHeight || bilde.height);
       return t;
+    },
+    /* Et bilde som kommer i fliser: teksturen lages tom, flisene legges inn én og én, og ferdig() gjør den klar. */
+    tomTekstur(b, h) {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, b, h, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+      return t;
+    },
+    flis(t, bilde, x, y) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGB, gl.UNSIGNED_BYTE, bilde);
+    },
+    ferdig(t, b, h) {
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      innstill(b, h);
     },
     slett(t) { if (t) gl.deleteTexture(t); },
     storrelse(b, h) {
@@ -424,7 +445,7 @@ export function koble(v) {
     }
     visRetning();
     tegnNa();
-    if (mer) be(); else forrige = 0;
+    if (mer) be(); else { forrige = 0; vurderDetalj(); }
   }
 
   /* ---------- Lasting ---------- */
@@ -438,7 +459,10 @@ export function koble(v) {
         const bilder = new Map();
         (m.bilder || []).forEach((b) => {
           b.nivaer = (b.nivaer || []).slice().sort((x, y) => x.bredde - y.bredde);
-          b.nivaer.forEach((n) => { n.adresse = new URL(n.fil, base).href; });
+          b.nivaer.forEach((n) => {
+            if (n.fliser) n.adresser = n.fliser.filer.map((f) => new URL(f, base).href);
+            else n.adresse = new URL(n.fil, base).href;
+          });
           if (b.nivaer.length && Array.isArray(b.pos)) bilder.set(b.id, b);
         });
         return bilder;
@@ -450,20 +474,24 @@ export function koble(v) {
 
   const litenSkjerm = () => Math.min(window.screen.width, window.screen.height) <= LITEN_SKJERM;
   const sparData = () => !!(navigator.connection && navigator.connection.saveData);
-  /* Nivået som skal vises: 2048 på mobil og ved datasparing, ellers det største grafikkortet tar. */
+  /*
+   * Nivået som skal vises: 2048 på mobil og ved datasparing, ellers det største hele bildet
+   * grafikkortet tar. Nivåer som kommer i fliser er detaljnivåer, se vurderDetalj().
+   */
   const malniva = (b, fullt) => {
-    const mulige = b.nivaer.filter((n) => n.bredde <= tegner.storst);
+    const mulige = b.nivaer.filter((n) => !n.fliser && n.bredde <= tegner.storst);
     if (!mulige.length) return null;
     const tak = sparData() || (litenSkjerm() && !fullt) ? 2048 : Infinity;
     return mulige.filter((n) => n.bredde <= tak).pop() || mulige[0];
   };
 
-  const leggLag = (bilde, midt, straks) => {
-    const nytt = { tekstur: tegner.tekstur(bilde), midt, alfa: straks || !lag.length ? 1 : 0 };
+  const leggTekstur = (tekstur, bredde, midt, straks) => {
+    const nytt = { tekstur, midt, alfa: straks || !lag.length ? 1 : 0 };
     if (nytt.alfa >= 1) { lag.forEach((l) => tegner.slett(l.tekstur)); lag = [nytt]; } else lag.push(nytt);
-    nivaNa = bilde.naturalWidth;
+    nivaNa = bredde;
     be();
   };
+  const leggLag = (bilde, midt, straks) => leggTekstur(tegner.tekstur(bilde), bilde.naturalWidth, midt, straks);
 
   const lastNiva = (b, niva, nr) => {
     if (!niva || niva.bredde <= nivaNa) { nivatekst.hidden = true; return; }
@@ -482,6 +510,61 @@ export function koble(v) {
       console.warn(e);
     });
   };
+  /*
+   * Detaljnivået: et større bilde delt i fliser. Det hentes først når skjermen viser flere
+   * piksler enn bildet har, altså på store eller tette skjermer og når besøkende zoomer inn,
+   * og bare på maskiner med mus, uten datasparing og med nok minne.
+   */
+  const finPeker = window.matchMedia('(pointer: fine)').matches;
+  const utenDetalj = new Set();   /* bilder der detaljnivået ikke lot seg laste */
+  const detaljniva = (b) => {
+    if (!finPeker || sparData() || litenSkjerm() || (navigator.deviceMemory && navigator.deviceMemory < 4)) return null;
+    if (utenDetalj.has(b.id)) return null;
+    return b.nivaer.filter((n) => n.fliser && n.bredde > nivaNa && n.bredde <= tegner.storst)[0] || null;
+  };
+  const lastFliser = (b, niva, nr) => {
+    const deler = niva.adresser.map(hentBilde);
+    const denne = { avbryt: () => deler.forEach((d) => d.avbryt()) };
+    nedlasting = denne;
+    nivatekst.hidden = false;
+    const gyldig = () => nr === forsok && tilstand === 'pa' && post === b && nedlasting === denne;
+    const slutt = () => { if (nedlasting === denne) { nedlasting = null; nivatekst.hidden = true; } };
+    Promise.all(deler.map((d) => d.lofte.then((bilde) => (bilde.decode ? bilde.decode().catch(() => {}) : null)))).then(() => {
+      if (!gyldig()) return slutt();
+      const fb = niva.bredde / niva.fliser.kolonner;
+      const fh = niva.hoyde / niva.fliser.rader;
+      const t = tegner.tomTekstur(niva.bredde, niva.hoyde);
+      let i = 0;
+      /* Én flis per bilde på skjermen, så bildet ikke hakker mens flisene legges inn. */
+      const neste = () => {
+        if (!gyldig()) { tegner.slett(t); return slutt(); }
+        if (i < deler.length) {
+          tegner.flis(t, deler[i].bilde, (i % niva.fliser.kolonner) * fb, Math.floor(i / niva.fliser.kolonner) * fh);
+          i += 1;
+          return requestAnimationFrame(neste);
+        }
+        tegner.ferdig(t, niva.bredde, niva.hoyde);
+        slutt();
+        return leggTekstur(t, niva.bredde, b.midt_retning, false);
+      };
+      return neste();
+    }).catch((e) => {
+      utenDetalj.add(b.id);
+      slutt();
+      console.warn(e);
+    });
+  };
+  const vurderDetalj = () => {
+    if (tilstand !== 'pa' || !post || nedlasting || overgang || lag.length !== 1 || ventOppgradering) return;
+    const grunn = malniva(post, true);
+    if (!grunn || nivaNa < grunn.bredde) return;      /* det hele bildet er ikke inne ennå */
+    const niva = detaljniva(post);
+    if (!niva) return;
+    /* Skjermpiksler per grad midt i bildet, mot bildets piksler per grad. */
+    const trengs = (pano.height / 2 / Math.tan((mal.synsfelt * RAD) / 2)) * RAD;
+    if (trengs > (DETALJ_TERSKEL * nivaNa) / 360) lastFliser(post, niva, forsok);
+  };
+
   /* På mobil hentes full oppløsning først når besøkende har tatt i bildet. */
   const oppgrader = () => {
     if (!ventOppgradering || tilstand !== 'pa' || !post) return;
