@@ -22,15 +22,29 @@
      "fil": "hus-nedre-a-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 24058,
+     "byte": 28284,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 162458,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 593716,
+     "kvalitet": 92
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 70.5,
+   "kvalitet": "reserve",
+   "straler": 32,
+   "sekunder": 1675.5,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -38,9 +52,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.031,
-    "nabokolonner": 0.0752,
-    "andel_storre": 0.93
+    "sprang": 0.0187,
+    "nabokolonner": 0.0491,
+    "andel_storre": 0.895
    }
   },
   {
