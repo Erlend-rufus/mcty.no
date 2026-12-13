@@ -96,6 +96,16 @@ def sett_soltid(sc, soltid):
     return sol
 
 
+def _toppminne_mb():
+    """Største minnebruk i prosessen så langt. Maskinen har én felles minnegrense, så tallet sier om to
+    renderinger får plass samtidig."""
+    try:
+        import resource
+        return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    except Exception:
+        return None
+
+
 def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), exr=False, straler=None,
            eksponering=0.0, blend=None, merk=False, soltid=None):
     """Rendrer ett bilde og returnerer rendertiden i sekunder."""
@@ -173,7 +183,8 @@ def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), 
     r.filepath = for_tilstand["fil"]
     with open(rot + ".json", "w", encoding="utf-8") as f:
         json.dump({"kamera": kam.name, "px": list(px), "kvalitet": kvalitet, "straler": q["straler"], "panorama": bool(panorama),
-                   "sekunder": sekunder, "kjerner": os.cpu_count(), "scene_bygget": sc.get("mcty_bygget", ""),
+                   "sekunder": sekunder, "kjerner": os.cpu_count(), "minne_mb": _toppminne_mb(),
+                   "scene_bygget": sc.get("mcty_bygget", ""),
                    "soltid": sc.get("mcty_soltid", ""), "merknad": "Illustrasjon"}, f, ensure_ascii=False, indent=1)
     print(f"[render_scene] {kam.name} {px[0]}x{px[1]} {kvalitet}: {sekunder} s -> {ut}", flush=True)
     return sekunder

@@ -75,7 +75,7 @@ def hent_bibliotek(res):
     tint = next(n for n in lyng.node_tree.nodes if n.name == "Mix.001")
     tint.inputs[7].default_value = (1.0, 1.0, 1.0, 1.0)
     k = T.MATTE_LYSHET
-    _varier(lyng, [tuple(k * v for v in c) for c in ((1.5, 1.3, 0.75), (2.0, 1.3, 0.85), (2.3, 1.15, 1.3), (1.7, 1.4, 0.8), (2.6, 1.2, 1.55), (1.35, 1.3, 0.7))])
+    _varier(lyng, [tuple(k * v for v in c) for c in ((1.6, 1.2, 0.7), (2.1, 1.2, 0.75), (2.4, 1.1, 1.2), (1.8, 1.3, 0.7), (2.6, 1.15, 1.4), (1.5, 1.2, 0.65))])
     return arter
 
 
@@ -86,8 +86,8 @@ def lag_gress(rng):
     uv = m.ny("ShaderNodeTexCoord").outputs["UV"]
     langs = m.xyz(uv)[1]
     oi = m.ny("ShaderNodeObjectInfo")
-    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(104, 118, 60)), (0.4, srgb(140, 138, 76)), (0.75, srgb(176, 156, 98)), (1.0, srgb(196, 176, 120))])
-    tipp = m.bland(0.5, gronn, srgb(206, 186, 130))
+    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(96, 106, 52)), (0.4, srgb(128, 120, 62)), (0.75, srgb(152, 130, 74)), (1.0, srgb(166, 140, 84))])
+    tipp = m.bland(0.5, gronn, srgb(178, 152, 98))
     c = m.bland(m.trapp(0.25, 1.0, langs), gronn, tipp)
     c = m.bland(m.trapp(0.3, 0.0, langs), c, srgb(58, 52, 30))
     c = m.vmath("SCALE", c, skala=T.MATTE_LYSHET)
@@ -293,9 +293,9 @@ LAG = [
     # navn, samling, vekt per materiale (berg, lyng, gress, mose), tetthet per m2 nær kamera, høyde min og maks, bredde i forhold til høyde,
     # rekkevidde i meter, senkning i meter
     dict(navn="lyng", saml="bib-lyng", vekt=(0.0, 1.0, 0.25, 0.35), tetthet=6.5, hoyde=(0.22, 0.48), bredde=1.0, rekkevidde=320.0, senk=0.05, vokser=3.2),
-    dict(navn="gress", saml="bib-gress", vekt=(0.0, 0.45, 1.0, 0.3), tetthet=20.0, hoyde=(0.18, 0.5), bredde=1.0, rekkevidde=170.0, senk=0.02, vokser=2.6),
+    dict(navn="gress", saml="bib-gress", vekt=(0.0, 0.3, 1.0, 0.3), tetthet=20.0, hoyde=(0.14, 0.52), bredde=1.0, rekkevidde=170.0, senk=0.02, vokser=2.6, flekker=0.19),
     dict(navn="einer", saml="bib-einer", vekt=(0.0, 1.0, 0.3, 0.2), tetthet=0.035, hoyde=(0.35, 1.5), bredde=1.2, rekkevidde=400.0, senk=0.05, vokser=1.0),
-    dict(navn="stein", saml="bib-stein", vekt=(0.35, 0.35, 0.3, 0.2), tetthet=0.05, hoyde=(0.12, 0.7), bredde=1.0, rekkevidde=250.0, senk=0.0, vokser=1.0),
+    dict(navn="stein", saml="bib-stein", vekt=(0.45, 0.35, 0.3, 0.2), tetthet=0.11, hoyde=(0.1, 0.85), bredde=1.0, rekkevidde=250.0, senk=0.03, vokser=1.0),
 ]
 NAER_M = 22.0           # innenfor denne avstanden fra kameraet er tettheten full
 
@@ -351,6 +351,10 @@ def stro_gruppe(lag, felt, kartmappe, terrengobjekter):
     innenfor = t.math("LESS_THAN", avst, inn.outputs["Rekkevidde"])
     tetthet = t.math("MULTIPLY", t.math("MULTIPLY", vekt, w["vekst"]), t.math("MULTIPLY", lod, t.math("MULTIPLY", innenfor, i_syn)))
     tetthet = t.math("MULTIPLY", t.math("MULTIPLY", tetthet, lag["tetthet"]), inn.outputs["Tetthet"])
+    if lag.get("flekker"):
+        # gresset står i flekker, med lyng alene imellom
+        fl = t.stoy(t.vmath("ADD", w["flat"], (5.0, 47.0, 0.0)), lag["flekker"], 2.0, 0.5)
+        tetthet = t.math("MULTIPLY", tetthet, t.trapp(0.36, 0.62, fl, ut=(0.12, 1.0)))
     dp = t.ny("GeometryNodeDistributePointsOnFaces", distribute_method="RANDOM")
     t.kobl(saml.outputs[0], dp.inputs["Mesh"])
     t.kobl(tetthet, dp.inputs["Density"])
@@ -369,7 +373,7 @@ def stro_gruppe(lag, felt, kartmappe, terrengobjekter):
 
     fjern = t.math("MAXIMUM", t.math("DIVIDE", avst, NAER_M), 1.0)
     vokser = lag["vokser"]
-    f_xy = t.math("MINIMUM", t.math("POWER", fjern, 0.85), 5.0) if vokser > 1 else 1.0
+    f_xy = t.math("MINIMUM", t.math("POWER", fjern, 0.75), 3.0) if vokser > 1 else 1.0
     f_z = t.math("MINIMUM", t.math("POWER", fjern, 0.4), vokser) if vokser > 1 else 1.0
     hoy = tilf(lag["hoyde"][0], lag["hoyde"][1], 11)
     bre = t.math("MULTIPLY", hoy, t.math("MULTIPLY", tilf(0.8, 1.35, 12), lag["bredde"]))

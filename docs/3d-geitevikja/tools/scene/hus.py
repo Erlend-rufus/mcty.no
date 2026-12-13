@@ -101,7 +101,7 @@ def mat_enkel(navn, farge, ruhet=0.5, metall=0.0, stoy=0.06, bump=0.0, skala=6.0
     return m.ferdig(m.prinsipiell(c, r, nrm, Metallic=metall))
 
 
-def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0, normalstyrke=1.0, speil=0.5):
+def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0, normalstyrke=1.0, speil=0.5, matt=False):
     """Materiale fra biblioteket, lagt i verdenskoordinater. ovenfra: i grunnplanet. Ellers boksprojeksjon."""
     m = Mat("MCTY_" + navn)
     cyc = os.path.join(res, "materialer", "mcty")
@@ -115,6 +115,14 @@ def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0,
         nrm = m.normal_ovenfra(m.tekstur(f"{cyc}/{navn}_normal_2k.png", vek, False), normalstyrke)
     else:
         nrm = m.bump(m.gra(c), bump, 0.01) if bump else None
+    if matt:
+        # helt matt flate uten gjenskinn, som strødd takbelegg. Ellers blir taket lyst i motlys
+        d = m.ny("ShaderNodeBsdfDiffuse")
+        m.kobl(c, d.inputs["Color"])
+        d.inputs["Roughness"].default_value = 1.0
+        if nrm is not None:
+            m.kobl(nrm, d.inputs["Normal"])
+        return m.ferdig(d)
     return m.ferdig(m.prinsipiell(c, r, nrm, Specular_IOR_Level=speil))
 
 
@@ -137,7 +145,7 @@ def mat_betong(navn, res, tone=0.32):
     return m.ferdig(m.prinsipiell(c, r, nrm))
 
 
-def mat_glass(navn, tone=(0.64, 0.70, 0.68), speil_min=0.13, speil_gang=2.2):
+def mat_glass(navn, tone=(0.64, 0.70, 0.68), speil_min=0.13, speil_gang=2.2, ior=1.5):
     """Glass som i arkitekturvisualisering: gjennomsiktig med speiling som øker mot streifende vinkel. Lar lyset
     gå inn i rommene, og gir ikke støy slik ekte lysbrytning gjør."""
     m = Mat("MCTY_" + navn)
@@ -146,9 +154,14 @@ def mat_glass(navn, tone=(0.64, 0.70, 0.68), speil_min=0.13, speil_gang=2.2):
     gl = m.ny("ShaderNodeBsdfGlossy")
     gl.inputs["Roughness"].default_value = 0.0
     gl.inputs["Color"].default_value = (0.95, 0.97, 1.0, 1)
-    fr = m.ny("ShaderNodeFresnel")
-    fr.inputs["IOR"].default_value = 1.5
-    fak = m.math("MAXIMUM", m.math("MULTIPLY", fr.outputs[0], speil_gang), speil_min, klem=True)
+    # Speiling etter Schlick, regnet fra vinkelen alene. Fresnel-noden regner med eta = 1/IOR på baksiden av
+    # ruta, og da blir alt utenfor 41,8 grader fra normalen totalrefleksjon: ruta blir et speil på svart.
+    # Funnet av 360-agenten. Med Layer Weight er ruta lik fra begge sider.
+    lv = m.ny("ShaderNodeLayerWeight")
+    lv.inputs["Blend"].default_value = 0.5
+    f0 = ((ior - 1.0) / (ior + 1.0)) ** 2
+    schlick = m.math("MULTIPLY_ADD", m.math("POWER", lv.outputs["Facing"], 5.0), 1.0 - f0, f0)
+    fak = m.math("MAXIMUM", m.math("MULTIPLY", schlick, speil_gang), speil_min, klem=True)
     mx = m.ny("ShaderNodeMixShader")
     m.kobl(fak, mx.inputs[0])
     m.kobl(tr.outputs[0], mx.inputs[1])
@@ -196,7 +209,8 @@ def husmaterialer(mod, res):
         "mork": mat_enkel("mork", srgb(34, 34, 36), 0.5, stoy=0.08),
         "karm": mat_enkel("karm", srgb(28, 29, 31), 0.38, stoy=0.03),
         "beslag": mat_enkel("beslag", srgb(70, 72, 75), 0.32, metall=1.0, stoy=0.04),
-        "tak": mat_tekstur("tak", res, 2.0, tone=0.75, ovenfra=True, speil=0.2),       # strødd takbelegg glinser lite
+        # mørkt, strødd takbelegg som glinser lite. Tegningene angir ikke farge på taket
+        "tak": mat_tekstur("tak", res, 2.0, tone=0.45, ovenfra=True, matt=True),
         "glass": mat_glass("glass"),
         "rekkverk": mat_glass("rekkverk", (0.88, 0.94, 0.92), 0.06, 1.5),
         "sokkel": mat_tekstur("sokkel", res, 2.0, tone=0.36, metning=0.6, bump=0.15),
@@ -316,6 +330,29 @@ def detaljer(t, rng):
     return {"beslag": beslag, "gardin-e1": gardiner["e1"], "gardin-e2": gardiner["e2"]}
 
 
+def _innside(o, t, materiale):
+    """Ytterveggene er massive i modellen, med kledning på alle sider. Flatene som vender inn mot rommene
+    (i planet veggtykkelsen innenfor mållinjen) får innerveggens farge, så rommene ikke er kledd med utvendig panel."""
+    me = o.data
+    n = len(me.polygons)
+    if not n:
+        return 0
+    nrm, sen = np.zeros(n * 3), np.zeros(n * 3)
+    me.polygons.foreach_get("normal", nrm)
+    me.polygons.foreach_get("center", sen)
+    nrm, sen = nrm.reshape(-1, 3), sen.reshape(-1, 3) * 1000.0            # millimeter i husets akser
+    tyk = t["vegg"]["tykkelse_innover"]
+    inne = np.zeros(n, bool)
+    for akse, linje, ut, _gulv in vegger(t).values():
+        i = 0 if akse == "x" else 1
+        inne |= (nrm[:, i] * -ut > 0.9) & (np.abs(sen[:, i] - (linje - ut * tyk)) < 3.0)
+    if inne.any():
+        me.materials.append(materiale)
+        me.polygons.foreach_set("material_index", inne.astype(np.int32))
+        me.update()
+    return int(inne.sum())
+
+
 def bygg_hus(mod, mats):
     """Lager husene som objekter med egne akser. Returnerer objektene."""
     hus_s = samling("hus")
@@ -340,6 +377,8 @@ def bygg_hus(mod, mats):
                 nz = np.zeros(len(o.data.polygons) * 3)
                 o.data.polygons.foreach_get("normal", nz)
                 o.data.polygons.foreach_set("material_index", (nz.reshape(-1, 3)[:, 2] > 0.9).astype(np.int32))
+            if mat == "kledning":
+                _innside(o, t, mats["innervegg"])
             o["mcty_gruppe"], o["mcty_del"], o["mcty_bygg"] = grp, kilde, b["id"]
             ut.append(o)
         for navn_d, grp, bokser in (("beslag", "tak", det["beslag"]), ("gardin", "e1", det["gardin-e1"]), ("gardin", "e2", det["gardin-e2"])):

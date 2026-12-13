@@ -1,7 +1,7 @@
 # Fase C: den kanoniske Blender-scenen
 
-Status: under arbeid. Grensesnittet under er fast. Utseendet (materialer, vegetasjon, lys)
-forbedres fortløpende, uten at navn, kameraer eller kommandoer endres.
+Status: scenen bygges og rendres. Grensesnittet under er fast. Utseendet (materialer,
+vegetasjon, lys) kan forbedres videre uten at navn, kameraer eller kommandoer endres.
 
 Én Blender-scene for alt som rendres i fotokvalitet: stillbilder, 360-bilder og film.
 Scenen bygges fra de samme kildene som webviseren (modelldataene, Kartverkets høydedata og
@@ -15,9 +15,15 @@ Alle bilder fra scenen er illustrasjoner og skal merkes «Illustrasjon» der de 
 | --- | --- |
 | Byggeskript | `docs/3d-geitevikja/tools/scene/bygg_scene.py` (hjelpemoduler i samme mappe) |
 | Renderskript | `docs/3d-geitevikja/tools/scene/render_scene.py` |
-| Ferdig scene | `/home/user/mcty-ressurser/scene/geitevikja.blend` (utenfor git) |
+| Ferdig scene | `/home/user/mcty-ressurser/scene/geitevikja.blend` (utenfor git, om lag 115 MB) |
 | Kart som scenen leser | `/home/user/mcty-ressurser/scene/kart/` (utenfor git, lages av byggeskriptet) |
 | Byggelogg med tall | `/home/user/mcty-ressurser/scene/scene.json` |
+| Sammenligning med stillbildene | `docs/3d-geitevikja/kontroll/faseC-*.jpg` |
+
+Hjelpemodulene: `felles.py` (stier, nodebygging), `hus.py` (hus, murer, interiør og materialene
+deres), `terreng.py` (kart, terrengnett, terrengmaterialet, sjø), `vegetasjon.py` (trær, kratt,
+bunnvegetasjon), `omgivelser.py` (sol, himmel, dis, nabobygg, kameraer) og `hent_ekstra.py`
+(henter steinmodellene som bunnvegetasjonen bruker).
 
 Scenen krever ressursbiblioteket fra Fase B i `/home/user/mcty-ressurser/` (se `RESSURSER.md`).
 
@@ -28,11 +34,11 @@ Fra repo-roten:
     python3 docs/3d-geitevikja/tools/scene/bygg_scene.py
 
 Valg: `--ressurser <mappe>` (standard `/home/user/mcty-ressurser`), `--ut <fil.blend>`
-(standard `<ressurser>/scene/geitevikja.blend`), `--nabobygg <fil.glb>` (ekte takformer når
-filen finnes, ellers volumene fra `data/omgivelser-volumer.json`).
+(standard `<ressurser>/scene/geitevikja.blend`), `--nabobygg <fil.glb>` (standard
+`<ressurser>/nabobygg/nabobygg.glb`, se under), `--soltid <tidspunkt>`.
 
-Bygget er reproduserbart: samme inndata gir samme scene. Alt som er tilfeldig (treslag for
-usikre trær, dreining, bunnvegetasjon) har fast frø.
+Bygget tar om lag 20 til 30 sekunder og er reproduserbart: samme inndata gir samme scene.
+Alt som er tilfeldig (treslag for usikre trær, dreining, bunnvegetasjon, gardiner) har fast frø.
 
 ## Rendre et bilde
 
@@ -51,11 +57,23 @@ går om gangen på maskinen:
 | `--ut <fil.png>` | Utfil. Med flere kameraer: en mappe, og filene får kameraets navn |
 | `--panorama` | Likesidet 360-bilde (equirectangular) fra kameraets ståsted. Blikkretningen ligger midt i bildet |
 | `--maske <samling>` | Skriver i tillegg `<ut>-maske-<samling>.png`: hvitt der samlingen er synlig, svart ellers. Kan gjentas |
-| `--exr` | Skriver i tillegg `<ut>.exr` med lineære verdier og dybde |
+| `--exr` | Skriver i tillegg `<ut>.exr` (flere lag, med dybde) og `<ut>.lin.exr` (lineære fargeverdier før AgX) |
 | `--straler <n>` | Overstyrer antall stråler i kvalitetsnivået |
 | `--eksponering <f>` | Legges til scenens eksponering (blendertrinn) |
+| `--soltid <tidspunkt>` | Annet tidspunkt for sola enn scenens, ISO 8601 med tidssone. Himmel, sollys og dis følger med |
+| `--merk` | Brenner «Illustrasjon» inn i bildet |
 | `--blend <fil>` | Annen scenefil enn standard |
 | `--liste` | Skriver kameraene og samlingene i scenen og avslutter |
+
+Ved siden av hvert bilde skrives `<ut>.json` med kamera, oppløsning, kvalitet, rendertid i
+sekunder, toppminne i MB (`minne_mb`), solas tidspunkt og når scenen ble bygget.
+
+Minne: alle prosesser på maskinen deler én grense på 14,3 GB. Går summen over, dreper kjernen
+den største prosessen. Minnet følger underdelingen av terrenget, som regnes i bildepunkter: et panorama
+på 4224x2048 går over grensen med underdeling 1,2 (nivået `full`), og bruker om lag 8 GB med
+underdeling 3 og 6 GB med underdeling 6 (målt av 360-agenten). Bruk derfor grovere underdeling
+i store panoramaer (`render_scene.KVALITET[...]`), og kjør også korte forhåndsvisninger under
+låsen når andre rendrer.
 
 Fra Python (i en prosess der `bpy` er lastet):
 
@@ -64,9 +82,12 @@ Fra Python (i en prosess der `bpy` er lastet):
     render_scene.render("film.fra-sjosiden", px=(1600, 900), kvalitet="full", ut="/tmp/a.png")
     render_scene.render("viser.hus-nedre-a-terrasse", kvalitet="middels", ut="/tmp/p.png", panorama=True)
 
-`render()` åpner scenefilen hvis den ikke alt er åpen, og returnerer rendertiden i sekunder.
-Skal du endre noe før rendering (flytte et kamera, lage en kamerabane), åpne filen med
+Signaturen er `render(kamera, px, kvalitet, ut, panorama, maske, exr, straler, eksponering, blend,
+merk, soltid)`. `render()` åpner scenefilen hvis den ikke alt er åpen, og returnerer rendertiden i
+sekunder. Skal du endre noe før rendering (flytte et kamera, lage en kamerabane), åpne filen med
 `render_scene.apne()`, gjør endringen og kall `render()`: endringen lagres ikke i scenefilen.
+Kvalitetsnivåene ligger i `render_scene.KVALITET` (stråler, støyterskel, underdeling, tetthet og
+rekkevidde i bunnvegetasjonen), og et eget nivå kan legges til der før `render()` kalles.
 
 ## Koordinater
 
@@ -88,11 +109,19 @@ Ståsted, blikkretning og bildevinkel er regnet ut på samme måte som i `viser.
 `bygg` er punkter i husets lokale akser. Bildevinkelen er loddrett (38 grader for
 banekameraene, `synsfelt_grader` for øyehøyde, `bildevinkel_grader` der filmen oppgir det).
 
-Hvert kamera har egenskapene `mcty_kilde`, `mcty_id`, `mcty_navn`, `mcty_type`,
-`mcty_eksponering` (tillegg til scenens eksponering, brukes av `render()`) og `mcty_skjul`
-(grupper som skjules for dette kameraet, for planbildene). Kameraene ligger i samlingen
-`kameraer`. Kamerabanen i `film.bane` ligger som fire tomme objekter `bane.0` til `bane.3`
-med ståsted og blikkmål, til bruk for film.
+Egenskaper på hvert kamera:
+
+| Egenskap | Innhold |
+| --- | --- |
+| `mcty_kilde`, `mcty_id`, `mcty_navn`, `mcty_type` | Fra modelldataene |
+| `mcty_eksponering` | Tillegg til scenens eksponering for dette kameraet. `render()` legger det til |
+| `mcty_skjul` | Grupper som skjules for dette kameraet, som tekst med komma mellom (planbildene skjuler tak og etasjen over) |
+| `mcty_bygg` | Huset kameraet hører til, tomt for banekameraene |
+| `mcty_inne` | Sant for kameraer som står inne i et hus |
+| `mcty_maal` | Punktet kameraet ser mot |
+
+Kameraene ligger i samlingen `kameraer`. Kamerabanen i `film.bane` ligger som fire tomme
+objekter `bane.0` til `bane.3` med ståsted og blikkmål (`mcty_maal`), til bruk for film.
 
 ## Samlinger
 
@@ -104,31 +133,157 @@ med ståsted og blikkmål, til bruk for film.
 | `sjo` | Havflaten på kote 0 |
 | `traer` | Ett objekt per tre fra `data/traer.json`, og kratt fra krattpunktene. Egenskaper per tre: `mcty_art`, `mcty_type`, `mcty_hoyde`, `mcty_radius` |
 | `bunnvegetasjon` | Lyng, gress, einer og stein under 2 m. Finnes ikke i dataene, og er strødd etter terrengoppskriften. Tettheten følger avstanden til det aktive kameraet |
-| `nabobygg` | Bygg rundt tomta fra laserdataene |
+| `nabobygg` | Bygg rundt tomta fra laserdataene, med målt fotavtrykk og takform |
 | `kameraer` | Kameraene over |
-| `lys` | Sol og annet lys som ikke ligger i verden |
+| `lys` | `sol` (tomt objekt som peker mot sola), `sollys` (sollampa) og `solskive` (skiva kameraet ser) |
 | `bibliotek` | Kildeobjektene som trær og bunnvegetasjon er instanser av. Skjult i render |
 
 Objektene i `hus` og `interior` har navn `<bygg>__<gruppe>__<materiale>__<del>`, som i
-GLB-filene, og egenskapene `mcty_gruppe` (`e1`, `e2`, `tak`, `ute`) og `mcty_del`.
+GLB-filene, og egenskapene `mcty_gruppe` (`e1`, `e2`, `tak`, `ute`), `mcty_del` og `mcty_bygg`.
+Objekter som er lagt til som illustrasjon har `mcty_illustrasjon`.
 
 ## Lys og fargebehandling
 
-Lyset er en sommerkveld med lav sol: fysisk himmel i Cycles med sola på stedets virkelige
-plass for tidspunktet som står i scenens egenskap `mcty_soltid`. Dis legges på etter
-avstand. Fargebehandlingen er AgX. Dette er valgt for at bildene skal ligne stillbildene i
-`assets/3d/stills/`, og er ikke en solstudie.
+Lyset er en sommerkveld med lav sol. Sola står på stedets virkelige plass for tidspunktet
+i scenens egenskap `mcty_soltid` (15. juni 2027 kl. 21.30: sola står 7,7 grader over horisonten i nordvest, asimut 304,8). Det er valgt for at bildene skal ligne
+stillbildene i `assets/3d/stills/`, og er ikke en solstudie. Slik er lyset satt sammen:
+
+| Del | Hva |
+| --- | --- |
+| Himmel | Cycles sin fysiske himmelmodell uten solskive, med et tynt slør og striper av høye skyer. Skyfargen hentes fra den samme modellen, så den følger tidspunktet |
+| Sollys | Lampa `sollys`. Lysmengden og fargen måles fra solskiva i himmelmodellen når scenen bygges og når sola flyttes. Om lag en tredel av det direkte lyset tas bort (`SOL_GJENNOM` = 0,7 i `omgivelser.py`), som slør og dis lavt på himmelen gjør. Det gir mykere skygger og en himmel som er lys i forhold til landskapet |
+| Solskive | Objektet `solskive`, en lysende skive 25 km borte som bare kameraet ser. Den lyser ikke opp noe |
+| Dis | Nodegruppen `MCTY_dis`, satt inn sist i hvert materiale. Mengden følger avstanden fra kameraet, fargen er himmelens farge ved horisonten. Glass har ingen dis |
+| Glød | Kompositornoden `glod`: en svak glød rundt det lyseste. Kompositoren gjør ikke annet |
+| Fargebehandling | AgX, med scenens eksponering i `mcty_eksponering` (-2,3 blendertrinn) |
+
+Disen lå først i kompositoren, regnet fra dybden i hvert bildepunkt. Det ga prikker i glass og
+løv, der enkelte stråler går langt og drar snittet av dybden opp. Derfor ligger den nå i
+materialene. Den som vil skru av eller endre disen, bruker nodene i gruppen `MCTY_dis`:
+`dis_styrke` (0 til 1), `dis_rolig` og `dis_solside` (farger) og `dis_solretning`.
+
+Egenskaper på scenen: `mcty_soltid`, `mcty_sol_asimut`, `mcty_sol_hoyde`, `mcty_eksponering`,
+`mcty_horisont` (himmelens farge i 16 retninger langs horisonten, målt), `mcty_sollys`
+(sollysets styrke i rødt, grønt og blått, målt), `mcty_bygget` og `mcty_ressurser`.
 
 ## Hva som er målt, og hva som er illustrasjon
 
 | Del | Kilde |
 | --- | --- |
 | Hus, murer, tomteterreng | Tegningene, via `data/geitevikja.modell.json` og `bygg_modell.py`. Mål er ikke endret |
-| Terreng, sjø, nabobygg | Kartverkets høydedata (CC BY 4.0), som i `FASE7-omgivelser.md` |
+| Terreng og sjø | Kartverkets høydedata (CC BY 4.0), som i `FASE7-omgivelser.md` |
+| Nabobygg: fotavtrykk, høyder, takform | Kartverkets overflatemodell, se `FASE-C-nabobygg.md` på grenen `claude/real-nabobygg` |
+| Nabobygg: veggfarger, vinduer, karmer | Antatt. Illustrasjon |
 | Trær og kratt: plass, høyde, kronebredde | `data/traer.json`, se `FASEA-traer.md` |
 | Treslag for trær med type usikker | Valgt av byggeskriptet, se under. Illustrasjon |
-| Bunnvegetasjon, steiner, relieff i berget, tang | Illustrasjon, lagt oppå målt terreng |
-| Kledning i tre, vinduskarmer, beslag, gardiner, møbler | Illustrasjon. Fargen på kledningen er ikke et materialvalg |
+| Bunnvegetasjon, steiner, knauser i lyngen, relieff i berget, sprekker, lav, tang | Illustrasjon, lagt oppå målt terreng |
+| Kledning i tre, takfarge, vinduskarmer, beslag, vannbrett, gardiner, møbler | Illustrasjon. Fargen på kledningen er ikke et materialvalg |
+| Sol og himmel | Solas plass er regnet ut for stedet og tidspunktet. Skyer og dis er illustrasjon |
 
-Resten av dette dokumentet (metode, treslagsvalg, rendertid, vurdering mot stillbildene)
-fylles ut etter hvert som scenen blir ferdig.
+## Slik er scenen laget
+
+### Trær og kratt
+
+Hvert tre i `data/traer.json` blir ett objekt på målt plass. Trærne i biblioteket er 1 m høye
+i egne akser og skaleres til målt høyde (topp minus bakke) i høyden og til målt kroneradius i
+bredden. Bredden holdes innenfor et spenn per treslag (for furu 0,6 til 1,9 ganger bibliotekets
+form), så et tre aldri blir urimelig smalt eller bredt. Trær som står i sjøen, på hus eller på
+tomtas bearbeidede flater utelates.
+
+Treslaget følger `type` der laserdataene sier noe (1 bartre, 2 løvtre). For de usikre (78 %)
+velges treslaget med en fast regel og fast frø, etter det som er vanlig ytterst på Vestlandet:
+
+| Forhold | Virkning |
+| --- | --- |
+| Utgangspunkt | Furu dominerer. Om lag 20 % bjørk og 6 % gran |
+| Høyt (over 17 m) og tett holt | Mye mer gran (plantet gran og sitkagran står slik) |
+| Slank krone | Noe mer gran |
+| Bred, lav krone | Aldri gran |
+| Søkk og le, nær hus | Mer bjørk |
+| Rygger og nær sjøen (under kote 6) | Mindre bjørk |
+| Under 3 m | Løv blir kratt, bar blir einer |
+
+Krattpunktene (vegetasjon mellom 2 og 5 m) blir kratt, einer, småbjørk og småfuru, med
+dekningen i punktet som sannsynlighet. I den bygde scenen står det 541 furuer, 121 graner og 266 bjørker fra
+trepunktene, og 1 506 krattpunkter fordelt på 835 kratt, 349 einer, 175 småbjørk og 147 småfuru.
+Fire trær er utelatt etter regelen over.
+Webviseren leser treslagene fra den bygde scenen (`tools/eksporter_treslag.py` på grenen
+`claude/real-web`), så de er like i de to.
+
+### Bunnvegetasjon
+
+Lyng, gresstuer, einer og stein finnes ikke i dataene. De strøs med geometrinoder på
+terrengnettene etter de samme kartene som styrer terrengmaterialet (berg, lyng, gress, mose),
+så lyng står der materialet er lyng. Tettheten er full nær det aktive kameraet (6,5 lyngplanter
+og 20 gresstuer per kvadratmeter innenfor 22 m) og faller med avstanden. Bare det kameraet ser
+blir strødd. `render()` setter dette for kameraet som rendres. Lenger unna enn rekkevidden
+(170 til 400 m etter planteslag) bærer terrengmaterialet bildet alene.
+
+### Berg og terreng
+
+Terrengnettene følger målt høyde. Oppå legges et relieff som forskyvning i materialet: svaberg
+i store former, blokker og slepper i to retninger, tuer i lyng og gress. Relieffet er noen
+desimeter på det meste og regnes fra posisjonen i grunnplanet, så tilstøtende nett får samme
+forskyvning. Bergfargen kommer fra fototeksturer, tonet etter flyfotoet, med lav, vannsig,
+mørke slepper og et mørkt belte og tang i fjæra ved kote 0. Sjøen er en flate med små bølger,
+speiling og lysere vann der det er grunt.
+
+Fordelingen mellom berg, lyng, gress og mose kommer fra kartene i fase 7 (helning, høyde og
+flyfoto). I tillegg stikker det knauser av berg opp i lyngen, og gresset står flekkvis. Begge
+deler styres av støyfunksjoner med fast frø og er illustrasjon: de er lagt inn fordi lyngflater
+uten berg i dagen ser ut som et teppe sett ovenfra. Det samme nodeoppsettet styrer både fargen og
+hvor plantene strøs, så knausene er bare der det ikke står lyng.
+
+### Husene
+
+Geometrien kommer uendret fra `bygg_modell.py`. Materialene er nye:
+
+| Del | Utførelse i scenen |
+| --- | --- |
+| Kledning | Stående trekledning, bord for bord i husets egne akser, med spalte, årer, kvister og ujevn gråning. Se under |
+| Mørke bånd, karmer | Mørk, matt flate. Karmene har dybde fra modellen |
+| Glass | Gjennomsiktig med speiling som øker mot streifende vinkel. Speilingen regnes fra vinkelen alene, så ruta er lik sett utenfra og innenfra. Bak glasset ses rommene med møbler og gardiner |
+| Rekkverk | Klart glass |
+| Tak | Mørk, matt takflate med fototekstur. Takfargen står ikke i tegningene og er illustrasjon. Flaten er helt matt, ellers blir taket lyst og blankt i motlys |
+| Dekke, sokkel, mur | Fototeksturer fra Fase B. Muren er plasstøpt betong med spilegjerde som i A30-03 |
+| Innsiden av ytterveggene | Malt flate (materialet `innervegg`), ikke kledning. Bare materialet er byttet, geometrien er uendret |
+| Beslag, vannbrett, gardiner | Lagt til som illustrasjon i `hus-detaljer`, innenfor eller noen millimeter utenpå de målte flatene |
+
+### Kledning i tre
+
+Eieren har bestemt at kledningen vises som tre. Scenen viser stående kledning i lys furu eller
+gran som har begynt å gråne svakt. Fargen er valgt som illustrasjon og er ikke et materialvalg.
+Tallene ligger i `data/geitevikja.modell.json` under `materialer.kledning`, så web og AR kan
+følge etter:
+
+| Felt | Innhold |
+| --- | --- |
+| `tre.status` | «illustrasjon, ikke materialvalg» |
+| `tre.retning`, `tre.bordbredde_mm`, `tre.spalte_mm` | Stående, 148 mm, 9 mm |
+| `tre.farge` | Én samlet farge til flater uten tekstur |
+| `tre.farger_srgb` | `lys`, `mork` og `graning`, som materialet i scenen blander mellom |
+| `historikk` | Den gamle arbeidsfargen fra A40-02, beholdt |
+| `farge`, `kilde` | Uendret, så eldre kode virker som før |
+
+### Nabobygg
+
+Når `/home/user/mcty-ressurser/nabobygg/nabobygg.glb` finnes (laget av `bygg_nabobygg.py` på
+grenen `claude/real-nabobygg`), brukes byggene derfra, med målt fotavtrykk og takform. Ellers
+brukes volumene fra fase 7. Veggfargene er antatt av den som laget filen, ikke målt. I scenen
+dempes de (mindre metning og lyshet), så nabobyggene ikke trekker blikket. Vinduene er enkle
+mørke felt med karm. Det er ikke lagt til detaljer som ikke er målt.
+
+## Rendertid
+
+Målt på maskinen scenen er laget på: 4 kjerner, ingen GPU. Flere agenter delte maskinen under
+målingene, så tallene er høyere enn på en ledig maskin.
+
+Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- RENDERTID -->
+
+## Sammenligning med stillbildene
+
+Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- VURDERING -->
+
+## Gjenstår
+
+Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- GJENSTAR -->

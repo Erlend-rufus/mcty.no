@@ -12,7 +12,7 @@ import hus as H
 
 ETASJE_M = 2.7
 SKYLYS = 1.6            # hvor lyse skyene er i forhold til himmelen
-SOLTID = "2027-06-15T21:00+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
+SOLTID = "2027-06-15T21:30+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
 
 
 # ------------------------------------------------------------------ sol
@@ -53,7 +53,7 @@ SLOR_STRIPER = 0.45     # dekning i stripene av høye skyer
 SLOR_DEKKER = 0.55      # hvor mye av himmelen bak et tett slør som skjules. Under 1 skinner det blå gjennom
 SLOR_LYS_FRA = 1.5      # skyenes lyshet i forhold til horisonten bort fra sola
 SLOR_LYS_MOT = 0.03     # og i forhold til horisonten mot sola
-SOL_GJENNOM = 0.5       # andel av det direkte sollyset som når fram gjennom slør og dis lavt på himmelen.
+SOL_GJENNOM = 0.7       # andel av det direkte sollyset som når fram gjennom slør og dis lavt på himmelen.
                         # Gir mykere skygger og en himmel som er lys i forhold til landskapet, som i kveldsbilder
 AEROSOL = 1.6           # dis i lufta. Høyere tall gir blekere horisont og rødere, svakere sol
 SKIVE_GRADER = 0.9      # solskiva slik kameraet ser den. Litt større enn den virkelige (0,53), med samme lysmengde
@@ -511,10 +511,17 @@ def demp_nabobygg():
         nt.links.new(n.outputs["Color"], hs.inputs["Color"])
     m["mcty_dempet"] = True
     tk = bpy.data.materials.get("NB_tak")
-    if tk is not None:                                   # takstein og papp glinser lite i motlys
-        for n in tk.node_tree.nodes:
+    if tk is not None:                                   # takene gjøres helt matte, ellers blir de lyse i motlys
+        nt = tk.node_tree
+        for n in list(nt.nodes):
             if n.bl_idname == "ShaderNodeBsdfPrincipled":
-                n.inputs["Specular IOR Level"].default_value = 0.2
+                d = nt.nodes.new("ShaderNodeBsdfDiffuse")
+                d.inputs["Roughness"].default_value = 1.0
+                for navn, til in (("Base Color", "Color"), ("Normal", "Normal")):
+                    if n.inputs[navn].links:
+                        nt.links.new(n.inputs[navn].links[0].from_socket, d.inputs[til])
+                for l in list(n.outputs[0].links):
+                    nt.links.new(d.outputs[0], l.to_socket)
     k = bpy.data.materials.get("NB_karm")
     if k is not None:
         for n in k.node_tree.nodes:

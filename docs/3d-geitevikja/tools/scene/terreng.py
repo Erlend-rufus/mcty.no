@@ -22,8 +22,10 @@ MIN_SJO_M2 = 500
 SJOBUNN_MAKS = -0.5
 OVERGANG_M = 12.0
 KART_RUTE = 0.5         # meter per bildepunkt i kartene
-BERG_LYSHET = 1.1       # teksturene er mørkere enn lys, lavkledd gneis i sol
+BERG_LYSHET = 1.2       # teksturene er mørkere enn lys, lavkledd gneis i sol
 MATTE_LYSHET = 0.65     # lyng og gress i forhold til fargene som var stilt inn før lyset ble lagt om
+KNAUS_SKALA = 0.3       # knauser i lyngen: størrelsen på flekkene (om lag 3 m)
+KNAUS_TERSKEL = 0.63    # høyere tall gir færre knauser
 
 
 def glatt(t):
@@ -289,8 +291,12 @@ def vekter_noder(t, pos, les, felt):
     n2 = t.stoy(t.vmath("ADD", flat, (31.7, 11.3, 5.1)), 2.3, 2.0, 0.5)
     k = 0.42
     rest = t.math("SUBTRACT", 1.0, t.math("ADD", t.math("ADD", vk[0], vk[1]), vk[2]), klem=True)
+    # knauser: berg i dagen som småflekker i lyngen, flere der kartet har berg i nærheten. Illustrasjon
+    kn = t.stoy(t.vmath("ADD", flat, (71.3, 18.9, 0.0)), KNAUS_SKALA, 3.0, 0.55, forvrengning=0.6)
+    terskel = t.math("SUBTRACT", KNAUS_TERSKEL, t.math("MULTIPLY", vk[0], 0.22))
+    knaus = t.math("MULTIPLY", t.trapp(0.0, 0.07, t.math("SUBTRACT", kn, terskel)), t.math("MULTIPLY", mk[0], t.trapp(0.15, 0.5, rest)))
     raa = {
-        "berg": t.math("ADD", vk[0], t.math("MULTIPLY", t.math("SUBTRACT", n1[0], 0.5), k)),
+        "berg": t.math("ADD", t.math("ADD", vk[0], t.math("MULTIPLY", knaus, 0.95)), t.math("MULTIPLY", t.math("SUBTRACT", n1[0], 0.5), k)),
         "gress": t.math("ADD", vk[1], t.math("MULTIPLY", t.math("SUBTRACT", n1[1], 0.5), k)),
         "mose": t.math("ADD", vk[2], t.math("MULTIPLY", t.math("SUBTRACT", n1[2], 0.5), k * 0.7)),
         "lyng": t.math("ADD", rest, t.math("MULTIPLY", t.math("SUBTRACT", n2, 0.5), k)),
@@ -391,7 +397,7 @@ def mat_terreng(felt, kartmappe, res):
     berg = m.vmath("SCALE", berg, skala=m.math("MINIMUM", tone, 1.3))
     # blokkene mellom sleppene har litt ulik tone, og gneisen er varm og lys i bunnen
     berg = m.vmath("SCALE", berg, skala=m.math("ADD", 0.86, m.math("MULTIPLY", d["blokk1"], 0.28)))
-    berg = m.bland(0.4, berg, m.vmath("MULTIPLY", berg, (1.14, 1.02, 0.88)), "RGBA")
+    berg = m.vmath("MULTIPLY", berg, (1.2, 1.0, 0.8))
     # skorpelav: mørke grå flekker og enkelte bleke, tettest der berget er gammelt og urørt
     lavstoy = m.stoy(pos, 2.2, 5.0, 0.7)
     mork_lav = m.math("MULTIPLY", m.trapp(0.5, 0.64, lavstoy), m.trapp(0.3, 0.6, m.stoy(pos, 0.17, 3.0, 0.5)))
@@ -399,7 +405,7 @@ def mat_terreng(felt, kartmappe, res):
     blek_lav = m.trapp(0.66, 0.74, m.stoy(m.vmath("ADD", pos, (9.0, 2.0, 5.0)), 3.4, 4.0, 0.7))
     berg = m.bland(m.math("MULTIPLY", blek_lav, 0.5), berg, (0.52, 0.54, 0.47, 1.0))
     # slepper: mørke, med jord og mose i de brede. Styrken varierer langs sleppa, så de ikke ser tegnet ut
-    ujevn = m.trapp(0.25, 0.7, m.stoy(w["flat"], 0.8, 2.0, 0.5), ut=(0.25, 0.8))
+    ujevn = m.trapp(0.3, 0.75, m.stoy(w["flat"], 0.8, 2.0, 0.5), ut=(0.08, 0.6))
     berg = m.bland(m.math("MULTIPLY", d["sprekk1"], ujevn), berg, (0.03, 0.032, 0.022, 1.0))
     berg = m.bland(m.math("MULTIPLY", d["sprekk2"], ujevn), berg, (0.03, 0.03, 0.022, 1.0))
     # vannsig på bratte flater
@@ -435,11 +441,11 @@ def mat_terreng(felt, kartmappe, res):
     strå = m.tekstur(f"{ekstra}/forrest_ground_01/forrest_ground_01_diff_2k.jpg", m.vmath("SCALE", pos, skala=1.0 / 2.7), True)
     # lyng: brun og olivengrønn bunn, med lilla slør der den blomstrer og gult gress imellom
     lv = m.stoy(pos, 0.45, 3.0, 0.6)
-    lyng = m.vmath("MULTIPLY", lyng_c, m.rampe(lv, [(0.25, (2.2, 1.6, 1.1, 1)), (0.5, (1.9, 1.8, 1.1, 1)), (0.75, (2.6, 1.45, 1.6, 1))]))
+    lyng = m.vmath("MULTIPLY", lyng_c, m.rampe(lv, [(0.25, (2.4, 1.5, 1.0, 1)), (0.5, (2.1, 1.6, 0.95, 1)), (0.75, (2.7, 1.4, 1.5, 1))]))
     lyng = m.vmath("SCALE", lyng, skala=m.math("MULTIPLY", m.math("ADD", 0.55, m.math("MULTIPLY", d["l1"], 0.9)), MATTE_LYSHET))
     # gress: gulgrønt og tørt på toppene, grønnere i søkk
     gv = m.stoy(pos, 0.3, 3.0, 0.6)
-    gress = m.bland(m.trapp(0.3, 0.65, gv), m.fsm(gress_c, fargetone=0.47, metning=0.7, verdi=1.5), m.vmath("MULTIPLY", strå, (1.25, 1.15, 0.8)))
+    gress = m.bland(m.trapp(0.42, 0.8, gv), m.fsm(gress_c, fargetone=0.48, metning=0.85, verdi=1.5), m.vmath("MULTIPLY", strå, (1.12, 1.1, 0.72)))
     gress = m.vmath("SCALE", gress, skala=MATTE_LYSHET)
     mose = m.fsm(mose_c, metning=0.8, verdi=0.9)
     # skogbunn: mørkere, med strø
