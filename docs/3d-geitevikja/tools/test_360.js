@@ -59,6 +59,19 @@ const kamera = (p) => p.evaluate(() => {
 });
 const ventPa = (p, t = 'pa', grense = 30000) => p.waitForFunction((t) => document.querySelector('[data-viser]').viser360.tilstand().tilstand === t, t, { timeout: grense });
 const ventNiva = (p, bredde, grense = 30000) => p.waitForFunction((b) => { const t = document.querySelector('[data-viser]').viser360.tilstand(); return t.niva >= b && t.lag === 1; }, bredde, { timeout: grense });
+/* Venter til 3D-kameraet står stille. En fast ventetid holder ikke når maskinen er opptatt med annet. */
+const ventStille = async (p, grense = 10000) => {
+  const t0 = Date.now();
+  let sist = '';
+  await p.waitForTimeout(600);
+  while (Date.now() - t0 < grense) {
+    const k = await kamera(p);
+    const na = [...k.pos, k.retning, k.helning, k.synsfelt].map((x) => x.toFixed(3)).join();
+    if (na === sist) return;
+    sist = na;
+    await p.waitForTimeout(300);
+  }
+};
 const bilde = async (p, navn) => { await p.waitForTimeout(500); await p.locator('.viser-flate').screenshot({ path: path.join(UT, navn), type: 'jpeg', quality: 86 }); };
 const hentManifest = async () => (MAPPE ? JSON.parse(fs.readFileSync(path.join(MAPPE, '360.json'), 'utf8')) : (await fetch(B + '/assets/3d/360/360.json')).json());
 
@@ -375,7 +388,7 @@ const somITegningen = (p) => p.evaluate(async () => {
 
     /* Et annet valg i viseren lukker bildet og gjør det valget sier. */
     await p.click('[data-viser-utsikt] [data-id="fugl"]');
-    await p.waitForTimeout(1500);
+    await ventStille(p);
     k = await kamera(p);
     ok('et utsiktspunkt i viseren lukker bildet og flytter 3D-kameraet dit', (await tilstand(p)).tilstand === 'av' && k.oye === null && k.styring === true && k.synsfelt === 38 && Math.hypot(k.pos[0] - fasit[0], k.pos[2] - fasit[2]) > 30, k.pos.map((v) => v.toFixed(1)).join(' '));
     await bilde(p, 'faseD-skrivebord-fugl-etter.jpg');
@@ -624,6 +637,37 @@ const somITegningen = (p) => p.evaluate(async () => {
         await ctx.close();
       }
     }
+  }
+
+  /* ---------------- Raskt bytte ---------------- */
+  if (bilder.length > 1) {
+    console.log('\nRaskt bytte av ståsted');
+    const { ctx, p, feil } = await apne(br, { viewport: { width: 1280, height: 900 } });
+    const [a, c] = bilder;
+    /* Velger et annet ståsted og det første igjen i samme øyeblikk, før det andre er vist. */
+    const fremOgTilbake = () => p.evaluate(([en, to]) => {
+      const v = document.querySelector('.viser-360 select');
+      for (const id of [to, en]) { v.value = id; v.dispatchEvent(new Event('change', { bubbles: true })); }
+    }, [a.id, c.id]);
+    const etter = async () => ({ ...(await tilstand(p)), valgt: await p.evaluate(() => document.querySelector('.viser-360 select').value), status: await p.evaluate(() => document.querySelector('.viser-status').textContent) });
+    await p.selectOption('.viser-360 select', a.id);
+    await ventPa(p);
+    /* Rett etter at bildet er vist, mens bare forhåndsvisningen er inne. */
+    await fremOgTilbake();
+    await ventNiva(p, storste(a).bredde, 60000).catch(() => {});
+    await p.waitForTimeout(1500);
+    let t = await etter();
+    ok('et ståsted som velges bort før det er vist, blir ikke vist', t.sted === a.id && t.valgt === a.id && t.tilstand === 'pa', `${t.sted}, listen ${t.valgt}`);
+    ok('bildet som står, lastes ferdig etter det avbrutte byttet', t.niva >= storste(a).bredde, `nivå ${t.niva}`);
+    ok('statuslinjen sier hvilket bilde som vises', t.status.includes(a.navn.split(', ').pop()) && !/Laster/.test(t.status), t.status.slice(0, 70));
+    /* Og en gang til når bildet er ferdig lastet. */
+    await fremOgTilbake();
+    await p.waitForTimeout(2500);
+    t = await etter();
+    ok('det samme når bildet er ferdig lastet', t.sted === a.id && t.valgt === a.id && t.tilstand === 'pa' && t.niva >= storste(a).bredde, `${t.sted}, listen ${t.valgt}, nivå ${t.niva}`);
+    await p.keyboard.press('Escape');
+    ok('ingen feil eller advarsler i konsollen', feil.length === 0, feil.slice(0, 4).join(' | '));
+    await ctx.close();
   }
 
   /* ---------------- Vekt ---------------- */

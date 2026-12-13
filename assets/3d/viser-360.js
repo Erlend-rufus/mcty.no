@@ -739,7 +739,17 @@ export function koble(v) {
   const apne = async (id, valg = {}) => {
     const s = steder.find((q) => q.id === id);
     if (!s) return false;
-    if (aktiv === s && (tilstand === 'pa' || tilstand === 'inn')) return true;
+    if (aktiv === s && (tilstand === 'pa' || tilstand === 'inn')) {
+      /* Et annet ståsted kan være valgt uten å være vist ennå. Det avbrytes, og bildet som står, lastes ferdig. */
+      if (avbrytVenting()) {
+        velger.value = s.id;
+        if (tilstand === 'pa' && post) {
+          si(TEKST.klar(s.navn, serMot(meldt)));
+          lastNiva(post, malniva(post, !ventOppgradering), forsok);
+        }
+      }
+      return true;
+    }
     forsok += 1;
     const nr = forsok;
     const gyldig = () => nr === forsok;

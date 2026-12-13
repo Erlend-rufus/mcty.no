@@ -63,10 +63,13 @@ KVALITET = {
     # Reserven på prosessoren når 8192 tar for lang tid: 4096 piksler i ett stykke, en firedel av arbeidet.
     "reserve": {"px": 4096, "straler": 32, "terskel": 0.03, "min": 16, "kanon_fra": "full",
                 "kanon": {"straler": 32, "terskel": 0.03, "minst": 16}},
-    # På leid skjermkort (--enhet AUTO): hele bildet i ett, mange flere stråler og finere underdeling.
-    # Bygger på scenens «full». Tallene er målt, se FASE-D-360.md.
-    "gpu": {"px": 8192, "straler": 256, "terskel": 0.01, "min": 64, "kanon_fra": "full", "dicing_4096": 2.0,
-            "kanon": {"straler": 256, "terskel": 0.01, "minst": 64}},
+    # På leid skjermkort (--enhet AUTO): hele bildet i ett, med fire ganger så mange stråler som «full».
+    # Bygger på scenens «full». Målt på en L40S: 2 min 20 s til 4 min 50 s per bilde, se FASE-D-360.md.
+    # Underdelingen er den samme som i «full» (8 piksler ved 8192). Med --dicing-gulv 2 (4 piksler) gikk
+    # ståstedene inne og på tomta like fort, men en terrasse sto nesten fire minutter uten å bli ferdig med
+    # å forberede geometrien på maskinens fire prosessorkjerner.
+    "gpu": {"px": 8192, "straler": 128, "terskel": 0.02, "min": 64, "kanon_fra": "full", "dicing_4096": 4.0,
+            "kanon": {"straler": 128, "terskel": 0.02, "minst": 64}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
 # Scenen forskyver berg og bakke (displacement) i småflater som måles i piksler i kamerabildet.
