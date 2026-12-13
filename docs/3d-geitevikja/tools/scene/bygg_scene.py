@@ -27,7 +27,7 @@ import terreng as T
 import vegetasjon as V
 
 RESSURSER = "/home/user/mcty-ressurser"
-EKSPONERING = -2.8      # blendertrinn. Himmelen er fysisk, så bildet må mørknes som i et kamera
+EKSPONERING = -3.3      # blendertrinn. Himmelen er fysisk, så bildet må mørknes som i et kamera
 
 
 def finn_nabobygg(ressurser, glb=None):
@@ -166,6 +166,8 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
     sol = O.sol_for(mod, soltid)
     logg["sol"] = sol
     O.bygg_verden(sc, sol)
+    logg["dis_i_materialer"] = O.legg_dis_i_materialer()
+    O.mal_himmel(sc)
     kameraer = O.bygg_kameraer(mod, midt)
     sc.camera = bpy.data.objects["film.fra-sjosiden"]
     logg["kameraer"] = [k.name for k in kameraer]

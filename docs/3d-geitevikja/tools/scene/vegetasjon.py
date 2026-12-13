@@ -59,15 +59,22 @@ def hent_bibliotek(res):
             b.filepath = os.path.join(mappe, b.filepath[2:])
     # toner: litt forskjell fra tre til tre, og lyng i brunt, olivengrønt og lilla
     M = bpy.data.materials
-    _varier(M["kvist_furu"], [(1.0, 1.08, 0.95), (1.25, 1.25, 1.1), (1.35, 1.3, 1.0)])
-    _varier(M["kvist_gran"], [(0.9, 1.0, 0.9), (1.15, 1.2, 1.05), (1.25, 1.25, 1.0)])
-    _varier(M["kvist_bjork"], [(1.1, 1.2, 0.8), (1.25, 1.3, 0.85), (1.4, 1.3, 0.8)])
-    _varier(M["kvist_kratt"], [(0.85, 0.95, 0.7), (1.0, 1.05, 0.75), (1.1, 1.0, 0.7)])
-    _varier(M["kvist_einer"], [(0.75, 0.85, 0.8), (0.9, 1.0, 0.9), (1.0, 1.05, 0.85)])
+    _varier(M["kvist_furu"], [(1.35, 1.45, 1.1), (1.7, 1.7, 1.25), (1.9, 1.75, 1.15)])
+    _varier(M["kvist_gran"], [(1.2, 1.35, 1.1), (1.5, 1.6, 1.25), (1.7, 1.65, 1.2)])
+    _varier(M["kvist_bjork"], [(1.4, 1.6, 0.9), (1.7, 1.8, 1.0), (1.9, 1.75, 0.95)])
+    _varier(M["kvist_kratt"], [(1.2, 1.35, 0.85), (1.45, 1.5, 0.9), (1.6, 1.45, 0.85)])
+    _varier(M["kvist_einer"], [(1.1, 1.3, 1.05), (1.35, 1.5, 1.15), (1.5, 1.55, 1.1)])
+    # løv og nåler glinser lite. Blanke flater på små kort gir prikker i lavt lys
+    for navn in ("furu", "gran", "bjork", "kratt", "einer", "lyng"):
+        for nd in M["kvist_" + navn].node_tree.nodes:
+            if nd.bl_idname == "ShaderNodeBsdfPrincipled":
+                if not nd.inputs["Roughness"].is_linked:
+                    nd.inputs["Roughness"].default_value = max(nd.inputs["Roughness"].default_value, 0.7)
+                nd.inputs["Specular IOR Level"].default_value = 0.25
     lyng = M["kvist_lyng"]
     tint = next(n for n in lyng.node_tree.nodes if n.name == "Mix.001")
     tint.inputs[7].default_value = (1.0, 1.0, 1.0, 1.0)
-    _varier(lyng, [(1.05, 0.95, 0.55), (1.45, 0.95, 0.62), (1.7, 0.85, 0.95), (1.25, 1.0, 0.6), (1.9, 0.9, 1.15), (0.95, 0.9, 0.5)])
+    _varier(lyng, [(1.5, 1.3, 0.75), (2.0, 1.3, 0.85), (2.3, 1.15, 1.3), (1.7, 1.4, 0.8), (2.6, 1.2, 1.55), (1.35, 1.3, 0.7)])
     return arter
 
 
@@ -78,8 +85,8 @@ def lag_gress(rng):
     uv = m.ny("ShaderNodeTexCoord").outputs["UV"]
     langs = m.xyz(uv)[1]
     oi = m.ny("ShaderNodeObjectInfo")
-    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(88, 100, 54)), (0.4, srgb(116, 116, 68)), (0.75, srgb(144, 130, 88)), (1.0, srgb(160, 146, 104))])
-    tipp = m.bland(0.5, gronn, srgb(170, 154, 112))
+    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(104, 118, 60)), (0.4, srgb(140, 138, 76)), (0.75, srgb(176, 156, 98)), (1.0, srgb(196, 176, 120))])
+    tipp = m.bland(0.5, gronn, srgb(206, 186, 130))
     c = m.bland(m.trapp(0.25, 1.0, langs), gronn, tipp)
     c = m.bland(m.trapp(0.3, 0.0, langs), c, srgb(58, 52, 30))
     pb = m.prinsipiell(c, 0.55)

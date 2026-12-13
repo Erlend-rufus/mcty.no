@@ -25,9 +25,10 @@ BLEND = "/home/user/mcty-ressurser/scene/geitevikja.blend"
 
 KVALITET = {
     # stråler, støyterskel, bildepunkter per flate i underdelingen, tetthet i bunnvegetasjonen, rekkevidde
-    "prove": dict(straler=24, terskel=0.1, dicing=4.0, tetthet=0.55, rekkevidde=0.6, glans=3, lys=5),
-    "middels": dict(straler=96, terskel=0.04, dicing=2.0, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8),
-    "full": dict(straler=320, terskel=0.015, dicing=1.2, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8),
+    # minst: stråler før et bildepunkt kan regnes som ferdig (0 lar Cycles velge)
+    "prove": dict(straler=24, terskel=0.1, dicing=4.0, tetthet=0.55, rekkevidde=0.6, glans=3, lys=5, minst=8),
+    "middels": dict(straler=96, terskel=0.04, dicing=2.0, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=16),
+    "full": dict(straler=320, terskel=0.015, dicing=1.2, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=32),
 }
 
 
@@ -91,6 +92,7 @@ def sett_soltid(sc, soltid):
     from felles import modell
     sol = omgivelser.sol_for(modell(), soltid)
     omgivelser.flytt_sol(sc, sol)
+    omgivelser.mal_himmel(sc)
     return sol
 
 
@@ -114,6 +116,7 @@ def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), 
     r.resolution_x, r.resolution_y, r.resolution_percentage = px[0], px[1], 100
     c.samples = q["straler"]
     c.adaptive_threshold = q["terskel"]
+    c.adaptive_min_samples = min(int(q.get("minst", 0)), q["straler"])
     c.dicing_rate = q["dicing"]
     c.glossy_bounces = q["glans"]
     c.max_bounces = q["lys"]
@@ -131,13 +134,10 @@ def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), 
     _stro(kjegle, q["tetthet"], q["rekkevidde"])
     g = sc.compositing_node_group
     if g is not None:
-        for navn in ("dis_blur_a", "dis_blur_b"):
-            n = g.nodes.get(navn)
-            if n is not None:
-                n.inputs["Size"].default_value = (0.075 * px[0], 0.075 * px[0])
-        n = g.nodes.get("dis_lokal")
-        if n is not None:
-            n.inputs[1].default_value = 0.0 if panorama else 1.0
+        import omgivelser
+        n = g.nodes.get("glod")
+        if n is not None:                       # terskelen gjelder lysheten etter eksponering
+            n.inputs["Threshold"].default_value = omgivelser.GLOD_TERSKEL * 2.0 ** (-vs.exposure)
     skjult = _skjul(kam)
     os.makedirs(os.path.dirname(os.path.abspath(ut)), exist_ok=True)
     r.filepath = ut

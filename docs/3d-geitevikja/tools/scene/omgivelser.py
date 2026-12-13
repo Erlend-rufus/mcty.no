@@ -12,7 +12,7 @@ import hus as H
 
 ETASJE_M = 2.7
 SKYLYS = 1.6            # hvor lyse skyene er i forhold til himmelen
-SOLTID = "2027-06-15T20:30+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
+SOLTID = "2027-06-15T21:30+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
 
 
 # ------------------------------------------------------------------ sol
@@ -48,44 +48,87 @@ def sol_for(mod, soltid=SOLTID):
 
 # ------------------------------------------------------------------ himmel
 
-def bygg_verden(sc, sol, styrke=1.0):
-    """Fysisk himmel med solskive på riktig plass, og et tynt slør av høye skyer."""
-    w = bpy.data.worlds.new("MCTY_himmel")
-    w.use_nodes = True
-    t = Tre(w.node_tree)
-    t.nt.nodes.clear()
-    ut = t.ny("ShaderNodeOutputWorld")
+SLOR_JEVNT = 0.10       # tynt, jevnt slør over hele himmelen (cirrostratus), 0 til 1
+SLOR_STRIPER = 0.62     # dekning i stripene av høye skyer
+AEROSOL = 2.4           # dis i lufta. Høyere tall gir blekere horisont og rødere, svakere sol
+SKIVE_GRADER = 0.9      # solskiva slik kameraet ser den. Litt større enn den virkelige (0,53), med samme lysmengde
+SKIVE_AVSTAND_M = 25000.0
+
+
+def _retning(asimut, hoyde):
+    az, el = math.radians(asimut), math.radians(hoyde)
+    return Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+
+
+def _himmelnode(t, sol, navn, skive):
     sky = t.ny("ShaderNodeTexSky", sky_type="MULTIPLE_SCATTERING")
-    sky.sun_disc = True
+    sky.name = navn
+    sky.sun_disc = skive
     sky.sun_elevation = math.radians(sol["hoyde"])
     sky.sun_rotation = math.radians(sol["asimut"])
     sky.sun_size = math.radians(0.9)
     sky.sun_intensity = 0.36                 # skiva er større enn den virkelige, lysmengden er den samme
     sky.altitude = 30.0
     sky.air_density = 1.0
-    sky.aerosol_density = 3.2
+    sky.aerosol_density = AEROSOL
     sky.ozone_density = 1.0
+    return sky
+
+
+def bygg_verden(sc, sol, styrke=1.0):
+    """Fysisk himmel med solskive på riktig plass, et tynt slør og striper av høye skyer.
+    Skyenes farge hentes fra den samme himmelmodellen (horisonten mot og fra sola), så de følger tidspunktet."""
+    w = bpy.data.worlds.new("MCTY_himmel")
+    w.use_nodes = True
+    t = Tre(w.node_tree)
+    t.nt.nodes.clear()
+    ut = t.ny("ShaderNodeOutputWorld")
+    sky = _himmelnode(t, sol, "himmel", False)
+    # himmelens farge lavt mot sola og lavt fra sola: to faste retninger inn i den samme modellen
+    mot = _himmelnode(t, sol, "himmel_mot", False)
+    fra = _himmelnode(t, sol, "himmel_fra", False)
+    vm = t.ny("ShaderNodeCombineXYZ")
+    vm.name = "retning_mot"
+    vf = t.ny("ShaderNodeCombineXYZ")
+    vf.name = "retning_fra"
+    t.kobl(vm.outputs[0], mot.inputs["Vector"])
+    t.kobl(vf.outputs[0], fra.inputs["Vector"])
     # skyer: støy på et plan høyt over, strukket i vindretningen
     ret = t.ny("ShaderNodeTexCoord").outputs["Generated"]
     d = t.xyz(ret)
-    nevner = t.math("MAXIMUM", t.math("ADD", d[2], 0.14), 0.05)
+    nevner = t.math("MAXIMUM", t.math("ADD", d[2], 0.10), 0.04)
     px, py = t.math("DIVIDE", d[0], nevner), t.math("DIVIDE", d[1], nevner)
-    v = t.vek(t.math("ADD", t.math("MULTIPLY", px, 0.34), t.math("MULTIPLY", py, 0.2)), t.math("SUBTRACT", t.math("MULTIPLY", py, 1.0), t.math("MULTIPLY", px, 0.45)), 0.0)
-    n1 = t.stoy(v, 0.75, 6.0, 0.62, forvrengning=1.4)
-    n2 = t.stoy(t.vek(px, py, 3.0), 0.22, 3.0, 0.5)
-    slor = t.math("MULTIPLY", t.trapp(0.4, 0.75, n1), t.trapp(0.25, 0.7, n2))
-    slor = t.math("MULTIPLY", slor, t.trapp(-0.02, 0.12, d[2]))
-    # skyene lyser varmest i retningen mot sola
-    sr = Vector((math.sin(math.radians(sol["asimut"])) * math.cos(math.radians(sol["hoyde"])),
-                 math.cos(math.radians(sol["asimut"])) * math.cos(math.radians(sol["hoyde"])), math.sin(math.radians(sol["hoyde"]))))
+    v = t.vek(t.math("ADD", t.math("MULTIPLY", px, 0.30), t.math("MULTIPLY", py, 0.16)), t.math("SUBTRACT", t.math("MULTIPLY", py, 1.0), t.math("MULTIPLY", px, 0.42)), 0.0)
+    n1 = t.stoy(v, 0.62, 3.5, 0.55, forvrengning=1.2)
+    n2 = t.stoy(t.vek(px, py, 3.0), 0.16, 2.0, 0.5)
+    slor = t.math("MULTIPLY", t.trapp(0.42, 0.72, n1), t.trapp(0.3, 0.62, n2))
+    # ned mot horisonten ses skyene fra siden og flyter sammen. Stripene tones ut der, ellers blir støyen så
+    # fin at den flimrer i speilinger
+    slor = t.math("MULTIPLY", slor, t.trapp(0.03, 0.24, d[2]))
+    dekke = t.math("ADD", SLOR_JEVNT, t.math("MULTIPLY", slor, SLOR_STRIPER), klem=True)
+    dekke = t.math("MULTIPLY", dekke, t.trapp(-0.02, 0.05, d[2]))
+    # skyene er lyst opp av sola: varmt hvite overalt, og klart lysest i retningen mot sola
     prikk = t.ny("ShaderNodeVectorMath", operation="DOT_PRODUCT")
     prikk.name = "solretning"
     t.kobl(ret, prikk.inputs[0])
-    prikk.inputs[1].default_value = tuple(sr)
-    mot_sol = t.math("POWER", t.trapp(0.0, 1.0, prikk.outputs["Value"]), 3.0)
-    skyfarge = t.bland(mot_sol, (1.5 * SKYLYS, 1.6 * SKYLYS, 1.8 * SKYLYS, 1.0), (16.0 * SKYLYS, 11.0 * SKYLYS, 6.5 * SKYLYS, 1.0))
-    lysere = t.bland(1.0, sky.outputs[0], skyfarge, "RGBA", "LIGHTEN")
-    farge = t.bland(t.math("MULTIPLY", slor, 0.85), sky.outputs[0], lysere)
+    mot_sol = t.math("POWER", t.trapp(0.0, 1.0, prikk.outputs["Value"]), 4.0)
+    varm = t.ny("ShaderNodeVectorMath", operation="SCALE")
+    t.kobl(mot.outputs[0], varm.inputs[0])
+    varm.inputs["Scale"].default_value = 0.055
+    kjolig = t.ny("ShaderNodeVectorMath", operation="SCALE")
+    t.kobl(fra.outputs[0], kjolig.inputs[0])
+    kjolig.inputs["Scale"].default_value = 0.85
+    grunn = t.ny("ShaderNodeVectorMath", operation="ADD")
+    t.kobl(varm.outputs[0], grunn.inputs[0])
+    t.kobl(kjolig.outputs[0], grunn.inputs[1])
+    sterk = t.ny("ShaderNodeVectorMath", operation="SCALE")
+    t.kobl(mot.outputs[0], sterk.inputs[0])
+    sterk.inputs["Scale"].default_value = 0.3
+    skyfarge = t.bland(mot_sol, grunn.outputs[0], sterk.outputs[0])
+    # Himmelen har ingen solskive. Lyset fra sola kommer fra en sollampe med samme lysmengde og farge som
+    # skiva i himmelmodellen (mal_himmel), som gir langt mindre støy enn en liten, sterk flekk i himmelen.
+    # Speilinger ser lampa, og kameraet ser en lysende skive langt borte (objektet solskive).
+    farge = t.bland(dekke, sky.outputs[0], skyfarge)
     bg = t.ny("ShaderNodeBackground")
     t.kobl(farge, bg.inputs["Color"])
     bg.inputs["Strength"].default_value = styrke
@@ -96,11 +139,31 @@ def bygg_verden(sc, sol, styrke=1.0):
     lys = samling("lys")
     e = bpy.data.objects.new("sol", None)
     e.empty_display_type = "SINGLE_ARROW"
-    e.rotation_euler = sr.to_track_quat("Z", "Y").to_euler()
-    e["mcty_asimut"], e["mcty_hoyde"], e["mcty_tidspunkt"] = sol["asimut"], sol["hoyde"], sol["tidspunkt"]
     lys.objects.link(e)
-    sc["mcty_soltid"] = sol["tidspunkt"]
-    sc["mcty_sol_asimut"], sc["mcty_sol_hoyde"] = sol["asimut"], sol["hoyde"]
+    ld = bpy.data.lights.new("sollys", "SUN")
+    ld.angle = math.radians(0.545)
+    ld.energy = 3.0
+    lo = bpy.data.objects.new("sollys", ld)
+    lys.objects.link(lo)
+    # solskiva kameraet ser: en lysende skive 25 km borte som ikke lyser opp noe og ikke speiles
+    n = 48
+    r = SKIVE_AVSTAND_M * math.tan(math.radians(SKIVE_GRADER / 2))
+    me = bpy.data.meshes.new("solskive")
+    me.from_pydata([(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), 0.0) for i in range(n)], [], [list(range(n))])
+    mat = bpy.data.materials.new("MCTY_solskive")
+    mat.use_nodes = True
+    mt = Tre(mat.node_tree)
+    mt.nt.nodes.clear()
+    em = mt.ny("ShaderNodeEmission")
+    em.name = "skive"
+    mt.kobl(em.outputs[0], mt.ny("ShaderNodeOutputMaterial").inputs["Surface"])
+    mat.cycles.emission_sampling = "NONE"
+    me.materials.append(mat)
+    so = bpy.data.objects.new("solskive", me)
+    so.visible_diffuse = so.visible_glossy = so.visible_transmission = so.visible_volume_scatter = so.visible_shadow = False
+    so["mcty_illustrasjon"] = True
+    lys.objects.link(so)
+    flytt_sol(sc, sol)
     return w
 
 
@@ -108,18 +171,139 @@ def flytt_sol(sc, sol):
     """Setter solas plass i himmelen som alt er bygget."""
     w = sc.world
     az, el = math.radians(sol["asimut"]), math.radians(sol["hoyde"])
-    sr = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+    sr = _retning(sol["asimut"], sol["hoyde"])
     for n in w.node_tree.nodes:
         if n.bl_idname == "ShaderNodeTexSky":
             n.sun_elevation, n.sun_rotation = el, az
         if n.name == "solretning":
             n.inputs[1].default_value = tuple(sr)
-    e = bpy.data.objects.get("sol")
-    if e is not None:
-        e.rotation_euler = sr.to_track_quat("Z", "Y").to_euler()
-        e["mcty_asimut"], e["mcty_hoyde"], e["mcty_tidspunkt"] = sol["asimut"], sol["hoyde"], sol["tidspunkt"]
+        if n.name in ("retning_mot", "retning_fra"):
+            r = _retning(sol["asimut"] + (0.0 if n.name == "retning_mot" else 180.0), 3.0)
+            for i in range(3):
+                n.inputs[i].default_value = r[i]
+    for navn in ("sol", "sollys", "solskive"):
+        e = bpy.data.objects.get(navn)
+        if e is not None:
+            e.rotation_euler = sr.to_track_quat("Z", "Y").to_euler()
+            if navn == "solskive":
+                e.location = sr * SKIVE_AVSTAND_M
+            e["mcty_asimut"], e["mcty_hoyde"], e["mcty_tidspunkt"] = sol["asimut"], sol["hoyde"], sol["tidspunkt"]
     sc["mcty_soltid"] = sol["tidspunkt"]
     sc["mcty_sol_asimut"], sc["mcty_sol_hoyde"] = sol["asimut"], sol["hoyde"]
+
+
+def _les_exr(fil, b, h):
+    im = bpy.data.images.load(fil)
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(h, b, 4)[:, :, :3]     # rad 0 er nederst
+    bpy.data.images.remove(im)
+    return a
+
+
+def mal_himmel(sc, px=96, ut=None):
+    """Måler himmelen som alt er bygget, og stiller det som avhenger av den:
+    - fargen langs horisonten lagres i scenen (mcty_horisont: 16 retninger fra nord med klokka, 2 til 8 grader
+      over horisonten). Brukes til disfargen.
+    - lysmengden og fargen i solskiva måles, og sollampa settes til det samme (mcty_sollys: W/m2 for R, G, B).
+    Kalles når scenen bygges og hver gang sola flyttes."""
+    import tempfile
+    tmp = bpy.data.scenes.new("mcty_himmelmaling")
+    fil = ut or os.path.join(tempfile.gettempdir(), f"mcty_himmel_{os.getpid()}.exr")
+    try:
+        tmp.world = sc.world
+        kd = bpy.data.cameras.new("mcty_himmelmaling")
+        ko = bpy.data.objects.new("mcty_himmelmaling", kd)
+        tmp.collection.objects.link(ko)
+        tmp.camera = ko
+        r = tmp.render
+        r.engine = "CYCLES"
+        tmp.cycles.device = "CPU"
+        tmp.cycles.samples = 4
+        tmp.cycles.use_denoising = False
+        tmp.cycles.use_adaptive_sampling = False
+        r.image_settings.file_format = "OPEN_EXR"
+        r.image_settings.color_depth = "32"
+        r.filepath = fil
+        # hele himmelen
+        kd.type = "PANO"
+        kd.panorama_type = "EQUIRECTANGULAR"
+        ko.rotation_euler = (math.pi / 2, 0.0, 0.0)      # ser mot nord, opp er opp
+        r.resolution_x, r.resolution_y, r.resolution_percentage = px, px // 2, 100
+        bpy.ops.render.render(write_still=True, scene=tmp.name)
+        a = _les_exr(fil, px, px // 2)
+        # solskiva: et smalt utsnitt rett mot sola, i en himmel som har skive
+        n, vinkel = 48, math.radians(2.4)
+        sr = _retning(float(sc["mcty_sol_asimut"]), float(sc["mcty_sol_hoyde"]))
+        mw = bpy.data.worlds.new("mcty_solmaling")
+        mw.use_nodes = True
+        mt = Tre(mw.node_tree)
+        mt.nt.nodes.clear()
+        ms = _himmelnode(mt, {"asimut": float(sc["mcty_sol_asimut"]), "hoyde": float(sc["mcty_sol_hoyde"])}, "himmel", True)
+        ms.sun_size = math.radians(SKIVE_GRADER)
+        mb = mt.ny("ShaderNodeBackground")
+        mt.kobl(ms.outputs[0], mb.inputs["Color"])
+        mt.kobl(mb.outputs[0], mt.ny("ShaderNodeOutputWorld").inputs["Surface"])
+        tmp.world = mw
+        kd.type = "PERSP"
+        kd.sensor_fit = "VERTICAL"
+        kd.angle_y = vinkel
+        kd.clip_start, kd.clip_end = 0.1, 1000.0
+        ko.rotation_euler = (-sr).to_track_quat("Z", "Y").to_euler()
+        r.resolution_x = r.resolution_y = n
+        tmp.cycles.samples = 16
+        bpy.ops.render.render(write_still=True, scene=tmp.name)
+        s = _les_exr(fil, n, n)
+        if ut is None:
+            os.remove(fil)
+    finally:
+        for o in list(tmp.collection.objects):
+            d = o.data
+            bpy.data.objects.remove(o)
+            if d is not None and d.users == 0:
+                bpy.data.cameras.remove(d)
+        bpy.data.scenes.remove(tmp)
+        mw = bpy.data.worlds.get("mcty_solmaling")
+        if mw is not None:
+            bpy.data.worlds.remove(mw)
+    h = px // 2
+    r0, r1 = int(h * (90 + 2) / 180), int(h * (90 + 8) / 180) + 1
+    band = np.median(a[r0:r1], axis=0)                  # px kolonner. kolonne 0 er asimut -180 (sør), midten er nord
+    ring = []
+    for i in range(16):
+        az = i * 22.5
+        k = int(round(((az + 180.0) % 360.0) / 360.0 * px)) % px
+        kol = [(k + j) % px for j in range(-2, 3)]
+        ring.append([float(x) for x in np.median(band[kol], axis=0)])
+    sc["mcty_horisont"] = [x for c in ring for x in c]
+    # lysmengden i skiva: summen av det som er lysere enn himmelen rundt, ganget med romvinkelen til hvert bildepunkt
+    rundt = np.median(np.concatenate([s[:6].reshape(-1, 3), s[-6:].reshape(-1, 3)]), axis=0)
+    punkt = (2 * math.tan(vinkel / 2) / n) ** 2
+    E = np.clip(s - rundt, 0.0, None).sum((0, 1)) * punkt * max(0.0, math.sin(math.radians(90.0)))
+    sc["mcty_sollys"] = [float(x) for x in E]
+    lo = bpy.data.objects.get("sollys")
+    if lo is not None:
+        styrke = float(E.max())
+        lo.data.energy = styrke
+        lo.data.color = tuple(float(x) / styrke for x in E) if styrke > 1e-6 else (1.0, 1.0, 1.0)
+        lo.hide_render = styrke <= 1e-6
+    so = bpy.data.objects.get("solskive")
+    if so is not None:
+        L = E / (math.pi * math.radians(SKIVE_GRADER / 2) ** 2)          # radians i skiva
+        em = so.data.materials[0].node_tree.nodes["skive"]
+        em.inputs["Strength"].default_value = float(L.max()) if L.max() > 0 else 0.0
+        em.inputs["Color"].default_value = (*(L / max(float(L.max()), 1e-9)), 1.0)
+        so.hide_render = float(L.max()) <= 1e-3
+    still_dis(sc)
+    return ring, a
+
+
+def horisontfarge(sc, asimut, bredde=50.0):
+    """Himmelens farge langs horisonten i en retning (grader fra nord), midlet over en sektor."""
+    v = sc.get("mcty_horisont")
+    if v is None:
+        return None
+    ring = np.array(list(v), float).reshape(16, 3)
+    vekt = np.array([max(0.0, 1.0 - abs(((i * 22.5 - asimut + 180.0) % 360.0) - 180.0) / bredde) for i in range(16)])
+    return tuple((ring * vekt[:, None]).sum(0) / max(vekt.sum(), 1e-6))
 
 
 # ------------------------------------------------------------------ nabobygg
@@ -346,17 +530,109 @@ def bygg_kameraer(mod, midt):
 
 # ------------------------------------------------------------------ kompositor: dis og glød
 
-DIS_DYBDE_M = 20000.0
+DIS_LENGDE_M = 3600.0    # avstanden der disen har tatt omtrent to tredeler av sikten
+DIS_MAKS = 0.92
+DIS_SOLPREG = 0.10      # hvor mye av gjenskinnet rundt sola disen tar opp. 0 gir samme disfarge i alle retninger
+GLOD_TERSKEL = 5.0      # glød rundt det som er lysere enn dette etter eksponering (1.0 er middels lyst)
 
 
-def bygg_kompositor(sc, sol, dis_lengde_m=2600.0, dis_maks=0.92):
-    """Dis etter avstand, med farge hentet fra himmelen like over, og en svak glød rundt det lyseste.
-    Nodene som render_scene.py stiller på har faste navn: dis_blur_a, dis_blur_b, dis_lokal, dis_styrke, glod."""
-    vl = sc.view_layers[0]
-    vl.use_pass_mist = True
-    sc.world.mist_settings.start = 0.0
-    sc.world.mist_settings.depth = DIS_DYBDE_M
-    sc.world.mist_settings.falloff = "LINEAR"
+def disgruppe():
+    """Nodegruppen MCTY_dis: dis etter avstand fra kameraet, lagt inn sist i hvert materiale.
+    Fargen er himmelens farge ved horisonten, varmere og lysere i retningen mot sola. Gjelder bare det kameraet
+    ser direkte (også gjennom glass). Styres med nodene dis_styrke, dis_rolig, dis_solside og dis_solretning."""
+    g = bpy.data.node_groups.get("MCTY_dis")
+    if g is not None:
+        return g
+    g = bpy.data.node_groups.new("MCTY_dis", "ShaderNodeTree")
+    g.interface.new_socket("Flate", in_out="INPUT", socket_type="NodeSocketShader")
+    g.interface.new_socket("Flate", in_out="OUTPUT", socket_type="NodeSocketShader")
+    t = Tre(g)
+    inn, ut = t.ny("NodeGroupInput"), t.ny("NodeGroupOutput")
+    kam = t.ny("ShaderNodeCameraData")
+    sti = t.ny("ShaderNodeLightPath")
+    styrke = t.ny("ShaderNodeValue")
+    styrke.name = "dis_styrke"
+    styrke.outputs[0].default_value = 1.0
+    f = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.math("EXPONENT", t.math("DIVIDE", kam.outputs["View Distance"], -DIS_LENGDE_M))), DIS_MAKS)
+    f = t.math("MULTIPLY", t.math("MULTIPLY", f, styrke.outputs[0]), sti.outputs["Is Camera Ray"], klem=True)
+    rolig, solside = t.ny("ShaderNodeRGB"), t.ny("ShaderNodeRGB")
+    rolig.name, solside.name = "dis_rolig", "dis_solside"
+    rolig.outputs[0].default_value = (6.0, 6.0, 5.6, 1.0)
+    solside.outputs[0].default_value = (40.0, 30.0, 16.0, 1.0)
+    geo = t.ny("ShaderNodeNewGeometry")
+    prikk = t.ny("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    prikk.name = "dis_solretning"
+    t.kobl(geo.outputs["Incoming"], prikk.inputs[0])
+    prikk.inputs[1].default_value = (0.0, -1.0, 0.0)                 # minus solretningen: Incoming peker mot kameraet
+    w = t.math("MULTIPLY", t.math("POWER", t.math("MAXIMUM", prikk.outputs["Value"], 0.0), 3.0), DIS_SOLPREG)
+    farge = t.bland(w, rolig.outputs[0], solside.outputs[0])
+    em = t.ny("ShaderNodeEmission")
+    t.kobl(farge, em.inputs["Color"])
+    mx = t.ny("ShaderNodeMixShader")
+    t.kobl(f, mx.inputs[0])
+    t.kobl(inn.outputs[0], mx.inputs[1])
+    t.kobl(em.outputs[0], mx.inputs[2])
+    t.kobl(mx.outputs[0], ut.inputs[0])
+    return g
+
+
+def legg_dis_i_materialer(unntak=("MCTY_solskive", "MCTY_glass", "MCTY_rekkverk", "MCTY_gardin")):
+    """Setter MCTY_dis inn foran utgangen i alle materialer som har en flate koblet til. Kan kjøres flere ganger.
+    I løv og kvister, der flaten blandes med gjennomsiktighet til slutt, legges disen på den synlige delen,
+    ellers ville hvert gjennomsiktige lag fått sitt eget lille tillegg av dis. Glass får ingen dis."""
+    g = disgruppe()
+    n_ = 0
+
+    def er_dis(node):
+        return node.bl_idname == "ShaderNodeGroup" and node.node_tree == g
+
+    for m in bpy.data.materials:
+        if m.name in unntak or not m.node_tree:
+            continue
+        nt = m.node_tree
+        for ut in [n for n in nt.nodes if n.bl_idname == "ShaderNodeOutputMaterial"]:
+            sok = ut.inputs["Surface"]
+            if not sok.links:
+                continue
+            fra = sok.links[0].from_socket
+            if er_dis(fra.node):
+                continue
+            if fra.node.bl_idname == "ShaderNodeMixShader":
+                grener = [i for i in fra.node.inputs[1:3] if i.links]
+                tr = [i for i in grener if i.links[0].from_node.bl_idname == "ShaderNodeBsdfTransparent"]
+                synlig = [i for i in grener if i not in tr]
+                if tr and len(synlig) == 1:
+                    sok, fra = synlig[0], synlig[0].links[0].from_socket
+                    if er_dis(fra.node):
+                        continue
+            gn = nt.nodes.new("ShaderNodeGroup")
+            gn.node_tree = g
+            gn.name = "MCTY_dis"
+            nt.links.new(fra, gn.inputs[0])
+            nt.links.new(gn.outputs[0], sok)
+            n_ += 1
+    return n_
+
+
+def still_dis(sc):
+    """Setter disfargene og solretningen etter himmelen som er målt (mcty_horisont)."""
+    g = bpy.data.node_groups.get("MCTY_dis")
+    ring = sc.get("mcty_horisont")
+    if g is None or ring is None:
+        return
+    ring = np.array(list(ring), float).reshape(16, 3)
+    glatt = (ring + 0.5 * np.roll(ring, 1, 0) + 0.5 * np.roll(ring, -1, 0)) / 2.0
+    rolig = np.median(ring, axis=0)
+    i = int(round((float(sc["mcty_sol_asimut"]) % 360.0) / 22.5)) % 16
+    g.nodes["dis_rolig"].outputs[0].default_value = (*rolig, 1.0)
+    g.nodes["dis_solside"].outputs[0].default_value = (*glatt[i], 1.0)
+    sr = _retning(float(sc["mcty_sol_asimut"]), float(sc["mcty_sol_hoyde"]))
+    g.nodes["dis_solretning"].inputs[1].default_value = tuple(-sr)
+
+
+def bygg_kompositor(sc, sol):
+    """En svak glød rundt det lyseste. Disen ligger i materialene (MCTY_dis), ikke her, fordi et snitt av
+    avstanden i hvert bildepunkt gir prikker der glass og løv slipper enkelte stråler langt av gårde."""
     g = bpy.data.node_groups.new("MCTY_etterbehandling", "CompositorNodeTree")
     g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     sc.compositing_node_group = g
@@ -364,51 +640,12 @@ def bygg_kompositor(sc, sol, dis_lengde_m=2600.0, dis_maks=0.92):
     rl = t.ny("CompositorNodeRLayers")
     rl.scene = sc
     ut = t.ny("NodeGroupOutput")
-    bilde, mist = rl.outputs["Image"], rl.outputs["Mist"]
-    himmel = t.math("GREATER_THAN", mist, 0.9995)
-    avstand = t.math("MULTIPLY", mist, DIS_DYBDE_M)
-    fak = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.math("EXPONENT", t.math("DIVIDE", avstand, -dis_lengde_m))), dis_maks)
-    styrke = t.ny("ShaderNodeMath", operation="MULTIPLY")
-    styrke.name = "dis_styrke"
-    t.kobl(fak, styrke.inputs[0])
-    styrke.inputs[1].default_value = 1.0
-    fak = t.math("MULTIPLY", styrke.outputs[0], t.math("SUBTRACT", 1.0, himmel), klem=True)
-    # himmelfargen like over: himmelen alene, glattet ut og delt på glattet maske
-    bare_himmel = t.bland(himmel, (0.0, 0.0, 0.0, 1.0), bilde)
-    ba = t.ny("CompositorNodeBlur")
-    ba.name = "dis_blur_a"
-    t.kobl(bare_himmel, ba.inputs["Image"])
-    maske_farge = t.ny("CompositorNodeCombineColor")
-    for i in range(3):
-        t.kobl(himmel, maske_farge.inputs[i])
-    bb = t.ny("CompositorNodeBlur")
-    bb.name = "dis_blur_b"
-    t.kobl(maske_farge.outputs[0], bb.inputs["Image"])
-    for n in (ba, bb):
-        n.inputs["Size"].default_value = (120.0, 120.0)
-        n.inputs["Extend Bounds"].default_value = False
-    vekt = t.ny("CompositorNodeRGBToBW")
-    t.kobl(bb.outputs[0], vekt.inputs[0])
-    nevner = t.ny("CompositorNodeCombineColor")
-    mx = t.math("MAXIMUM", vekt.outputs[0], 0.002)
-    for i in range(3):
-        t.kobl(mx, nevner.inputs[i])
-    lokal = t.bland(1.0, ba.outputs[0], nevner.outputs[0], "RGBA", "DIVIDE")
-    # fast disfarge der ingen himmel er i nærheten: lys, varm gråblå som himmelen ved horisonten
-    fast = (0.62, 0.60, 0.58, 1.0)
-    lokal_vekt = t.ny("ShaderNodeMath", operation="MULTIPLY", use_clamp=True)
-    lokal_vekt.name = "dis_lokal"
-    t.kobl(t.math("MULTIPLY", vekt.outputs[0], 6.0, klem=True), lokal_vekt.inputs[0])
-    lokal_vekt.inputs[1].default_value = 1.0
-    disfarge = t.bland(lokal_vekt.outputs[0], fast, lokal)
-    med_dis = t.bland(fak, bilde, disfarge)
     gl = t.ny("CompositorNodeGlare")
     gl.name = "glod"
     gl.inputs["Type"].default_value = "Bloom"
-    gl.inputs["Threshold"].default_value = 3.0
-    gl.inputs["Strength"].default_value = 0.12
-    gl.inputs["Size"].default_value = 0.6
-    t.kobl(med_dis, gl.inputs["Image"])
+    gl.inputs["Threshold"].default_value = GLOD_TERSKEL * 2.0 ** (-float(sc.view_settings.exposure))
+    gl.inputs["Strength"].default_value = 0.10
+    gl.inputs["Size"].default_value = 0.5
+    t.kobl(rl.outputs["Image"], gl.inputs["Image"])
     t.kobl(gl.outputs["Image"], ut.inputs[0])
-    g["mcty_fast_disfarge"] = list(fast[:3])
     return g
