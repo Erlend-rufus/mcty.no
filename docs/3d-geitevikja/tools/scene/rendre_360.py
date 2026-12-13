@@ -60,6 +60,9 @@ KVALITET = {
     "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12, "kanon": {}},
     "full": {"px": 8192, "straler": 32, "terskel": 0.03, "min": 16,
              "kanon": {"straler": 32, "terskel": 0.03, "minst": 16}},
+    # Reserven på prosessoren når 8192 tar for lang tid: 4096 piksler i ett stykke, en firedel av arbeidet.
+    "reserve": {"px": 4096, "straler": 32, "terskel": 0.03, "min": 16, "kanon_fra": "full",
+                "kanon": {"straler": 32, "terskel": 0.03, "minst": 16}},
     # På leid skjermkort (--enhet AUTO): hele bildet i ett, mange flere stråler og finere underdeling.
     # Bygger på scenens «full». Tallene er målt, se FASE-D-360.md.
     "gpu": {"px": 8192, "straler": 256, "terskel": 0.01, "min": 64, "kanon_fra": "full", "dicing_4096": 2.0,
@@ -562,6 +565,7 @@ def ko(a):
             kode = subprocess.call(kmd, stdout=f, stderr=subprocess.STDOUT, cwd=ROT)
         print("%s %s: %s etter %.0f s (medregnet venting på låsen)" % (
             time.strftime("%H:%M:%S"), merke, "ferdig" if kode == 0 else "FEIL %d" % kode, time.time() - t0), flush=True)
+        time.sleep(3)                                   # den som venter på låsen, slipper til før neste bilde
 
 
 # ---------------------------------------------------------------- kontroll av retningen
