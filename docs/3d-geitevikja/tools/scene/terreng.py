@@ -24,6 +24,8 @@ OVERGANG_M = 12.0
 KART_RUTE = 0.5         # meter per bildepunkt i kartene
 BERG_LYSHET = 1.2       # teksturene er mørkere enn lys, lavkledd gneis i sol
 MATTE_LYSHET = 0.65     # lyng og gress i forhold til fargene som var stilt inn før lyset ble lagt om
+LYNG_KLUMP = (0.40, 0.60, 0.72)     # terskler i støyen og styrke for de mørke tuene i lyngflaten
+GRESS_TUE = 0.6                     # hvor mye mørkere det er mellom tuene i gresset
 KNAUS_SKALA = 0.3       # knauser i lyngen: størrelsen på flekkene (om lag 3 m)
 KNAUS_TERSKEL = 0.63    # høyere tall gir færre knauser
 
@@ -443,10 +445,19 @@ def mat_terreng(felt, kartmappe, res):
     lv = m.stoy(pos, 0.45, 3.0, 0.6)
     lyng = m.vmath("MULTIPLY", lyng_c, m.rampe(lv, [(0.25, (2.4, 1.5, 1.0, 1)), (0.5, (2.1, 1.6, 0.95, 1)), (0.75, (2.7, 1.4, 1.5, 1))]))
     lyng = m.vmath("SCALE", lyng, skala=m.math("MULTIPLY", m.math("ADD", 0.55, m.math("MULTIPLY", d["l1"], 0.9)), MATTE_LYSHET))
+    # Lyngen står i tuer med mørke skygger imellom. Uten dem er flaten jevn på avstand, og de strødde plantene
+    # står som mørke prikker på lys bunn. Tuene er mørke og litt grønnere enn bunnen.
+    klump = m.trapp(LYNG_KLUMP[0], LYNG_KLUMP[1], m.stoy(m.vmath("ADD", pos, (3.0, 17.0, 0.0)), 1.7, 3.0, 0.62))
+    lyng = m.bland(m.math("MULTIPLY", klump, LYNG_KLUMP[2]), lyng, m.vmath("MULTIPLY", lyng, (0.30, 0.36, 0.34)))
     # gress: gulgrønt og tørt på toppene, grønnere i søkk
     gv = m.stoy(pos, 0.3, 3.0, 0.6)
-    gress = m.bland(m.trapp(0.42, 0.8, gv), m.fsm(gress_c, fargetone=0.48, metning=0.85, verdi=1.5), m.vmath("MULTIPLY", strå, (1.12, 1.1, 0.72)))
+    gress = m.bland(m.trapp(0.35, 0.7, gv), m.fsm(gress_c, fargetone=0.48, metning=0.85, verdi=1.5), m.vmath("MULTIPLY", strå, (1.12, 1.1, 0.72)))
     gress = m.vmath("SCALE", gress, skala=MATTE_LYSHET)
+    # Gresset er ikke en plen: store flekker fra mørkt grønt til tørt og gult, og tuer med skygge imellom
+    gv2 = m.stoy(m.vmath("ADD", pos, (31.0, 7.0, 0.0)), 0.09, 3.0, 0.55)
+    gress = m.vmath("MULTIPLY", gress, m.rampe(gv2, [(0.3, (0.6, 0.72, 0.6, 1)), (0.5, (1.0, 1.0, 0.92, 1)), (0.7, (1.45, 1.2, 0.75, 1))]))
+    tue = m.trapp(0.38, 0.60, m.stoy(m.vmath("ADD", pos, (11.0, 5.0, 0.0)), 2.3, 3.0, 0.62))
+    gress = m.vmath("SCALE", gress, skala=m.math("SUBTRACT", 1.0, m.math("MULTIPLY", tue, GRESS_TUE)))
     mose = m.fsm(mose_c, metning=0.8, verdi=0.9)
     # skogbunn: mørkere, med strø
     skogbunn = m.vmath("MULTIPLY", strå, (0.42, 0.34, 0.2))
@@ -471,7 +482,9 @@ def mat_terreng(felt, kartmappe, res):
     farge = m.vmath("SCALE", farge, skala=m.math("SUBTRACT", 1.0, m.math("MULTIPLY", vaat, 0.55)))
     ruhet = m.math("SUBTRACT", ruhet, m.math("MULTIPLY", vaat, 0.3), klem=True)
     nrm = m.normal_ovenfra(normal, 1.0)
-    fin = m.math("ADD", m.math("MULTIPLY", d["sprekk1"], -0.05), m.math("MULTIPLY", m.stoy(pos, 14.0, 3.0, 0.6), 0.012))
+    # sleppene hører til berget. Uten vekten ga de rette folder i gress og lyng
+    sprekk_i_berg = m.math("MULTIPLY", d["sprekk1"], m.trapp(0.3, 0.7, w["berg"]))
+    fin = m.math("ADD", m.math("MULTIPLY", sprekk_i_berg, -0.05), m.math("MULTIPLY", m.stoy(pos, 14.0, 3.0, 0.6), 0.012))
     nrm = m.bump(fin, 0.8, 1.0, nrm)
     pb = m.prinsipiell(farge, ruhet, nrm)
     pb.inputs["Specular IOR Level"].default_value = 0.35

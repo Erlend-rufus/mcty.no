@@ -292,9 +292,9 @@ def plasser_traer(felt, arter, nabobygg):
 LAG = [
     # navn, samling, vekt per materiale (berg, lyng, gress, mose), tetthet per m2 nær kamera, høyde min og maks, bredde i forhold til høyde,
     # rekkevidde i meter, senkning i meter
-    dict(navn="lyng", saml="bib-lyng", vekt=(0.0, 1.0, 0.25, 0.35), tetthet=6.5, hoyde=(0.22, 0.48), bredde=1.0, rekkevidde=320.0, senk=0.05, vokser=3.2),
+    dict(navn="lyng", saml="bib-lyng", vekt=(0.0, 1.0, 0.08, 0.35), tetthet=6.5, hoyde=(0.22, 0.48), bredde=1.0, rekkevidde=320.0, senk=0.05, vokser=3.2),
     dict(navn="gress", saml="bib-gress", vekt=(0.0, 0.3, 1.0, 0.3), tetthet=20.0, hoyde=(0.14, 0.52), bredde=1.0, rekkevidde=170.0, senk=0.02, vokser=2.6, flekker=0.19),
-    dict(navn="einer", saml="bib-einer", vekt=(0.0, 1.0, 0.3, 0.2), tetthet=0.035, hoyde=(0.35, 1.5), bredde=1.2, rekkevidde=400.0, senk=0.05, vokser=1.0),
+    dict(navn="einer", saml="bib-einer", vekt=(0.0, 1.0, 0.15, 0.2), tetthet=0.035, hoyde=(0.35, 1.5), bredde=1.2, rekkevidde=400.0, senk=0.05, vokser=1.0),
     dict(navn="stein", saml="bib-stein", vekt=(0.45, 0.35, 0.3, 0.2), tetthet=0.11, hoyde=(0.1, 0.85), bredde=1.0, rekkevidde=250.0, senk=0.03, vokser=1.0),
 ]
 NAER_M = 22.0           # innenfor denne avstanden fra kameraet er tettheten full

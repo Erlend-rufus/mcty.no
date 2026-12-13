@@ -1,7 +1,10 @@
 # Fase C: den kanoniske Blender-scenen
 
-Status: scenen bygges og rendres. Grensesnittet under er fast. Utseendet (materialer,
-vegetasjon, lys) kan forbedres videre uten at navn, kameraer eller kommandoer endres.
+Status: **Scenen er klar.** Lys, materialer, vegetasjon og kameraer er låst i commiten
+«Fase C: scenen er klar» på grenen `claude/real-scene`, og den kanoniske scenefilen er bygget
+fra den koden 13. desember 2026 kl. 03.37 (scenens egenskap `mcty_bygget` er
+`2026-12-13T03:37:15`). Bilder som skal passe sammen (stillbilder, 360-bilder, film) rendres fra
+denne filen eller fra en kopi av den. Grensesnittet under er fast.
 
 Én Blender-scene for alt som rendres i fotokvalitet: stillbilder, 360-bilder og film.
 Scenen bygges fra de samme kildene som webviseren (modelldataene, Kartverkets høydedata og
@@ -253,6 +256,12 @@ flyfoto). I tillegg stikker det knauser av berg opp i lyngen, og gresset står f
 deler styres av støyfunksjoner med fast frø og er illustrasjon: de er lagt inn fordi lyngflater
 uten berg i dagen ser ut som et teppe sett ovenfra. Det samme nodeoppsettet styrer både fargen og
 hvor plantene strøs, så knausene er bare der det ikke står lyng.
+
+På avstand bærer terrengmaterialet bildet alene, for de strødde plantene blir færre jo lenger
+unna de står. Derfor har lyngflaten mørke tuer i selve materialet (ellers står plantene som mørke
+prikker på lys bunn), og gressflaten har store flekker fra mørkt grønt til tørt og gult med
+skygge mellom tuene (ellers ser den ut som en plen). Sleppene i berget vises bare der det er
+berg.
 
 ### Husene
 
