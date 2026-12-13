@@ -3591,8 +3591,17 @@
  },
  "viser": {
   "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. Med 'oyehoyde' står kameraet fast i punktet og besøkende ser seg rundt: lokal_mm er øyet, ser_mot_lokal_mm gir blikkretningen, 'interior' er gruppene i interiørfilen som vises. Omgivelsene utenfor tomta ligger i en egen fil, se docs/3d-geitevikja/FASE7-omgivelser.md. Sol og utsikt er beskrevet i docs/3d-geitevikja/FASE8-sol-utsikt.md.",
-  "standard": "fugl",
+  "standard": "oversikt",
   "utsiktspunkt": [
+   {
+    "id": "oversikt",
+    "navn": "Oversikt",
+    "type": "bane",
+    "retning_grader": 292,
+    "avstand_m": 46,
+    "kote": 46,
+    "kilde": "Valgt i fase F som startbilde: husene er motivet, og nabobyggene ligger i utkanten av bildet. Kameraet står i vest-nordvest, på kote 46."
+   },
    {
     "id": "fugl",
     "navn": "Fugleperspektiv",
@@ -3906,16 +3915,16 @@
    },
    {
     "id": "fra-vika",
-    "navn": "Husene sett fra vest, på 120 meters avstand",
+    "navn": "Husene og vika sett fra vest-sørvest, fra 160 meters avstand",
     "type": "bane",
-    "retning_grader": 266,
-    "avstand_m": 120,
-    "kote": 12,
-    "ser_mot_kote": 21,
-    "bildevinkel_grader": 17,
+    "retning_grader": 255,
+    "avstand_m": 160,
+    "kote": 20,
+    "ser_mot_kote": 6,
+    "bildevinkel_grader": 23,
     "ser_mot_forskyvning_m": [
-     0,
-     -16
+     8,
+     -31.5
     ],
     "soltid": "2027-06-15T21:00+02:00",
     "eksponering": 0.0
@@ -3938,13 +3947,13 @@
    },
    {
     "id": "fugleperspektiv",
-    "navn": "Fugleperspektiv fra sørvest",
+    "navn": "Fugleperspektiv fra vest-nordvest",
     "type": "bane",
-    "retning_grader": 225,
-    "avstand_m": 80,
-    "kote": 66,
-    "ser_mot_kote": 23,
-    "bildevinkel_grader": 30,
+    "retning_grader": 285,
+    "avstand_m": 60,
+    "kote": 55,
+    "ser_mot_kote": 26,
+    "bildevinkel_grader": 24,
     "soltid": "2027-06-15T20:30+02:00",
     "eksponering": 0.0
    },
@@ -3955,12 +3964,12 @@
     "retning_grader": 212,
     "avstand_m": 44,
     "kote": 25.5,
-    "ser_mot_kote": 29,
+    "ser_mot_kote": 28.5,
     "ser_mot_forskyvning_m": [
-     -2,
-     0
+     1,
+     -1
     ],
-    "bildevinkel_grader": 33,
+    "bildevinkel_grader": 32,
     "soltid": "2027-06-15T20:30+02:00",
     "eksponering": 0.0
    },
@@ -4086,10 +4095,10 @@
     "retning_grader": 234.8,
     "avstand_m": 26.2,
     "kote": 25.0,
-    "ser_mot_kote": 27.5,
+    "ser_mot_kote": 27.8,
     "ser_mot_forskyvning_m": [
-     -8,
-     -2
+     0,
+     -4
     ],
     "bildevinkel_grader": 50,
     "soltid": "2027-06-15T20:30+02:00",
@@ -4097,11 +4106,11 @@
    },
    {
     "id": "viser-poster",
-    "navn": "Samme ståsted og bildevinkel som startbildet i 3D-visningen (fugl)",
+    "navn": "Samme ståsted og bildevinkel som startbildet i 3D-visningen (oversikt)",
     "type": "bane",
-    "retning_grader": 235,
-    "avstand_m": 70,
-    "kote": 64,
+    "retning_grader": 292,
+    "avstand_m": 46,
+    "kote": 46,
     "ser_mot_kote": 27.3,
     "bildevinkel_grader": 38,
     "soltid": "2027-06-15T20:30+02:00",
@@ -4110,33 +4119,50 @@
   ],
   "bane": [
    {
-    "retning_grader": 268,
-    "avstand_m": 66,
-    "kote": 53,
-    "ser_mot_kote": 26
-   },
-   {
-    "retning_grader": 250,
+    "retning_grader": 260,
     "avstand_m": 60,
-    "kote": 49,
-    "ser_mot_kote": 26
+    "kote": 55,
+    "ser_mot_kote": 26,
+    "ser_mot_forskyvning_m": [
+     -1,
+     -4
+    ]
    },
    {
-    "retning_grader": 234,
-    "avstand_m": 55,
-    "kote": 45,
-    "ser_mot_kote": 25.5
+    "retning_grader": 275,
+    "avstand_m": 58,
+    "kote": 54,
+    "ser_mot_kote": 26,
+    "ser_mot_forskyvning_m": [
+     -1.5,
+     -4
+    ]
    },
    {
-    "retning_grader": 220,
-    "avstand_m": 52,
-    "kote": 42,
-    "ser_mot_kote": 25
+    "retning_grader": 290,
+    "avstand_m": 56,
+    "kote": 52,
+    "ser_mot_kote": 26,
+    "ser_mot_forskyvning_m": [
+     -2.9,
+     -3.3
+    ]
+   },
+   {
+    "retning_grader": 304,
+    "avstand_m": 54,
+    "kote": 50,
+    "ser_mot_kote": 26.5,
+    "ser_mot_forskyvning_m": [
+     -3.5,
+     -2.3
+    ]
    }
   ],
   "glass_alfa": 0.2,
   "soltid": "2027-06-15T20:30+02:00",
-  "film_bildevinkel_grader": 32,
+  "film_bildevinkel_grader": 28,
+  "_merknad_fase_f": "Fase F: ny bane fra vest til nordvest. Et knutepunkt kan ha ser_mot_forskyvning_m [øst, nord], som flytter punktet kameraet ser mot bort fra midten av bebyggelsen. Leses av tools/scene/gpuE/rendre_e.py. Den gamle tools/render_film.py og tools/gpu/pakk_scene.py leser ikke forskyvningen.",
   "_merknad_fase_e": "Fase E: stillbildene har egen soltid per kamera (feltet soltid), og filmen bruker film.soltid. Banen og soltidene leses av tools/scene/gpuE/rendre_e.py. Feltet sol over brukes bare av den gamle tools/render_film.py."
  },
  "kilder": {

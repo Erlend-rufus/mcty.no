@@ -145,14 +145,17 @@ def still(a):
 
 # ---------------------------------------------------------------- film
 
-def banepunkter(mod, midt):
+def banepunkter(mod, midt, alt=None):
     """Kameraets sted og mål for hvert bilde. Naturlig kubisk spline gjennom film.bane, som i render_film.py,
-    regnet uten scipy (Blenders Python har bare numpy)."""
+    regnet uten scipy (Blenders Python har bare numpy). Et knutepunkt kan ha ser_mot_forskyvning_m [øst, nord]:
+    da ser kameraet mot et punkt ved siden av midten av bebyggelsen, og forskyvningen glattes som resten.
+    alt: navnet på en bane i film.bane_kandidater, til forhåndsvisning av baner som ikke er valgt."""
     import numpy as np
     film = mod["film"]
     n = int(round(film["varighet_s"] * film["bilder_per_s"]))
     felt = ("retning_grader", "avstand_m", "kote", "ser_mot_kote")
-    y = np.array([[float(k[f]) for f in felt] for k in film["bane"]])
+    knuter = film["bane_kandidater"][alt] if alt else film["bane"]
+    y = np.array([[float(k[f]) for f in felt] + [float(v) for v in k.get("ser_mot_forskyvning_m", (0.0, 0.0))] for k in knuter])
     m = len(y)
     # naturlig spline med knuter i 0, 1, ..., m - 1: løs for andrederiverte
     A = np.zeros((m, m))
@@ -173,10 +176,10 @@ def banepunkter(mod, midt):
     for nr in range(1, n + 1):
         t = (nr - 1) / (n - 1)
         t = t * t * (3 - 2 * t)                       # myk start og stopp
-        r, avst, kote, ser = (float(v) for v in verdi(t * (m - 1)))
+        r, avst, kote, ser, dx, dy = (float(v) for v in verdi(t * (m - 1)))
         v = math.radians(r)
         k0 = mod["modellorigo"]["kote"]
-        ut[nr] = ((midt[0] + avst * math.sin(v), midt[1] + avst * math.cos(v), kote - k0), (midt[0], midt[1], ser - k0))
+        ut[nr] = ((midt[0] + avst * math.sin(v), midt[1] + avst * math.cos(v), kote - k0), (midt[0] + dx, midt[1] + dy, ser - k0))
     return ut
 
 
@@ -224,7 +227,7 @@ def film(a):
     if soltid and soltid != sc.get("mcty_soltid"):
         rs.sett_soltid(sc, soltid)                     # én gang, før første bilde
     px = tuple(int(v) for v in a.px.lower().split("x"))
-    bane = banepunkter(mod, midt)
+    bane = banepunkter(mod, midt, a.bane)
     vinkel = float(fs.get("film_bildevinkel_grader", fs["bildevinkel_grader"]))
     q = kvalitet(rs, a, px, vinkel)
     enhet, enheter = velg_enhet(sc, a.enhet)
@@ -354,6 +357,7 @@ def main():
     s.set_defaults(f=still)
     f = sub.add_parser("film")
     felles(f)
+    f.add_argument("--bane", help="navn i film.bane_kandidater. Uten valget brukes film.bane")
     f.add_argument("--fra", type=int, default=1)
     f.add_argument("--til", type=int, default=576)
     f.add_argument("--steg", type=int, default=1)
