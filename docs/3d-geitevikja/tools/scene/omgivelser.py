@@ -642,10 +642,30 @@ def disgruppe():
     return g
 
 
+def dis_uten_lyskilde():
+    """Disen er en emisjon som bare kameraet ser. Cycles kan ikke se det på forhånd, og med emisjonsprøving
+    AUTO blir da hver trekant i hvert materiale med dis en lyskilde i lystreet. Lystreet ble så stort at
+    oppbyggingen (LightTree::build) kunne henge eller krasje, se FASE-D-lystre.md. Disen skal ikke lyse opp
+    noe, så materialene settes til NONE. Bildet blir det samme. Returnerer hvor mange materialer som ble endret.
+    Kalles når scenen bygges og når den åpnes for rendering, så også eldre scenefiler blir rettet."""
+    g = bpy.data.node_groups.get("MCTY_dis")
+    if g is None:
+        return 0
+    n_ = 0
+    for m in bpy.data.materials:
+        if not m.node_tree or m.cycles.emission_sampling == "NONE":
+            continue
+        if any(n.bl_idname == "ShaderNodeGroup" and n.node_tree == g for n in m.node_tree.nodes):
+            m.cycles.emission_sampling = "NONE"
+            n_ += 1
+    return n_
+
+
 def legg_dis_i_materialer(unntak=("MCTY_solskive", "MCTY_glass", "MCTY_rekkverk", "MCTY_gardin")):
     """Setter MCTY_dis inn foran utgangen i alle materialer som har en flate koblet til. Kan kjøres flere ganger.
     I løv og kvister, der flaten blandes med gjennomsiktighet til slutt, legges disen på den synlige delen,
-    ellers ville hvert gjennomsiktige lag fått sitt eget lille tillegg av dis. Glass får ingen dis."""
+    ellers ville hvert gjennomsiktige lag fått sitt eget lille tillegg av dis. Glass får ingen dis.
+    Materialene med dis får emisjonsprøving NONE (dis_uten_lyskilde)."""
     g = disgruppe()
     n_ = 0
 
@@ -677,6 +697,7 @@ def legg_dis_i_materialer(unntak=("MCTY_solskive", "MCTY_glass", "MCTY_rekkverk"
             nt.links.new(fra, gn.inputs[0])
             nt.links.new(gn.outputs[0], sok)
             n_ += 1
+    dis_uten_lyskilde()
     return n_
 
 
