@@ -22,29 +22,49 @@
      "fil": "hus-nedre-a-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 28284,
+     "byte": 29878,
      "kvalitet": 80
     },
     {
      "fil": "hus-nedre-a-terrasse-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 162458,
+     "byte": 182926,
      "kvalitet": 90
     },
     {
      "fil": "hus-nedre-a-terrasse-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 593716,
+     "byte": 726632,
      "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1813662,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-terrasse-8192-0-0.webp",
+       "hus-nedre-a-terrasse-8192-0-1.webp",
+       "hus-nedre-a-terrasse-8192-0-2.webp",
+       "hus-nedre-a-terrasse-8192-0-3.webp",
+       "hus-nedre-a-terrasse-8192-1-0.webp",
+       "hus-nedre-a-terrasse-8192-1-1.webp",
+       "hus-nedre-a-terrasse-8192-1-2.webp",
+       "hus-nedre-a-terrasse-8192-1-3.webp"
+      ]
+     }
     }
    ],
    "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "reserve",
-   "straler": 32,
-   "sekunder": 1675.5,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 186.8,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -52,9 +72,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0187,
-    "nabokolonner": 0.0491,
-    "andel_storre": 0.895
+    "sprang": 0.0194,
+    "nabokolonner": 0.0456,
+    "andel_storre": 0.75
    }
   },
   {
@@ -154,15 +174,49 @@
      "fil": "hus-nedre-b-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 24460,
+     "byte": 31290,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-b-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 194822,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-b-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 787058,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2014700,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-b-terrasse-8192-0-0.webp",
+       "hus-nedre-b-terrasse-8192-0-1.webp",
+       "hus-nedre-b-terrasse-8192-0-2.webp",
+       "hus-nedre-b-terrasse-8192-0-3.webp",
+       "hus-nedre-b-terrasse-8192-1-0.webp",
+       "hus-nedre-b-terrasse-8192-1-1.webp",
+       "hus-nedre-b-terrasse-8192-1-2.webp",
+       "hus-nedre-b-terrasse-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 71.5,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 287.8,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -170,9 +224,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.1756,
-    "nabokolonner": 0.0735,
-    "andel_storre": 0.076
+    "sprang": 0.0804,
+    "nabokolonner": 0.0456,
+    "andel_storre": 0.142
    }
   },
   {
@@ -194,29 +248,63 @@
      "fil": "hus-nedre-b-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 11462,
+     "byte": 12230,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-b-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 54432,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-b-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 174322,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 405164,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-b-stue-8192-0-0.webp",
+       "hus-nedre-b-stue-8192-0-1.webp",
+       "hus-nedre-b-stue-8192-0-2.webp",
+       "hus-nedre-b-stue-8192-0-3.webp",
+       "hus-nedre-b-stue-8192-1-0.webp",
+       "hus-nedre-b-stue-8192-1-1.webp",
+       "hus-nedre-b-stue-8192-1-2.webp",
+       "hus-nedre-b-stue-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 81.3,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 240.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
-   "loft_median_trinn": 2.56,
+   "loft_median_trinn": 2.54,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.182,
+    1.185,
     1.0,
-    0.553
+    0.543
    ],
    "som": {
-    "sprang": 0.0098,
-    "nabokolonner": 0.0166,
-    "andel_storre": 0.746
+    "sprang": 0.0021,
+    "nabokolonner": 0.0039,
+    "andel_storre": 1.0
    }
   },
   {
@@ -238,15 +326,49 @@
      "fil": "hus-ovre-a-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 22768,
+     "byte": 27752,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-a-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 177852,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-a-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 718224,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1825428,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-a-terrasse-8192-0-0.webp",
+       "hus-ovre-a-terrasse-8192-0-1.webp",
+       "hus-ovre-a-terrasse-8192-0-2.webp",
+       "hus-ovre-a-terrasse-8192-0-3.webp",
+       "hus-ovre-a-terrasse-8192-1-0.webp",
+       "hus-ovre-a-terrasse-8192-1-1.webp",
+       "hus-ovre-a-terrasse-8192-1-2.webp",
+       "hus-ovre-a-terrasse-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 79.1,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 274.0,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -254,9 +376,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0148,
-    "nabokolonner": 0.0626,
-    "andel_storre": 1.0
+    "sprang": 0.0099,
+    "nabokolonner": 0.0441,
+    "andel_storre": 0.977
    }
   },
   {
@@ -278,29 +400,63 @@
      "fil": "hus-ovre-a-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 12010,
+     "byte": 12916,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-a-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 57214,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-a-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 179218,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 411114,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-a-stue-8192-0-0.webp",
+       "hus-ovre-a-stue-8192-0-1.webp",
+       "hus-ovre-a-stue-8192-0-2.webp",
+       "hus-ovre-a-stue-8192-0-3.webp",
+       "hus-ovre-a-stue-8192-1-0.webp",
+       "hus-ovre-a-stue-8192-1-1.webp",
+       "hus-ovre-a-stue-8192-1-2.webp",
+       "hus-ovre-a-stue-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 78.9,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 217.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
-   "loft_median_trinn": 2.31,
+   "loft_median_trinn": 2.3,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
     1.251,
     1.0,
-    0.483
+    0.48
    ],
    "som": {
-    "sprang": 0.0072,
-    "nabokolonner": 0.019,
-    "andel_storre": 0.864
+    "sprang": 0.0023,
+    "nabokolonner": 0.0042,
+    "andel_storre": 0.996
    }
   },
   {
@@ -322,15 +478,49 @@
      "fil": "hus-ovre-b-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 23232,
+     "byte": 28808,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 171472,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 675642,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1729832,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-terrasse-8192-0-0.webp",
+       "hus-ovre-b-terrasse-8192-0-1.webp",
+       "hus-ovre-b-terrasse-8192-0-2.webp",
+       "hus-ovre-b-terrasse-8192-0-3.webp",
+       "hus-ovre-b-terrasse-8192-1-0.webp",
+       "hus-ovre-b-terrasse-8192-1-1.webp",
+       "hus-ovre-b-terrasse-8192-1-2.webp",
+       "hus-ovre-b-terrasse-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 62.2,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 275.0,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -338,9 +528,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0181,
-    "nabokolonner": 0.0674,
-    "andel_storre": 0.997
+    "sprang": 0.008,
+    "nabokolonner": 0.0316,
+    "andel_storre": 0.985
    }
   },
   {
@@ -362,29 +552,63 @@
      "fil": "hus-ovre-b-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 11796,
+     "byte": 12832,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 53958,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 165656,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 375600,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-stue-8192-0-0.webp",
+       "hus-ovre-b-stue-8192-0-1.webp",
+       "hus-ovre-b-stue-8192-0-2.webp",
+       "hus-ovre-b-stue-8192-0-3.webp",
+       "hus-ovre-b-stue-8192-1-0.webp",
+       "hus-ovre-b-stue-8192-1-1.webp",
+       "hus-ovre-b-stue-8192-1-2.webp",
+       "hus-ovre-b-stue-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 78.8,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 227.4,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
-   "loft_median_trinn": 2.32,
+   "loft_median_trinn": 2.3,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
     1.252,
     1.0,
-    0.484
+    0.483
    ],
    "som": {
-    "sprang": 0.0063,
-    "nabokolonner": 0.0193,
-    "andel_storre": 0.932
+    "sprang": 0.002,
+    "nabokolonner": 0.0042,
+    "andel_storre": 0.999
    }
   },
   {
@@ -406,15 +630,49 @@
      "fil": "ute-fugl-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 29060,
+     "byte": 36952,
      "kvalitet": 80
+    },
+    {
+     "fil": "ute-fugl-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 229218,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-fugl-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 907614,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2309136,
+     "kvalitet": 88,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-fugl-8192-0-0.webp",
+       "ute-fugl-8192-0-1.webp",
+       "ute-fugl-8192-0-2.webp",
+       "ute-fugl-8192-0-3.webp",
+       "ute-fugl-8192-1-0.webp",
+       "ute-fugl-8192-1-1.webp",
+       "ute-fugl-8192-1-2.webp",
+       "ute-fugl-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 70.1,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 226.4,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -422,9 +680,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0686,
-    "nabokolonner": 0.0629,
-    "andel_storre": 0.382
+    "sprang": 0.0685,
+    "nabokolonner": 0.0574,
+    "andel_storre": 0.264
    }
   },
   {
@@ -446,15 +704,49 @@
      "fil": "ute-sjo-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 39496,
+     "byte": 49662,
      "kvalitet": 80
+    },
+    {
+     "fil": "ute-sjo-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 294620,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-sjo-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 974282,
+     "kvalitet": 89
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2249438,
+     "kvalitet": 83,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-sjo-8192-0-0.webp",
+       "ute-sjo-8192-0-1.webp",
+       "ute-sjo-8192-0-2.webp",
+       "ute-sjo-8192-0-3.webp",
+       "ute-sjo-8192-1-0.webp",
+       "ute-sjo-8192-1-1.webp",
+       "ute-sjo-8192-1-2.webp",
+       "ute-sjo-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 81.7,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 254.5,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -462,9 +754,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0872,
-    "nabokolonner": 0.0945,
-    "andel_storre": 0.61
+    "sprang": 0.0766,
+    "nabokolonner": 0.0774,
+    "andel_storre": 0.512
    }
   },
   {
