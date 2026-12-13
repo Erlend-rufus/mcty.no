@@ -461,7 +461,10 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     im.file_format, im.color_mode, im.color_depth, im.exr_codec = "OPEN_EXR", "RGB", "16", "ZIP"
     bpy.data.images["Render Result"].save_render(sti, scene=sc)
     if info.get("strimmel"):
-        bredde = bpy.data.images["Render Result"].size[0]
+        # Bredden leses fra filen. «Render Result» oppgir 0 x 0 når Blender kjører uten vindu.
+        lagret = bpy.data.images.load(sti, check_existing=False)
+        bredde = lagret.size[0]
+        bpy.data.images.remove(lagret)
         if bredde != info["strimmel_px"][1] - info["strimmel_px"][0]:
             sys.exit("Strimmelen ble %d piksler bred, ventet %d" % (bredde, info["strimmel_px"][1] - info["strimmel_px"][0]))
     im.file_format = for_[0]
