@@ -106,7 +106,7 @@
   <section class="viser" data-viser data-modell="/data/geitevikja.modell.json" data-glb="/assets/3d/geitevikja.glb" data-glb-interior="/assets/3d/geitevikja-interior.glb" data-glb-omgivelser="/assets/3d/geitevikja-omgivelser.glb" data-glb-nabobygg="/assets/3d/geitevikja-nabobygg.glb" data-traer="/assets/3d/geitevikja-traer.json" aria-labelledby="viser-tittel">
     <h2 class="viser-tittel" id="viser-tittel">3D-modell av prosjektet</h2>
     <div class="viser-flate">
-      <img class="viser-poster" src="/assets/3d/geitevikja-poster.jpg" width="1600" height="900" alt="Illustrasjon: to tomannsboliger i to etasjer med flatt tak, plassert i skrånende terreng med støttemurer og nabobygg rundt. Sett ovenfra fra sørvest, i kveldssol." fetchpriority="high">
+      <img class="viser-poster" src="/assets/3d/geitevikja-poster.jpg" width="1600" height="900" alt="Illustrasjon: to tomannsboliger i to etasjer med flatt tak, på hvert sitt platå i skrånende terreng med støttemurer. Sett ovenfra fra vest-nordvest i kveldssol, med nabobygg bak og i bildekanten." fetchpriority="high">
       <canvas hidden tabindex="0" role="application" aria-label="3D-modell av Geitevikja. Piltastene roterer modellen, pluss og minus zoomer. Knappene under velger utsiktspunkt og etasje."></canvas>
       <span class="viser-merke">Illustrasjon</span>
       <button class="btn btn--primar viser-start" type="button" hidden>Åpne 3D-modellen</button>
@@ -181,7 +181,7 @@
 
   <div class="smal" style="margin-top:3rem;">
     <p>Geitevikja ligger i Øygarden. Prosjektet er to tomannsboliger, altså fire boliger, i to etasjer med flatt tak og terrasse i 2. etasje. Tomta faller mot sjøen i vest.</p>
-    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som enkle volumer for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
+    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som forenklede former for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
     <p>Omgivelsene utenfor tomta er ikke tegnet, men regnet ut fra Kartverkets høydedata fra laserskanning: terrenget, sjøen på kote 0, bygg med målt takomriss, høyde og takform, og trær og kratt der de sto da området ble skannet. Hvert tre har målt høyde og kronebredde. Treslaget er tolket ut fra formen og kan være feil, og trærne i modellen er illustrasjoner. Skillet mellom bygg og vegetasjon er regnet ut fra formen på overflaten og kan være feil for enkelte volumer. Veggfarger og vinduer på nabobyggene er ikke målt og er illustrasjon. Arker, piper og små tilbygg vises ikke. Vegetasjon lavere enn 2 meter er ikke målt. I 360-bildene, stillbildene og filmen er lyng, gress og einer strødd ut på bakken som illustrasjon. Vegetasjonen som står på selve tomta i dag, er ikke vist. Høydedata: © Kartverket.</p>
   </div>
 
@@ -221,27 +221,29 @@
   <section class="prosjektfilm" aria-labelledby="film-tittel">
     <h2 class="serif" id="film-tittel">Film</h2>
     <div class="film-flate">
-      <video muted loop playsinline preload="none" poster="/assets/3d/film/geitevikja-poster.jpg" width="1280" height="720" aria-label="Illustrasjon: kameraet flyr i en bue rundt de to tomannsboligene, fra vest til sørvest, i lav kveldssol. Filmen er uten lyd.">
-        <source src="/assets/3d/film/geitevikja-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
-        <source src="/assets/3d/film/geitevikja.mp4" type="video/mp4">
+      <video muted loop playsinline preload="none" poster="/assets/3d/film/geitevikja-poster.jpg" width="1280" height="720" aria-label="Illustrasjon: kameraet flyr i en bue over de to tomannsboligene, fra vest til nordvest, i lav kveldssol. Filmen er uten lyd.">
+        <source src="/assets/3d/film/geitevikja-av1.mp4" type="video/mp4; codecs=av01.0.05M.08" data-stor="/assets/3d/film/geitevikja-1080-av1.mp4" data-stor-type="video/mp4; codecs=av01.0.08M.08">
+        <source src="/assets/3d/film/geitevikja.mp4" type="video/mp4" data-stor="/assets/3d/film/geitevikja-1080.mp4">
       </video>
       <button class="video-knapp" type="button" aria-label="Spill av filmen">&#9654;</button>
     </div>
-    <p class="film-tekst">Filmen er rendret fra samme scene som bildene under, med sola der den står over tomta 15. juni klokka 20.30. Den viser husene sammen med omgivelsene fra Kartverkets høydedata: terreng, trær og nabobygg. Materialer, treslag, lyng og gress på bakken og nabobyggenes farger og vinduer er antatt.</p>
+    <p class="film-tekst"><a class="film-lenke" href="/assets/3d/geitevikja-hd.mp4" download>Last ned filmen i full kvalitet (MP4, 24 MB)</a></p>
+    <p class="film-tekst">Filmen er rendret fra samme scene som bildene under, med sola der den står over tomta 15. juni klokka 20.30. Kameraet flyr over husene fra vest til nordvest. Terreng og trær er fra Kartverkets høydedata. Nabobyggene ligger for det meste utenfor utsnittet og ses bare i bildekanten. Materialer, treslag, lyng og gress på bakken og nabobyggenes farger og vinduer er antatt.</p>
   </section>
 
   <section class="stillbilder" aria-labelledby="bilder-tittel">
     <h2 class="serif" id="bilder-tittel">Bilder</h2>
-    <p class="film-tekst">Bildene er rendret direkte fra den målte scenen og er ikke bearbeidet med KI. Målt eller tegnet: husene og støttemurene fra arkitektens tegninger, og terrenget, strandlinjen, trærnes plassering, høyde og kronebredde og nabobyggenes takomriss, høyde og takform fra Kartverkets høydedata. Antatt: materialer og farger på husene, treslag, lyng, gress og einer på bakken, bergoverflaten, og nabobyggenes veggfarger og vinduer. Sola står der den står over tomta på tidspunktet som er oppgitt under hvert bilde. Skyer og dis er illustrasjon. Veier og annet som ikke er bygg, terreng eller trær, er ikke vist. Møbler og kjøkkeninnredning er ikke hentet fra tegningene. Høydedata: © Kartverket.</p>
+    <p class="film-tekst">Bildene er rendret direkte fra den målte scenen og er ikke bearbeidet med KI. Målt eller tegnet: husene og støttemurene fra arkitektens tegninger, og terrenget, strandlinjen, trærnes plassering, høyde og kronebredde og nabobyggenes takomriss, høyde og takform fra Kartverkets høydedata. Antatt: materialer og farger på husene, treslag, lyng, gress og einer på bakken, bergoverflaten, og nabobyggenes veggfarger og vinduer. Sola står der den står over tomta på tidspunktet som er oppgitt under hvert bilde. Skyer og dis er illustrasjon. Utsnittene er valgt for å vise husene, så nabobyggene ligger i bildekanten eller utenfor. De er med i 3D-visningen og i 360-bildene. Veier og annet som ikke er bygg, terreng eller trær, er ikke vist. Møbler og kjøkkeninnredning er ikke hentet fra tegningene. Høydedata: © Kartverket.</p>
     <div class="stillbilder-rutenett">
-      <figure><img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på begge tomannsboligene sett fra vest i lav kveldssol. Lys trekledning, terrasser med glassrekkverk i 2. etasje, gjerde langs platåkanten og skåret berg under. Lyng og gress i forgrunnen, furu og bjørk på kollen bak."><figcaption>Terrassesiden sett fra vest. Sol som 15. juni klokka 21.00.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-plataet.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: det nedre huset sett i øyehøyde fra platået i sørvest. Terrassen i 2. etasje har glassrekkverk og står på søyler, kledningen er lys og vindusrammene mørke. Et nabobygg ses til venstre, og muren mot det øvre platået til høyre."><figcaption>Nedre hus i øyehøyde, fra platået i sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-sor.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: de to husene sett fra sørvest, fra skråningen nedenfor. Det nedre huset står nærmest på et platå med støttemur og gjerde, det øvre huset ligger en meter høyere bak. Lyng i forgrunnen, furu til høyre og et nabobygg bak til venstre."><figcaption>Begge husene sett fra sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på begge tomannsboligene sett fra vest i lav kveldssol. Lys trekledning, terrasser med glassrekkverk i 2. etasje, gjerde langs platåkanten og støttemur i betong under. Lyng og gress i forgrunnen, furu og bjørk på kollen bak."><figcaption>Terrassesiden sett fra vest. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-plataet.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: det nedre huset sett i øyehøyde fra platået i sørvest. Terrassen i 2. etasje har glassrekkverk og står på søyler, kledningen er lys og vindusrammene mørke. Til høyre ses skjæringen i berget og muren mot det øvre platået."><figcaption>Nedre hus i øyehøyde, fra platået i sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-sor.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: de to husene sett fra sørvest, fra skråningen nedenfor. Det nedre huset står nærmest på et platå med støttemur og gjerde, det øvre huset ligger en meter høyere bak. Lyng i forgrunnen, furu og berg til høyre. Kanten av et nabobygg ses helt til venstre."><figcaption>Begge husene sett fra sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
       <figure><img src="/assets/3d/stills/fra-parkeringen.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett fra nordøst i morgensol, med inngangssiden og carportene. Svaberg i forgrunnen. Bak husene ligger vika, med land på den andre siden."><figcaption>Sett fra nordøst, med vika bak. Sol som 15. juni klokka 09.15.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fugleperspektiv.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: tomta sett ovenfra fra sørvest i kveldssol, med begge husene, platåene og støttemurene. Rundt tomta ligger nabobygg med grå vegger og tak, svaberg, lyng og trær."><figcaption>Fugleperspektiv fra sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-vika.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett på avstand fra vest, nedenfra. Husene står på en hylle øverst i en skråning med svaberg, lyng, furu og gran."><figcaption>Husene sett fra vest, på avstand. Sol som 15. juni klokka 21.00.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/inne-stue.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen. Lav kveldssol faller inn gjennom glassdørene, og utenfor ses terreng, trær og tak på nabobygg."><figcaption>Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
-      <figure><img src="/assets/3d/stills/inne-kjokken.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene. Lav kveldssol tegner striper over gulvet."><figcaption>Stue og kjøkken, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fugleperspektiv.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: tomta sett ovenfra fra vest-nordvest i kveldssol, med begge husene, platåene, skjæringen i berget bak og støttemuren mot vest. Rundt tomta ligger svaberg, lyng og trær."><figcaption>Fugleperspektiv fra vest-nordvest. Nabobyggene ligger utenfor utsnittet. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-vika.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene og vika sett fra vest-sørvest, fra et punkt over sjøen. Det nedre huset ses øverst til venstre med det øvre huset bak, på en hylle over en skråning med svaberg, lyng, furu og gran. Nederst ligger strandlinjen og sjøen."><figcaption>Husene og vika sett fra vest-sørvest, 160 meter unna og 20 meter over sjøen. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-stue.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: stue i 2. etasje med lys sofa, to lenestoler i tre med mørke puter, sidebord med lampe, gulvlampe og en plante i potte. Lav kveldssol faller inn gjennom glassdøra mot terrassen, og utenfor ses rekkverket og trær."><figcaption>Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-kjokken.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: kjøkken og spiseplass i 2. etasje. Spisebord i lyst tre med fire stoler og en plante i forgrunnen, kjøkkenøy med lys benkeplate og platetopp, og høyskap og innbygd stekeovn bak. Fire hvite pendler henger over bord og øy, og lav kveldssol tegner felt på vegger og gulv."><figcaption>Kjøkken og spiseplass, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-soverom-2.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: soverom i 2. etasje med dobbeltseng, sengegavl i tre, to nattbord med lamper og et bilde på veggen. Lav kveldssol faller inn fra vinduet til venstre og legger et lyst felt over senga og veggen."><figcaption>Soverom, 2. etasje. Sol som 15. juni klokka 21.30.</figcaption></figure>
       <figure><img src="/assets/3d/stills/plan-2-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen."><figcaption>2. etasje, vist uten tak. Sol som 15. juni klokka 18.30.</figcaption></figure>
       <figure><img src="/assets/3d/stills/plan-1-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot terrassesiden, gang, bad og trapp i midten, og carport på hver side."><figcaption>1. etasje, vist uten etasjen over. Sol som 15. juni klokka 18.30.</figcaption></figure>
     </div>
@@ -351,6 +353,26 @@
     var vid = flate.querySelector('video');
     var knapp = flate.querySelector('.video-knapp');
     var rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* På brede skjermer byttes kildene til filmen i 1920 x 1080 rett før første avspilling. Smale skjermer
+       og sparemodus beholder den lette filmen. Ingen av dem hentes før filmen skal spilles. */
+    var nett = navigator.connection || {};
+    var stor = window.matchMedia('(min-width: 900px)').matches && !nett.saveData;
+    var valgt = false;
+    function spill() {
+      if (!valgt) {
+        valgt = true;
+        if (stor) {
+          vid.querySelectorAll('source[data-stor]').forEach(function (k) {
+            k.src = k.dataset.stor;
+            if (k.dataset.storType) k.type = k.dataset.storType;
+          });
+          vid.width = 1920; vid.height = 1080;
+          vid.load();
+        }
+      }
+      var s = vid.play();
+      if (s) s.catch(function () {});
+    }
     var stoppet = false;
     function vis() {
       knapp.innerHTML = vid.paused ? '&#9654;' : '&#10074;&#10074;';
@@ -359,12 +381,12 @@
     vid.addEventListener('play', vis);
     vid.addEventListener('pause', vis);
     knapp.addEventListener('click', function () {
-      if (vid.paused) { stoppet = false; vid.play(); } else { stoppet = true; vid.pause(); }
+      if (vid.paused) { stoppet = false; spill(); } else { stoppet = true; vid.pause(); }
     });
     if (!rolig && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (poster) {
         poster.forEach(function (p) {
-          if (p.isIntersecting && !stoppet) { var s = vid.play(); if (s) s.catch(function () {}); }
+          if (p.isIntersecting && !stoppet) spill();
           else if (!p.isIntersecting) vid.pause();
         });
       }, { threshold: 0.4 }).observe(flate);
