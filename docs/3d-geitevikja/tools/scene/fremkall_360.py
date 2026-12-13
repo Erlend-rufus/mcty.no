@@ -56,6 +56,10 @@ NIVAER = [
 # visningen henter det først når skjermen viser flere piksler enn 4096-bildet har. Grensene gjelder én flis og summen.
 FLISNIVA = {"bredde": 8192, "kolonner": 4, "rader": 2, "maks_flis": 760_000, "maks_samlet": 3_000_000, "q": (55, 90)}
 LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+# Ståstedene inne: hvor mye av avstanden opp til mellomgrått de mørke delene løftes, og hvor mye av
+# fargestikket fra kveldssola som tas bort i de løftede delene. Valgt ved å se på fire kombinasjoner.
+UTJEVNING = 0.8
+HVITBALANSE = 0.8
 
 
 # ---------------------------------------------------------------- lesing og fargeomforming
@@ -459,12 +463,12 @@ def fremkall_ett(inn, pid, a):
     scene_eksponering = float(visning.get("eksponering", 0.0))
     if a.eksponering is not None:
         visning["eksponering"] = a.eksponering
-    styrke = a.utjevning if a.utjevning is not None else (meta.get("utjevning", 0.7) if meta.get("inne") else 0.0)
+    styrke = a.utjevning if a.utjevning is not None else (meta.get("utjevning", UTJEVNING) if meta.get("inne") else 0.0)
     loft, hb, lysfarge = 0.0, 0.0, None
     if styrke > 0:
         lin, l = jevn_ut(lin, styrke, scene_eksponering)
         loft = float(np.percentile(l, 50))
-        hb = a.hvitbalanse if a.hvitbalanse is not None else meta.get("hvitbalanse", 0.5)
+        hb = a.hvitbalanse if a.hvitbalanse is not None else meta.get("hvitbalanse", HVITBALANSE)
         lin, lysfarge = hvitbalanse(lin, l, hb)
         del l
     if meta.get("glod") == "egen":

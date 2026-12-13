@@ -482,8 +482,11 @@ def ko(a):
     """
     modell = les_modell()
     ids = [p["id"] for p in punkter(modell)]
-    if a.punkt:
-        ids = [i for i in ids if i in a.punkt.split(",")]
+    if a.punkt:                                         # i rekkefølgen som er oppgitt
+        ukjent = [i for i in a.punkt.split(",") if i not in ids]
+        if ukjent:
+            sys.exit("Ukjent punkt: %s. Kjente: %s" % (", ".join(ukjent), ", ".join(ids)))
+        ids = a.punkt.split(",")
     logg = os.path.join(a.ut, "ko.log")
     os.makedirs(a.ut, exist_ok=True)
     n = a.strimler or (4 if (a.px or KVALITET[a.kvalitet]["px"]) >= 8192 else 1)
@@ -635,7 +638,7 @@ def main():
     r.set_defaults(f=rendre)
     q = sub.add_parser("ko", help="alle punktene, ett om gangen under låsen")
     felles(q)
-    q.add_argument("--punkt", help="kommaliste, ellers alle")
+    q.add_argument("--punkt", help="kommaliste, rendres i den rekkefølgen. Ellers alle, i modelldataenes rekkefølge")
     q.add_argument("--tving", action="store_true", help="rendre også punkter som er ferdige")
     q.add_argument("--strimler", type=int, help="del hvert bilde i så mange loddrette strimler (standard: 4 fra 8192 piksler, ellers 1)")
     q.set_defaults(f=ko)
