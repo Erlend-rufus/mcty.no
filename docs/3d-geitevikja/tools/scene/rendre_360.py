@@ -51,7 +51,8 @@ LAS = os.path.join(RESSURSER, "render.lock")
 KVALITET = {
     "prove": {"px": 1024, "straler": 24, "terskel": 0.12, "min": 8, "kanon": {}},
     "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12, "kanon": {}},
-    "full": {"px": 4096, "straler": 128, "terskel": 0.03, "min": 24, "kanon": {}},
+    "full": {"px": 4096, "straler": 128, "terskel": 0.03, "min": 24,
+             "kanon": {"straler": 128, "terskel": 0.03, "minst": 64}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
 
@@ -323,6 +324,8 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     if a.terskel:
         q["terskel"] = a.terskel
     rs.KVALITET["360"] = q
+    if "minst" in q:                                   # eldre render_scene.py setter ikke denne selv
+        sc.cycles.adaptive_min_samples = min(int(q["minst"]), int(q["straler"]))
     vs = sc.view_settings
     eksponering = float(sc.get("mcty_eksponering", vs.exposure)) + float(kam["mcty_eksponering"]) + a.eksponering
     kanon = os.path.splitext(sti)[0] + ".kanon.png"
@@ -334,6 +337,23 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     if glod is not None and a.glod != "kanon":
         glod.mute = True
     info["glod"] = a.glod if glod is not None else "ingen"
+    if glod is not None:
+        # Scenens egne tall, så fremkall_360.py kan legge på den samme gløden. Terskelen gjelder etter eksponering.
+        om = sys.modules.get("omgivelser")
+        info["glod_scene"] = {
+            "terskel": float(getattr(om, "GLOD_TERSKEL", glod.inputs["Threshold"].default_value * 2.0 ** eksponering)),
+            "styrke": float(glod.inputs["Strength"].default_value),
+            "storrelse": float(glod.inputs["Size"].default_value),
+        }
+    if a.cycles:
+        # Enkeltinnstillinger i Cycles, til målinger: navn=verdi,navn=verdi
+        import ast
+        satt = {}
+        for par in a.cycles.split(","):
+            navn, verdi = par.split("=", 1)
+            setattr(sc.cycles, navn.strip(), ast.literal_eval(verdi.strip()))
+            satt[navn.strip()] = ast.literal_eval(verdi.strip())
+        info["cycles"] = satt
     r = sc.render
     if a.utsnitt:
         # Bare en del av bildet, for å måle tid og støy i full oppløsning. Brøker av bildet fra øverste venstre hjørne.
@@ -380,7 +400,8 @@ def ko(a):
         kmd = ["flock", LAS, sys.executable, os.path.abspath(__file__), "rendre", "--punkt", i,
                "--kvalitet", a.kvalitet, "--blend", a.blend, "--ut", a.ut]
         for flagg, verdi in (("--px", a.px), ("--straler", a.straler), ("--terskel", a.terskel),
-                             ("--scenekode", a.scenekode), ("--eksponering", a.eksponering), ("--glod", a.glod)):
+                             ("--scenekode", a.scenekode), ("--eksponering", a.eksponering), ("--glod", a.glod),
+                             ("--cycles", a.cycles)):
             if verdi:
                 kmd += [flagg, str(verdi)]
         t0 = time.time()
@@ -493,6 +514,7 @@ def main():
         s.add_argument("--scenekode", help="mappe med render_scene.py, hvis den ikke ligger ved siden av dette skriptet")
         s.add_argument("--glod", choices=("egen", "kanon"), default="egen",
                        help="egen: scenens glød slås av og legges på av fremkall_360.py. kanon: scenens egen glød")
+        s.add_argument("--cycles", help="navn=verdi,navn=verdi: enkeltinnstillinger i Cycles, til målinger")
 
     r = sub.add_parser("rendre", help="ett punkt")
     felles(r)

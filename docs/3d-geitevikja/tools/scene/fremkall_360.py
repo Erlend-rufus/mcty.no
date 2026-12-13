@@ -115,8 +115,13 @@ def glatt_kantbevarende(l, r, eps):
     return _middel(a, r) * l + _middel(b, r)
 
 
-def jevn_ut(lin, styrke, maks_trinn=3.5):
-    """Løfter de mørke delene mot lysnivået i de lyse. styrke 0 gjør ingenting, 1 jevner helt ut.
+def jevn_ut(lin, styrke, eksponering=0.0, maks_trinn=3.5, mal=0.18):
+    """Løfter de mørke delene av bildet mot mellomgrått. styrke 0 gjør ingenting, 1 jevner helt ut.
+
+    Bildet deles i et glattet lysnivå (kantbevarende, sammenhengende over sømmen) og detaljer.
+    Der lysnivået etter eksponering ligger under «mal», løftes det med styrke ganger avstanden,
+    høyst maks_trinn blendertrinn. Utsikten og solflekkene ligger over målet og står urørt, så
+    vinduet beholder eksponeringen fra scenen mens rommet blir lesbart.
 
     Gir det nye bildet og løftet i blendertrinn per piksel.
     """
@@ -125,26 +130,47 @@ def jevn_ut(lin, styrke, maks_trinn=3.5):
     r = max(8, lin.shape[1] // 50)
     grunn = glatt_kantbevarende(logg, r, 0.35)
     grunn = glatt_kantbevarende(grunn, max(2, r // 6), 0.05)
-    # Nivået ute: de lyseste flatene, men ikke sola og blanke reflekser.
-    ute = float(np.percentile(grunn, 92))
-    loft = np.clip((ute - grunn) * styrke, 0.0, maks_trinn).astype(np.float32)
+    niva = math.log2(mal) - float(eksponering)          # lineær verdi som vises som mellomgrått
+    loft = np.clip((niva - grunn) * styrke, 0.0, maks_trinn).astype(np.float32)
     return lin * np.exp2(loft)[..., None], loft
 
 
-def glod(lin, eksponering=0.0, styrke=0.12, terskel=3.0, tak=40.0):
+def hvitbalanse(lin, loft, styrke):
+    """Tar ned fargestikket i de løftede delene av bildet. styrke 0 gjør ingenting, 1 gjør hvite flater helt nøytrale.
+
+    Rommet får lyset sitt fra lav kveldssol og fra gulvet, og blir gulbrunt når det løftes. Et kamera
+    ville vært hvitbalansert for rommet. Lysfargen anslås fra de minst fargede av de løftede flatene
+    (vegger, tak og innredning), og rettes bare der bildet er løftet, så utsikten og solflekkene
+    beholder fargen fra scenen. Gir det nye bildet og den anslåtte lysfargen (R/G, 1, B/G).
+    """
+    inne = loft > 1.0
+    if styrke <= 0 or inne.mean() < 0.02:
+        return lin, None
+    px = lin[inne]
+    px = px[px.min(axis=1) > 1e-4]
+    stikk = px[:, 0] / px[:, 2]
+    noytrale = px[stikk <= np.percentile(stikk, 25)]
+    lys = np.median(noytrale / noytrale[:, 1:2], axis=0)
+    rett = (1.0 / lys) ** styrke
+    rett = rett / float((lys * rett) @ LUMA) * float(lys @ LUMA)      # samme lyshet på en hvit flate
+    vekt = np.clip(loft / 2.0, 0.0, 1.0)[..., None]
+    return lin * np.exp(vekt * np.log(rett)[None, None, :]).astype(np.float32), [round(float(v), 3) for v in lys]
+
+
+def glod(lin, eksponering=0.0, styrke=0.12, terskel=3.0, storrelse=0.6, tak=40.0):
     """Svak glød rundt det lyseste i bildet: sola og blanke reflekser.
 
     Scenens egen glød regnes i bildeplanet og henger ikke sammen over sømmen. Denne gjør det.
-    Terskel og styrke er scenens (MCTY_etterbehandling, noden «glod»), og terskelen gjelder
-    lysheten etter eksponering, som i scenen. Taket hindrer at ett lite, svært sterkt punkt
-    (sola, eller speilbildet av den i et vindu) bestemmer hele gløden.
+    Terskel, styrke og størrelse er scenens (MCTY_etterbehandling, noden «glod»), slik de sto da
+    bildet ble rendret, og terskelen gjelder lysheten etter eksponering, som i scenen. Taket hindrer
+    at ett lite, svært sterkt punkt (sola, eller speilbildet av den i et vindu) bestemmer hele gløden.
     """
     from scipy.ndimage import gaussian_filter
     f = 2.0 ** (-float(eksponering))
     lum = lin @ LUMA
     over = np.clip(lum - terskel * f, 0.0, tak * f)
     kilde = lin * (over / np.maximum(lum, 1e-6))[..., None]
-    b = lin.shape[1]
+    b = lin.shape[1] * storrelse / 0.6
     sum_ = np.zeros_like(lin)
     for sigma, vekt in ((b / 512.0, 0.5), (b / 170.0, 0.3), (b / 57.0, 0.2)):
         for k in range(3):
@@ -208,11 +234,15 @@ def webp(byte, maks, q_omrade):
 # ---------------------------------------------------------------- kontroll av bildet
 
 def somkontroll(lin):
-    """Sammenligner spranget over sømmen med spranget mellom vanlige nabokolonner."""
+    """Sammenligner spranget over sømmen med spranget mellom vanlige nabokolonner.
+
+    Gir spranget over sømmen, medianen mellom nabokolonner, og hvor stor del av nabokolonnene
+    som har et større sprang enn sømmen. En synlig søm gir en andel nær null.
+    """
     lum = np.log2(np.maximum(lin @ LUMA, 1e-4))
     som = float(np.mean(np.abs(lum[:, 0] - lum[:, -1])))
-    nabo = float(np.median(np.mean(np.abs(lum[:, 1:] - lum[:, :-1]), axis=0)))
-    return som, nabo
+    naboer = np.mean(np.abs(lum[:, 1:] - lum[:, :-1]), axis=0)
+    return som, float(np.median(naboer)), float(np.mean(naboer > som))
 
 
 def utsnitt(bilde, midt_retning, retning, helning, synsfelt, b=800, h=600):
@@ -285,19 +315,24 @@ def fremkall_ett(inn, pid, a):
     if b != 2 * h:
         raise RuntimeError(f"{pid}: {b} x {h} er ikke 2:1 etter at overlappen er skåret bort")
     lin = np.nan_to_num(lin, nan=0.0, posinf=1e4, neginf=0.0)
-    som, nabo = somkontroll(lin)
+    som, nabo, storre = somkontroll(lin)
     visning = dict(meta.get("visning") or {})
     scene_eksponering = float(visning.get("eksponering", 0.0))
     if a.eksponering is not None:
         visning["eksponering"] = a.eksponering
-    styrke = a.utjevning if a.utjevning is not None else (meta.get("utjevning", 0.55) if meta.get("inne") else 0.0)
-    loft = 0.0
+    styrke = a.utjevning if a.utjevning is not None else (meta.get("utjevning", 0.7) if meta.get("inne") else 0.0)
+    loft, hb, lysfarge = 0.0, 0.0, None
     if styrke > 0:
-        lin, l = jevn_ut(lin, styrke)
+        lin, l = jevn_ut(lin, styrke, scene_eksponering)
         loft = float(np.percentile(l, 50))
+        hb = a.hvitbalanse if a.hvitbalanse is not None else meta.get("hvitbalanse", 0.5)
+        lin, lysfarge = hvitbalanse(lin, l, hb)
+        del l
     if meta.get("glod") == "egen":
         # etter utjevningen, så gløden rundt et vindu ikke løftes sammen med det mørke rommet
-        lin = glod(lin, scene_eksponering)
+        gs = meta.get("glod_scene") or {}
+        lin = glod(lin, scene_eksponering, styrke=gs.get("styrke", 0.12), terskel=gs.get("terskel", 3.0),
+                   storrelse=gs.get("storrelse", 0.6))
     visning["eksponering"] = float(visning.get("eksponering", 0.0)) + float(meta.get("ekstra_eksponering", 0.0))
     bilde = agx(lin, visning)
     del lin
@@ -336,7 +371,9 @@ def fremkall_ett(inn, pid, a):
         "eksponering": round(visning["eksponering"], 2),
         "utjevning": round(styrke, 2),
         "loft_median_trinn": round(loft, 2),
-        "som": {"sprang": round(som, 4), "nabokolonner": round(nabo, 4)},
+        "hvitbalanse": round(hb, 2) if lysfarge else 0.0,
+        "lysfarge_inne": lysfarge,
+        "som": {"sprang": round(som, 4), "nabokolonner": round(nabo, 4), "andel_storre": round(storre, 3)},
     }, stier
 
 
@@ -361,7 +398,8 @@ def fremkall(a):
         post, stier = fremkall_ett(a.inn, pid, a)
         bilder[pid] = post
         s = post["som"]
-        print(f"  søm: sprang {s['sprang']:.4f} mot {s['nabokolonner']:.4f} mellom vanlige nabokolonner")
+        print(f"  søm: sprang {s['sprang']:.4f} mot {s['nabokolonner']:.4f} mellom vanlige nabokolonner, "
+              f"{100 * s['andel_storre']:.0f} % av dem har større sprang" + ("" if s["andel_storre"] >= 0.01 else "  SE PÅ SØMMEN"))
         print("  kontroll: " + ", ".join(os.path.relpath(p, ROT) for p in stier))
     orden = rekkefolge(modell)
     ut = sorted(bilder.values(), key=lambda b: orden.index(b["id"]) if b["id"] in orden else len(orden))
@@ -396,6 +434,7 @@ def main():
     f.add_argument("--test", action="store_true", help="merk bildene som foreløpige testbilder")
     f.add_argument("--eksponering", type=float, help="overstyr eksponeringen i blendertrinn")
     f.add_argument("--utjevning", type=float, help="overstyr utjevningen mellom inne og ute, 0 til 1")
+    f.add_argument("--hvitbalanse", type=float, help="overstyr hvitbalansen i de løftede delene, 0 til 1")
     f.add_argument("--kontroll", default=KONTROLL, help="mappe for kontrollbildene")
     f.set_defaults(kjor=fremkall)
     l = s.add_parser("liste", help="vis hva som er rendret")

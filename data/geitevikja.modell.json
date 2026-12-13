@@ -3784,7 +3784,7 @@
    "hus-ovre": "Øvre hus"
   },
   "panorama": {
-   "_merknad": "360-bilder i fotokvalitet. Leses av assets/3d/viser-360.js og av docs/3d-geitevikja/tools/scene/rendre_360.py, se docs/3d-geitevikja/FASE-D-360.md. Alle utsiktspunkt i øyehøyde får et 360-bilde. 'ute' er ståsteder utenfor boligene: UTM og kote for kameraet, eller over_bakken_m for et punkt som står på terrenget. ser_mot_grader og helning_grader er retningen bildet åpnes i, i rutenettets kompassretning. 'utsiktspunkt' peker på utsiktspunktet i 3D-visningen som står på samme sted. Posisjonene for fugl og sjo er regnet ut med samme formel som viseren bruker for type 'bane'. 'manifest' er listen over bildefilene, som skrives av fremkall_360.py og lastes først når besøkende velger et ståsted.",
+   "_merknad": "360-bilder i fotokvalitet. Leses av assets/3d/viser-360.js og av docs/3d-geitevikja/tools/scene/rendre_360.py, se docs/3d-geitevikja/FASE-D-360.md. Alle utsiktspunkt i øyehøyde får et 360-bilde. 'ute' er ståsteder utenfor boligene: UTM og kote for kameraet, eller over_bakken_m for et punkt som står på terrenget. ser_mot_grader og helning_grader er retningen bildet åpnes i, i rutenettets kompassretning. 'utsiktspunkt' peker på utsiktspunktet i 3D-visningen som står på samme sted. Posisjonene for fugl og sjo er regnet ut med samme formel som viseren bruker for type 'bane'. ute-tomta står på det nedre platået sør for nedre hus, 1,6 m over terrenget, og har ikke noe utsiktspunkt i 3D-visningen fra før. 'manifest' er listen over bildefilene, som skrives av fremkall_360.py og lastes først når besøkende velger et ståsted.",
    "manifest": "/assets/3d/360/360.json",
    "ute": [
     {
@@ -3804,6 +3804,14 @@
      "kote": 31,
      "ser_mot_grader": 90.0,
      "helning_grader": -3.6
+    },
+    {
+     "id": "ute-tomta",
+     "navn": "På tomta, i øyehøyde",
+     "utm": [286183.5, 6696642.5],
+     "over_bakken_m": 1.6,
+     "ser_mot_grader": 355.0,
+     "helning_grader": 0.0
     }
    ]
   },
