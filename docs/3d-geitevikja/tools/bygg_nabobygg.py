@@ -39,6 +39,7 @@ import argparse
 import json
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -100,16 +101,29 @@ KANT_UTSNITT_M = 1.0       # tak som ligger nærmere kanten av rutenettet enn de
 TAKUTSTIKK_M = 0.30        # antatt. Laseren måler takkanten, veggen står innenfor
 TAKTYKKELSE_M = 0.25       # antatt. Gir en synlig takkant mellom vegg og tak
 VEGG_NED_M = 0.5           # veggene føres så langt under laveste terrengpunkt, som i fase 7
-VINDU = {"bredde": 1.1, "hoyde": 1.2, "brystning": 0.9, "etasje": 2.7, "avstand": 2.6, "ut": 0.05, "karm": 0.09}
+# Vinduer. Ikke målt: laserdataene viser tak og terreng, ikke fasader. Flatene er satt inn for at veggene
+# skal ligne bebodde hus, og er med vilje få, små og ujevnt fordelt, så de ikke tegner et rutenett.
+# Hvilke plasser som får vindu, bredden og forskyvningen langs veggen følger en fast regel per bygningsdel,
+# vegg og plass (crc32 av navnet), ikke et tilfeldig tall per kjøring. To kjøringer gir like filer.
+VINDU = {"bredde": 1.0, "bredder": (0.8, 1.0, 1.3), "hoyde": 1.15, "brystning": 0.9, "etasje": 2.7, "avstand": 3.4,
+         "min_vegg": 4.5, "andel": 0.62, "etasje_andel": 0.85, "flytt": 0.35, "ut": 0.05, "karm": 0.07}
 
-# Veggfarger. Ikke målt: laserdata har ingen farge. Lavmettede toner som er vanlige på norske
-# boliger, fordelt etter byggets plassering (fast, ikke tilfeldig per kjøring). Illustrasjon.
-PALETT = [("hvit", "#E7E4DC"), ("hvit", "#E7E4DC"), ("lys grå", "#C6C5BF"), ("grå", "#9B9C98"), ("mørk grå", "#5F6264"),
-          ("sand", "#CBBEA6"), ("blågrå", "#8D9AA2"), ("dempet rød", "#8A4E44"), ("oker", "#BFA66F"), ("brunsvart", "#4B443E"),
-          ("grågrønn", "#8C9484")]
+# Veggfarger. Ikke målt: laserdata har ingen farge. Nøytrale, lite mettede toner som er vanlige på
+# trehus på Vestlandet (brukket hvit, grått, sand, oker, dempet rød, beiset mørk), fordelt etter byggets
+# plassering (fast, ikke tilfeldig per kjøring). Tonene er holdt i mellomsjiktet: den lyseste er en
+# brukket gråhvit, så ingen vegg lyser opp i bildet. Illustrasjon.
+PALETT = [("gråhvit", "#C9C6BD"), ("varm grå", "#A8A196"), ("lys grå", "#B5B4AD"), ("grå", "#8E8F8B"), ("mørk grå", "#62656A"),
+          ("sand", "#B3A892"), ("blågrå", "#7F8A90"), ("dempet rød", "#7A5049"), ("oker", "#A39068"), ("brunsvart", "#4D4741"),
+          ("grågrønn", "#828979")]
+# Bygg med stor fasade (to etasjer eller mer til gesims, eller en vegg over 18 m) får ikke de to lyseste
+# tonene og ikke de to varme (sand og oker), som lyser gult i lavt kveldslys. En stor, lys vegg tar
+# oppmerksomheten fra husene på tomta. Antatt, som resten av fargene.
+STOR_FASADE = {"gesims_m": 5.5, "vegg_m": 18.0, "lyse": ("gråhvit", "lys grå", "sand", "oker"),
+               "rolige": ("varm grå", "grå", "grågrønn", "blågrå", "mørk grå")}
+VEGG_NEDE = 0.86            # antatt. Veggfargen er litt mørkere nederst (sprut og mindre himmellys) enn øverst
 TAKFARGE = "#454A50"        # mørk grå, antrasitt
-VINDUFARGE = "#1E2A33"
-KARMFARGE = "#E9E7E1"       # hvite karmer, bare i filen til Blender
+VINDUFARGE = "#39434A"      # grått glass som speiler himmelen. Lysere enn før, så vinduene ikke står som mørke ruter
+KARMFARGE = "#BDBAB2"       # lyse, grå karmer, bare i filen til Blender
 BOLIGTYPER = range(100, 200)   # Matrikkelens bygningstyper 1xx er boliger (og garasjer, uthus og naust: 18x)
 UTEN_VINDU = range(180, 190)
 
@@ -696,8 +710,8 @@ class Nett:
                 b, c, nrm = c, b, -nrm
             for i in (a, b, c):                                       # egne hjørner per trekant: skarpe kanter
                 self.p.append(pkt[i]); self.n.append(nrm / lengde); self.uv.append(uv[i])
-                if farge is not None:
-                    self.c.append(farge)
+                if farge is not None:                                 # én farge for flaten, eller én per hjørne
+                    self.c.append(farge[i] if np.ndim(farge) == 2 else farge)
             k = len(self.p)
             self.f.append((k - 3, k - 2, k - 1))
         return len(self.p) - n0
@@ -784,17 +798,24 @@ def bygg_geometri(d: dict, felt: Felt, origo: dict, farge, vinduer: bool) -> dic
                 zp, zq = a * p[0] + b * p[1] + c - t, a * q[0] + b * q[1] + c - t
                 if max(zp, zq) <= bunn + 0.05:
                     continue
+                # Bare fargen i hjørnene endres: hjørnene i bunnen er mørkere enn de i toppen. Posisjonene er de samme.
+                nede = [c_ * VEGG_NEDE for c_ in farge]
                 vegg.legg(mod([p[0], q[0], q[0], p[0]], [p[1], q[1], q[1], p[1]], [bunn, bunn, zq, zp]),
-                          [(s0, 0), (s1, 0), (s1, zq - bunn), (s0, zp - bunn)], [(0, 1, 2), (0, 2, 3)], retn(*ut), farge)
-    # ----- vinduer: bare flater med tekstur, ikke målt. Jevnt fordelt på vegger som er lange og høye nok.
+                          [(s0, 0), (s1, 0), (s1, zq - bunn), (s0, zp - bunn)], [(0, 1, 2), (0, 2, 3)], retn(*ut),
+                          np.array([nede, nede, farge, farge]))
+    # ----- vinduer: bare flater, ikke målt. Få og ujevnt fordelt på vegger som er lange og høye nok.
     antall = 0
     if vinduer:
         gulv = float(grunn.max()) + 0.15
         andre = d.get("andre_vegger")
+
+        def andel(*ledd):                                             # fast tall fra 0 til 1 for denne delen, veggen og plassen
+            return zlib.crc32(":".join(str(x) for x in (d["id"],) + ledd).encode()) / 2 ** 32
+
         for i in range(len(vring)):
             p, q = vring[i], vring[(i + 1) % len(vring)]
             lengde = float(np.hypot(*(q - p)))
-            n = int((lengde - 1.2) // VINDU["avstand"]) + 1 if lengde >= 2.4 else 0
+            n = int((lengde - 2.0) // VINDU["avstand"]) + 1 if lengde >= VINDU["min_vegg"] else 0
             if n <= 0:
                 continue
             langs = (q - p) / lengde
@@ -802,11 +823,15 @@ def bygg_geometri(d: dict, felt: Felt, origo: dict, farge, vinduer: bool) -> dic
             if veggflate.contains(Point((p + q) / 2 + 0.01 * ut)):
                 ut = -ut
             for j in range(n):
-                s_ = (lengde - (n - 1) * VINDU["avstand"]) / 2 + j * VINDU["avstand"]
+                if andel(i, j, "plass") >= VINDU["andel"]:
+                    continue                                          # denne plassen står uten vindu
+                bredde = VINDU["bredder"][int(andel(i, j, "bredde") * len(VINDU["bredder"])) % len(VINDU["bredder"])]
+                s_ = (lengde - (n - 1) * VINDU["avstand"]) / 2 + j * VINDU["avstand"] + (andel(i, j, "flytt") - 0.5) * 2 * VINDU["flytt"]
+                s_ = min(max(s_, bredde / 2 + 0.6), lengde - bredde / 2 - 0.6)
                 midt = p + langs * s_
                 if andre is not None and andre.distance(Point(midt + 0.2 * ut)) < 0.05:
                     continue                                          # veggen står inne i en annen bygningsdel
-                a_, b_ = midt - langs * VINDU["bredde"] / 2, midt + langs * VINDU["bredde"] / 2
+                a_, b_ = midt - langs * bredde / 2, midt + langs * bredde / 2
                 under = float(min(z_tak(*a_), z_tak(*b_))) - t
                 me, mn = ram.fra(*midt)
                 bakke_her = float(felt.bakke_i([[float(mn), float(me)]])[0])
@@ -814,6 +839,8 @@ def bygg_geometri(d: dict, felt: Felt, origo: dict, farge, vinduer: bool) -> dic
                     z0 = gulv + etasje * VINDU["etasje"] + VINDU["brystning"]
                     z1 = z0 + VINDU["hoyde"]
                     if z1 + 0.3 > under or z0 < bakke_her + 0.5:
+                        continue
+                    if andel(i, j, etasje, "etasje") >= VINDU["etasje_andel"]:
                         continue
                     a2, b2 = a_ + ut * VINDU["ut"], b_ + ut * VINDU["ut"]
                     vindu.legg(mod([a2[0], b2[0], b2[0], a2[0]], [a2[1], b2[1], b2[1], a2[1]], [z0, z0, z1, z1]),
@@ -833,7 +860,7 @@ def skriv_glb(noder: list, sti: Path, merknad: str):
     """Skriver GLB med posisjon, normal, UV og eventuelt hjørnefarge. Én node per innslag, ett primitiv per materiale."""
     bin_, visninger, aksessorer, nett, ut_noder, materialer, mat_nr = bytearray(), [], [], [], [], [], {}
     MATR = {"vegg": {"farge": [1.0, 1.0, 1.0], "ruhet": 0.8}, "tak": {"farge": lin(TAKFARGE), "ruhet": 0.85},
-            "vindu": {"farge": lin(VINDUFARGE), "ruhet": 0.2}, "karm": {"farge": lin(KARMFARGE), "ruhet": 0.5}}
+            "vindu": {"farge": lin(VINDUFARGE), "ruhet": 0.3}, "karm": {"farge": lin(KARMFARGE), "ruhet": 0.5}}
 
     def legg(data: np.ndarray, mal, typ, komponent, minmaks=False):
         while len(bin_) % 4:
@@ -1108,9 +1135,19 @@ def etterbehandle(deler: list, felt: Felt, k: dict, modell: dict, punkter: list,
     for d in vist:
         typer.setdefault(d["kropp"], []).extend(p["bygningstype"] for p in d["punkt"] if p["bygningstype"])
     alle_traer = np.array([[r[0], r[1]] for r in traer["traer"]["rader"]]) if traer else np.zeros((0, 2))
+    # Stor fasade: høyeste gesims og lengste vegg i gruppen (alle deler med samme farge).
+    stor = {}
+    for d in vist:
+        ring = np.array(d["vegg_utm"].exterior.coords)
+        lengst = float(np.hypot(*np.diff(ring, axis=0).T).max())
+        stor[d["komp"]] = stor.get(d["komp"], False) or d["hoyder"]["gesimshoyde_m"] >= STOR_FASADE["gesims_m"] or lengst >= STOR_FASADE["vegg_m"]
+    navn_til_farge = dict(PALETT)
     for d in vist:
         m = d["modell"]
         d["farge"] = PALETT[(d["komp"] * 7 + 3) % len(PALETT)]
+        if stor[d["komp"]] and d["farge"][0] in STOR_FASADE["lyse"]:
+            rolig = STOR_FASADE["rolige"][(d["komp"] * 7 + 3) % len(STOR_FASADE["rolige"])]
+            d["farge"] = (rolig, navn_til_farge[rolig])
         d["vinduer_mulig"] = any(t in BOLIGTYPER and t not in UTEN_VINDU for t in typer[d["kropp"]])
         d["har_punkt"] = d["komp"] in med_punkt
         d["traer"] = [int(i) for i in np.flatnonzero(contains_xy(d["vegg_utm"], alle_traer[:, 0], alle_traer[:, 1]))] if len(alle_traer) else []
@@ -1425,8 +1462,12 @@ def main() -> int:
                  "hoyder": "gesims er takflaten ved laveste takkant, møne er høyeste punkt på takflaten. Høydene i meter er regnet fra snittet av terrenget langs veggene.",
                  "restavvik": "overflatemodell minus tilpasset takflate, i rutene som ligger minst 0,7 m innenfor takkanten"},
         "antakelser": {"takutstikk_m": TAKUTSTIKK_M, "taktykkelse_m": TAKTYKKELSE_M, "vegg_under_laveste_terreng_m": VEGG_NED_M,
-                       "veggfarger": "ikke målt. Fast palett med dempede farger, én farge per gruppe av sammenbygde deler", "takfarge": TAKFARGE,
-                       "vinduer": "ikke målt. Jevnt fordelte flater på deler der Matrikkelen har et boligpunkt (bygningstype 111 til 179)", "vindu": VINDU},
+                       "veggfarger": "ikke målt, antatt. Fast palett med nøytrale, lite mettede farger, én farge per gruppe av sammenbygde deler. "
+                                     "Fargen er litt mørkere nederst på veggen enn øverst. Bygg med stor fasade får ikke de to lyseste tonene og ikke sand eller oker",
+                       "vegg_nede": VEGG_NEDE, "stor_fasade": STOR_FASADE, "takfarge": TAKFARGE,
+                       "vinduer": "ikke målt, antatt. Få flater, ujevnt fordelt etter en fast regel, på deler der Matrikkelen har et boligpunkt "
+                                  "(bygningstype 111 til 179). Antall, størrelse og plassering sier ingenting om de virkelige vinduene",
+                       "vindu": VINDU, "vindufarge": VINDUFARGE},
         "palett": [{"navn": n, "hex": h} for n, h in dict.fromkeys(PALETT)],
         "terskler": {"plan_toleranse_m": PLAN_TOL_M, "min_plan_ruter": MIN_PLAN_RUTER, "maks_takfall": MAKS_TAKFALL, "min_tak_over_terreng_m": MIN_TAK_OVER_M,
                      "samme_plan_m": SAMME_PLAN_M, "mone_sprang_m": MONE_SPRANG_M, "min_kropp_ruter": MIN_KROPP_RUTER, "rute_fin_m": RUTE_FIN_M,

@@ -97,7 +97,12 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
         print(f"[bygg_scene] {navn}: {logg['tider_s'][navn]} s", flush=True)
 
     ut = ut or os.path.join(ressurser, "scene", "geitevikja.blend")
-    kartmappe = os.path.join(ressurser, "scene", "kart")
+    # Kartene og loggen hører til én bestemt blend-fil (scenen peker på kartene med sti). En scene som lagres
+    # under et annet navn, får derfor sin egen kartmappe og logg, så en eldre scene ved siden av ikke endres.
+    stamme = os.path.splitext(os.path.basename(ut))[0]
+    egen = stamme != "geitevikja"
+    kartmappe = os.path.join(os.path.dirname(ut), "kart-" + stamme if egen else "kart")
+    loggfil = os.path.join(os.path.dirname(ut), stamme + ".json" if egen else "scene.json")
     os.makedirs(os.path.dirname(ut), exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -185,7 +190,7 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
         bpy.ops.wm.save_as_mainfile(filepath=ut)
         logg["fil"] = ut
         logg["fil_mb"] = round(os.path.getsize(ut) / 1e6, 1)
-        with open(os.path.join(os.path.dirname(ut), "scene.json"), "w", encoding="utf-8") as f:
+        with open(loggfil, "w", encoding="utf-8") as f:
             json.dump(logg, f, ensure_ascii=False, indent=1)
     print(json.dumps(logg, ensure_ascii=False, indent=1))
     return logg

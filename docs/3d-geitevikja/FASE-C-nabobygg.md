@@ -150,7 +150,7 @@ fire er små (12 til 19 ruter) og godt tilpasset, men har få målinger.
   `nabobygg__ute__tak__nabobygg`, `nabobygg__ute__vindu__nabobygg`. Navnene følger
   mønsteret `<objekt>__<gruppe>__<materiale>__<del i kildelaget>` fra omgivelsesfilen.
 - Materialer: `vegg` (hvit grunnfarge, fargen ligger i `COLOR_0`), `tak` (#454A50) og
-  `vindu` (#1E2A33). Ensidige flater med normaler.
+  `vindu` (#39434A, var #1E2A33 før fase D). Ensidige flater med normaler.
 - `TEXCOORD_0` er i meter. Vegg: u langs veggen, v oppover fra sokkelen. Tak: u på tvers
   av fallet, v langs fallet målt på takflaten. Sett `repeat` til 1 delt på `flis_m` fra
   `assets/3d/bibliotek/materialer/materialer.json`: 1,184 m for `kledning` (stående bord
@@ -167,7 +167,7 @@ fire er små (12 til 19 ruter) og godt tilpasset, men har få målinger.
 ### `/home/user/mcty-ressurser/nabobygg/` (Blender)
 
 `nabobygg.glb` har én node per bygningsdel (`nabobygg_N01`, `nabobygg_N02b` for fløy),
-de samme materialene pluss `karm` (hvite karmer rundt vinduene), og `extras` med id,
+de samme materialene pluss `karm` (lyse, grå karmer rundt vinduene, #BDBAB2), og `extras` med id,
 takform, sikkerhet og veggfarge. `blender_nabobygg.py` har `importer(glb, teksturmappe)`
 som setter materialene NB_vegg, NB_tak, NB_vindu og NB_karm med teksturene fra
 `materialer/mcty`. `nabobygg.blend` er det samme ferdig importert. Se `LESMEG.md` der.
@@ -209,6 +209,9 @@ byggene vises med flatt tak og at takform ikke er målt. Den er ikke endret her.
   målt gesims- og mønehøyde og målt takform.»
 - merknad: «Veggfarger, vinduer og takutstikk er ikke målt og er illustrasjon. Arker,
   piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen.»
+
+Oppdatert i fase D: kildeteksten er endret, og merknaden sier nå også at aldring er antatt
+og at fargene er dempet. Se `FASE-D-finpuss.md`.
 
 **Merking.** Bilder der nabobyggene har farger og vinduer, er illustrasjoner og skal
 merkes «Illustrasjon». Den som vil vise bare det målte, kan skjule vindusnoden og gi
@@ -370,13 +373,17 @@ ut fra et større bygg, deler adresse med resten av bygget, så ikke alle har eg
   16 og 5 grader og er tilpasset som saltak, men kan være et pulttak med knekk.
 - **Deling av sammenbygde hus.** Delingen følger sprang i takhøyden. To hus med samme
   mønehøyde vegg i vegg blir ett bygg. Et hus med tilbygg i annen høyde blir to.
-- **Veggfarger er ikke målt.** Ti dempede farger er fordelt etter gruppenummer, én
-  farge per gruppe av sammenbygde deler. Fordelingen er fast, ikke tilfeldig, men sier
-  ingenting om de virkelige fargene. Ortofoto er ikke brukt (lisens ikke avklart, se
-  `PLAN-REALISME.md`).
-- **Vinduer er ikke målt.** 721 vindusflater er satt jevnt på de 28 delene der
-  Matrikkelen har et boligpunkt (bygningstype 111 til 179). Etasjehøyde 2,7 m og
-  brystning 0,9 m er antatt. Garasjer, uthus og naust har ingen.
+- **Veggfarger er ikke målt.** Elleve dempede farger er fordelt etter gruppenummer, én
+  farge per gruppe av sammenbygde deler. Bygg med stor fasade (gesims fra 5,5 m eller en
+  vegg over 18 m) får ikke de to lyseste tonene og ikke sand eller oker. Fordelingen er fast, ikke tilfeldig, men
+  sier ingenting om de virkelige fargene. Ortofoto er ikke brukt (lisens ikke avklart, se
+  `PLAN-REALISME.md`). Paletten ble dempet i fase D, se `FASE-D-finpuss.md`.
+- **Vinduer er ikke målt.** 261 vindusflater står ujevnt på 27 av delene der
+  Matrikkelen har et boligpunkt (bygningstype 111 til 179). Før fase D var det 721
+  flater i jevne rader på 28 deler. Etasjehøyde 2,7 m og brystning 0,9 m er antatt.
+  Garasjer, uthus og naust har ingen.
+- **Aldring er ikke målt.** Svake flekker og striper på veggene i Blender-scenen og i
+  nettleseren er antatt og er illustrasjon.
 - **Terrenget under byggene** er Kartverkets terrengmodell, som er interpolert under bygg.
   På bratt grunn kan gesimshøyden på oversiden bli lav. N11 har 0,9 m.
 - **Alder.** Dataene viser området slik det var ved skanningen. Bygg kan være kommet til
@@ -400,8 +407,9 @@ ut fra et større bygg, deler adresse med resten av bygget, så ikke alle har eg
 | Taktykkelse (synlig takkant) | 0,25 m |
 | Vegger under laveste terrengpunkt | 0,5 m, som i fase 7 |
 | Takfarge | #454A50, mørk grå |
-| Veggfarger | hvit, lys grå, grå, mørk grå, sand, blågrå, dempet rød, oker, brunsvart, grågrønn. Hvit står to ganger i paletten |
-| Vinduer | 1,1 x 1,2 m, brystning 0,9 m, etasjehøyde 2,7 m, senteravstand 2,6 m |
+| Veggfarger | gråhvit, varm grå, lys grå, grå, mørk grå, sand, blågrå, dempet rød, oker, brunsvart, grågrønn (fase D). Veggene er litt mørkere nederst |
+| Vinduer | 0,8, 1,0 eller 1,3 m brede og 1,15 m høye, brystning 0,9 m, etasjehøyde 2,7 m, plasser hver 3,4 m der 62 prosent får vindu, flyttet inntil 0,35 m langs veggen (fase D) |
+| Vindusglass og karm | #39434A og #BDBAB2 (fase D) |
 | Et bygningspunkt støtter et tak | innen 6 m |
 
 Alle terskler står øverst i `bygg_nabobygg.py` og i `terskler` i `nabobygg.json`.

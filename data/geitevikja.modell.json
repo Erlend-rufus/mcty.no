@@ -3867,13 +3867,13 @@
    },
    {
     "id": "fra-vika",
-    "navn": "Husene sett fra vika i sørvest",
+    "navn": "Husene sett over vika fra vest",
     "type": "bane",
-    "retning_grader": 235,
-    "avstand_m": 150,
-    "kote": 30,
-    "ser_mot_kote": 5,
-    "bildevinkel_grader": 40
+    "retning_grader": 270,
+    "avstand_m": 120,
+    "kote": 10,
+    "ser_mot_kote": 13.5,
+    "bildevinkel_grader": 34
    },
    {
     "id": "fra-parkeringen",
@@ -4293,15 +4293,23 @@
     "tegning": [],
     "tekst": "Hentet fra Kartverket: takflatene i overflatemodellen, vist med målt takomriss, målt gesims- og mønehøyde og målt takform.",
     "begrunnelse": "Takflatene er skilt fra vegetasjon og tilpasset plan i tools/bygg_nabobygg.py. Matrikkelens bygningspunkter er brukt som kontroll. Se docs/3d-geitevikja/FASE-C-nabobygg.md.",
-    "merknad": "Veggfarger, vinduer og takutstikk er ikke målt og er illustrasjon. Arker, piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen. Kan filen med takformer ikke lastes, vises byggene som enkle volumer med flatt tak på målt høyde."
+    "merknad": "Veggfarger, vinduer, aldring og takutstikk er ikke målt. De er antatt og er illustrasjon: dempede farger som på vanlig bebyggelse på Vestlandet. Arker, piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen. Kan filen med takformer ikke lastes, vises byggene som enkle volumer med flatt tak på målt høyde."
    },
    "nabovindu": {
     "navn": "Vinduer på bygg utenfor tomta",
     "klasse": "antatt",
     "tegning": [],
-    "tekst": "Antatt: vinduene på byggene utenfor tomta er ikke målt. De er satt inn for at veggene skal ligne bebodde hus.",
+    "tekst": "Antatt: vinduene på byggene utenfor tomta er ikke målt. De er satt inn for at veggene skal ligne bebodde hus. Det er få vinduer, og de står uregelmessig, så byggene ikke trekker blikket.",
     "begrunnelse": "Laserdataene viser tak og terreng, ikke fasader. Vinduene lages av tools/bygg_nabobygg.py og er merket som ikke målt i docs/3d-geitevikja/data/nabobygg.json.",
     "merknad": "Illustrasjon. Antall, størrelse og plassering sier ingenting om de virkelige vinduene."
+   },
+   "lavvekst": {
+    "navn": "Lyng- og gresstuer nær kameraet",
+    "klasse": "antatt",
+    "tegning": [],
+    "tekst": "Antatt: tuene er ikke målt. De står der terrengkartet viser lyng, gress eller mose, og tegnes bare nær kameraet.",
+    "begrunnelse": "Laserdataene har ikke med vegetasjon lavere enn 2 m. Tuene lages i nettleseren av assets/3d/viser-lavvekst.js. Se docs/3d-geitevikja/FASE-D-finpuss.md.",
+    "merknad": "Illustrasjon. Tuene sier ingenting om hva som faktisk vokser på stedet."
    }
   },
   "generelt": [
@@ -4323,7 +4331,12 @@
    {
     "navn": "Veggfarger på bygg utenfor tomta",
     "klasse": "antatt",
-    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. Ti dempede veggfarger er fordelt etter en fast regel, og sier ingenting om de virkelige fargene."
+    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. Elleve dempede veggfarger er fordelt etter en fast regel, og bygg med stor fasade får ikke gråhvit, lys grå, sand eller oker. Veggene har svake flekker og striper som skal ligne vær og alder. Alt dette er antatt og sier ingenting om de virkelige fargene."
+   },
+   {
+    "navn": "Vekst og farge på bakken",
+    "klasse": "antatt",
+    "tekst": "Lyng, mose, gress, visne tuer og fuktige flekker på bakken er illustrasjon. Kartet sier hvor det er berg, og hvor det er flatt og fuktig nok til at noe gror, ikke hva som vokser der."
    },
    {
     "navn": "Speiling",

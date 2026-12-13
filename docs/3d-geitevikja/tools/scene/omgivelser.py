@@ -324,9 +324,10 @@ def horisontfarge(sc, asimut, bredde=50.0):
 
 # ------------------------------------------------------------------ nabobygg
 
-PALETT = [  # dempede farger som er vanlige på trehus langs kysten. sRGB
-    (232, 229, 220), (232, 229, 220), (224, 220, 208), (201, 199, 192), (168, 170, 170), (120, 124, 126),
-    (74, 70, 66), (62, 54, 48), (122, 62, 54), (186, 168, 128), (104, 112, 114), (214, 206, 186), (176, 172, 160),
+PALETT = [  # nøytrale, lite mettede farger som er vanlige på trehus langs kysten. sRGB. Antatt, ikke målt.
+    # Samme toner som i bygg_nabobygg.py. Brukes bare når filen med målte takformer mangler.
+    (201, 198, 189), (168, 161, 150), (181, 180, 173), (142, 143, 139), (98, 101, 106), (179, 168, 146),
+    (127, 138, 144), (122, 80, 73), (163, 144, 104), (77, 71, 65), (130, 137, 121), (181, 180, 173), (168, 161, 150),
 ]
 
 
@@ -494,8 +495,10 @@ def bygg_nabobygg_glb(sti, mats, mod):
 # flatt i motlys. Morgensol fra nordøst gir lavt sidelys fra det ståstedet. Feltene `soltid` og `eksponering`
 # på et utsiktspunkt i modelldataene går foran.
 KAMERA_LYS = {"film.fugleperspektiv": {"soltid": "2027-06-15T06:30+02:00", "eksponering": -0.3}}
-NABO_METNING = 0.45     # veggfargene på nabobyggene er antatt, ikke målt. De dempes så de ikke trekker blikket
-NABO_VERDI = 0.7
+# Veggfargene på nabobyggene er antatt, ikke målt. Paletten i bygg_nabobygg.py er allerede nøytral og lite mettet.
+# Her dempes den litt til, så byggene ikke trekker blikket fra tomta i lavt kveldslys.
+NABO_METNING = 0.8
+NABO_VERDI = 0.8
 
 
 def demp_nabobygg():
