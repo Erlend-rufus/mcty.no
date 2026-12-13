@@ -105,11 +105,11 @@ bolig = '''  <div class="side-hode">
     <h2 class="serif" id="plan-tittel">Planløsning</h2>
     <div class="stillbilder-rutenett">
       <div>
-''' + fig('plan-1-etasje', '1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot terrassesiden, gang, bad og trapp i midten, og carport på hver side.', '1. etasje, vist uten etasjen over') + '''        <h3 class="romliste-tittel">1. etasje</h3>
+''' + fig('plan-1-etasje', '1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot terrassesiden, gang, bad og trapp i midten, og carport på hver side.', '1. etasje, vist uten etasjen over. Sol som 15. juni klokka 18.30.') + '''        <h3 class="romliste-tittel">1. etasje</h3>
         <ul class="romliste"><li>Gang med trapp</li><li>To soverom</li><li>Bad</li><li>Sportsbod</li><li>Carport</li></ul>
       </div>
       <div>
-''' + fig('plan-2-etasje', '2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen.', '2. etasje, vist uten tak') + '''        <h3 class="romliste-tittel">2. etasje</h3>
+''' + fig('plan-2-etasje', '2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen.', '2. etasje, vist uten tak. Sol som 15. juni klokka 18.30.') + '''        <h3 class="romliste-tittel">2. etasje</h3>
         <ul class="romliste"><li>Stue og kjøkken i ett rom</li><li>Soverom</li><li>Bad</li><li>Toalett</li><li>Terrasse</li></ul>
       </div>
     </div>
@@ -120,21 +120,21 @@ bolig = '''  <div class="side-hode">
   <section class="stillbilder" aria-labelledby="ute-tittel">
     <h2 class="serif" id="ute-tittel">Husene på tomta</h2>
     <div class="stillbilder-rutenett">
-''' + fig('fra-sjosiden', 'terrassesiden på begge tomannsboligene sett fra vest, med lys trekledning, terrasser med glassrekkverk i 2. etasje og støttemur i forkant. Lyng og svaberg i forgrunnen.', 'Terrassesiden sett fra vest') + fig('fra-parkeringen', 'husene sett fra nordøst, med inngangssiden og carportene. Bak husene ligger vika, med land på den andre siden.', 'Sett fra parkeringen i nordøst, med vika bak') + fig('fugleperspektiv', 'tomta sett ovenfra fra sørøst, med begge husene, platåene og støttemurene. Vika ligger vest for husene, øverst til venstre i bildet.', 'Fugleperspektiv fra sørøst') + fig('fra-vika', 'husene sett på avstand fra sørvest, over vika. Husene står på en hylle i terrenget, og en bratt bergskråning går ned til sjøen.', 'Husene sett fra vika i sørvest') + '''    </div>
-    <p class="film-tekst" style="margin-top:1.4rem;">Husene, platåene og støttemurene er rendret fra modellen. Terrengformen og strandlinjen i bildene er hentet fra Kartverkets høydedata. Bergoverflate, vegetasjon, lys og himmel er laget med KI. Bebyggelse, veier og annet som ligger rundt tomta i dag, er ikke vist. Terrengdata: © Kartverket.</p>
+''' + fig('fra-sjosiden', 'terrassesiden på begge tomannsboligene sett fra vest i lav kveldssol. Lys trekledning, terrasser med glassrekkverk i 2. etasje, gjerde langs platåkanten og skåret berg under. Lyng og gress i forgrunnen, furu og bjørk på kollen bak.', 'Terrassesiden sett fra vest. Sol som 15. juni klokka 21.00.') + fig('fra-plataet', 'det nedre huset sett i øyehøyde fra platået i sørvest. Terrassen i 2. etasje har glassrekkverk og står på søyler, kledningen er lys og vindusrammene mørke. Et nabobygg ses til venstre, og muren mot det øvre platået til høyre.', 'Nedre hus i øyehøyde, fra platået i sørvest. Sol som 15. juni klokka 20.30.') + fig('fra-sor', 'de to husene sett fra sørvest, fra skråningen nedenfor. Det nedre huset står nærmest på et platå med støttemur og gjerde, det øvre huset ligger en meter høyere bak. Lyng i forgrunnen, furu til høyre og et nabobygg bak til venstre.', 'Begge husene sett fra sørvest. Sol som 15. juni klokka 20.30.') + fig('fra-parkeringen', 'husene sett fra nordøst i morgensol, med inngangssiden og carportene. Svaberg i forgrunnen. Bak husene ligger vika, med land på den andre siden.', 'Sett fra nordøst, med vika bak. Sol som 15. juni klokka 09.15.') + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest i kveldssol, med begge husene, platåene og støttemurene. Rundt tomta ligger nabobygg med grå vegger og tak, svaberg, lyng og trær.', 'Fugleperspektiv fra sørvest. Sol som 15. juni klokka 20.30.') + fig('fra-vika', 'husene sett på avstand fra vest, nedenfra. Husene står på en hylle øverst i en skråning med svaberg, lyng, furu og gran.', 'Husene sett fra vest, på avstand. Sol som 15. juni klokka 21.00.') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret direkte fra den målte scenen og er ikke bearbeidet med KI. Husene, platåene og støttemurene er bygget fra arkitektens tegninger. Terrenget, strandlinjen, trærnes plassering og høyde og nabobyggenes takomriss, høyde og takform er regnet ut fra Kartverkets høydedata. Materialer og farger på husene, treslag, lyng og gress på bakken, bergoverflaten og nabobyggenes veggfarger og vinduer er antatt. Sola står der den står over tomta på tidspunktet under hvert bilde. Høydedata: © Kartverket.</p>
   </section>
 
   <section class="stillbilder" aria-labelledby="inne-tittel">
     <h2 class="serif" id="inne-tittel">Stue og kjøkken</h2>
     <div class="stillbilder-rutenett">
-''' + fig('inne-stue', 'stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen.', 'Stue mot terrassen, 2. etasje') + fig('inne-kjokken', 'åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene.', 'Stue og kjøkken, 2. etasje') + '''    </div>
-    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret fra modellen og bearbeidet med KI for materialer og lys. Det du ser gjennom vinduene er ikke utsikten fra boligen.</p>
+''' + fig('inne-stue', 'stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen. Lav kveldssol faller inn gjennom glassdørene, og utenfor ses terreng, trær og tak på nabobygg.', 'Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.') + fig('inne-kjokken', 'åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene. Lav kveldssol tegner striper over gulvet.', 'Stue og kjøkken, 2. etasje. Sol som 15. juni klokka 21.00.') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret direkte fra modellen, med sola der den står 15. juni klokka 21.00, og er ikke bearbeidet med KI. Materialer, møbler og kjøkkeninnredning er antatt. Det du ser gjennom vinduene, er omgivelsene slik de er lagt inn i modellen fra Kartverkets høydedata. Det er en illustrasjon og ikke et fotografi av utsikten.</p>
   </section>
 
   <section class="tekstblokk" aria-labelledby="sol-tittel">
     <h2 class="serif" id="sol-tittel">Sol og utsikt</h2>
     <p>Det nedre huset har terrassen mot vest. Det øvre huset er dreid og har terrassen mot nordvest. Det øvre huset står omkring én meter høyere enn det nedre.</p>
-    <p>Filmen og bildene på prosjektsiden er rendret med sola der den står over tomta klokka 17 en dag midt i juni, i vest-sørvest og 39 grader over horisonten. Det er ett tidspunkt, ikke en solstudie for hele året.</p>
+    <p>Filmen og bildene er rendret med sola der den står over tomta 15. juni. Bildene fra vest og sørvest og filmen viser kveldssol mellom klokka 20.30 og 21.00. Da står sola i vest-nordvest, 11 til 14 grader over horisonten. Bildet fra nordøst viser morgensol klokka 09.15, med sola i øst og 32 grader over horisonten. Planbildene viser sola klokka 18.30, i vest og 29 grader over horisonten. Det er enkelttidspunkter, ikke en solstudie for hele året.</p>
     <p>Tegningene viser at terrenget faller mot sjøen i vest. Bildene over viser terrenget og strandlinjen fra Kartverkets høydedata, men ikke utsikten fra den enkelte boligen.</p>
     <span class="ph-note">Solforhold og utsikt beskrives nærmere når de er dokumentert på stedet</span>
   </section>
@@ -179,7 +179,7 @@ grunn = '''  <div class="side-hode">
   <section class="stillbilder" aria-labelledby="terreng-tittel">
     <h2 class="serif" id="terreng-tittel">Terrenget før og etter</h2>
     <div class="stillbilder-rutenett">
-''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørøst, med begge husene, platåene og støttemurene. Vika ligger vest for husene, øverst til venstre i bildet.', 'Tomta med to platåer og støttemurer') + fig('fra-sor', 'de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Svaberg i forgrunnen og en kolle bak husene.', 'Husene på hvert sitt platå') + '''    </div>
+''' + fig('fugleperspektiv', 'tomta sett ovenfra fra sørvest i kveldssol, med begge husene, platåene og støttemurene. Rundt tomta ligger nabobygg med grå vegger og tak, svaberg, lyng og trær.', 'Tomta med to platåer og støttemurer. Sol som 15. juni klokka 20.30.') + fig('fra-sor', 'de to husene sett fra sørvest, fra skråningen nedenfor. Det nedre huset står nærmest på et platå med støttemur og gjerde, det øvre huset ligger en meter høyere bak. Lyng i forgrunnen, furu til høyre og et nabobygg bak til venstre.', 'Husene på hvert sitt platå. Sol som 15. juni klokka 20.30.') + '''    </div>
     <ul class="punkter">
       <li>Det opprinnelige terrenget faller omkring ti meter over tomta, fra omkring kote 31 i øst til omkring kote 21 i vest.</li>
       <li>Husene står på to platåer. Det nedre er planert på kote 23,30 og det øvre på kote 24,30.</li>
@@ -187,7 +187,7 @@ grunn = '''  <div class="side-hode">
       <li>To tomannsboliger gir fire boliger, hver med carport under 2. etasje og terrasse.</li>
       <li>Parkeringen ligger i nordøst, der terrenget er høyest.</li>
     </ul>
-    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. I bildene er bygningene og murene låst til modellen. Terrengformen og strandlinjen i bildene er hentet fra Kartverkets høydedata. Bergoverflate, vegetasjon, lys og himmel er laget med KI. Bebyggelse, veier og annet som ligger rundt tomta i dag, er ikke vist. Terrengdata: © Kartverket. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
+    <p class="film-tekst">Høydene er lest fra arkitektens situasjonsplan, terrengprofiler og murtegning. Bildene er rendret direkte fra den målte scenen og er ikke bearbeidet med KI. Terrenget rundt tomta, strandlinjen, trærnes plassering og høyde og nabobyggenes takomriss og høyde er regnet ut fra Kartverkets høydedata. Materialer, treslag, lyng og gress på bakken og nabobyggenes veggfarger og vinduer er antatt. Høydedata: © Kartverket. 3D-modellen på <a class="lenke" href="/prosjekter/geitevikja/">prosjektsiden</a> er bygget fra de samme tegningene.</p>
   </section>
 
   <section class="tekstblokk" aria-labelledby="modeller-tittel">

@@ -12,6 +12,9 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 MAKS="${1:-400}"
+# Opplastingen avviser filer over omtrent 500 MB (svar 413). En fil på 735 MB ble avvist i fase E,
+# 472 MB gikk gjennom. Større verdier enn 450 settes derfor ned.
+[ "$MAKS" -gt 450 ] && MAKS=450
 mkdir -p resultat
 bash boks_pakk.sh "$MAKS"
 if [ ! -s send_til.txt ]; then

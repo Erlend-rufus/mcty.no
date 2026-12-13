@@ -557,6 +557,9 @@ def bygg_kameraer(mod, midt):
             maal = midt.copy()
             if "ser_mot_kote" in u:
                 maal.z = u["ser_mot_kote"] - k0
+            # Valgfritt: siktepunktet flyttet i meter øst og nord for midten. Kameraet står der det sto.
+            dx, dy = u.get("ser_mot_forskyvning_m", (0.0, 0.0))
+            maal.x, maal.y = maal.x + dx, maal.y + dy
             return pos, maal
         M = H.husmatrise(mod, u["bygg"])
         return M @ (Vector(u["lokal_mm"]) / 1000.0), M @ (Vector(u["ser_mot_lokal_mm"]) / 1000.0)
@@ -568,6 +571,7 @@ def bygg_kameraer(mod, midt):
             kd.sensor_fit = "VERTICAL"
             vinkel = u.get("bildevinkel_grader") or u.get("synsfelt_grader") or film["bildevinkel_grader"]
             kd.angle_y = math.radians(vinkel)
+            kd.shift_x, kd.shift_y = float(u.get("skift_x", 0.0)), float(u.get("skift_y", 0.0))   # linseforskyvning
             inne = u["type"] == "bygg" and (u.get("oyehoyde") or u["id"].startswith("inne-"))
             kd.clip_start, kd.clip_end = (0.05 if inne else 0.3), 30000
             o = bpy.data.objects.new(f"{kilde}.{u['id']}", kd)

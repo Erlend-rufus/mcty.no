@@ -3892,47 +3892,77 @@
     "id": "fra-sjosiden",
     "navn": "Terrassesiden på begge husene, sett fra vest",
     "type": "bane",
-    "retning_grader": 275,
-    "avstand_m": 55,
-    "kote": 29,
-    "ser_mot_kote": 25
+    "retning_grader": 272,
+    "avstand_m": 46,
+    "kote": 27,
+    "ser_mot_kote": 26.5,
+    "ser_mot_forskyvning_m": [
+     0,
+     -6
+    ],
+    "bildevinkel_grader": 34,
+    "soltid": "2027-06-15T21:00+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-vika",
-    "navn": "Husene sett over vika fra vest",
+    "navn": "Husene sett fra vest, på 120 meters avstand",
     "type": "bane",
-    "retning_grader": 270,
+    "retning_grader": 266,
     "avstand_m": 120,
-    "kote": 10,
-    "ser_mot_kote": 13.5,
-    "bildevinkel_grader": 34
+    "kote": 12,
+    "ser_mot_kote": 21,
+    "bildevinkel_grader": 17,
+    "ser_mot_forskyvning_m": [
+     0,
+     -16
+    ],
+    "soltid": "2027-06-15T21:00+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-parkeringen",
-    "navn": "Sett fra parkeringen i nordøst",
+    "navn": "Sett fra nordøst, med vika bak",
     "type": "bane",
-    "retning_grader": 50,
-    "avstand_m": 52,
-    "kote": 38,
-    "ser_mot_kote": 27
+    "retning_grader": 45,
+    "avstand_m": 42,
+    "kote": 30.5,
+    "ser_mot_kote": 27,
+    "ser_mot_forskyvning_m": [
+     -3,
+     -4
+    ],
+    "bildevinkel_grader": 36,
+    "soltid": "2027-06-15T09:15+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fugleperspektiv",
-    "navn": "Fugleperspektiv fra sørøst, med vika i vest",
+    "navn": "Fugleperspektiv fra sørvest",
     "type": "bane",
-    "retning_grader": 120,
-    "avstand_m": 110,
-    "kote": 85,
-    "ser_mot_kote": 15
+    "retning_grader": 225,
+    "avstand_m": 80,
+    "kote": 66,
+    "ser_mot_kote": 23,
+    "bildevinkel_grader": 30,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-sor",
-    "navn": "Begge husene sett fra sør",
+    "navn": "Husene sett fra sørvest, fra skråningen nedenfor",
     "type": "bane",
-    "retning_grader": 185,
-    "avstand_m": 60,
-    "kote": 40,
-    "ser_mot_kote": 27
+    "retning_grader": 212,
+    "avstand_m": 44,
+    "kote": 25.5,
+    "ser_mot_kote": 29,
+    "ser_mot_forskyvning_m": [
+     -2,
+     0
+    ],
+    "bildevinkel_grader": 33,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "plan-2-etasje",
@@ -3951,7 +3981,8 @@
     ],
     "skjul": [
      "tak"
-    ]
+    ],
+    "soltid": "2027-06-15T18:30+02:00"
    },
    {
     "id": "plan-1-etasje",
@@ -3971,7 +4002,8 @@
     "skjul": [
      "tak",
      "e2"
-    ]
+    ],
+    "soltid": "2027-06-15T18:30+02:00"
    },
    {
     "id": "inne-stue",
@@ -3989,7 +4021,8 @@
      3700
     ],
     "bildevinkel_grader": 70,
-    "eksponering": 3.2
+    "eksponering": 3.2,
+    "soltid": "2027-06-15T21:00+02:00"
    },
    {
     "id": "inne-kjokken",
@@ -4007,7 +4040,8 @@
      3800
     ],
     "bildevinkel_grader": 62,
-    "eksponering": 3.2
+    "eksponering": 3.2,
+    "soltid": "2027-06-15T21:00+02:00"
    },
    {
     "id": "inne-soverom-2",
@@ -4044,35 +4078,66 @@
     ],
     "bildevinkel_grader": 62,
     "eksponering": 3.2
+   },
+   {
+    "id": "fra-plataet",
+    "navn": "Nedre hus i øyehøyde, fra platået i sørvest",
+    "type": "bane",
+    "retning_grader": 234.8,
+    "avstand_m": 26.2,
+    "kote": 25.0,
+    "ser_mot_kote": 27.5,
+    "ser_mot_forskyvning_m": [
+     -8,
+     -2
+    ],
+    "bildevinkel_grader": 50,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
+   },
+   {
+    "id": "viser-poster",
+    "navn": "Samme ståsted og bildevinkel som startbildet i 3D-visningen (fugl)",
+    "type": "bane",
+    "retning_grader": 235,
+    "avstand_m": 70,
+    "kote": 64,
+    "ser_mot_kote": 27.3,
+    "bildevinkel_grader": 38,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    }
   ],
   "bane": [
    {
-    "retning_grader": 300,
-    "avstand_m": 78,
-    "kote": 52,
-    "ser_mot_kote": 27
+    "retning_grader": 268,
+    "avstand_m": 66,
+    "kote": 53,
+    "ser_mot_kote": 26
    },
    {
-    "retning_grader": 255,
-    "avstand_m": 64,
-    "kote": 41,
-    "ser_mot_kote": 27
+    "retning_grader": 250,
+    "avstand_m": 60,
+    "kote": 49,
+    "ser_mot_kote": 26
    },
    {
-    "retning_grader": 212,
-    "avstand_m": 58,
-    "kote": 38,
-    "ser_mot_kote": 27
+    "retning_grader": 234,
+    "avstand_m": 55,
+    "kote": 45,
+    "ser_mot_kote": 25.5
    },
    {
-    "retning_grader": 172,
-    "avstand_m": 62,
-    "kote": 46,
-    "ser_mot_kote": 27
+    "retning_grader": 220,
+    "avstand_m": 52,
+    "kote": 42,
+    "ser_mot_kote": 25
    }
   ],
-  "glass_alfa": 0.2
+  "glass_alfa": 0.2,
+  "soltid": "2027-06-15T20:30+02:00",
+  "film_bildevinkel_grader": 32,
+  "_merknad_fase_e": "Fase E: stillbildene har egen soltid per kamera (feltet soltid), og filmen bruker film.soltid. Banen og soltidene leses av tools/scene/gpuE/rendre_e.py. Feltet sol over brukes bare av den gamle tools/render_film.py."
  },
  "kilder": {
   "_merknad": "Kildelaget i webviseren (assets/3d/viser-kilder.js). Hver del av geometrien har én oppføring i 'deler'. Nøkkelen er det fjerde leddet i nodenavnet i GLB-filene: <objekt>__<gruppe>__<materiale>__<del>. tools/bygg_modell.py avbryter hvis en del mangler her. En del uten dokumentert kilde skal ha klassen 'udokumentert', aldri 'tegning'. 'tekst' vises i klartekst til besøkende, 'begrunnelse' sier hvorfor delen har fått klassen sin, 'merknad' er det som bør kontrolleres. Se docs/3d-geitevikja/FASE7-kildelag.md.",
