@@ -6,6 +6,7 @@ Leser  docs/3d-geitevikja/data/traer.json        trær og kratt funnet i laserda
        assets/3d/bibliotek/traer/*.glb, traer.json  tremodellene (fase B)
 Skriver assets/3d/geitevikja-traer.json           ett tre per rad, med treslag, høyde og bredde
         assets/3d/geitevikja-traer-fjern.webp     kryssplanbildene til alle treslagene i ett bilde
+        assets/3d/geitevikja-lavvekst.webp        lyngtuer og gresstuer til bakken nær kameraet (fase D)
 
        docs/3d-geitevikja/data/treslag-scene.json  treslag per tre fra Blender-scenen (fase C)
 
@@ -28,12 +29,13 @@ Krever Pillow og numpy.
 """
 import io
 import json
+import math
 import struct
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROT = Path(__file__).resolve().parents[3]
 DATA = ROT / "docs/3d-geitevikja/data/traer.json"
@@ -41,6 +43,7 @@ BIB = ROT / "assets/3d/bibliotek/traer"
 UT_JSON = ROT / "assets/3d/geitevikja-traer.json"
 UT_ATLAS = ROT / "assets/3d/geitevikja-traer-fjern.webp"
 SCENE = ROT / "docs/3d-geitevikja/data/treslag-scene.json"
+UT_LAV = ROT / "assets/3d/geitevikja-lavvekst.webp"
 
 ARTER = ["furu", "gran", "bjork", "einer", "kratt", "lyng"]
 FJERN = ARTER[:5]  # lyngtuer tegnes bare nær kameraet og har ikke kryssplan i fellesbildet
@@ -172,6 +175,108 @@ def lag_atlas():
     return uv
 
 
+# Lav vegetasjon nær kameraet (fase D): små kort med lyng og gress, se assets/3d/viser-lavvekst.js.
+# Illustrasjon: plasseringen regnes i viseren fra terrengkartet, ikke fra målte planter.
+LAV_RUTE = 128            # piksler per bilde. Fire bilder side om side
+LAV_FRO = 20261213
+LAV_LYNG_TOPP = 0.82      # så mye av lyngbildet som brukes, regnet fra toppen. Resten er bare stilker
+# Gresstuene tegnes med samme strå som i Blender-scenen (lag_gress i tools/scene/vegetasjon.py):
+# antall strå, radius, lengde fra og til, bøy og bredde, alt ved 1 m høy tue. Fargene er de samme.
+LAV_GRESS = ((54, 0.22, (0.55, 1.0), 0.55, 0.020), (70, 0.34, (0.35, 0.8), 0.9, 0.024))
+LAV_GRESS_BREDDE = 1.5    # bildets bredde i meter ved 1 m høy tue
+LAV_GRONN = ((0.0, (96, 106, 52)), (0.4, (128, 120, 62)), (0.75, (152, 130, 74)), (1.0, (166, 140, 84)))
+LAV_TIPP, LAV_ROT = (178, 152, 98), (58, 52, 30)
+
+
+def gresstue(variant, rng, px):
+    """En gresstue sett fra siden, som RGBA. Stråene tegnes bakfra og fram i fire ganger oppløsningen."""
+    n_blad, radius, lengde, boy, bredde = LAV_GRESS[variant]
+    S = 4
+    skala = 2          # tegneflaten er dobbelt så stor som det ferdige bildet, og beskjæres til tua etterpå
+    B, H = px * S * skala, px * S * skala
+    bilde = Image.new("RGBA", (B, H), (0, 0, 0, 0))
+    tegn = ImageDraw.Draw(bilde)
+    m_per_px = LAV_GRESS_BREDDE / B
+
+    def rampe(u):
+        for (t0, c0), (t1, c1) in zip(LAV_GRONN, LAV_GRONN[1:]):
+            if u <= t1:
+                k = (u - t0) / (t1 - t0)
+                return np.array(c0) * (1 - k) + np.array(c1) * k
+        return np.array(LAV_GRONN[-1][1], float)
+
+    blad = []
+    for _ in range(n_blad):
+        vink, r0 = rng.uniform(0, 2 * math.pi), radius * math.sqrt(rng.random())
+        fot = np.array([r0 * math.cos(vink), r0 * math.sin(vink), 0.0])
+        ret = vink + rng.normal(0, 0.9)
+        ut = np.array([math.cos(ret), math.sin(ret), 0.0])
+        L, b, br = rng.uniform(*lengde), boy * rng.uniform(0.4, 1.3), bredde * rng.uniform(0.7, 1.3)
+        blad.append((fot[1], fot, ut, L, b, br, rampe(rng.random())))
+    for _, fot, ut, L, b, br, gronn in sorted(blad, key=lambda r: -r[0]):          # bakerste først
+        seg = 6
+        pkt = []
+        for k in range(seg + 1):
+            t = k / seg
+            a = b * t * 1.2
+            p = fot + ut * (L * (1 - math.cos(a)) / max(b * 1.2, 1e-3)) + np.array([0, 0, L * math.sin(a) / max(b * 1.2, 1e-3)])
+            pkt.append((B / 2 + p[0] / m_per_px, H - p[2] / m_per_px, t))
+        dybde = 0.82 + 0.18 * (0.5 - fot[1] / (2 * radius))                      # strå bak i tua er litt mørkere
+        for (x0, y0, t0), (x1, y1, t1) in zip(pkt, pkt[1:]):
+            t = (t0 + t1) / 2
+            c = gronn * (1 - 0.5 * max(0.0, (t - 0.25) / 0.75)) + np.array(LAV_TIPP) * 0.5 * max(0.0, (t - 0.25) / 0.75)
+            c = c * min(1.0, t / 0.3) + np.array(LAV_ROT) * (1 - min(1.0, t / 0.3))
+            # Strået er minst 1,3 bildepunkt bredt i ferdig størrelse. Tynnere strå forsvinner når bildet forminskes.
+            w0, w1 = (max(br * (1 - 0.85 * tt) / m_per_px, 1.3 * S * skala * (1 - 0.5 * tt)) / 2 for tt in (t0, t1))
+            tegn.polygon([(x0 - w0, y0), (x0 + w0, y0), (x1 + w1, y1), (x1 - w1, y1)], fill=tuple(int(v) for v in np.clip(c * dybde, 0, 255)) + (255,))
+    # Bildet beskjæres til tua, så bildepunktene brukes på stråene. Bredde og høyde i meter følger med.
+    v, o, h_, n = bilde.getbbox()
+    v, h_ = max(v - S, 0), min(h_ + S, B)
+    o = max(o - S, 0)
+    return bilde.crop((v, o, h_, H)).resize((px, px), Image.LANCZOS), (h_ - v) * m_per_px, (H - o) * m_per_px
+
+
+def lag_lavvekst():
+    """Fire bilder side om side: to gresstuer og to lyngtuer. Returnerer det viseren trenger for å bruke dem."""
+    rng = np.random.default_rng(LAV_FRO)
+    lyng = atlasbilde("lyng")
+    b, h = lyng.size
+    halv = lyng.crop((0, h // 2, b, h))
+    lb, lh = kryssplan("lyng")
+    ruter, bilder = [], []
+    for variant in (0, 1):
+        bilde, bredde, hoyde = gresstue(variant, rng, LAV_RUTE)
+        bilder.append(bilde)
+        ruter.append({"navn": "gress", "bredde_per_hoyde": round(bredde / hoyde, 3)})
+    # Lyngbildene er skåret rett av i sidene. Sidene tones ut, mest øverst, så tua får en rund form og ingen rett kant.
+    x = (np.arange(LAV_RUTE) + 0.5) / LAV_RUTE
+    opp = 1 - (np.arange(LAV_RUTE) + 0.5) / LAV_RUTE
+    kant = np.minimum(x, 1 - x)[None, :] / (0.03 + 0.2 * opp[:, None])
+    ujevn = 0.75 + 0.5 * rng.random((LAV_RUTE // 8, LAV_RUTE // 8)).repeat(8, 0).repeat(8, 1)
+    form = np.clip(kant * ujevn, 0, 1)
+    for k in (0, 1):
+        bit = halv.crop((k * b // 2, 0, (k + 1) * b // 2, int(round(h // 2 * LAV_LYNG_TOPP)))).resize((LAV_RUTE, LAV_RUTE), Image.LANCZOS)
+        r_, g_, b_, a_ = bit.split()
+        a_ = Image.fromarray(np.clip(np.asarray(a_) * form, 0, 255).astype(np.uint8))
+        bilder.append(Image.merge("RGBA", (r_, g_, b_, a_)))
+        ruter.append({"navn": "lyng", "bredde_per_hoyde": round(2 * lb / (lh * LAV_LYNG_TOPP), 3)})
+    felles = Image.new("RGBA", (LAV_RUTE * len(bilder), LAV_RUTE), (0, 0, 0, 0))
+    for i, bilde in enumerate(bilder):
+        # Snittfargen der bildet dekker, i lineært lys. Viseren deler på den og ganger med bakkens farge.
+        a = np.asarray(bilde).astype(np.float64) / 255
+        dekker = a[..., 3] > 0.5
+        srgb = a[..., :3][dekker]
+        lin = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4)
+        ruter[i]["snitt_lin"] = [round(float(v), 4) for v in lin.mean(0)]
+        ruter[i]["dekning"] = round(float(dekker.mean()), 3)
+        r_, g_, b_, a_ = fyll_farge(bilde).split()
+        felles.paste(Image.merge("RGBA", (r_, g_, b_, a_.point(lambda v: min(255, int(v * 1.3))))), (i * LAV_RUTE, 0))
+    felles.save(UT_LAV, "WEBP", quality=80, alpha_quality=85, method=6, exact=True)
+    return {"_merknad": "Lyngtuer og gresstuer til bakken nær kameraet. Illustrasjon: plasseringen regnes i viseren fra "
+                        "terrengkartet, ikke fra målte planter. Bildene ligger side om side i fila.",
+            "fil": UT_LAV.name, "ruter": ruter}
+
+
 def main():
     d = json.loads(DATA.read_text())
     bib = json.loads((BIB / "traer.json").read_text())
@@ -246,10 +351,11 @@ def main():
         "traer": {"kolonner": ["x", "z", "y", "hoyde", "bredde", "art", "rot", "type"], "rader": traer},
         "kratt": {"kolonner": ["x", "z", "y", "hoyde", "bredde", "art", "rot"], "rader": kratt},
         "antall": antall,
+        "lavvekst": lag_lavvekst(),
     }
     UT_JSON.write_text(json.dumps(ut, ensure_ascii=False, separators=(",", ":")) + "\n")
     print("trær", len(traer) // 8, "kratt", len(kratt) // 7, antall, "utelatt", utelatt, "treslag fra", "scenen" if scene else "reserveregelen")
-    print(UT_JSON.name, UT_JSON.stat().st_size, "byte;", UT_ATLAS.name, UT_ATLAS.stat().st_size, "byte")
+    print(UT_JSON.name, UT_JSON.stat().st_size, "byte;", UT_ATLAS.name, UT_ATLAS.stat().st_size, "byte;", UT_LAV.name, UT_LAV.stat().st_size, "byte")
 
 
 if __name__ == "__main__":

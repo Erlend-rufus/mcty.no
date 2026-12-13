@@ -33,8 +33,12 @@ from mathutils import Vector
 KLEDNING_FLIS_M, KLEDNING_TONE = 1.184, (0.938, 0.8, 0.67)
 TAK_FLIS_M, TAK_TONE = 2.0, (0.18, 0.18, 0.18)
 TAKFARGE = (0.0595, 0.0685, 0.0802)       # #454A50 i lineært lys, som i bygg_nabobygg.py
-VINDUFARGE = (0.013, 0.023, 0.033)        # #1E2A33
-KARMFARGE = (0.815, 0.799, 0.753)         # #E9E7E1
+VINDUFARGE = (0.041, 0.056, 0.069)        # #39434A, som i bygg_nabobygg.py
+KARMFARGE = (0.509, 0.491, 0.445)         # #BDBAB2
+# Aldring av de malte veggene. Antatt, ikke målt: laserdataene har ingen farge. Tallene er styrker fra 0 til 1.
+ALDRING = {"flekker": 0.16,     # store, svake flekker i tonen, fra vær og ulik alder på malingen
+           "striper": 0.10,     # loddrette, mørkere striper der vann renner
+           "graning": 0.22}     # hvor langt de mest værslitte flekkene trekkes mot grått
 GAMMEL_NODE = "omgivelser__ute__nabobygg__nabobygg"
 
 
@@ -77,6 +81,60 @@ def _struktur(nt, teksturer, navn, flis_m, tone):
     return ut
 
 
+def _aldring(nt, farge_ut):
+    """Legger vær og alder på en malt vegg: store flekker i tonen, loddrette striper og litt gråning.
+    Støyen leses i verdenskoordinater, så den går sammenhengende rundt hjørnene og er lik fra kjøring til kjøring."""
+    n, l = nt.nodes, nt.links
+    geo = n.new("ShaderNodeNewGeometry")
+
+    def stoy(skala, vektorskala, detalj=2.0):
+        m = n.new("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = vektorskala
+        l.new(geo.outputs["Position"], m.inputs["Vector"])
+        t = n.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = skala
+        t.inputs["Detail"].default_value = detalj
+        l.new(m.outputs["Vector"], t.inputs["Vector"])
+        return t.outputs["Fac"] if "Fac" in t.outputs else t.outputs[0]
+
+    def regn(op, a, b, klem=False):
+        m = n.new("ShaderNodeMath")
+        m.operation, m.use_clamp = op, klem
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                m.inputs[i].default_value = v
+            else:
+                l.new(v, m.inputs[i])
+        return m.outputs[0]
+
+    def trapp(fra, til, v):
+        m = n.new("ShaderNodeMapRange")
+        m.interpolation_type = "SMOOTHSTEP"
+        m.inputs["From Min"].default_value, m.inputs["From Max"].default_value = fra, til
+        l.new(v, m.inputs["Value"])
+        return m.outputs["Result"]
+
+    flekk = stoy(0.22, (1.0, 1.0, 0.6))                               # flekker på 4 til 5 m
+    stripe = trapp(0.55, 0.8, stoy(1.0, (2.6, 2.6, 0.14), 3.0))       # smale langs veggen, lange i høyden
+    tone = regn("SUBTRACT", regn("ADD", 1.0 - ALDRING["flekker"] * 0.6, regn("MULTIPLY", flekk, ALDRING["flekker"])),
+                regn("MULTIPLY", stripe, ALDRING["striper"]))
+    sk = n.new("ShaderNodeVectorMath")
+    sk.operation = "SCALE"
+    l.new(farge_ut, sk.inputs[0])
+    l.new(tone, sk.inputs["Scale"])
+    # gråning: de mest utsatte flekkene mister farge og går mot en nøytral grå med samme lyshet
+    gra = n.new("ShaderNodeHueSaturation")
+    gra.inputs["Saturation"].default_value = 0.35
+    gra.inputs["Value"].default_value = 0.94
+    l.new(sk.outputs["Vector"], gra.inputs["Color"])
+    bl = n.new("ShaderNodeMix")
+    bl.data_type = "RGBA"
+    l.new(regn("MULTIPLY", trapp(0.45, 0.75, stoy(0.5, (1.0, 1.0, 0.35), 3.0)), ALDRING["graning"]), bl.inputs["Factor"])
+    l.new(sk.outputs["Vector"], bl.inputs["A"])
+    l.new(gra.outputs["Color"], bl.inputs["B"])
+    return bl.outputs["Result"]
+
+
 def _flate(nt, farge_ut, kart, ruhet, normalstyrke=0.6):
     n, l = nt.nodes, nt.links
     pb, ut = n.new("ShaderNodeBsdfPrincipled"), n.new("ShaderNodeOutputMaterial")
@@ -102,11 +160,11 @@ def _flate(nt, farge_ut, kart, ruhet, normalstyrke=0.6):
 
 
 def lag_materialer(teksturer, fargelag="Color"):
-    """Fire materialer: NB_vegg (hjørnefarge ganger kledningsstruktur), NB_tak, NB_vindu og NB_karm."""
+    """Fire materialer: NB_vegg (hjørnefarge med aldring, ganger kledningsstruktur), NB_tak, NB_vindu og NB_karm."""
     m_vegg, nt = _materiale("NB_vegg")
     f = nt.nodes.new("ShaderNodeAttribute")
     f.attribute_name = fargelag
-    _flate(nt, f.outputs["Color"], _struktur(nt, teksturer, "kledning", KLEDNING_FLIS_M, KLEDNING_TONE), 0.7)
+    _flate(nt, _aldring(nt, f.outputs["Color"]), _struktur(nt, teksturer, "kledning", KLEDNING_FLIS_M, KLEDNING_TONE), 0.7)
     m_tak, nt = _materiale("NB_tak")
     c = nt.nodes.new("ShaderNodeRGB")
     c.outputs[0].default_value = (*TAKFARGE, 1)
@@ -114,9 +172,9 @@ def lag_materialer(teksturer, fargelag="Color"):
     m_vindu, nt = _materiale("NB_vindu")
     c = nt.nodes.new("ShaderNodeRGB")
     c.outputs[0].default_value = (*VINDUFARGE, 1)
-    pb = _flate(nt, c.outputs[0], {}, 0.08)
+    pb = _flate(nt, c.outputs[0], {}, 0.14)
     if "Specular IOR Level" in pb.inputs:
-        pb.inputs["Specular IOR Level"].default_value = 0.8
+        pb.inputs["Specular IOR Level"].default_value = 0.6
     m_karm, nt = _materiale("NB_karm")
     c = nt.nodes.new("ShaderNodeRGB")
     c.outputs[0].default_value = (*KARMFARGE, 1)

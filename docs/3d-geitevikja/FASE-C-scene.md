@@ -369,6 +369,9 @@ i tabellen over.
 ## Gjenstår
 
 <!-- GJENSTAR -->
+Punkt 1, 3, 4 og 7 (`film.fra-vika`) er fulgt opp i fase D i scenen `geitevikja-v2.blend`, se
+`FASE-D-finpuss.md`. Listen under beskriver scenen slik den var etter fase C.
+
 1. Gressflater på avstand. Materialet har flekker og tuer, men flatene ser fortsatt ut som plen
    ovenfra. Tettere strøing på avstand koster minne. Et flyfoto lagt som farge på terrenget kan
    gi veier, hager og plener som mangler i scenen i dag.

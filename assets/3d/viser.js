@@ -733,7 +733,12 @@ async function last(rot, flate) {
     .then((m) => m.koble({ T, rot, modell, renderer, scene, kamera, deler, tegn, laster, lys, midt, sol, kvalitet: () => kvalitet.profil }))
     .then((t) => t.modeller)
     .catch((e) => console.warn('Trærne kunne ikke lastes. Vegetasjonen vises som kronetak.', e));
-  rot.viserAlt = Promise.all([rot.omgivelser, detaljer, traer]).then(() => {
+  /* Lav vegetasjon nær kameraet: lyngtuer og gresstuer. Trenger terrengkartet og trefila, og er ikke nødvendig for resten. */
+  const lavvekst = !rot.dataset.traer || !lys ? Promise.resolve() : Promise.all([traer, detaljer])
+    .then(() => import('./viser-lavvekst.js'))
+    .then((m) => m.koble({ T, rot, modell, renderer, scene, kamera, deler, tegn, lys, midt, kvalitet: () => kvalitet.profil }))
+    .catch((e) => console.warn('Lav vegetasjon kunne ikke lastes. Bakken vises uten tuer.', e));
+  rot.viserAlt = Promise.all([rot.omgivelser, detaljer, traer, lavvekst]).then(() => {
     tegn();
     setTimeout(() => { maaler = true; }, 1500);
   });

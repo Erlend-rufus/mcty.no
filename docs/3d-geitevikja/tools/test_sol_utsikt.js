@@ -342,8 +342,14 @@ const treskygger = (p) => p.evaluate(async () => {
   await p.mouse.move(c.x + c.width / 2, c.y + c.height / 2); await p.mouse.down(); await p.mouse.move(c.x + c.width / 2 + 150, c.y + c.height / 2, { steps: 5 }); await p.mouse.up();
   const b5 = await blikk();
   ok('dra mot høyre i øyehøyde dreier blikket mot venstre, bildet følger pekeren', ((b0.a - b5.a + 540) % 360) - 180 > 3 && await p.locator('.viser-oye select').inputValue() === 'hus-nedre-a-terrasse', b0.a.toFixed(0) + ' til ' + b5.a.toFixed(0));
-  /* Ut igjen */
-  await fugl(p); await p.waitForTimeout(1300);
+  /*
+   * Ut igjen. Flukten varer 0,9 s på klokka, men med programvare-GL kommer bildene omtrent hvert
+   * halve sekund, og da er grensene ofte ikke satt tilbake etter 1,3 s. Som i tilOye ventes det
+   * derfor på tilstanden og ikke bare på klokka. Kommer kameraet aldri ut, feiler kontrollen under.
+   */
+  await fugl(p);
+  await p.waitForFunction(() => { const s = document.querySelector('[data-viser]').viserTillegg.styring; return s.enablePan && s.minDistance === 3; }, null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(1300);
   const ute = await p.evaluate(() => { const v = document.querySelector('[data-viser]').viserTillegg; return { fov: v.kamera.fov, near: v.kamera.near, min: v.styring.minDistance, pan: v.styring.enablePan, polar: v.styring.maxPolarAngle, valgt: document.querySelector('.viser-oye select').value, inne: v.inne.filter((o) => o.visible).length, d: v.kamera.position.distanceTo(v.styring.target) }; });
   ok('ut av øyehøyde: fri bane, linse og grenser som før', ute.fov === 38 && ute.near === 0.5 && ute.min === 3 && ute.pan && ute.valgt === '' && ute.inne === 0 && ute.d > 50, JSON.stringify(ute));
   /* Etasjevalg fra øyehøyde */

@@ -28,6 +28,20 @@ LYNG_KLUMP = (0.40, 0.60, 0.72)     # terskler i støyen og styrke for de mørke
 GRESS_TUE = 0.6                     # hvor mye mørkere det er mellom tuene i gresset
 KNAUS_SKALA = 0.3       # knauser i lyngen: størrelsen på flekkene (om lag 3 m)
 KNAUS_TERSKEL = 0.63    # høyere tall gir færre knauser
+# Kystlynghei: gresset i kartet ligger i sammenhengende flater (søkk, og hager ved nabohusene). På avstand leses
+# det som plen. En del av gressvekten flyttes derfor til lyng og mose i flekker på noen meter. Illustrasjon:
+# kartene sier hvor det er flatt og fuktig nok til gress, ikke hva som faktisk vokser der.
+HEI_FLEKK = (0.34, 0.54, 0.85)      # terskler i støyen, og andelen av gresset som blir lyng midt i en flekk
+HEI_MOSE = 0.30                     # andelen av det gjenværende gresset som blir mose i moseflekkene
+PLEN_VED_HUS = 0.3                  # andelen av lyngen som blir gress innenfor 9 m fra et nabohus (var 0,6)
+FUKT = (0.60, 0.75, 0.38)           # fuktige flekker i lyng, gress og mose: terskler, og hvor mye mørkere de er
+# Slepper i berget. Bredden måles i det strukne rommet til blokkene: 0,01 svarer til 5 til 20 cm.
+SLEPPE_BREDDE = (0.003, 0.030)      # fra hårfin til en bred, gjengrodd renne, etter en støy langs sleppa
+SLEPPE_BOLGE_M = 0.22               # hvor mye kantene bølger på nært hold, så sleppene ikke er rette streker
+# Dybden i meter for de to settene. Grunne slepper: i lavt sollys kaster en dyp renne en skarp, svart skygge,
+# og det er skyggen som får sleppa til å se tegnet ut. De brede er fylt med jord og er ikke dypere enn de smale.
+SLEPPE_DYBDE = (0.05, 0.04)
+SLEPPE_STYRKE = (0.15, 0.62)        # hvor mye av fargen i sleppa som vises, minst og mest langs sleppa
 
 
 def glatt(t):
@@ -160,7 +174,7 @@ class Felt:
         berg, lyng, gress, mose, fj = (w[k] for k in ("berg", "lyng", "gress", "mose", "fjaere"))
         # rundt nabohusene er det oftere plen enn lyng der det er flatt
         naer = glatt(1 - nd.distance_transform_edt(~nabo) * KART_RUTE / 9.0) * (1 - oppskrift.ss(8, 18, helning))
-        flytt = 0.6 * naer * lyng
+        flytt = PLEN_VED_HUS * naer * lyng
         gress, lyng = gress + flytt, lyng - flytt
         land = np.maximum(1 - fj, 1e-3)
         rgb = np.stack([berg / land, gress / land, mose / land], -1)
@@ -292,15 +306,22 @@ def vekter_noder(t, pos, les, felt):
     n1 = t.xyz(t.stoy(flat, 1.7, 3.0, 0.55, farge=True))
     n2 = t.stoy(t.vmath("ADD", flat, (31.7, 11.3, 5.1)), 2.3, 2.0, 0.5)
     k = 0.42
-    rest = t.math("SUBTRACT", 1.0, t.math("ADD", t.math("ADD", vk[0], vk[1]), vk[2]), klem=True)
+    # kystlynghei: flekker av lyng og mose i det kartet har som gress (se HEI_FLEKK)
+    hei = t.trapp(HEI_FLEKK[0], HEI_FLEKK[1], t.stoy(t.vmath("ADD", flat, (13.0, 57.0, 0.0)), 0.13, 3.0, 0.55, forvrengning=0.4))
+    g_rest = t.math("MULTIPLY", vk[1], t.math("SUBTRACT", 1.0, t.math("MULTIPLY", hei, HEI_FLEKK[2])))
+    moseflekk = t.trapp(0.54, 0.70, t.stoy(t.vmath("ADD", flat, (91.0, 23.0, 0.0)), 0.21, 2.0, 0.5))
+    g_mose = t.math("MULTIPLY", g_rest, t.math("MULTIPLY", moseflekk, HEI_MOSE))
+    vk_gress = t.math("SUBTRACT", g_rest, g_mose)
+    vk_mose = t.math("ADD", vk[2], g_mose)
+    rest = t.math("SUBTRACT", 1.0, t.math("ADD", t.math("ADD", vk[0], vk_gress), vk_mose), klem=True)
     # knauser: berg i dagen som småflekker i lyngen, flere der kartet har berg i nærheten. Illustrasjon
     kn = t.stoy(t.vmath("ADD", flat, (71.3, 18.9, 0.0)), KNAUS_SKALA, 3.0, 0.55, forvrengning=0.6)
     terskel = t.math("SUBTRACT", KNAUS_TERSKEL, t.math("MULTIPLY", vk[0], 0.22))
     knaus = t.math("MULTIPLY", t.trapp(0.0, 0.07, t.math("SUBTRACT", kn, terskel)), t.math("MULTIPLY", mk[0], t.trapp(0.15, 0.5, rest)))
     raa = {
         "berg": t.math("ADD", t.math("ADD", vk[0], t.math("MULTIPLY", knaus, 0.95)), t.math("MULTIPLY", t.math("SUBTRACT", n1[0], 0.5), k)),
-        "gress": t.math("ADD", vk[1], t.math("MULTIPLY", t.math("SUBTRACT", n1[1], 0.5), k)),
-        "mose": t.math("ADD", vk[2], t.math("MULTIPLY", t.math("SUBTRACT", n1[2], 0.5), k * 0.7)),
+        "gress": t.math("ADD", vk_gress, t.math("MULTIPLY", t.math("SUBTRACT", n1[1], 0.5), k)),
+        "mose": t.math("ADD", vk_mose, t.math("MULTIPLY", t.math("SUBTRACT", n1[2], 0.5), k * 0.7)),
         "lyng": t.math("ADD", rest, t.math("MULTIPLY", t.math("SUBTRACT", n2, 0.5), k)),
     }
     skarp = {n: t.math("POWER", t.math("MAXIMUM", s, 0.0), 4.0) for n, s in raa.items()}
@@ -334,19 +355,30 @@ def relieff_noder(t, pos, w):
     b1 = t.math("SUBTRACT", t.stoy(pos, 0.75, 3.0, 0.55), 0.5)
     b2 = t.math("SUBTRACT", t.stoy(pos, 3.1, 3.0, 0.6), 0.5)
     forst = t.vmath("SCALE", t.vmath("SUBTRACT", t.stoy(pos, 0.3, 2.0, 0.5, farge=True), (0.5, 0.5, 0.5)), skala=1.4)
-    q = t.vmath("ADD", pos, forst)
+    # Kantene mellom blokkene er rette linjestykker. En fin forvrengning får dem til å bølge, så de ikke ser tegnet ut.
+    bolge = t.vmath("SCALE", t.vmath("SUBTRACT", t.stoy(t.vmath("ADD", pos, (5.0, 61.0, 0.0)), 1.9, 2.0, 0.5, farge=True), (0.5, 0.5, 0.5)),
+                    skala=SLEPPE_BOLGE_M)
+    q = t.vmath("ADD", t.vmath("ADD", pos, forst), bolge)
     # to sett slepper, som i gneis: det ene langs strøket (omtrent nord-sør), det andre på tvers og sjeldnere
     blokk1, s1 = _blokker(t, t.vmath("MULTIPLY", q, (1.0, 0.26, 0.6)), 0.36)
     blokk2, s2 = _blokker(t, t.vmath("ADD", t.vmath("MULTIPLY", q, (0.3, 1.0, 0.6)), (7.0, 3.0, 1.0)), 0.21)
     felt1 = t.trapp(0.3, 0.55, t.stoy(pos, 0.06, 2.0, 0.5))
     felt2 = t.trapp(0.42, 0.66, t.stoy(t.vmath("ADD", pos, (40.0, 13.0, 0.0)), 0.08, 2.0, 0.5))
-    # avstanden måles i det strukne rommet: 0,01 svarer til en sleppe på 5 til 20 cm
-    sprekk1 = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.trapp(0.0, 0.011, s1)), felt1)
-    sprekk2 = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.trapp(0.0, 0.008, s2)), felt2)
+    # Bredden varierer langs sleppa, fra hårfin til en bred renne med jord og vekst, og sleppa er borte i partier.
+    # Kanten er en myk overgang over hele bredden, ikke en strek med fast tykkelse.
+    bred1 = t.trapp(0.3, 0.78, t.stoy(t.vmath("ADD", pos, (17.0, 5.0, 0.0)), 0.42, 2.0, 0.5))
+    bred2 = t.trapp(0.3, 0.78, t.stoy(t.vmath("ADD", pos, (63.0, 29.0, 0.0)), 0.42, 2.0, 0.5))
+    stykke1 = t.trapp(0.34, 0.54, t.stoy(t.vmath("ADD", pos, (3.0, 29.0, 0.0)), 0.21, 3.0, 0.55))
+    stykke2 = t.trapp(0.38, 0.58, t.stoy(t.vmath("ADD", pos, (47.0, 81.0, 0.0)), 0.21, 3.0, 0.55))
+    b_lo, b_hi = SLEPPE_BREDDE
+    w1 = t.math("ADD", b_lo, t.math("MULTIPLY", bred1, b_hi - b_lo))
+    w2 = t.math("ADD", b_lo, t.math("MULTIPLY", bred2, (b_hi - b_lo) * 0.75))
+    sprekk1 = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.trapp(0.0, w1, s1)), t.math("MULTIPLY", felt1, stykke1))
+    sprekk2 = t.math("MULTIPLY", t.math("SUBTRACT", 1.0, t.trapp(0.0, w2, s2)), t.math("MULTIPLY", felt2, stykke2))
     trinn = t.math("ADD", t.math("MULTIPLY", t.math("MULTIPLY", t.math("SUBTRACT", blokk1, 0.5), felt1), 0.26),
                    t.math("MULTIPLY", t.math("MULTIPLY", t.math("SUBTRACT", blokk2, 0.5), felt2), 0.18))
     berg = t.math("ADD", t.math("ADD", t.math("MULTIPLY", b0, 0.55), t.math("MULTIPLY", b1, 0.16)), t.math("ADD", t.math("MULTIPLY", b2, 0.03), trinn))
-    berg = t.math("SUBTRACT", berg, t.math("ADD", t.math("MULTIPLY", sprekk1, 0.12), t.math("MULTIPLY", sprekk2, 0.09)))
+    berg = t.math("SUBTRACT", berg, t.math("ADD", t.math("MULTIPLY", sprekk1, SLEPPE_DYBDE[0]), t.math("MULTIPLY", sprekk2, SLEPPE_DYBDE[1])))
     berg = t.math("ADD", berg, 0.12)                                  # berget stikker opp av jorda rundt
     # lyng: tuer. gress: lavere tuer. mose: puter
     l1 = t.stoy(pos, 1.25, 3.0, 0.6)
@@ -360,7 +392,7 @@ def relieff_noder(t, pos, w):
     for n, v in (("lyng", lyng), ("gress", gress), ("mose", mose), ("fjaere", tang)):
         h = t.math("ADD", h, t.math("MULTIPLY", v, w[n]))
     return t.math("MULTIPLY", h, w["relieff"]), {"sprekk1": sprekk1, "sprekk2": sprekk2, "b1": b1, "l1": l1, "b0": b0,
-                                                 "blokk1": blokk1, "blokk2": blokk2}
+                                                 "blokk1": blokk1, "blokk2": blokk2, "bred1": bred1, "bred2": bred2}
 
 
 # ------------------------------------------------------------------ materialer
@@ -406,10 +438,14 @@ def mat_terreng(felt, kartmappe, res):
     berg = m.bland(m.math("MULTIPLY", mork_lav, 0.6), berg, (0.055, 0.057, 0.055, 1.0))
     blek_lav = m.trapp(0.66, 0.74, m.stoy(m.vmath("ADD", pos, (9.0, 2.0, 5.0)), 3.4, 4.0, 0.7))
     berg = m.bland(m.math("MULTIPLY", blek_lav, 0.5), berg, (0.52, 0.54, 0.47, 1.0))
-    # slepper: mørke, med jord og mose i de brede. Styrken varierer langs sleppa, så de ikke ser tegnet ut
-    ujevn = m.trapp(0.3, 0.75, m.stoy(w["flat"], 0.8, 2.0, 0.5), ut=(0.08, 0.6))
-    berg = m.bland(m.math("MULTIPLY", d["sprekk1"], ujevn), berg, (0.03, 0.032, 0.022, 1.0))
-    berg = m.bland(m.math("MULTIPLY", d["sprekk2"], ujevn), berg, (0.03, 0.03, 0.022, 1.0))
+    # Slepper: de smale er en svak, mørk skygge. De brede er fylt med jord, mose og lyng, som i virkelige svaberg.
+    # Fargen skifter langs sleppa, og styrken varierer, så de ikke står som streker med én farge.
+    ujevn = m.trapp(0.3, 0.75, m.stoy(w["flat"], 0.8, 2.0, 0.5), ut=SLEPPE_STYRKE)
+    vekst_i = m.rampe(m.stoy(m.vmath("ADD", w["flat"], (23.0, 9.0, 0.0)), 1.1, 3.0, 0.6),
+                      [(0.32, (0.046, 0.041, 0.031, 1)), (0.5, (0.058, 0.08, 0.028, 1)), (0.7, (0.105, 0.068, 0.03, 1))])
+    for sp, br in ((d["sprekk1"], d["bred1"]), (d["sprekk2"], d["bred2"])):
+        fyll = m.bland(br, (0.05, 0.047, 0.04, 1.0), vekst_i)
+        berg = m.bland(m.math("MULTIPLY", sp, ujevn), berg, fyll)
     # vannsig på bratte flater
     sig = m.stoy(m.vmath("MULTIPLY", pos, (1.3, 1.3, 0.12)), 1.0, 3.0, 0.6)
     berg = m.vmath("SCALE", berg, skala=m.math("SUBTRACT", 1.0, m.math("MULTIPLY", m.math("MULTIPLY", bratt, m.trapp(0.45, 0.7, sig)), 0.45)))
@@ -451,14 +487,17 @@ def mat_terreng(felt, kartmappe, res):
     lyng = m.bland(m.math("MULTIPLY", klump, LYNG_KLUMP[2]), lyng, m.vmath("MULTIPLY", lyng, (0.30, 0.36, 0.34)))
     # gress: gulgrønt og tørt på toppene, grønnere i søkk
     gv = m.stoy(pos, 0.3, 3.0, 0.6)
-    gress = m.bland(m.trapp(0.35, 0.7, gv), m.fsm(gress_c, fargetone=0.48, metning=0.85, verdi=1.5), m.vmath("MULTIPLY", strå, (1.12, 1.1, 0.72)))
+    gress = m.bland(m.trapp(0.3, 0.68, gv), m.fsm(gress_c, fargetone=0.47, metning=0.48, verdi=1.3), m.vmath("MULTIPLY", strå, (1.16, 1.03, 0.68)))
     gress = m.vmath("SCALE", gress, skala=MATTE_LYSHET)
-    # Gresset er ikke en plen: store flekker fra mørkt grønt til tørt og gult, og tuer med skygge imellom
+    # Gresset er ikke en plen: store flekker fra mørkt olivengrønt til tørt og gulbrunt, og tuer med skygge imellom
     gv2 = m.stoy(m.vmath("ADD", pos, (31.0, 7.0, 0.0)), 0.09, 3.0, 0.55)
-    gress = m.vmath("MULTIPLY", gress, m.rampe(gv2, [(0.3, (0.6, 0.72, 0.6, 1)), (0.5, (1.0, 1.0, 0.92, 1)), (0.7, (1.45, 1.2, 0.75, 1))]))
+    gress = m.vmath("MULTIPLY", gress, m.rampe(gv2, [(0.27, (0.52, 0.62, 0.5, 1)), (0.5, (0.95, 0.93, 0.82, 1)), (0.73, (1.45, 1.15, 0.7, 1))]))
+    # visne tuer: flekker på et par meter med lyst, gulbrunt fjorårsgress
+    vissen = m.trapp(0.58, 0.76, m.stoy(m.vmath("ADD", pos, (7.0, 71.0, 0.0)), 0.5, 3.0, 0.6))
+    gress = m.bland(m.math("MULTIPLY", vissen, 0.55), gress, m.vmath("SCALE", m.vmath("MULTIPLY", strå, (1.6, 1.3, 0.78)), skala=MATTE_LYSHET))
     tue = m.trapp(0.38, 0.60, m.stoy(m.vmath("ADD", pos, (11.0, 5.0, 0.0)), 2.3, 3.0, 0.62))
     gress = m.vmath("SCALE", gress, skala=m.math("SUBTRACT", 1.0, m.math("MULTIPLY", tue, GRESS_TUE)))
-    mose = m.fsm(mose_c, metning=0.8, verdi=0.9)
+    mose = m.fsm(mose_c, fargetone=0.485, metning=0.62, verdi=0.9)
     # skogbunn: mørkere, med strø
     skogbunn = m.vmath("MULTIPLY", strå, (0.42, 0.34, 0.2))
     lyng = m.bland(m.math("MULTIPLY", w["skog"], 0.6), lyng, skogbunn)
@@ -481,10 +520,15 @@ def mat_terreng(felt, kartmappe, res):
     vaat = m.trapp(0.55, 0.05, hz)
     farge = m.vmath("SCALE", farge, skala=m.math("SUBTRACT", 1.0, m.math("MULTIPLY", vaat, 0.55)))
     ruhet = m.math("SUBTRACT", ruhet, m.math("MULTIPLY", vaat, 0.3), klem=True)
+    # fuktige flekker i lyng, gress og mose: mørkere, litt grønnere og blankere. Store, uregelmessige flekker
+    matte = m.math("ADD", m.math("ADD", w["lyng"], w["gress"]), w["mose"])
+    fukt = m.math("MULTIPLY", m.trapp(FUKT[0], FUKT[1], m.stoy(m.vmath("ADD", pos, (57.0, 3.0, 0.0)), 0.075, 3.0, 0.55, forvrengning=0.5)), matte)
+    farge = m.bland(m.math("MULTIPLY", fukt, 0.85), farge, m.vmath("MULTIPLY", farge, (1.0 - FUKT[2] * 1.15, 1.0 - FUKT[2] * 0.85, 1.0 - FUKT[2] * 1.2)))
+    ruhet = m.math("SUBTRACT", ruhet, m.math("MULTIPLY", fukt, 0.18), klem=True)
     nrm = m.normal_ovenfra(normal, 1.0)
     # sleppene hører til berget. Uten vekten ga de rette folder i gress og lyng
     sprekk_i_berg = m.math("MULTIPLY", d["sprekk1"], m.trapp(0.3, 0.7, w["berg"]))
-    fin = m.math("ADD", m.math("MULTIPLY", sprekk_i_berg, -0.05), m.math("MULTIPLY", m.stoy(pos, 14.0, 3.0, 0.6), 0.012))
+    fin = m.math("ADD", m.math("MULTIPLY", sprekk_i_berg, -0.025), m.math("MULTIPLY", m.stoy(pos, 14.0, 3.0, 0.6), 0.012))
     nrm = m.bump(fin, 0.8, 1.0, nrm)
     pb = m.prinsipiell(farge, ruhet, nrm)
     pb.inputs["Specular IOR Level"].default_value = 0.35

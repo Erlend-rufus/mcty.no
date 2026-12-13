@@ -55,6 +55,20 @@ const TONER = {
   grus: [0.27, 0.262, 0.245],
 };
 
+/*
+ * Kystlynghei i stedet for plen: gresset brytes opp i flekker der lyng og mose tar over, noe av det
+ * er vissent, og bakken er mørkere og litt blankere der den er fuktig. Samme grep som i
+ * Blender-scenen (tools/scene/terreng.py). Mønsteret er regnet, ikke målt.
+ */
+const HEI = {
+  flekk: [0.36, 0.6],          /* terskler for heiflekkene i støyen */
+  utGress: 0.72,               /* så mye av gresset som går ut i flekkene */
+  tilMose: 0.3,                /* så mye av det som blir mose, resten blir lyng */
+  vissen: [1.25, 1.02, 0.56],  /* fargen på vissent gress, ganget med gressets lyshet */
+  fukt: 0.3,                   /* mørkning i fuktige flekker */
+  blank: 0.3,                  /* hvor mye lavere ruhet der */
+};
+
 /* Trekledningen når modelldataene ikke oppgir en trefarge: ubehandlet, lyst bartre. Lineært lys. Illustrasjon. */
 const TREFARGE = [0.66, 0.47, 0.29];
 
@@ -84,9 +98,17 @@ const FLATER = {
   mur: { bib: 'mur', normal: 0.9, tung: true },
   betong: { bib: 'betong' },
   plata: { bib: 'grus', normal: 0.9, tung: true, direkte: true },
-  /* Vegger på bygg utenfor tomta: malt kledning. Bordene vises, men veggfargen i filen beholdes. */
-  nabovegg: { bib: 'kledning', normal: 0.5, ruhetkart: true },
+  /*
+   * Vegger på bygg utenfor tomta: malt kledning. Bordene vises, men veggfargen i filen beholdes.
+   * Veggene får i tillegg ujevn tone, svake striper og litt gråning (nabo), så de ikke står som
+   * rene flater. Farge og aldring er antatt, ikke målt.
+   */
+  nabovegg: { bib: 'kledning', normal: 0.5, ruhetkart: true, nabo: true },
 };
+/* Aldring på veggene utenfor tomta: ujevn tone, striper nedover veggen, gråning. Antatt, ikke målt. */
+const NABOALDRING = { tone: 0.2, striper: 0.09, graning: 0.2 };
+/* Vinduene utenfor tomta er antatte flater. De er matte, så de ikke står som blanke, mørke ruter. */
+const NABOVINDU = { ruhet: 0.36 };
 const TYPE = { terreng: 'terreng', fjernterreng: 'terreng', vegetasjon: 'vegetasjon', nabobygg: 'nabobygg',
   glass: 'glass', rekkverk: 'rekkverk', sjo: 'sjo' };
 const MYKE = ['terreng', 'plata'];   /* i husfilen: delte hjørner, skal ha myke normaler */
@@ -173,12 +195,16 @@ uniform vec3 uVeg;
 uniform vec3 uVegLys;
 uniform vec3 uNabovegg;
 uniform vec3 uNabotak;
+uniform vec3 uNaboaldring;   /* tone, striper, gråning på vegger utenfor tomta */
 uniform vec3 uToneBerg;
 uniform vec3 uToneLyng;
 uniform vec3 uToneGress;
 uniform vec3 uToneMose;
 uniform vec3 uToneFjaere;
 uniform vec3 uToneGrus;
+uniform vec4 uHei;            /* terskler for heiflekkene, hvor mye gress som går ut, og hvor mye av det som blir mose */
+uniform vec3 uVissen;         /* fargen på vissent gress, ganget med gressets lyshet */
+uniform vec2 uFukt;           /* fuktige flekker: mørkning og hvor mye blankere */
 uniform float uSpeilstyrke;
 #ifdef LYS_TERRENG
 uniform sampler2D tKrone;
@@ -237,6 +263,15 @@ const FARGE = {
   float middels = lysStoy(p * 0.21 + 17.0);
   float st = middels * 0.6 + lysStoy(p * 1.3) * 0.4 - 0.5;
   float helning = degrees(acos(clamp(nV.y, 0.0, 1.0)));
+  /*
+   * Kystlynghei: gresset står ikke som plen. Det brytes opp i flekker der lyng og mose tar over (hei),
+   * noe av det er vissent, og bakken er mørkere der den er fuktig. Mønsteret er regnet, ikke målt.
+   */
+  float flekk = lysStoy(p * 0.085 + 31.0);
+  float sig = lysStoy(p * 0.028 + 71.0);
+  float hei = smoothstep(uHei.x, uHei.y, flekk * 0.65 + middels * 0.35);
+  float vissen = smoothstep(0.3, 0.7, 1.0 - sig + st * 0.4);
+  float fukt = smoothstep(0.6, 0.8, sig * 0.75 + (1.0 - middels) * 0.25);
   vec2 kuv = (p - uKart.xy) * uKart.z;
   vec2 kant = min(kuv, 1.0 - kuv) / (uKart.w * uKart.z);
   float inne = clamp(min(kant.x, kant.y), 0.0, 1.0);
@@ -249,7 +284,8 @@ const FARGE = {
     float wB = smoothstep(20.0, 36.0, helning + 12.0 * st);
     wB = max(wB, 0.8 * smoothstep(0.58, 0.72, lysStoy(p * 0.07 + 41.0) * 0.7 + middels * 0.3));
     float wG = (1.0 - wB) * (1.0 - smoothstep(6.0, 16.0, helning)) * smoothstep(0.42, 0.8, grov * 0.65 + middels * 0.35);
-    float wM = (1.0 - wB - wG) * 0.25 * smoothstep(0.5, 0.8, lysStoy(p * 0.11 + 9.0));
+    float wM = (1.0 - wB - wG) * 0.25 * smoothstep(0.5, 0.8, lysStoy(p * 0.11 + 9.0)) + wG * hei * uHei.w;
+    wG *= 1.0 - hei * uHei.z;
     w = vec4(wB, 1.0 - wB - wG - wM, wG, wM);
   }
 #ifdef LYS_TEKSTUR
@@ -257,8 +293,9 @@ const FARGE = {
     vec3 sp = texture2D(tSplat, kuv).rgb;
     float sB = max(sp.r, smoothstep(22.0, 38.0, helning + 10.0 * st)) + st * 0.5;
     /* Gresset i kartet følger søkk som smale, skarpe striper. Det dempes og brytes opp, så det går over i lyngen. */
-    float sG = sp.g * (0.45 + 0.5 * grov);
-    vec4 s = pow(max(vec4(sB, max(0.0, 1.0 - sp.r - sG - sp.b) + 0.15, sG, sp.b), 0.0), vec4(2.5));
+    float sG = sp.g * (0.45 + 0.5 * grov) * (1.0 - hei * uHei.z);
+    float sM = sp.b + sp.g * hei * uHei.w;
+    vec4 s = pow(max(vec4(sB, max(0.0, 1.0 - sp.r - sG - sM) + 0.15, sG, sM), 0.0), vec4(2.5));
     s /= s.x + s.y + s.z + s.w + 1e-4;
     w = mix(w, s, inne);
   }
@@ -280,19 +317,27 @@ const FARGE = {
   cB *= texture2D(tBerg, p / (uFlis.x * 5.1) + 0.61).rgb / uToneBerg * 0.5 + 0.5;
   cL *= texture2D(tLyng, p / (uFlis.y * 6.3) + 0.37).rgb / uToneLyng * 0.6 + 0.4;
 #endif
-  c = cB * w.x + cL * w.y + texture2D(tGress, p / uFlis.z).rgb * (w.z * 0.8) + texture2D(tMose, p / uFlis.w).rgb * w.w
+  /* Lyngen skifter mellom brunt og rustrødt. Gresset er gulgrønt og vissent i flekker, ikke plengrønt. */
+  cL *= mix(vec3(0.94, 1.0, 1.02), vec3(1.2, 0.95, 0.84), smoothstep(0.4, 0.75, flekk));
+  vec3 cG = texture2D(tGress, p / uFlis.z).rgb;
+  cG = mix(cG, dot(cG, vec3(0.3, 0.6, 0.1)) * uVissen, 0.3 + 0.45 * vissen);
+  c = cB * w.x + cL * w.y + cG * (w.z * 0.8) + texture2D(tMose, p / uFlis.w).rgb * w.w
     + texture2D(tFjaere, p / uFlisFjaere).rgb * wF;
 #else
   float fin = lysStoy(p * 1.7 + 5.0);
   float naer = 1.0 - smoothstep(0.15, 0.6, fwidth(p.x) + fwidth(p.y));
-  c = uToneBerg * (0.9 + 0.2 * middels) * w.x + uToneLyng * w.y + uToneGress * w.z + uToneMose * w.w + uToneFjaere * wF;
+  vec3 cG = mix(uToneGress, dot(uToneGress, vec3(0.3, 0.6, 0.1)) * uVissen, 0.3 + 0.45 * vissen);
+  c = uToneBerg * (0.9 + 0.2 * middels) * w.x + uToneLyng * w.y + cG * w.z + uToneMose * w.w + uToneFjaere * wF;
   c *= 1.0 + (fin - 0.5) * 0.3 * naer;
 #endif
   c *= 0.74 + 0.52 * grov;
+  /* Fuktige flekker: mørkere og litt blankere bakke der det gror. Ikke på bart berg og ikke i fjæra. */
+  fukt *= w.y + w.z + w.w;
+  c *= 1.0 - uFukt.x * fukt;
   c = mix(c, uBunn, smoothstep(0.0, -1.2, kote));
   c *= 1.0 - uKrone * inne * texture2D(tKrone, kuv).r;
   diffuseColor.rgb = c;
-  roughnessFactor = mix(0.94, 0.55, wF);
+  roughnessFactor = mix(0.94 - uFukt.y * fukt, 0.55, wF);
 #ifdef LYS_TEKSTUR
 #ifdef LYS_FIN
   {
@@ -372,6 +417,17 @@ const FARGE = {
   }
 #endif
 #endif
+#ifdef LYS_NABO
+  if (abs(nV.y) < 0.6) {
+    /* Bygg utenfor tomta: store flekker med ulik tone, striper nedover veggen og gråning. Antatt, ikke målt. */
+    vec2 vp = vec2(dot(vVerden.xz, normalize(vec2(-nV.z, nV.x))), vVerden.y);
+    float flekk = lysStoy(vp * 0.17 + 23.0) * 0.65 + lysStoy(vp * 0.61 + 7.0) * 0.35;
+    float stripe = smoothstep(0.52, 0.9, lysStoy(vec2(vp.x * 1.7, vp.y * 0.08 + 3.0)));
+    vec3 c = diffuseColor.rgb * (1.0 + (flekk - 0.5) * 2.0 * uNaboaldring.x - stripe * uNaboaldring.y);
+    float gra = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.rgb = mix(c, vec3(gra) * vec3(1.0, 0.99, 0.95), uNaboaldring.z * (0.4 + 0.6 * smoothstep(0.35, 0.8, flekk)));
+  }
+#endif
 }
 `,
   /* Kronetaket fra laserdataene. Vises bare hvis trærne ikke kan lastes. */
@@ -450,12 +506,16 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     uVegLys: { value: farge('vegetasjonLys') },
     uNabovegg: { value: farge('nabovegg') },
     uNabotak: { value: farge('nabotak') },
+    uNaboaldring: { value: new T.Vector3(NABOALDRING.tone, NABOALDRING.striper, NABOALDRING.graning) },
     uToneBerg: { value: tone('berg') },
     uToneLyng: { value: tone('lyng') },
     uToneGress: { value: tone('gress') },
     uToneMose: { value: tone('mose') },
     uToneFjaere: { value: tone('fjaere') },
     uToneGrus: { value: tone('grus') },
+    uHei: { value: new T.Vector4(HEI.flekk[0], HEI.flekk[1], HEI.utGress, HEI.tilMose) },
+    uVissen: { value: new T.Vector3(...HEI.vissen) },
+    uFukt: { value: new T.Vector2(HEI.fukt, HEI.blank) },
     uSpeilstyrke: { value: 1 / INNSTILLING.eksponering },
     /* Himmelbildene. Fylles når detaljene er lastet. */
     tHimmelA: { value: null },
@@ -481,6 +541,7 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     uSjo: { value: new T.Vector3(18, 5.5, 0.6) },
   };
   /* Støybildet: 256 x 256 tilfeldige gråtoner med fast frø, så bildet blir likt hver gang. */
+  const stoyverdier = new Uint8Array(256 * 256);
   {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
@@ -491,6 +552,7 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
       fro = (Math.imul(fro, 1664525) + 1013904223) >>> 0;
       const v = fro >>> 24;
       d.data[i] = v; d.data[i + 1] = v; d.data[i + 2] = v; d.data[i + 3] = 255;
+      stoyverdier[i >> 2] = v;
     }
     x.putImageData(d, 0, 0);
     const t = new T.CanvasTexture(c);
@@ -498,6 +560,17 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     t.colorSpace = T.NoColorSpace;
     u.tStoy.value = t;
   }
+  /*
+   * Samme støy som lysStoy() i overflatekoden, regnet her i stedet for på skjermkortet. Brukes av
+   * viser-lavvekst.js, så tuene kan følge de samme flekkene som bakken. Bildet er snudd i teksturen
+   * (flipY), så rad null i teksturen er nederste rad i bildet.
+   */
+  const stoy = (px, py) => {
+    const i0 = Math.floor(px); const j0 = Math.floor(py);
+    const fx = px - i0; const fy = py - j0;
+    const les = (i, j) => stoyverdier[(255 - (j & 255)) * 256 + (i & 255)];
+    return ((les(i0, j0) * (1 - fx) + les(i0 + 1, j0) * fx) * (1 - fy) + (les(i0, j0 + 1) * (1 - fx) + les(i0 + 1, j0 + 1) * fx) * fy) / 255;
+  };
   const dag = { senit: farge('senit'), horisont: farge('horisont'), lav: farge('horisontLav'), bakkedis: farge('bakkedis') };
 
   renderer.toneMapping = T.NeutralToneMapping;
@@ -588,6 +661,7 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
       m.defines.LYS_FLATE = '';
       if (flate.bord) m.defines.LYS_BORD = '';
       if (flate.direkte) m.defines.LYS_DIREKTE = '';
+      if (flate.nabo) m.defines.LYS_NABO = '';
     }
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u, egne);
@@ -648,12 +722,13 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
       }
       /*
        * Nabobygg fra egen fil (data-glb-nabobygg): veggene har fargen sin i filen og får kledning
-       * som struktur, takene får takbelegg, og vinduene er blanke, mørke flater.
+       * som struktur, takene får takbelegg, og vinduene er matte, grå flater. Farger og vinduer er
+       * antatt, ikke målt.
        */
       const nabo = o.userData.naboflate;
       if (nabo === 'vegg') flatenavn = 'nabovegg';
       if (nabo === 'tak') flatenavn = 'tak';
-      if (nabo === 'vindu') { flatenavn = ''; m.roughness = 0.12; }
+      if (nabo === 'vindu') { flatenavn = ''; m.roughness = NABOVINDU.ruhet; }
       const flate = FLATER[flatenavn];
       const type = nabo === 'vindu' || o.userData.egenFarge ? null : TYPE[navn];
       utstyrMateriale(m, flate ? 'flate' : type, medAo, flate);
@@ -908,6 +983,7 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
   };
 
   /* Koblingspunkt for andre tillegg, og for kontroll i nettleseren. */
-  rot.viserLys = { synk, utstyr, dis, detaljer, himmel, himmellys, uniformer: u, innstilling: INNSTILLING, palett: PALETT, klare };
+  rot.viserLys = { synk, utstyr, dis, detaljer, himmel, himmellys, uniformer: u, innstilling: INNSTILLING, palett: PALETT, klare,
+    stoy, toner: TONER, hei: HEI };
   return rot.viserLys;
 }
