@@ -16,8 +16,8 @@
 #   enhet=AUTO   AUTO, OPTIX, CUDA eller CPU
 #   tving=1      rendre også bilder som finnes
 #
-# Tidsgrensen virker i to ledd: det begynnes ikke på et nytt bilde når tida er ute, og timeout
-# stopper et bilde som henger. Etterpå pakkes bildene og sendes (boks_lever.sh fra tools/gpu/).
+# Tidsgrensen virker i to ledd: det begynnes ikke på et nytt bilde når tida som er igjen er kortere
+# enn 1,2 ganger det forrige bildet i samme kvalitet tok, og timeout stopper et bilde som henger. Etterpå pakkes bildene og sendes (boks_lever.sh fra tools/gpu/).
 # FERDIG skrives til slutt: KODE=0 er alt rendret, 3 er stoppet av tidsgrensen med bilder igjen,
 # 4 er at minst ett bilde feilet. LEVERT=0 er alt sendt.
 set -uo pipefail
@@ -48,7 +48,7 @@ if [ ! -x "$BLENDER" ]; then
   exit 1
 fi
 start=$(date +%s)
-slutt=$(( start + TG * 60 ))
+slutt=$(( start + $(awk -v m="$TG" 'BEGIN { printf "%d", m * 60 }') ))      # tidsgrensen kan ha desimaler
 echo "[360] $(date -u +%FT%TZ) start. Tidsgrense $TG min, $PER min per bilde, $SAMTIDIG samtidig, enhet $ENHET. $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | tr '\n' ' ')"
 
 # Minnet på skjermkortet hvert femte sekund, så en ser hva et bilde trenger.
@@ -63,7 +63,8 @@ echo "[360] $(wc -l < .jobber) bilder i jobblisten"
 : > ut/logg/status.txt
 
 en_rekke() {            # $1: nummeret på rekka (0 til SAMTIDIG - 1). Tar hver SAMTIDIG-te linje.
-  local nr=0 punkt kvalitet rest igjen grense t0 k logg
+  local nr=0 punkt kvalitet rest igjen grense t0 k logg trengs brukt
+  local -A sist=()
   while read -r punkt kvalitet rest; do
     nr=$(( nr + 1 ))
     [ $(( (nr - 1) % SAMTIDIG )) = "$1" ] || continue
@@ -74,12 +75,13 @@ en_rekke() {            # $1: nummeret på rekka (0 til SAMTIDIG - 1). Tar hver 
       continue
     fi
     igjen=$(( slutt - $(date +%s) ))
-    if [ "$igjen" -lt 45 ]; then
-      echo "[360] $punkt $kvalitet: tida er ute, ikke påbegynt"
+    trengs=$(( ${sist[$kvalitet]:-38} * 12 / 10 ))
+    if [ "$igjen" -lt "$trengs" ]; then
+      echo "[360] $punkt $kvalitet: $igjen s igjen, trenger rundt $trengs. Ikke påbegynt"
       echo "$punkt $kvalitet ikke-pabegynt" >> ut/logg/status.txt
       continue
     fi
-    grense=$(( PER * 60 ))
+    grense=$(awk -v m="$PER" 'BEGIN { printf "%d", m * 60 }')
     [ "$grense" -gt "$igjen" ] && grense=$igjen
     t0=$(date +%s)
     # shellcheck disable=SC2086
@@ -89,14 +91,16 @@ en_rekke() {            # $1: nummeret på rekka (0 til SAMTIDIG - 1). Tar hver 
       --ut "$HER/ut/$kvalitet" --scenekode "$HER/kanon/docs/3d-geitevikja/tools/scene" $rest \
       < /dev/null > "$logg" 2>&1
     k=$?
+    brukt=$(( $(date +%s) - t0 ))
     if [ "$k" = 0 ] && [ -s "ut/$kvalitet/$punkt.exr" ] && [ -s "ut/$kvalitet/$punkt.json" ]; then
-      echo "[360] $punkt $kvalitet: ferdig på $(( $(date +%s) - t0 )) s. $(grep -a '^rendret ' "$logg" | tail -1)"
-      echo "$punkt $kvalitet ferdig $(( $(date +%s) - t0 ))" >> ut/logg/status.txt
+      sist[$kvalitet]=$brukt
+      echo "[360] $punkt $kvalitet: ferdig på $brukt s. $(grep -a '^rendret ' "$logg" | tail -1 | sed 's/^rendret [^:]*: //')"
+      echo "$punkt $kvalitet ferdig $brukt" >> ut/logg/status.txt
     else
       [ "$k" = 124 ] && echo "[360] $punkt $kvalitet: stoppet av grensen på $grense s"
-      echo "[360] $punkt $kvalitet: FEIL, kode $k etter $(( $(date +%s) - t0 )) s. Siste linjer:"
+      echo "[360] $punkt $kvalitet: FEIL, kode $k etter $brukt s. Siste linjer:"
       tail -n 6 "$logg" | cut -c 1-300 | sed 's/^/[360]   /'
-      echo "$punkt $kvalitet feil-$k $(( $(date +%s) - t0 ))" >> ut/logg/status.txt
+      echo "$punkt $kvalitet feil-$k $brukt" >> ut/logg/status.txt
       rm -f "ut/$kvalitet/$punkt.exr" "ut/$kvalitet/$punkt.json"
     fi
     # Mellomfilene fra render_scene.render() trengs ikke videre.
