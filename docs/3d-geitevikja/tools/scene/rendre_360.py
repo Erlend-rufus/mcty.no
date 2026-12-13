@@ -18,6 +18,10 @@ trenger i tillegg:
    fjernet, så sømmen ikke synes.
 4. Utfilen er lineær (OpenEXR). Eksponering og tonekurve legges på etterpå av
    fremkall_360.py, så et rom og utsikten gjennom vinduet kan fremkalles hver for seg.
+5. Store bilder rendres i loddrette strimler som fremkall_360.py setter sammen. Da slipper
+   andre til på maskinen mellom strimlene, og et avbrudd koster bare én strimmel.
+6. Underdelingen av terrenget holdes grov nok til at et kamera som ser hele scenen får
+   plass i minnet, og prosessen kan få et eget minnetak.
 
 Uten render_scene.py (testscenen fra fase B) rendrer skriptet selv, med egne innstillinger.
 
@@ -27,9 +31,10 @@ Bruk, fra repo-roten. Alt over to minutter skal gå under låsen, og køen tar l
     python3 docs/3d-geitevikja/tools/scene/rendre_360.py retningstest
     flock /home/user/mcty-ressurser/render.lock \
       python3 docs/3d-geitevikja/tools/scene/rendre_360.py rendre --punkt hus-nedre-a-terrasse --kvalitet full
-    python3 docs/3d-geitevikja/tools/scene/rendre_360.py ko --kvalitet full      # alle, ett om gangen under låsen
+    python3 docs/3d-geitevikja/tools/scene/rendre_360.py ko --kvalitet full --minnetak 11500
+                                                  # alle, i fire strimler hver, én strimmel om gangen under låsen
 
-Deretter: python3 docs/3d-geitevikja/tools/scene/fremkall_360.py
+Deretter: python3 docs/3d-geitevikja/tools/scene/fremkall_360.py fremkall
 """
 import argparse
 import json
@@ -48,11 +53,13 @@ LAS = os.path.join(RESSURSER, "render.lock")
 # Kvalitetsnivåer. px er bredden på 360 grader. «straler» er taket: adaptiv sampling stopper
 # før når støyen er under terskelen. Tallene er målt, se FASE-D-360.md.
 # «kanon» er endringene fra samme nivå i render_scene.KVALITET når den kanoniske scenen brukes.
+# «full» er 8192 piksler med 32 stråler: like mange stråler per grad som 4096 med 128, målt til 18 % mer
+# tid og tydelig skarpere ved zoom. De mindre størrelsene lages av fremkall_360.py ved nedskalering.
 KVALITET = {
     "prove": {"px": 1024, "straler": 24, "terskel": 0.12, "min": 8, "kanon": {}},
     "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12, "kanon": {}},
-    "full": {"px": 4096, "straler": 128, "terskel": 0.03, "min": 24,
-             "kanon": {"straler": 128, "terskel": 0.03, "minst": 64}},
+    "full": {"px": 8192, "straler": 32, "terskel": 0.03, "min": 16,
+             "kanon": {"straler": 32, "terskel": 0.03, "minst": 16}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
 # Scenen forskyver berg og bakke (displacement) i småflater som måles i piksler i kamerabildet.
@@ -269,6 +276,11 @@ def rendre(a):
         avvik = math.dist(tuple(sk.matrix_world.translation), p["pos"])
         if avvik > 0.02:
             print("ADVARSEL: scenens kamera %s står %.3f m fra punktet regnet fra modelldataene" % (sk.name, avvik), flush=True)
+    # Har scenens kamera i punktet sitt eget tidspunkt for sola, får 360-bildet samme lys som stillbildet
+    # derfra. Sola flyttes før sømmen plasseres, for sømmen legges bort fra sola.
+    egen_soltid = str(sk.get("mcty_soltid", "") or "") if sk is not None else ""
+    if egen_soltid and render_scene is not None and hasattr(render_scene, "sett_soltid"):
+        render_scene.sett_soltid(sc, egen_soltid)
     blikk = p["retning"]
     sol = sc.get("mcty_sol_asimut")
     p = dict(p, retning=midtretning(blikk, None if sol is None else float(sol)))
@@ -373,6 +385,7 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     # Egenskapene render() leser fra kameraet: eksponering som scenens kamera i samme punkt.
     kam["mcty_eksponering"] = float(sk.get("mcty_eksponering", 0.0)) if sk is not None else 0.0
     kam["mcty_skjul"] = ""
+    kam["mcty_soltid"] = str(sk.get("mcty_soltid", "") or "") if sk is not None else ""   # tomt: scenens tidspunkt
     kam["mcty_inne"] = bool(p["inne"])
     kam.data.clip_start = sk.data.clip_start if (sk is not None and p.get("bygg")) else 0.05
     bpy.context.view_layer.update()
@@ -473,7 +486,7 @@ def ko(a):
         ids = [i for i in ids if i in a.punkt.split(",")]
     logg = os.path.join(a.ut, "ko.log")
     os.makedirs(a.ut, exist_ok=True)
-    n = a.strimler or 1
+    n = a.strimler or (4 if (a.px or KVALITET[a.kvalitet]["px"]) >= 8192 else 1)
     for i, k in [(i, k) for i in ids for k in range(n)]:
         navn = i + (".s%dav%d" % (k, n) if n > 1 else "")
         merke = navn if n == 1 else "%s, strimmel %d av %d" % (i, k + 1, n)
@@ -624,7 +637,7 @@ def main():
     felles(q)
     q.add_argument("--punkt", help="kommaliste, ellers alle")
     q.add_argument("--tving", action="store_true", help="rendre også punkter som er ferdige")
-    q.add_argument("--strimler", type=int, help="del hvert bilde i så mange loddrette strimler")
+    q.add_argument("--strimler", type=int, help="del hvert bilde i så mange loddrette strimler (standard: 4 fra 8192 piksler, ellers 1)")
     q.set_defaults(f=ko)
     t = sub.add_parser("retningstest", help="kontroller at retning og søm stemmer med visningen")
     t.add_argument("--ut", default=os.path.join(tempfile.gettempdir(), "mcty-360-retningstest"))
