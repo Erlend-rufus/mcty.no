@@ -1,0 +1,12 @@
+# Python-pakkene bildemodellen kjøres med på den leide maskinen (Python 3.12, CUDA 13).
+# Samme versjoner er prøvd med små prøvemodeller på prosessoren før leien.
+torch==2.15.0
+torchvision
+diffusers==0.43.0
+transformers==5.27.1
+accelerate==1.16.0
+safetensors
+huggingface_hub
+opencv-python-headless
+numpy
+Pillow

@@ -1,0 +1,181 @@
+{
+ "kilde": "Hugging Face, modellkortenes lisensfelt",
+ "tillatte_lisenser": {
+  "apache-2.0": "Apache License 2.0. Kommersiell bruk tillatt.",
+  "mit": "MIT. Kommersiell bruk tillatt.",
+  "openrail++": "CreativeML Open RAIL++-M. Kommersiell bruk tillatt. Bruksbegrensningene i vedlegg A (blant annet ulovlig, villedende og skadelig innhold) følger med videre."
+ },
+ "modeller": [
+  {
+   "navn": "sdxl",
+   "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+   "rolle": "Grunnmodell. Konfigurasjonen brukes også når en finjustert modell bare finnes som én fil.",
+   "gruppe": "hoved",
+   "versjon": "462165984030d82259a11f4367a4eed129e94a7b",
+   "lisens": "openrail++",
+   "forventet_lisens": "openrail++",
+   "lisensfelt_i_modellkortet": {
+    "license": "openrail++"
+   },
+   "merker": [
+    "license:openrail++"
+   ],
+   "sperret": false,
+   "kontrollert": "2026-12-13T08:09:05Z",
+   "tillatt": true,
+   "lisens_som_forventet": true,
+   "lisensvilkar": "CreativeML Open RAIL++-M. Kommersiell bruk tillatt. Bruksbegrensningene i vedlegg A (blant annet ulovlig, villedende og skadelig innhold) følger med videre.",
+   "filer": {
+    "LICENSE.md": 14109,
+    "README.md": 8668,
+    "model_index.json": 609,
+    "scheduler/scheduler_config.json": 479,
+    "text_encoder/config.json": 565,
+    "text_encoder/model.fp16.safetensors": 246144152,
+    "text_encoder_2/config.json": 575,
+    "text_encoder_2/model.fp16.safetensors": 1389382176,
+    "tokenizer/merges.txt": 524619,
+    "tokenizer/special_tokens_map.json": 472,
+    "tokenizer/tokenizer_config.json": 737,
+    "tokenizer/vocab.json": 1059962,
+    "tokenizer_2/merges.txt": 524619,
+    "tokenizer_2/special_tokens_map.json": 460,
+    "tokenizer_2/tokenizer_config.json": 725,
+    "tokenizer_2/vocab.json": 1059962,
+    "unet/config.json": 1680,
+    "unet/diffusion_pytorch_model.fp16.safetensors": 5135149760
+   },
+   "gb": 6.31,
+   "sekunder": 65.2,
+   "status": "hentet"
+  },
+  {
+   "navn": "realvis",
+   "repo": "SG161222/RealVisXL_V5.0",
+   "rolle": "Grunnmodell: SDXL finjustert mot fotografi.",
+   "gruppe": "hoved",
+   "versjon": "ac93e0dda1f6d448cae19bbfab8c5e720a5e48bc",
+   "lisens": "openrail++",
+   "forventet_lisens": "openrail++",
+   "lisensfelt_i_modellkortet": {
+    "license": "openrail++"
+   },
+   "merker": [
+    "license:openrail++"
+   ],
+   "sperret": false,
+   "kontrollert": "2026-12-13T08:09:05Z",
+   "tillatt": true,
+   "lisens_som_forventet": true,
+   "lisensvilkar": "CreativeML Open RAIL++-M. Kommersiell bruk tillatt. Bruksbegrensningene i vedlegg A (blant annet ulovlig, villedende og skadelig innhold) følger med videre.",
+   "filer": {
+    "README.md": 2287,
+    "model_index.json": 708,
+    "scheduler/scheduler_config.json": 526,
+    "text_encoder/config.json": 584,
+    "text_encoder/model.fp16.safetensors": 246144152,
+    "text_encoder_2/config.json": 594,
+    "text_encoder_2/model.fp16.safetensors": 1389382176,
+    "tokenizer/merges.txt": 573514,
+    "tokenizer/special_tokens_map.json": 496,
+    "tokenizer/tokenizer_config.json": 734,
+    "tokenizer/vocab.json": 1109372,
+    "tokenizer_2/merges.txt": 573514,
+    "tokenizer_2/special_tokens_map.json": 484,
+    "tokenizer_2/tokenizer_config.json": 893,
+    "tokenizer_2/vocab.json": 1109372,
+    "unet/config.json": 1850,
+    "unet/diffusion_pytorch_model.fp16.safetensors": 5135149760
+   },
+   "gb": 6.31,
+   "sekunder": 73.0,
+   "status": "hentet"
+  },
+  {
+   "navn": "vae",
+   "repo": "madebyollin/sdxl-vae-fp16-fix",
+   "rolle": "Bildekoder (VAE) som tåler halv presisjon.",
+   "gruppe": "hoved",
+   "versjon": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+   "lisens": "mit",
+   "forventet_lisens": "mit",
+   "lisensfelt_i_modellkortet": {
+    "license": "mit"
+   },
+   "merker": [
+    "license:mit"
+   ],
+   "sperret": false,
+   "kontrollert": "2026-12-13T08:09:05Z",
+   "tillatt": true,
+   "lisens_som_forventet": true,
+   "lisensvilkar": "MIT. Kommersiell bruk tillatt.",
+   "filer": {
+    "README.md": 3143,
+    "config.json": 631,
+    "diffusion_pytorch_model.safetensors": 334643238
+   },
+   "gb": 0.31,
+   "sekunder": 18.0,
+   "status": "hentet"
+  },
+  {
+   "navn": "cn-union",
+   "repo": "xinsir/controlnet-union-sdxl-1.0",
+   "rolle": "ControlNet for dybde, kanter, normaler og flis i én modell (ProMax).",
+   "gruppe": "hoved",
+   "versjon": "801a4a3fa3d4c936f4feea95b98607bc6726f80c",
+   "lisens": "apache-2.0",
+   "forventet_lisens": "apache-2.0",
+   "lisensfelt_i_modellkortet": {
+    "license": "apache-2.0"
+   },
+   "merker": [
+    "license:apache-2.0"
+   ],
+   "sperret": false,
+   "kontrollert": "2026-12-13T08:09:23Z",
+   "tillatt": true,
+   "lisens_som_forventet": true,
+   "lisensvilkar": "Apache License 2.0. Kommersiell bruk tillatt.",
+   "filer": {
+    "README.md": 9857,
+    "config.json": 1235,
+    "config_promax.json": 1260,
+    "diffusion_pytorch_model_promax.safetensors": 2513342408
+   },
+   "gb": 2.34,
+   "sekunder": 55.0,
+   "status": "hentet"
+  },
+  {
+   "navn": "ip",
+   "repo": "h94/IP-Adapter",
+   "rolle": "IP-Adapter: stil fra et referansebilde. Bildekoderen er OpenCLIP ViT-H/14.",
+   "gruppe": "hoved",
+   "versjon": "018e402774aeeddd60609b4ecdb7e298259dc729",
+   "lisens": "apache-2.0",
+   "forventet_lisens": "apache-2.0",
+   "lisensfelt_i_modellkortet": {
+    "license": "apache-2.0"
+   },
+   "merker": [
+    "license:apache-2.0"
+   ],
+   "sperret": false,
+   "kontrollert": "2026-12-13T08:10:20Z",
+   "tillatt": true,
+   "lisens_som_forventet": true,
+   "lisensvilkar": "Apache License 2.0. Kommersiell bruk tillatt.",
+   "filer": {
+    "README.md": 3091,
+    "models/image_encoder/config.json": 560,
+    "models/image_encoder/model.safetensors": 2528373448,
+    "sdxl_models/ip-adapter_sdxl_vit-h.safetensors": 698391064
+   },
+   "gb": 3.01,
+   "sekunder": 23.9,
+   "status": "hentet"
+  }
+ ]
+}
