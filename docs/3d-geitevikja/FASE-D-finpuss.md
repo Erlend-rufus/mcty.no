@@ -250,14 +250,48 @@ koster noe. I nivå `middels`, 960 x 540, tok `film.fra-sjosiden` 395 s og `film
 
 ## Tester
 
-Kjørt mot `python3 -m http.server 8791` fra repo-roten, etter siste endring:
+Kjørt mot `python3 -m http.server 8791` fra repo-roten, etter siste endring i kode:
 
 | Test | Resultat |
 |---|---|
 | `test_sol.mjs` | Alt stemmer |
 | `test_kommentar.js` | 0 feil av 38 |
 | `test_ar.js` | Alt OK |
-| `test_sol_utsikt.js` | Alt stemmer, 49 kontroller. Under takene for vekt, trekanter og tegnekall i alle profiler |
+| `test_sol_utsikt.js` | Alt stemmer, 49 kontroller, i fem av fem kjøringer etter rettingen som er beskrevet under. Under takene for vekt, trekanter og tegnekall i alle profiler |
+
+### Én kontroll var ustabil, også før denne grenen
+
+Kontrollen «ut av øyehøyde: fri bane, linse og grenser som før» i `test_sol_utsikt.js` gikk
+gjennom i noen kjøringer og feilet i andre, uten at koden var endret imellom. Alle kjøringene
+er talt med:
+
+| Kode | Kjøringer | Gikk gjennom | Feilet på denne kontrollen |
+|---|---|---|---|
+| Denne grenen, før rettingen | 8 | 5 | 3 |
+| Basisgrenen `claude/realisme-samlet` (6faa5aa) | 5 | 4 | 1 |
+| Denne grenen, etter rettingen | 5 | 5 | 0 |
+
+Ingen andre kontroller feilet i noen av de 18 kjøringene. Den første av de åtte kjøringene på
+grenen ble gjort før den siste fargeregelen og kameraflyttingen.
+
+**Årsak.** Testen trykket på fugleperspektiv, ventet 1,3 s på klokka og leste så kameraet.
+Flukten varer 0,9 s, men viseren avslutter den i det første bildet som kommer etter 0,9 s. Med
+programvaretegning kommer bildene omtrent hvert halve sekund (median 520 til 580 ms, lerret
+732 x 411, profil `lav`). Da er flukten ofte ikke avsluttet etter 1,3 s, og testen leser
+grensene som gjelder mens kameraet flytter seg.
+
+**Kommer det fra denne grenen?** Målingene tyder ikke på det. Samme steg ble kjørt 24 ganger
+på hver gren, uten resten av testen. Flukten var ikke avsluttet etter 1,3 s i 6 av 24 forsøk
+på denne grenen og i 13 av 24 på basisgrenen. I en egen måling av tiden mellom bildene, med
+12 flukter på hver gren, var medianen 538 og 543 ms på grenen og 523 og 577 ms på
+basisgrenen. I profil `lav`, som viseren velger selv med programvaretegning, tegnes ingen tuer. Utfallet varierer mye fra økt til økt (2, 4, 4 og 9 av
+12), så tallene sier ikke at grenen er raskere, bare at feilen fantes fra før.
+
+**Retting.** Steget venter nå til viseren har satt grensene for fri bane tilbake, og deretter
+1,3 s, slik `tilOye` i samme fil gjør på veien inn. Selve kontrollen er uendret. Kommer
+kameraet aldri ut, går ventingen ut etter 30 s, og kontrollen feiler. Endringen ligger i en
+egen commit og kan tas ut uten å røre resten. De andre faste ventetidene i testen er ikke
+endret. De ga ingen feil i de 18 kjøringene.
 
 ## Kontroll
 
