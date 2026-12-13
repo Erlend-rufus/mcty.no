@@ -74,6 +74,8 @@ etterprøvbare. KI brukes bare til overflater og lys, aldri til hva som står hv
 
 - Lages fra samme scene, så de viser målte trær og nabobygg i stedet for oppdiktet natur.
 - Sammenlignes side om side med dagens stillbilder før de byttes.
+- Status: gjort, se `FASE-E-endelig.md`. Ti stillbilder, elleve 360-bilder og filmen er rendret
+  på nytt fra scenen, med nye kameraer og lav sol. Ingen KI-bilder er brukt.
 
 ### Fase F: Samlet kontroll
 

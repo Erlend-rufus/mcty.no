@@ -9,7 +9,8 @@
 stills    assets/3d/stills/<id>.jpg: 1600 piksler brede, merket «Illustrasjon», under vektgrensen.
           Kameraet viser-poster skrives til assets/3d/geitevikja-poster.jpg (førstebildet i 3D-visningen).
 film      assets/3d/film/geitevikja.mp4 (H.264, uten lyd, merket «Illustrasjon» i hvert bilde) og
-          assets/3d/film/geitevikja-poster.jpg.
+          assets/3d/film/geitevikja-poster.jpg. Med --kodek av1 --navn geitevikja-av1.mp4 skrives
+          AV1-filen som står som første kilde i <video>.
 kontroll  docs/3d-geitevikja/kontroll/faseE-for-etter-<id>.jpg: det gamle stillbildet og det nye side om side.
 flimmer   Måler hvor mye bildet endrer seg fra bilde til bilde der kameraet nesten står stille i forhold til
           motivet, og sammenligner enkeltbilder med fasitbilder med mange stråler når de finnes.
@@ -109,17 +110,42 @@ def film(a):
     merke(bredde, hoyde).save(lag)
     mp4 = os.path.join(a.ut, a.navn)
     crf = None
-    for crf in a.crf:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.bilder_per_s), "-start_number", str(forste),
-                        "-i", os.path.join(a.inn, "%04d" + ende), "-i", lag,
-                        "-filter_complex", f"[0]scale={bredde}:{hoyde}:flags=lanczos[s];[s][1]overlay=0:0,format=yuv420p",
-                        "-c:v", "libx264", "-profile:v", "high",
-                        "-preset", "veryslow", "-crf", str(crf), "-movflags", "+faststart", "-an", mp4], check=True)
-        print(f"crf {crf}: {os.path.getsize(mp4) / 1024:.0f} kB")
-        if os.path.getsize(mp4) <= a.tak:
-            break
+    inn = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.bilder_per_s), "-start_number", str(forste),
+           "-i", os.path.join(a.inn, "%04d" + ende), "-i", lag,
+           "-filter_complex", f"[0]scale={bredde}:{hoyde}:flags=lanczos[s];[s][1]overlay=0:0,format=yuv420p"]
+    if a.kodek == "av1":
+        # AV1 gir merkbart mer detalj enn H.264 ved samme filstørrelse. Nettleserne som ikke spiller AV1,
+        # tar H.264-filen, som står som andre kilde i <video>.
+        if not a.kbit:
+            raise SystemExit("--kodek av1 krever --kbit")
+        inn += ["-c:v", "libaom-av1", "-cpu-used", str(a.cpu_used), "-row-mt", "1", "-tiles", "2x1", "-g", "240",
+                "-lag-in-frames", "35"]
     else:
-        raise SystemExit(f"filmen kom ikke under {a.tak} byte")
+        inn += ["-c:v", "libx264", "-profile:v", "high", "-preset", "veryslow"]
+    if a.kbit:
+        # To gjennomganger mot en fast bitrate: best kvalitet for en gitt filstørrelse. Brukes for nettfilen,
+        # som skal holde seg under vektgrensen i git.
+        logg = os.path.join(a.merkemappe or a.ut, ".to-pass")
+        for kbit in a.kbit:
+            subprocess.run(inn + ["-b:v", f"{kbit}k", "-pass", "1", "-passlogfile", logg, "-an", "-f", "null", os.devnull], check=True)
+            subprocess.run(inn + ["-b:v", f"{kbit}k", "-pass", "2", "-passlogfile", logg, "-movflags", "+faststart", "-an", mp4], check=True)
+            print(f"{kbit} kbit/s: {os.path.getsize(mp4) / 1024:.0f} kB")
+            crf = f"{kbit} kbit/s i to gjennomganger"
+            if os.path.getsize(mp4) <= a.tak:
+                break
+        else:
+            raise SystemExit(f"filmen kom ikke under {a.tak} byte")
+        for f in os.listdir(os.path.dirname(logg)):
+            if f.startswith(".to-pass"):
+                os.remove(os.path.join(os.path.dirname(logg), f))
+    else:
+        for crf in a.crf:
+            subprocess.run(inn + ["-crf", str(crf), "-movflags", "+faststart", "-an", mp4], check=True)
+            print(f"crf {crf}: {os.path.getsize(mp4) / 1024:.0f} kB")
+            if os.path.getsize(mp4) <= a.tak:
+                break
+        else:
+            raise SystemExit(f"filmen kom ikke under {a.tak} byte")
     os.remove(lag)
     if a.uten_plakat:
         print(f"{mp4}: {os.path.getsize(mp4) / 1024:.0f} kB, crf {crf}, {len(filer)} bilder, {bredde} x {hoyde}")
@@ -213,8 +239,11 @@ def main():
     s.add_argument("--crf", type=int, nargs="*", default=[24, 26, 28, 30, 32])
     s.add_argument("--tak", type=int, default=FILM_TAK)
     s.add_argument("--plakat", type=int, default=1, help="nummeret på bildet som blir plakat")
+    s.add_argument("--kbit", type=int, nargs="*", help="fast bitrate i to gjennomganger i stedet for crf. Flere verdier prøves i rekkefølge til filen er under --tak")
     s.add_argument("--bredde", type=int, help="bredden på filmfilen i piksler. Standard er bildenes egen bredde")
     s.add_argument("--navn", default="geitevikja.mp4")
+    s.add_argument("--kodek", choices=["h264", "av1"], default="h264", help="av1 bruker libaom i to gjennomganger og krever --kbit")
+    s.add_argument("--cpu-used", type=int, default=2, help="libaom: lavere er tregere og bedre (0 til 8)")
     s.add_argument("--merkemappe", help="hvor det midlertidige merkelaget skrives. Standard er --ut")
     s.add_argument("--uten-plakat", action="store_true", help="skriv bare filmfilen (til prøver og til originalen utenfor git)")
     s.set_defaults(f=film)
