@@ -83,7 +83,7 @@ den største prosessen. Minnet følger underdelingen av det nære terrenget (`di
 | Panorama 4224x2048 fra terrassen (målt av 360-agenten) | 6 | 5,8 GB |
 | Panorama 4224x2048 fra terrassen | 3 | 8,0 GB |
 
-Av de 5,4 GB er om lag 1,3 GB trær og 0,5 GB bunnvegetasjon. Derfor er 2,0 det fineste nivået, og
+Av de 5,4 GB er om lag 1,3 GB trær og 0,5 GB bunnvegetasjon. Derfor går nivåene ikke finere enn 2,0, og
 store panoramaer må bruke grovere underdeling (legg et eget nivå i `render_scene.KVALITET`).
 Relieff som er finere enn underdelingen kommer fra normalene, så bildet taper lite. Kjør også
 korte forhåndsvisninger under låsen når andre rendrer: to renderinger får sjelden plass samtidig.
@@ -304,15 +304,87 @@ mørke felt med karm. Det er ikke lagt til detaljer som ikke er målt.
 
 ## Rendertid
 
-Målt på maskinen scenen er laget på: 4 kjerner, ingen GPU. Flere agenter delte maskinen under
-målingene, så tallene er høyere enn på en ledig maskin.
+Målt på maskinen scenen er laget på: 4 kjerner, ingen GPU, 14,3 GB minne.
 
-Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- RENDERTID -->
+<!-- RENDERTID -->
+Sluttbildene er rendret ett om gangen under låsen, uten andre renderinger samtidig:
+
+| Bilde | Innstilling | Rendertid | Toppminne | Sammenligning |
+| --- | --- | --- | --- | --- |
+| `film.fra-sjosiden` | `full`, 1600x900, sol 21.30 | 2 639 s (44 min) | 9,5 GB | `kontroll/faseC-sammenligning-fra-sjosiden.jpg` |
+| `film.fugleperspektiv` | `full`, 1600x900, sol 06.30 | 3 759 s (63 min) | 7,4 GB | `kontroll/faseC-sammenligning-fugleperspektiv.jpg` |
+| `film.fra-vika` | `full`, 1600x900, sol 21.30 | 3 188 s (53 min) | 7,5 GB | `kontroll/faseC-sammenligning-fra-vika.jpg` |
+| `viser.fugl` (tillegg) | `middels`, 1600x900, sol 21.30 | 981 s (16 min) | 6,7 GB | `kontroll/faseC-cycles-viser-fugl.jpg` (ikke noe stillbilde å sammenligne med) |
+
+`full` er 320 stråler per bildepunkt med støyterskel 0,015, underdeling 2,0 og støyfjerning (OIDN).
+Bildene med kildefil og sidefil (`<bilde>.json`) ligger i `/home/user/mcty-ressurser/scene/render/full/`.
+
+Andre tall: scenen bygges på 15 til 30 sekunder. En forhåndsvisning i 640x360 med nivået `prove`
+tar 1 til 2 minutter, et utsnitt på en firedel av bildet i `middels` 2 til 6 minutter. Av tiden går
+om lag ett minutt med til å laste scenen og dele opp terrenget, uansett oppløsning.
+<!-- /RENDERTID -->
 
 ## Sammenligning med stillbildene
 
-Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- VURDERING -->
+<!-- VURDERING -->
+Bildene ligger i `docs/3d-geitevikja/kontroll/`: `faseC-sammenligning-<id>.jpg` viser dagens
+stillbilde til venstre og renderingen til høyre, `faseC-cycles-<id>.jpg` renderingen alene.
+
+Stillbildene i `assets/3d/stills/` er KI-bearbeidet og viser et ubebygd svaberglandskap uten
+naboer og skog. Den målte scenen har en boligblokk og flere mindre bygg rundt tomta og skog mot vika.
+Bildene blir derfor ulike uansett kvalitet, og sammenligningen under gjelder hvor troverdig hvert
+bilde er som fotografi.
+
+`fra-sjosiden` (referansen): Husene tåler sammenligningen. Kledningen har bord, spalter og
+ujevn gråning, karmene har dybde, glasset speiler himmelen og viser rom bak, og rekkverk og
+spilegjerde stemmer med tegningene. Lyngmatten er sammenhengende, og bergflatene har relieff og
+slepper. Tonene ligger nær stillbildet (snitt for hele bildet 117, 112, 98 mot 119, 113, 105).
+Det som skiller: lyset er flatere, fordi kameraet ser mot øst med kveldssola skrått bak seg, mens
+stillbildet har sidelys med lange skygger. Trærne har grove kroner på nært hold. Nabobyggene er
+flater med enkle vinduer og ser ut som modeller. Stillbildet har mer berg i dagen og mer variasjon i
+bunnvegetasjonen enn det målte terrenget gir.
+
+`fugleperspektiv`: Dette bildet er svakere enn de to andre. Terrengformen, husene og trærne stemmer med målingene,
+og berget i forgrunnen har form og varmt sidelys. Men gressflatene er for jevne og ligner plen,
+sleppene i berget er tynne mørke streker som ser tegnet ut, og nabobyggene er lyse kasser. Bildet
+leses som en god 3D-modell, ikke som et flyfoto. Det er rendret med morgensol kl. 06.30, fordi
+kveldssola står rett imot fra dette ståstedet.
+
+`fra-vika`: Fra det målte ståstedet skjuler skogen det meste av husene, så bildet viser for det meste trær,
+vika og nabobyggene. Granene og furuene ser troverdige ut i lavt sidelys, og vannet speiler
+skogen. Krattet på bergflaten til venstre står som enkeltbusker, og fjæra er en lys stripe uten
+detaljer. Stillbildet viser husene fritt på en naken kolle sett fra samme sted, og det stemmer
+ikke med terreng og skog.
+
+Tillegg, `viser.fugl` (`faseC-cycles-viser-fugl.jpg`, uten stillbilde å sammenligne med): oversikt
+fra sørvest i kveldslyset. Her står husene fritt med varmt lys på kledning og berg, og bildet fungerer bedre
+som oversikt enn `film.fugleperspektiv`.
+
+Samlet: husene er på et nivå der de kan stå ved siden av stillbildene. Landskapet er det ikke
+ennå, særlig ikke sett ovenfra. Der stillbildene er pene fordi landskapet er diktet, er
+disse bildene riktige: alt som vises står der dataene sier, og det som er illustrasjon er listet
+i tabellen over.
+<!-- /VURDERING -->
 
 ## Gjenstår
 
-Sluttbildene rendres nå. Avsnittet fylles inn når de er ferdige.  <!-- GJENSTAR -->
+<!-- GJENSTAR -->
+1. Gressflater på avstand. Materialet har flekker og tuer, men flatene ser fortsatt ut som plen
+   ovenfra. Tettere strøing på avstand koster minne. Et flyfoto lagt som farge på terrenget kan
+   gi veier, hager og plener som mangler i scenen i dag.
+2. Trær. Biblioteket har to til tre varianter per treslag, og kronene er grove på nært hold. Flere
+   varianter og furuer formet av vind vil særlig hjelpe i `fra-sjosiden`.
+3. Nabobygg. Fotavtrykk og takform er målt, veggfarger og vinduer er antatt. Eieren bør avgjøre
+   om de skal vises slik, dempes mer eller holdes utenfor enkelte bilder.
+4. Sleppene i berget ser tegnet ut ovenfra. De bør få bredde og jord og mose som varierer mer.
+5. Fjæresonen er smal og enkel. I `fra-vika` er den en lys stripe uten detaljer.
+6. Finere underdeling enn 2,0 har ikke maskinen minne til (grensen er 14,3 GB). Med mer minne
+   eller GPU blir relieffet finere og tiden kortere.
+7. Utsiktspunktene. `film.fra-vika` viser for det meste skog, og `film.fugleperspektiv` ser mot kveldssola.
+   `viser.fugl` (fra sørvest) gir et bedre oversiktsbilde i kveldslys, se
+   `kontroll/faseC-cycles-viser-fugl.jpg`.
+8. De andre stillbildene (`fra-parkeringen`, `fra-sor`, planbildene og interiørene) er bare sett i
+   forhåndsvisning etter siste runde, ikke rendret i `full`.
+9. KI-bearbeiding (egen agent) kan bygge på disse bildene: geometrien er riktig, og masker og
+   dybde følger med (`--maske`, `--exr`).
+<!-- /GJENSTAR -->
