@@ -399,12 +399,15 @@ export function koble(v) {
   function steg(na) {
     ramme = 0;
     if (tilstand === 'av') return;
-    const dt = Math.min((na - (forrige || na)) / 1000, 0.1);
+    const ms = na - (forrige || na);
+    const dt = Math.min(ms / 1000, 0.1);
     forrige = na;
     let mer = false;
 
     if (overgang) {
-      const t = overgang.varighet ? klem((na - overgang.t0) / overgang.varighet, 0, 1) : 1;
+      /* Overgangen følger tiden, men går høyst en firedel per bilde, så den synes også når maskinen tegner tregt. */
+      const t = overgang.varighet ? Math.min(1, (overgang.t || 0) + Math.min(ms, overgang.varighet / 4) / overgang.varighet) : 1;
+      overgang.t = t;
       const k = mykt(t);
       ['helning', 'synsfelt'].forEach((n) => {
         blikk[n] = overgang.fra[n] + (overgang.til[n] - overgang.fra[n]) * k;

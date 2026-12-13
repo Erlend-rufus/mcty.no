@@ -304,32 +304,47 @@ def utsnitt(bilde, midt_retning, retning, helning, synsfelt, b=800, h=600):
     return cv2.remap(bilde, u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 
 
+def _skrift(storrelse):
+    from PIL import ImageFont
+    for sti in ("/usr/share/fonts/opentype/inter/Inter-Medium.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        if os.path.exists(sti):
+            return ImageFont.truetype(sti, storrelse)
+    return ImageFont.load_default()
+
+
+def _tekst(bilde, tekst, xy, storrelse=20, bunn=None):
+    """Skriver hvit tekst med mørk kant i et RGB-bilde (numpy). Gir bildet tilbake."""
+    from PIL import Image, ImageDraw
+    im = Image.fromarray(bilde)
+    d = ImageDraw.Draw(im)
+    if bunn:
+        d.rectangle(bunn, fill=(11, 10, 9))
+    d.text(xy, tekst, font=_skrift(storrelse), fill=(242, 240, 234), stroke_width=0 if bunn else 2, stroke_fill=(0, 0, 0))
+    return np.array(im)
+
+
 def kontrollbilder(byte, meta, navn, mappe=KONTROLL):
     """Flatt bilde med himmelretninger, og seks utsnitt: fire retninger, opp og ned."""
     import cv2
+    from PIL import Image
     os.makedirs(mappe, exist_ok=True)
     midt = meta["midt_retning"]
-    flat = cv2.resize(byte, (1600, 800), interpolation=cv2.INTER_AREA)
-    flat = np.ascontiguousarray(flat[..., ::-1])
-    for peiling, tekst in [(0, "N"), (90, "O"), (180, "S"), (270, "V")]:
+    flat = np.ascontiguousarray(cv2.resize(byte, (1600, 800), interpolation=cv2.INTER_AREA))
+    for peiling, tekst in [(0, "N"), (90, "Ø"), (180, "S"), (270, "V")]:
         x = int(((0.5 + (peiling - midt) / 360.0) % 1.0) * 1600)
-        cv2.line(flat, (x, 0), (x, 26), (255, 255, 255), 2)
-        cv2.putText(flat, tekst, (min(x + 6, 1570), 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 4, cv2.LINE_AA)
-        cv2.putText(flat, tekst, (min(x + 6, 1570), 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
-    cv2.rectangle(flat, (0, 768), (150, 800), (9, 10, 11), -1)
-    cv2.putText(flat, "Illustrasjon", (12, 790), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (234, 240, 242), 1, cv2.LINE_AA)
+        flat[0:26, max(0, x - 1):x + 1] = 255
+        flat = _tekst(flat, tekst, (min(x + 6, 1570), 2), 20)
+    flat = _tekst(flat, "Illustrasjon", (12, 774), 16, bunn=(0, 768, 150, 800))
     sti_flat = os.path.join(mappe, f"faseD-{navn}-flat.jpg")
-    cv2.imwrite(sti_flat, flat, [cv2.IMWRITE_JPEG_QUALITY, 82])
+    Image.fromarray(flat).save(sti_flat, quality=82)
     ruter = []
-    for tekst, retning, helning in [("mot vest", 270, 0), ("mot nord", 0, 0), ("mot ost", 90, 0), ("mot sor", 180, 0),
+    for tekst, retning, helning in [("mot vest", 270, 0), ("mot nord", 0, 0), ("mot øst", 90, 0), ("mot sør", 180, 0),
                                     ("opp", meta.get("start_retning", midt), 80), ("ned", meta.get("start_retning", midt), -80)]:
-        u = np.ascontiguousarray(utsnitt(byte, midt, retning, helning, 75, 640, 480)[..., ::-1])
-        cv2.putText(u, tekst, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 0), 4, cv2.LINE_AA)
-        cv2.putText(u, tekst, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
-        ruter.append(u)
+        u = np.ascontiguousarray(utsnitt(byte, midt, retning, helning, 75, 640, 480))
+        ruter.append(_tekst(u, tekst, (10, 6), 20))
     ark = np.concatenate([np.concatenate(ruter[:3], axis=1), np.concatenate(ruter[3:], axis=1)], axis=0)
     sti_ark = os.path.join(mappe, f"faseD-{navn}-utsnitt.jpg")
-    cv2.imwrite(sti_ark, ark, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    Image.fromarray(ark).save(sti_ark, quality=80)
     return sti_flat, sti_ark
 
 

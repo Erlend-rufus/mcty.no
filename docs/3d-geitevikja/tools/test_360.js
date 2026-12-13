@@ -178,17 +178,22 @@ const somITegningen = (p) => p.evaluate(async () => {
 
     /* Åpne et bilde fra oversikten. Kameraet flyr til ståstedet, og bildet tones inn. */
     const etikettFor = await p.getAttribute('.viser-flate canvas', 'aria-label');
+    /* Tilstanden leses i siden, én gang per bilderamme, så ingen ramme i overtoningen går tapt når maskinen er treg. */
+    await p.evaluate(() => {
+      window.v360inn = [];
+      const se = () => {
+        const l = document.querySelector('.v360-lerret');
+        const t = document.querySelector('[data-viser]').viser360.tilstand().tilstand;
+        window.v360inn.push({ t, o: l ? getComputedStyle(l).opacity : '0', vis: l ? getComputedStyle(l).display : 'none' });
+        if (t !== 'pa' && window.v360inn.length < 5000) requestAnimationFrame(se);
+      };
+      requestAnimationFrame(se);
+    });
     const t0 = Date.now();
     await p.selectOption('.viser-360 select', forste.id);
-    const underveis = [];
-    for (let i = 0; i < 40; i += 1) {
-      const s = await p.evaluate(() => { const l = document.querySelector('.v360-lerret'); return { t: document.querySelector('[data-viser]').viser360.tilstand().tilstand, o: l ? getComputedStyle(l).opacity : '0', vis: l ? getComputedStyle(l).display : 'none' }; });
-      underveis.push(s);
-      if (s.t === 'pa') break;
-      await p.waitForTimeout(60);
-    }
     await ventPa(p);
     const apnet = Date.now() - t0;
+    const underveis = await p.evaluate(() => window.v360inn);
     ok('bildet tones inn over 3D-bildet', underveis.some((s) => s.t === 'inn' && s.vis !== 'none' && Number(s.o) > 0 && Number(s.o) < 1), underveis.filter((s) => s.t === 'inn').map((s) => Number(s.o).toFixed(2)).join(' '));
     const rekke = hentet.filter((u) => u.includes('/assets/3d/360/'));
     ok('først manifestet, så forhåndsvisningen', rekke[0] === '/assets/3d/360/360.json' && rekke[1] === '/assets/3d/360/' + forste.nivaer[0].fil, rekke.join(' '));
@@ -464,7 +469,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     const mobilniva = hele(forste).filter((n) => n.bredde <= 2048).pop();
     await ventNiva(p, mobilniva.bredde);
     await p.waitForTimeout(600);
-    let rekke = hentet.filter((u) => /\.webp$/.test(u));
+    let rekke = hentet.filter((u) => u.includes('/assets/3d/360/') && /\.webp$/.test(u));
     ok('mobil får forhåndsvisningen og så 2048-bildet', rekke.length === (forste.nivaer[0] === mobilniva ? 1 : 2) && rekke[rekke.length - 1].endsWith(mobilniva.fil), rekke.join(' '));
     const m = await p.evaluate(() => {
       const f = document.querySelector('.viser-flate').getBoundingClientRect();
@@ -499,7 +504,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     ok('sveip med en finger dreier blikket vannrett og loddrett', naer(vinkel(t.retning, t2.retning), 120 * grader, 0.5) && naer(t2.helning - t.helning, 60 * grader, 0.5) && m.beroring === 'none', `${vinkel(t.retning, t2.retning).toFixed(2)} og ${(t2.helning - t.helning).toFixed(2)}`);
     if (storste(forste).bredde > mobilniva.bredde) {
       await ventNiva(p, storste(forste).bredde);
-      rekke = hentet.filter((u) => /\.webp$/.test(u));
+      rekke = hentet.filter((u) => u.includes('/assets/3d/360/') && /\.webp$/.test(u));
       ok('full oppløsning hentes på mobil først etter at besøkende har tatt i bildet', rekke[rekke.length - 1].endsWith(storste(forste).fil), rekke.join(' '));
     }
     /* To fingre zoomer. */
@@ -598,7 +603,7 @@ const somITegningen = (p) => p.evaluate(async () => {
         await ventPa(p);
         if (storst >= d.bredde) {
           await ventNiva(p, d.bredde, 90000);
-          const rekke = hentet.filter((u) => /\.webp$/.test(u));
+          const rekke = hentet.filter((u) => u.includes('/assets/3d/360/') && /\.webp$/.test(u));
           ok('på en tett skjerm hentes detaljnivået av seg selv, etter det hele bildet', rekke.filter(erFlis).length === d.fliser.filer.length && rekke.findIndex(erFlis) > rekke.findIndex((u) => u.endsWith(storste(b).fil)), `${rekke.length} bilder hentet`);
           /* Bytte ståsted mens fliser lastes skal ikke etterlate noe. */
           const annet = bilder.find((x) => x.id !== b.id);
