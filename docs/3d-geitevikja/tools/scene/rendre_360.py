@@ -60,6 +60,10 @@ KVALITET = {
     "middels": {"px": 2048, "straler": 48, "terskel": 0.06, "min": 12, "kanon": {}},
     "full": {"px": 8192, "straler": 32, "terskel": 0.03, "min": 16,
              "kanon": {"straler": 32, "terskel": 0.03, "minst": 16}},
+    # På leid skjermkort (--enhet AUTO): hele bildet i ett, mange flere stråler og finere underdeling.
+    # Bygger på scenens «full». Tallene er målt, se FASE-D-360.md.
+    "gpu": {"px": 8192, "straler": 256, "terskel": 0.01, "min": 64, "kanon_fra": "full", "dicing_4096": 2.0,
+            "kanon": {"straler": 256, "terskel": 0.01, "minst": 64}},
 }
 OVERLAPP = 1 / 64  # del av bredden som rendres to ganger på hver side av sømmen
 # Scenen forskyver berg og bakke (displacement) i småflater som måles i piksler i kamerabildet.
@@ -209,6 +213,40 @@ def sett_kamera(sc, p, px, overlapp=OVERLAPP):
     sc.camera = kam
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = b, h, 100
     return b, h, kant
+
+
+def velg_enhet(sc, onske):
+    """Velger hva Cycles rendrer på. AUTO tar OptiX, så CUDA, ellers prosessoren. Gir (type, navn på enhetene).
+
+    Som velg_enhet() i tools/gpu/render_gpu.py. Støyfjerningen går på skjermkortet når rendringen gjør det.
+    """
+    import bpy
+    rekke = {"AUTO": ("OPTIX", "CUDA"), "OPTIX": ("OPTIX",), "CUDA": ("CUDA",), "CPU": ()}[onske]
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+    except KeyError:
+        prefs = None
+    for typ in rekke if prefs else ():
+        try:
+            prefs.compute_device_type = typ
+        except TypeError:
+            continue
+        if hasattr(prefs, "refresh_devices"):
+            prefs.refresh_devices()
+        else:
+            prefs.get_devices()
+        kort = [d for d in prefs.devices if d.type == typ]
+        if kort:
+            for d in prefs.devices:
+                d.use = d.type == typ
+            sc.cycles.device = "GPU"
+            if hasattr(sc.cycles, "denoising_use_gpu"):
+                sc.cycles.denoising_use_gpu = True
+            return typ, [d.name for d in kort]
+    if onske not in ("AUTO", "CPU"):
+        sys.exit("Fant ikke noe skjermkort for %s" % onske)
+    sc.cycles.device = "CPU"
+    return "CPU", ["%d kjerner" % (os.cpu_count() or 1)]
 
 
 def innstillinger(sc, k, inne, straler=None, terskel=None):
@@ -390,9 +428,11 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     kam.data.clip_start = sk.data.clip_start if (sk is not None and p.get("bygg")) else 0.05
     bpy.context.view_layer.update()
     # Kvalitetsnivået er scenens eget, med endringene som er målt for 360-bilder.
-    q = dict(rs.KVALITET[a.kvalitet], **KVALITET[a.kvalitet].get("kanon", {}))
+    k = KVALITET[a.kvalitet]
+    q = dict(rs.KVALITET[k.get("kanon_fra", a.kvalitet)], **k.get("kanon", {}))
     if "dicing" in q:
-        q["dicing"] = round(max(float(q["dicing"]), DICING_4096 * (px[0] - 2 * info["kant"]) / 4096.0), 2)
+        gulv = a.dicing_gulv if a.dicing_gulv else k.get("dicing_4096", DICING_4096)
+        q["dicing"] = round(max(float(q["dicing"]), gulv * (px[0] - 2 * info["kant"]) / 4096.0), 2)
     if a.straler:
         q["straler"] = a.straler
     if a.terskel:
@@ -454,6 +494,8 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
         r.use_border = False
     if a.lagre_blend:
         bpy.ops.wm.save_as_mainfile(filepath=a.lagre_blend, copy=True)
+    info["enhet"], info["enheter"] = velg_enhet(sc, a.enhet)
+    print("enhet: %s %s" % (info["enhet"], ", ".join(info["enheter"])), flush=True)
     sek = rs.render(kam.name, px=px, kvalitet="360", ut=kanon, panorama=True, eksponering=a.eksponering, blend=a.blend)
     # Resultatet ligger fortsatt i minnet. Lagres lineært (uten tonekurve) for fremkall_360.py.
     im = sc.render.image_settings
@@ -628,6 +670,11 @@ def main():
         s.add_argument("--kanon", help="navn=verdi,navn=verdi: enkelttall i scenens kvalitetsnivå, f.eks. dicing=2.4")
         s.add_argument("--minnetak", type=int, help="MB: prosessen stopper selv hvis den ber om mer minne enn dette, "
                                                     "i stedet for at maskinens felles grense rammer andres arbeid")
+        s.add_argument("--enhet", choices=("CPU", "AUTO", "OPTIX", "CUDA"), default="CPU",
+                       help="hva Cycles rendrer på. AUTO: skjermkort med OptiX, så CUDA, ellers prosessoren")
+        s.add_argument("--dicing-gulv", type=float,
+                       help="minste kantlengde i underdelingen, i piksler når 360 grader er 4096 piksler. "
+                            "Standard er nivåets eget tall, ellers %g" % DICING_4096)
         s.add_argument("--glass", choices=("symmetrisk", "kanon"), default="symmetrisk",
                        help="symmetrisk: glasset speiler likt fra begge sider, se symmetrisk_glass(). kanon: som i scenen")
 
@@ -650,7 +697,7 @@ def main():
     t.set_defaults(f=retningstest)
     li = sub.add_parser("liste", help="punktene med ståsted og blikkretning")
     li.set_defaults(f=liste)
-    a = ap.parse_args()
+    a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     if getattr(a, "minnetak", None) and a.kommando == "rendre":
         import resource
         tak = int(a.minnetak) * 1024 * 1024
