@@ -4011,35 +4011,37 @@
     "type": "bygg",
     "bygg": "hus-nedre",
     "lokal_mm": [
-     3500,
-     3250,
-     4500
+     3350,
+     3350,
+     4210
     ],
     "ser_mot_lokal_mm": [
-     4900,
-     -800,
-     3700
+     6200,
+     700,
+     4210
     ],
-    "bildevinkel_grader": 70,
+    "bildevinkel_grader": 60,
+    "skift_y": -0.06,
     "eksponering": 3.2,
     "soltid": "2027-06-15T21:00+02:00"
    },
    {
     "id": "inne-kjokken",
-    "navn": "Kjøkken, bolig A",
+    "navn": "Kjøkken og spiseplass, bolig A",
     "type": "bygg",
     "bygg": "hus-nedre",
     "lokal_mm": [
-     6500,
-     1700,
-     4500
+     4050,
+     640,
+     4260
     ],
     "ser_mot_lokal_mm": [
-     800,
+     1250,
      3900,
-     3800
+     4260
     ],
-    "bildevinkel_grader": 62,
+    "bildevinkel_grader": 60,
+    "skift_y": -0.06,
     "eksponering": 3.2,
     "soltid": "2027-06-15T21:00+02:00"
    },
@@ -4049,17 +4051,18 @@
     "type": "bygg",
     "bygg": "hus-nedre",
     "lokal_mm": [
-     3900,
-     7900,
-     4500
+     3750,
+     7950,
+     4160
     ],
     "ser_mot_lokal_mm": [
-     6400,
-     6600,
-     3500
+     6300,
+     6800,
+     4160
     ],
-    "bildevinkel_grader": 62,
-    "eksponering": 3.2
+    "bildevinkel_grader": 60,
+    "skift_y": -0.1,
+    "eksponering": 3.6
    },
    {
     "id": "inne-soverom-1",
