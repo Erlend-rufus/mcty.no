@@ -69,11 +69,21 @@ Ved siden av hvert bilde skrives `<ut>.json` med kamera, oppløsning, kvalitet, 
 sekunder, toppminne i MB (`minne_mb`), solas tidspunkt og når scenen ble bygget.
 
 Minne: alle prosesser på maskinen deler én grense på 14,3 GB. Går summen over, dreper kjernen
-den største prosessen. Minnet følger underdelingen av terrenget, som regnes i bildepunkter: et panorama
-på 4224x2048 går over grensen med underdeling 1,2 (nivået `full`), og bruker om lag 8 GB med
-underdeling 3 og 6 GB med underdeling 6 (målt av 360-agenten). Bruk derfor grovere underdeling
-i store panoramaer (`render_scene.KVALITET[...]`), og kjør også korte forhåndsvisninger under
-låsen når andre rendrer.
+den største prosessen. Minnet følger underdelingen av det nære terrenget (`dicing` i
+`render_scene.KVALITET`, i bildepunkter per flate), og finere underdeling koster mye:
+
+| Bilde | Underdeling | Toppminne |
+| --- | --- | --- |
+| `film.fra-sjosiden`, 1600x900 | 8 | 5,4 GB |
+| `film.fra-sjosiden`, 1600x900 | 2,0 (nivået `full`) | 9,7 GB |
+| `film.fra-sjosiden`, 1600x900 | 1,2 | over grensen |
+| Panorama 4224x2048 fra terrassen (målt av 360-agenten) | 6 | 5,8 GB |
+| Panorama 4224x2048 fra terrassen | 3 | 8,0 GB |
+
+Av de 5,4 GB er om lag 1,3 GB trær og 0,5 GB bunnvegetasjon. Derfor er 2,0 det fineste nivået, og
+store panoramaer må bruke grovere underdeling (legg et eget nivå i `render_scene.KVALITET`).
+Relieff som er finere enn underdelingen kommer fra normalene, så bildet taper lite. Kjør også
+korte forhåndsvisninger under låsen når andre rendrer: to renderinger får sjelden plass samtidig.
 
 Fra Python (i en prosess der `bpy` er lastet):
 
@@ -115,6 +125,7 @@ Egenskaper på hvert kamera:
 | --- | --- |
 | `mcty_kilde`, `mcty_id`, `mcty_navn`, `mcty_type` | Fra modelldataene |
 | `mcty_eksponering` | Tillegg til scenens eksponering for dette kameraet. `render()` legger det til |
+| `mcty_soltid` | Eget tidspunkt for sola for dette kameraet. Tomt betyr scenens tidspunkt. `render()` flytter sola før bildet og tilbake for neste kamera |
 | `mcty_skjul` | Grupper som skjules for dette kameraet, som tekst med komma mellom (planbildene skjuler tak og etasjen over) |
 | `mcty_bygg` | Huset kameraet hører til, tomt for banekameraene |
 | `mcty_inne` | Sant for kameraer som står inne i et hus |
@@ -146,7 +157,15 @@ Objekter som er lagt til som illustrasjon har `mcty_illustrasjon`.
 
 Lyset er en sommerkveld med lav sol. Sola står på stedets virkelige plass for tidspunktet
 i scenens egenskap `mcty_soltid` (15. juni 2027 kl. 21.30: sola står 7,7 grader over horisonten i nordvest, asimut 304,8). Det er valgt for at bildene skal ligne
-stillbildene i `assets/3d/stills/`, og er ikke en solstudie. Slik er lyset satt sammen:
+stillbildene i `assets/3d/stills/`, og er ikke en solstudie.
+
+Ett kamera har eget tidspunkt: `film.fugleperspektiv` ser mot nordvest, rett mot kveldssola, og
+terrenget blir flatt og mørkt i motlys. Det bildet rendres derfor med morgensol samme dag
+kl. 06.30 (sola i nordøst, 12 grader over horisonten), som gir lavt sidelys fra det ståstedet.
+Tidspunktet står i kameraets egenskap `mcty_soltid` og settes i `KAMERA_LYS` i `omgivelser.py`,
+eller med feltet `soltid` på utsiktspunktet i modelldataene. `--soltid` går foran begge.
+
+Slik er lyset satt sammen:
 
 | Del | Hva |
 | --- | --- |
@@ -162,7 +181,8 @@ løv, der enkelte stråler går langt og drar snittet av dybden opp. Derfor ligg
 materialene. Den som vil skru av eller endre disen, bruker nodene i gruppen `MCTY_dis`:
 `dis_styrke` (0 til 1), `dis_rolig` og `dis_solside` (farger) og `dis_solretning`.
 
-Egenskaper på scenen: `mcty_soltid`, `mcty_sol_asimut`, `mcty_sol_hoyde`, `mcty_eksponering`,
+Egenskaper på scenen: `mcty_soltid` (sola slik den står nå), `mcty_soltid_standard` (scenens
+tidspunkt), `mcty_sol_asimut`, `mcty_sol_hoyde`, `mcty_eksponering`,
 `mcty_horisont` (himmelens farge i 16 retninger langs horisonten, målt), `mcty_sollys`
 (sollysets styrke i rødt, grønt og blått, målt), `mcty_bygget` og `mcty_ressurser`.
 

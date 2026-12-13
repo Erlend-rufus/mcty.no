@@ -27,9 +27,12 @@ KVALITET = {
     # stråler, støyterskel, bildepunkter per flate i underdelingen, tetthet i bunnvegetasjonen, rekkevidde
     # minst: stråler før et bildepunkt kan regnes som ferdig (0 lar Cycles velge)
     "prove": dict(straler=24, terskel=0.1, dicing=4.0, tetthet=0.55, rekkevidde=0.6, glans=3, lys=5, minst=8),
-    "middels": dict(straler=96, terskel=0.04, dicing=2.0, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=16),
-    "full": dict(straler=320, terskel=0.015, dicing=1.2, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=32),
+    "middels": dict(straler=96, terskel=0.04, dicing=2.5, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=16),
+    "full": dict(straler=320, terskel=0.015, dicing=2.0, tetthet=1.0, rekkevidde=1.0, glans=4, lys=8, minst=32),
 }
+# Underdelingen (dicing) bestemmer minnet. Målt for film.fra-sjosiden i 1600x900: 5,4 GB ved 8, 9,7 GB ved 2,0, og
+# over maskinens grense på 14,3 GB ved 1,2. Derfor er 2,0 det fineste nivået. Fint relieff under den størrelsen
+# kommer fra normalene (forskyvningsmetoden er BOTH), så bildet taper lite.
 
 
 def apne(blend=None):
@@ -110,9 +113,13 @@ def render(kamera, px=None, kvalitet="full", ut=None, panorama=False, maske=(), 
            eksponering=0.0, blend=None, merk=False, soltid=None):
     """Rendrer ett bilde og returnerer rendertiden i sekunder."""
     sc = apne(blend)
-    if soltid:
-        sett_soltid(sc, soltid)
     kam = finn_kamera(kamera)
+    # Solas tidspunkt: det som er bedt om, ellers kameraets eget (mcty_soltid), ellers scenens
+    standard = sc.get("mcty_soltid_standard") or sc.get("mcty_soltid")
+    sc["mcty_soltid_standard"] = standard
+    onsket = soltid or kam.get("mcty_soltid") or standard
+    if onsket and onsket != sc.get("mcty_soltid"):
+        sett_soltid(sc, onsket)
     q = dict(KVALITET[kvalitet])
     if straler:
         q["straler"] = int(straler)
@@ -241,7 +248,8 @@ def main():
         print("Kameraer:")
         for n in kameraer():
             o = bpy.data.objects[n]
-            print(f"  {n:34s} {o.get('mcty_navn', '')}")
+            egen = f"  (egen soltid {o['mcty_soltid']})" if o.get("mcty_soltid") else ""
+            print(f"  {n:34s} {o.get('mcty_navn', '')}{egen}")
         print("Samlinger:")
         for s in sc.collection.children:
             print(f"  {s.name:16s} {len(s.all_objects)} objekter")

@@ -490,6 +490,10 @@ def bygg_nabobygg_glb(sti, mats, mod):
 
 # ------------------------------------------------------------------ kameraer
 
+# Eget lys for enkelte kameraer. Fugleperspektivet ser mot nordvest, rett mot kveldssola, og terrenget blir
+# flatt i motlys. Morgensol fra nordøst gir lavt sidelys fra det ståstedet. Feltene `soltid` og `eksponering`
+# på et utsiktspunkt i modelldataene går foran.
+KAMERA_LYS = {"film.fugleperspektiv": {"soltid": "2027-06-15T06:30+02:00", "eksponering": -0.3}}
 NABO_METNING = 0.45     # veggfargene på nabobyggene er antatt, ikke målt. De dempes så de ikke trekker blikket
 NABO_VERDI = 0.7
 
@@ -567,7 +571,9 @@ def bygg_kameraer(mod, midt):
             o.location = pos
             o.rotation_euler = (maal - pos).to_track_quat("-Z", "Y").to_euler()
             o["mcty_kilde"], o["mcty_id"], o["mcty_navn"], o["mcty_type"] = kilde, u["id"], u.get("navn", ""), u["type"]
-            o["mcty_eksponering"] = float(u.get("eksponering", 0.0))
+            lys = KAMERA_LYS.get(o.name, {})
+            o["mcty_eksponering"] = float(u.get("eksponering", lys.get("eksponering", 0.0)))
+            o["mcty_soltid"] = u.get("soltid", lys.get("soltid", ""))       # tomt: scenens soltid
             o["mcty_skjul"] = ",".join(u.get("skjul", []))
             o["mcty_bygg"] = u.get("bygg", "")
             o["mcty_inne"] = bool(inne)

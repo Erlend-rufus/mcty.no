@@ -174,6 +174,7 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
     logg["kameraer"] = [k.name for k in kameraer]
     render_oppsett(sc)
     O.bygg_kompositor(sc, sol)
+    sc["mcty_soltid_standard"] = sol["tidspunkt"]       # scenens soltid. Kameraer kan ha sin egen (mcty_soltid)
     sc["mcty_bygget"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     sc["mcty_ressurser"] = ressurser
     steg("lys og kameraer", t)
