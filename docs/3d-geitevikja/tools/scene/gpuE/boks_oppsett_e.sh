@@ -96,7 +96,7 @@ if [ ! -d "$PYE/pyproj" ]; then
   py=$(ls "$B"/*/python/bin/python3* 2>/dev/null | head -1)
   "$py" -m pip install --quiet --disable-pip-version-check --target "$PYE" pyproj 2>&1 | tail -n 2 || true
 fi
-PYTHONPATH="$PYE" "$LOKAL/blender.sh" -b --factory-startup --python-expr 'import pyproj; print("[oppsett] pyproj", pyproj.__version__)' 2>&1 \
+PYTHONPATH="$PYE" "$LOKAL/blender.sh" -b --factory-startup --python-use-system-env --python-expr 'import pyproj; print("[oppsett] pyproj", pyproj.__version__)' 2>&1 \
   | grep "^\[oppsett\]" || { echo "[oppsett] FEIL: pyproj mangler. Kameraer med soltid kan ikke rendres"; exit 1; }
 echo "[oppsett] ferdig på $(( $(date +%s) - t0 )) s"
 echo OPPSETT_FERDIG

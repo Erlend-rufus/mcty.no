@@ -326,16 +326,15 @@ def bygg_interior(modell: dict) -> tuple[Deler, dict]:
                     if min(xs) <= x0 and x1 <= max(xs) and min(ys) <= y0 and y1 <= max(ys)]
             d.flate("innervegg", r["polygon"], inni, e["gulv"] + e["takhoyde"])
     # Møblering som illustrasjon, se seksjonen "mobler". Bolig B speiles om skilleveggen.
+    # Formene er forenklede møbler (mobler_web.py), ikke klosser. Grunnflatene er de samme.
     mob = modell.get("mobler")
     if mob:
-        sp = mob["speil_om_x"]
+        import mobler_web
         for e in i["etasjer"]:
             d.gruppe = e["id"]
             d.kilde = "mobler"
-            for o in mob.get(e["id"], []):
-                z = (e["gulv"] + o["z"][0], e["gulv"] + o["z"][1])
-                d.boks(o["mat"], o["x"], o["y"], z)
-                d.boks(o["mat"], (2 * sp - o["x"][0], 2 * sp - o["x"][1]), o["y"], z)
+            mobler_web.legg_mobler(d, modell, e)
+        mat.update(mobler_web.MATERIALER)
     d.gruppe = d.kilde = "trapp"
     stig = h["gulv2"] / i["trapp"]["opptrinn"]
     for b in i["trapp"]["boliger"].values():

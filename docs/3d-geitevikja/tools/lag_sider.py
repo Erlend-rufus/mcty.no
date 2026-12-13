@@ -125,10 +125,10 @@ bolig = '''  <div class="side-hode">
   </section>
 
   <section class="stillbilder" aria-labelledby="inne-tittel">
-    <h2 class="serif" id="inne-tittel">Stue og kjøkken</h2>
+    <h2 class="serif" id="inne-tittel">Stue, kjøkken og soverom</h2>
     <div class="stillbilder-rutenett">
-''' + fig('inne-stue', 'stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen. Lav kveldssol faller inn gjennom glassdørene, og utenfor ses terreng, trær og tak på nabobygg.', 'Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.') + fig('inne-kjokken', 'åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene. Lav kveldssol tegner striper over gulvet.', 'Stue og kjøkken, 2. etasje. Sol som 15. juni klokka 21.00.') + '''    </div>
-    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret direkte fra modellen, med sola der den står 15. juni klokka 21.00, og er ikke bearbeidet med KI. Materialer, møbler og kjøkkeninnredning er antatt. Det du ser gjennom vinduene, er omgivelsene slik de er lagt inn i modellen fra Kartverkets høydedata. Det er en illustrasjon og ikke et fotografi av utsikten.</p>
+''' + fig('inne-stue', 'stue i 2. etasje med lys sofa, to lenestoler i tre med mørke puter, sidebord med lampe, gulvlampe og en plante i potte. Lav kveldssol faller inn gjennom glassdøra mot terrassen, og utenfor ses rekkverket og trær.', 'Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.') + fig('inne-kjokken', 'kjøkken og spiseplass i 2. etasje. Spisebord i lyst tre med fire stoler og en plante i forgrunnen, kjøkkenøy med lys benkeplate og platetopp, og høyskap og innbygd stekeovn bak. Fire hvite pendler henger over bord og øy, og lav kveldssol tegner felt på vegger og gulv.', 'Kjøkken og spiseplass, 2. etasje. Sol som 15. juni klokka 21.00.') + fig('inne-soverom-2', 'soverom i 2. etasje med dobbeltseng, sengegavl i tre, to nattbord med lamper og et bilde på veggen. Lav kveldssol faller inn fra vinduet til venstre og legger et lyst felt over senga og veggen.', 'Soverom, 2. etasje. Sol som 15. juni klokka 21.30.') + '''    </div>
+    <p class="film-tekst" style="margin-top:1.4rem;">Bildene er rendret direkte fra modellen, med sola der den står 15. juni på tidspunktet under hvert bilde, og er ikke bearbeidet med KI. Rommene, vinduene og dørene følger tegningene. Møbler, lamper, tekstiler, planter, kjøkkeninnredning og overflater er lagt inn som illustrasjon. De er ikke materialvalg og sier ikke hva som følger med boligen. Det du ser gjennom vinduene, er omgivelsene slik de er lagt inn i modellen fra Kartverkets høydedata. Det er en illustrasjon og ikke et fotografi av utsikten.</p>
   </section>
 
   <section class="tekstblokk" aria-labelledby="sol-tittel">
