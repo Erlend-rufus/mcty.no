@@ -59,10 +59,12 @@ def hent_deler(modell: dict) -> dict:
     for navn, (v, f, mat) in bm.bygg(modell, med_terreng=False).items():
         samlet.setdefault((navn.split("__")[0], mat), []).append((v, f))
 
-    t = bm.terreng(modell)
+    # Kanten ligger inn mot støttemurene, som i nettmodellen. Punkter utenfor en mur regnes da som
+    # terrenget utenfor, så utsnittet tas fra tomtegrensen og ikke fra t["inne"].
+    t = bm.terreng(modell, kant_mot_mur=True)
     grense = np.array(modell["tomt"]["grense"])
     kanter = [(grense[i], grense[(i + 1) % len(grense)]) for i in range(len(grense))]
-    inne = t["inne"] | (bm.avstand_til_segmenter(t["p"], kanter) < TERRENG_UTENFOR_GRENSE_M)
+    inne = bm.Polygon(grense).contains_points(t["p"]) | (bm.avstand_til_segmenter(t["p"], kanter) < TERRENG_UTENFOR_GRENSE_M)
     v = bm.til_modell(modell, t["p"][:, 0], t["p"][:, 1], t["ny"])
     med = inne[t["flater"]].all(axis=1)
     plata = t["plata"][t["flater"]].all(axis=1)

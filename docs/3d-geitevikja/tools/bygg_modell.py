@@ -421,7 +421,118 @@ def venstre_for(p: np.ndarray, kjede: np.ndarray) -> np.ndarray:
     return side
 
 
-def terreng(modell: dict):
+def langs_kjede(p: np.ndarray, kjede: np.ndarray):
+    """Nærmeste punkt på kjeden for hvert punkt. Gir avstand, fotpunkt, stasjon langs kjeden,
+    om punktet ligger til venstre, og om fotpunktet er en av kjedens to ender."""
+    best = np.full(len(p), 1e9)
+    fot = np.zeros((len(p), 2))
+    stasjon = np.zeros(len(p))
+    venstre = np.zeros(len(p), dtype=bool)
+    s0 = 0.0
+    for a, b in zip(kjede[:-1], kjede[1:]):
+        ab = b - a
+        lengde = float(np.linalg.norm(ab))
+        t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
+        q = a + t[:, None] * ab
+        dist = np.linalg.norm(p - q, axis=1)
+        kryss = ab[0] * (p[:, 1] - a[1]) - ab[1] * (p[:, 0] - a[0])
+        naer = dist < best
+        fot[naer], stasjon[naer], venstre[naer] = q[naer], s0 + t[naer] * lengde, kryss[naer] > 0
+        best = np.minimum(best, dist)
+        s0 += lengde
+    ende = (stasjon <= 1e-6) | (stasjon >= s0 - 1e-6)
+    return best, fot, stasjon, venstre, ende
+
+
+def mot_mur(modell: dict, t: dict, hoyder) -> dict:
+    """Legger terrengkanten inn mot støttemurene.
+
+    Rutenettet følger ikke murene. Der en mur går på skrå gjennom rutene, går spranget mellom
+    nivåene i trapp, og de skrå trekantene stikker ut foran muren som sagtenner. Der muren står
+    innenfor tomtegrensen, går platået dessuten forbi muren og faller først ved grensen.
+
+    1. Punkter på lav side av en mur som har fått murens eget platånivå, regnes som terrenget
+       utenfor. Muren holder platået: overkant mur er platånivå, og høyden er ned til
+       eksisterende terreng (modelldataene, "murer").
+    2. Hjørnene i trekanter som går på tvers av et sprang ved en mur, flyttes vannrett inn til
+       murens midtlinje. Høyden regnes på nytt i det nye punktet med samme regel som ellers.
+       Platåene er dermed flate helt inn til muren på begge sider.
+    3. Trekantene som da står loddrett inne i muren, fjernes der muren dekker dem i hele høyden.
+
+    Ingen nivåer endres og murene røres ikke. Rekkevidden er to og tre ruter i rutenettet.
+    """
+    tomt, tr, mm = modell["tomt"], modell["terreng"], modell["murer"]
+    steg = tr["rutenett_m"]
+    lengst, utenfor = 2 * steg, 3 * steg
+    p, flater = t["p"].copy(), t["flater"]
+    inne, er_ovre = t["inne"].copy(), t["er_ovre"]
+    klasse = lambda: np.where(inne, np.where(er_ovre, 2, 1), 0)   # 0 utenfor, 1 nedre platå, 2 øvre platå
+
+    n = len(p)
+    avst = np.full(n, 1e9)
+    fot, stasjon = np.zeros((n, 2)), np.zeros(n)
+    ende, kjede_nr = np.zeros(n, dtype=bool), np.full(n, -1)
+    kjeder = []
+    for nr, kj in enumerate(tomt["murlinjer"]):
+        spes = mm[kj["kjede"]]
+        d, f, s, venstre, e = langs_kjede(p, np.array(kj["punkter"]))
+        kjeder.append((spes, d, venstre, e))
+        naer = d < avst
+        avst[naer], fot[naer], stasjon[naer], ende[naer], kjede_nr[naer] = d[naer], f[naer], s[naer], e[naer], nr
+
+    # 1. Platå på feil side av muren
+    omklassifisert = np.zeros(n, dtype=bool)
+    for nr, (spes, d, venstre, e) in enumerate(kjeder):
+        eget = next((k for k, niva in ((1, tr["plata_nedre"]), (2, tr["plata_ovre"])) if abs(spes["topp_kote"] - niva) < 1e-6), None)
+        if eget is None:
+            continue
+        ved = (d <= 2 * utenfor) & ~e & (klasse() == eget)
+        hoy_venstre = venstre[ved].sum() * 2 >= ved.sum()
+        feil = (kjede_nr == nr) & (d <= utenfor) & ~e & (klasse() == eget) & (venstre != hoy_venstre)
+        inne[feil] = False
+        omklassifisert |= feil
+
+    # 2. Hjørnene i sprangtrekantene flyttes inn til murens midtlinje
+    kf = klasse()[flater]
+    sprang = np.unique(flater[kf.max(axis=1) != kf.min(axis=1)])
+    flytt = np.zeros(n, dtype=bool)
+    flytt[sprang[(avst[sprang] <= lengst) & ~ende[sprang]]] = True
+    # Ved enden av en mur kan en trekant bli vrengt når to av hjørnene flyttes. De hjørnene blir stående.
+    while True:
+        v2 = np.where(flytt[:, None], fot, p)[flater]
+        k1, k2 = v2[:, 1] - v2[:, 0], v2[:, 2] - v2[:, 0]
+        vrengt = (k1[:, 0] * k2[:, 1] - k1[:, 1] * k2[:, 0] < -1e-9) & ~flytt[flater].all(axis=1)
+        if not vrengt.any():
+            break
+        flytt[flater[vrengt]] = False
+    lengste_flytting = float(avst[flytt].max()) if flytt.any() else 0.0
+    p[flytt] = fot[flytt]
+
+    endret = flytt | omklassifisert
+    eks, ny, plata = t["eks"].copy(), t["ny"].copy(), t["plata"].copy()
+    eks[endret], ny[endret], plata[endret] = hoyder(p[endret], inne[endret], er_ovre[endret], t["ovre_bak"][endret])
+
+    # 3. Loddrette trekanter inne i muren, og trekanter uten areal
+    topp = np.array([mm[kj["kjede"]]["topp_kote"] for kj in tomt["murlinjer"]])[kjede_nr]
+    hoyde = np.zeros(n)
+    for nr, kj in enumerate(tomt["murlinjer"]):
+        hs = np.array(mm[kj["kjede"]]["hoyde"])
+        hoyde[kjede_nr == nr] = np.interp(stasjon[kjede_nr == nr], hs[:, 0], hs[:, 1]) / 1000.0
+    i_mur = flytt & (ny <= topp + 0.005) & (ny >= topp - hoyde - 0.3 - 0.005)   # murens bunn som i murer()
+    loddrett = flytt[flater].all(axis=1)
+    skjult = loddrett & i_mur[flater].all(axis=1) & (kjede_nr[flater].min(axis=1) == kjede_nr[flater].max(axis=1))
+    v3 = np.column_stack([p, ny])[flater]
+    areal = np.linalg.norm(np.cross(v3[:, 1] - v3[:, 0], v3[:, 2] - v3[:, 0]), axis=1) / 2
+    behold = ~skjult & (areal > 1e-9)
+    info = {"omklassifisert": int(omklassifisert.sum()), "flyttet": int(flytt.sum()), "lengste_flytting_m": round(lengste_flytting, 3),
+            "loddrett": int(loddrett.sum()), "fjernet_i_mur": int(skjult.sum()), "fjernet_uten_areal": int((~skjult & (areal <= 1e-9)).sum()),
+            "loddrett_beholdt": int((loddrett & behold).sum())}
+    return {**t, "p": p, "eks": eks, "ny": ny, "plata": plata, "inne": inne, "flater": flater[behold], "mot_mur": info}
+
+
+def terreng(modell: dict, kant_mot_mur: bool = False):
+    """Terrenget på tomta som rutenett. Med kant_mot_mur legges kanten inn mot støttemurene
+    (mot_mur). Uten er rutenettet regelmessig, slik de andre skriptene forventer."""
     tomt, tr = modell["tomt"], modell["terreng"]
     grense = np.array(tomt["grense"])
     m, steg = tr["margin_m"], tr["rutenett_m"]
@@ -435,24 +546,17 @@ def terreng(modell: dict):
     _, unike = np.unique(np.round(pkt[:, :2], 1), axis=0, return_index=True)
     pkt = pkt[np.sort(unike)]
     rbf = RBFInterpolator(pkt[:, :2], pkt[:, 2], kernel="linear", smoothing=0.05)
-    eks = np.clip(rbf(p), pkt[:, 2].min(), pkt[:, 2].max())
 
     # Nytt terreng: to platåer innenfor tomtegrensen
     inne = Polygon(grense).contains_points(p)
     ovre_hus = next(b for b in tomt["bygg"] if b["id"] == "hus-ovre")
     o = np.array(ovre_hus["origo_utm"])
     lx = (p - o) @ np.array(ovre_hus["x_retning"])
-    ly = (p - o) @ np.array(ovre_hus["y_retning"])
     ost = np.array(next(k for k in tomt["murlinjer"] if k["kjede"] == "ost")["punkter"])
     bak_y = tr["bakkant"]["lokal_y_m"]
     stig = tr["bakkant"]["skraning_stigning"]
     er_ovre = venstre_for(p, ost) & (lx <= tr["ovre_grense_lokal_x_m"])
-    niva = np.where(er_ovre, tr["plata_ovre"], tr["plata_nedre"])
-    bak = ly > bak_y
-    niva_bak = np.where(lx <= tr["ovre_grense_lokal_x_m"], tr["plata_ovre"], tr["plata_nedre"])
-    db = np.maximum(ly - bak_y, 0)
-    skraning = np.where(eks >= niva_bak, np.minimum(eks, niva_bak + stig * db), np.maximum(eks, niva_bak - stig * db))
-    ny = np.where(bak, skraning, niva)
+    ovre_bak = lx <= tr["ovre_grense_lokal_x_m"]
 
     # Myk overgang mot eksisterende terreng der grensen ikke har mur
     murpkt = [np.array(k["punkter"]) for k in tomt["murlinjer"]]
@@ -463,17 +567,32 @@ def terreng(modell: dict):
         prover = np.linspace(a, b, 7)
         if np.mean(avstand_til_segmenter(prover, murseg) < 1.2) < 0.5:
             myke.append((a, b))
-    w = np.clip(avstand_til_segmenter(p, myke) / tr["overgang_ved_grense_m"], 0, 1)
-    ny = eks + (ny - eks) * w
-    ny = np.where(inne, ny, eks)
-    plata = inne & ~bak & (w > 0.99)
+
+    def hoyder(q, inne, er_ovre, ovre_bak):
+        """Eksisterende og nytt terreng i punktene q. Hvilken side av murene og grensen et punkt
+        hører til, gis inn, så et punkt som ligger på en mur, beholder siden sin."""
+        eks = np.clip(rbf(q), pkt[:, 2].min(), pkt[:, 2].max())
+        ly = (q - o) @ np.array(ovre_hus["y_retning"])
+        niva = np.where(er_ovre, tr["plata_ovre"], tr["plata_nedre"])
+        bak = ly > bak_y
+        niva_bak = np.where(ovre_bak, tr["plata_ovre"], tr["plata_nedre"])
+        db = np.maximum(ly - bak_y, 0)
+        skraning = np.where(eks >= niva_bak, np.minimum(eks, niva_bak + stig * db), np.maximum(eks, niva_bak - stig * db))
+        ny = np.where(bak, skraning, niva)
+        w = np.clip(avstand_til_segmenter(q, myke) / tr["overgang_ved_grense_m"], 0, 1)
+        ny = eks + (ny - eks) * w
+        ny = np.where(inne, ny, eks)
+        return eks, ny, inne & ~bak & (w > 0.99)
+
+    eks, ny, plata = hoyder(p, inne, er_ovre, ovre_bak)
 
     # Trekantnett
     nx, nn = len(e), len(n)
     idx = np.arange(nx * nn).reshape(nn, nx)
     a, b, c, d_ = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
     flater = np.vstack([np.column_stack([a, b, c]), np.column_stack([a, c, d_])])
-    return {"p": p, "eks": eks, "ny": ny, "flater": flater, "plata": plata, "inne": inne}
+    t = {"p": p, "eks": eks, "ny": ny, "flater": flater, "plata": plata, "inne": inne, "er_ovre": er_ovre, "ovre_bak": ovre_bak}
+    return mot_mur(modell, t, hoyder) if kant_mot_mur else t
 
 
 def murer(modell: dict, d: Deler):
@@ -529,10 +648,14 @@ def bygg(modell: dict, terrengvariant: str = "nytt", med_terreng: bool = True) -
     for (_, mat, kilde), (v, f) in md.nett_gruppert().items():
         ut[f"murer__ute__{mat}__{kilde}"] = (v, f, mat)
     if med_terreng:
-        t = terreng(modell)
+        t = terreng(modell, kant_mot_mur=terrengvariant == "nytt")
         z = t["ny"] if terrengvariant == "nytt" else t["eks"]
         v = til_modell(modell, t["p"][:, 0], t["p"][:, 1], z)
         if terrengvariant == "nytt":
+            i = t["mot_mur"]
+            print(f"Terrengkant mot mur: {i['flyttet']} punkter flyttet inn til murens midtlinje (lengst {i['lengste_flytting_m']:.2f} m), "
+                  f"{i['omklassifisert']} punkter utenfor mur satt til eksisterende terreng, "
+                  f"{i['fjernet_i_mur']} trekanter inne i muren fjernet, {i['loddrett_beholdt']} loddrette beholdt")
             pf = t["plata"][t["flater"]].all(axis=1)
             ut["terreng__ute__plata__plata"] = (v, t["flater"][pf], "plata")
             ut["terreng__ute__terreng__terreng"] = (v, t["flater"][~pf], "terreng")
