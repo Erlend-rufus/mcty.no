@@ -1,0 +1,1 @@
+Make this 3D render look like a real photograph. Keep the composition and every object exactly where it is, with identical outlines. Only improve materials, textures and lighting realism. Norwegian west coast heathland, grey gneiss bedrock, heather, pine trees, late afternoon light.
