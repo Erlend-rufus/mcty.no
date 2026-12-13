@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kontrollbilder for Fase C: renderingene fra den kanoniske scenen ved siden av dagens stillbilder.
 
-    python3 docs/3d-geitevikja/tools/scene/lag_kontroll.py <mappe med renderinger> [--tekst "Fase C, Cycles ..."]
+    python3 docs/3d-geitevikja/tools/scene/lag_kontroll.py <mappe med renderinger> [--tekst "..."]
 
 Leser <mappe>/<id>.png for hvert stillbilde som finnes (fra-sjosiden, fugleperspektiv, fra-vika og andre id-er
 i film.stills), og skriver til docs/3d-geitevikja/kontroll/:
@@ -10,6 +10,7 @@ i film.stills), og skriver til docs/3d-geitevikja/kontroll/:
 Alle filene holdes under 1 MB.
 """
 import argparse
+import json
 import os
 import sys
 
@@ -40,10 +41,21 @@ def lagre(im, sti, grense=1_000_000):
     raise SystemExit(f"{sti} ble over {grense} byte")
 
 
+def tekst_fra_sidefil(png):
+    """Bildetekst med kvalitet og solas klokkeslett, lest fra <bilde>.json som render_scene.py skriver."""
+    try:
+        with open(png[:-4] + ".json", encoding="utf-8") as fh:
+            j = json.load(fh)
+        klokke = j["soltid"][11:16].replace(":", ".")
+        return f"Fase C, Cycles ({j['kvalitet']}): den målte scenen, sol kl. {klokke}. Illustrasjon"
+    except (OSError, KeyError, ValueError):
+        return "Fase C, Cycles: den målte scenen. Illustrasjon"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("mappe")
-    ap.add_argument("--tekst", default="Fase C, Cycles: den målte scenen. Illustrasjon")
+    ap.add_argument("--tekst", help="bildetekst under renderingen. Standard lages fra sidefilen (kvalitet og soltid)")
     a = ap.parse_args()
     os.makedirs(KONTROLL, exist_ok=True)
     f = skrift(19)
@@ -66,7 +78,7 @@ def main():
         ark.paste(hoyre.convert("RGB"), (B + SKILLE, 0))
         d = ImageDraw.Draw(ark)
         d.text((10, H + 10), f"Dagens stillbilde (assets/3d/stills/{id_}.jpg)", fill=(242, 240, 234), font=f)
-        d.text((B + SKILLE + 10, H + 10), a.tekst, fill=(242, 240, 234), font=f)
+        d.text((B + SKILLE + 10, H + 10), a.tekst or tekst_fra_sidefil(os.path.join(a.mappe, fil)), fill=(242, 240, 234), font=f)
         q = lagre(ark, os.path.join(KONTROLL, f"faseC-sammenligning-{id_}.jpg"))
         print(f"faseC-sammenligning-{id_}.jpg (kvalitet {q})")
 
