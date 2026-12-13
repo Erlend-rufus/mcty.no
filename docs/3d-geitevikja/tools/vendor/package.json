@@ -1,0 +1,9 @@
+{
+  "name": "mcty-three-viser",
+  "private": true,
+  "description": "Bygger assets/3d/vendor/three-viser.min.js. Se bygg.sh.",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
