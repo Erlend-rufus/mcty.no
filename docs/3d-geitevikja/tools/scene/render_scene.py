@@ -40,6 +40,8 @@ def apne(blend=None):
     blend = blend or BLEND
     if os.path.abspath(bpy.data.filepath or "") != os.path.abspath(blend):
         bpy.ops.wm.open_mainfile(filepath=blend)
+        import omgivelser
+        omgivelser.dis_uten_lyskilde()           # retter scenefiler bygget før dette ble lagt inn
     return bpy.context.scene
 
 
