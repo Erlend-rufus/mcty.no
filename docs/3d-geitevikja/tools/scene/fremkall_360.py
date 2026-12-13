@@ -29,6 +29,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 
@@ -301,16 +302,101 @@ def les_meta(inn, pid):
         return json.load(f)
 
 
+STRIMMEL = re.compile(r"^(.+)\.s(\d+)av(\d+)\.json$")
+
+
+def strimler(inn, pid):
+    """Strimlene et bilde er rendret i: liste av (meta, sti til EXR) fra venstre mot høyre. Tom hvis de ikke er komplette."""
+    funnet = {}
+    for f in os.listdir(inn):
+        m = STRIMMEL.match(f)
+        if m and m.group(1) == pid and os.path.exists(os.path.join(inn, f[:-5] + ".exr")):
+            funnet.setdefault(int(m.group(3)), {})[int(m.group(2))] = f
+    for n in sorted(funnet, reverse=True):
+        if len(funnet[n]) == n:
+            deler = []
+            for k in range(n):
+                with open(os.path.join(inn, funnet[n][k]), encoding="utf-8") as f:
+                    deler.append((json.load(f), os.path.join(inn, funnet[n][k][:-5] + ".exr")))
+            return deler
+    return []
+
+
 def ferdige(inn):
-    return sorted(f[:-5] for f in os.listdir(inn) if f.endswith(".json") and os.path.exists(os.path.join(inn, f[:-5] + ".exr")))
+    """Punktene som er ferdig rendret, som ett bilde eller som et komplett sett strimler."""
+    ut = set()
+    for f in os.listdir(inn):
+        m = STRIMMEL.match(f)
+        if m:
+            if strimler(inn, m.group(1)):
+                ut.add(m.group(1))
+        elif f.endswith(".json") and not f.endswith(".kanon.json") and os.path.exists(os.path.join(inn, f[:-5] + ".exr")):
+            ut.add(f[:-5])
+    return sorted(ut)
+
+
+def les_bilde(inn, pid):
+    """Gir (meta, lineært bilde med overlappet på). Strimler settes sammen, med overtoning der de overlapper."""
+    deler = strimler(inn, pid)
+    hel_fil = os.path.join(inn, pid + ".json")
+    if os.path.exists(hel_fil) and os.path.exists(os.path.join(inn, pid + ".exr")):
+        hel_meta = les_meta(inn, pid)
+        if not deler or hel_meta.get("rendret", "") >= max(m.get("rendret", "") for m, _ in deler):
+            return hel_meta, les_exr(os.path.join(inn, pid + ".exr"))
+    if not deler:
+        raise RuntimeError(f"{pid}: fant verken bildet eller et komplett sett strimler i {inn}")
+    meta = dict(deler[0][0])
+    for nokkel in ("scene_bygget", "kvalitet", "px", "kant", "midt_retning", "straler"):
+        if any(m.get(nokkel) != meta.get(nokkel) for m, _ in deler):
+            raise RuntimeError(f"{pid}: strimlene er ikke rendret likt ({nokkel})")
+    (b, h), kant, n = meta["px"], int(meta["kant"]), len(deler)
+    hel = np.zeros((h, b, 3), dtype=np.float32)
+    vekt = np.zeros(b, dtype=np.float32)
+    # Naboer overlapper med 2 * kant kolonner. Midt i overlappet tones den ene over i den andre.
+    rampe = np.clip((np.arange(2 * kant) + 0.5 - kant / 2) / max(kant, 1), 0.0, 1.0).astype(np.float32)
+    for k, (m, sti) in enumerate(deler):
+        x0, x1 = m["strimmel_px"]
+        d = les_exr(sti)
+        if d.shape[:2] != (h, x1 - x0):
+            raise RuntimeError(f"{pid}: strimmel {k} er {d.shape[1]} x {d.shape[0]}, ventet {x1 - x0} x {h}")
+        v = np.ones(x1 - x0, dtype=np.float32)
+        if kant and k > 0:
+            v[:2 * kant] = rampe
+        if kant and k < n - 1:
+            v[-2 * kant:] = rampe[::-1]
+        hel[:, x0:x1] += d * v[None, :, None]
+        vekt[x0:x1] += v
+    hel /= np.maximum(vekt, 1e-6)[None, :, None]
+    meta["sekunder"] = round(sum(float(m.get("sekunder", 0.0)) for m, _ in deler), 1)
+    meta["rendret"] = max(m.get("rendret", "") for m, _ in deler)
+    meta["strimler"] = n
+    meta.pop("strimmel", None)
+    meta.pop("strimmel_px", None)
+    return meta, hel
+
+
+def skjaer_overlapp(hel, kant):
+    """Skjærer bort overlappet på hver side, og toner de to versjonene av kolonnene nærmest sømmen over i hverandre.
+
+    Kolonnene i overlappet er rendret to ganger: én gang innenfor bildet, og én gang som overlapp på motsatt side.
+    Støyfjerneren har sett litt ulike omgivelser i de to, så de er ikke helt like. Nærmest sømmen veier begge
+    versjonene likt, og lenger inn overtar kolonnen innenfor bildet. Da henger bildet sammen over sømmen.
+    """
+    if not kant:
+        return hel
+    b = hel.shape[1] - 2 * kant
+    ut = hel[:, kant:kant + b].copy()
+    m = kant // 2
+    if m:
+        w = (0.5 * (1.0 - (np.arange(m) + 0.5) / m)).astype(np.float32)[None, :, None]   # vekten til den andre versjonen
+        ut[:, :m] = ut[:, :m] * (1.0 - w) + hel[:, kant + b:kant + b + m] * w
+        ut[:, b - m:] = ut[:, b - m:] * (1.0 - w[:, ::-1]) + hel[:, kant - m:kant] * w[:, ::-1]
+    return ut
 
 
 def fremkall_ett(inn, pid, a):
-    meta = les_meta(inn, pid)
-    lin = les_exr(os.path.join(inn, pid + ".exr"))
-    kant = int(meta.get("kant", 0))
-    if kant:
-        lin = lin[:, kant:-kant]
+    meta, lin = les_bilde(inn, pid)
+    lin = skjaer_overlapp(lin, int(meta.get("kant", 0)))
     h, b = lin.shape[:2]
     if b != 2 * h:
         raise RuntimeError(f"{pid}: {b} x {h} er ikke 2:1 etter at overlappen er skåret bort")
@@ -368,6 +454,7 @@ def fremkall_ett(inn, pid, a):
         "kvalitet": meta.get("kvalitet"),
         "straler": meta.get("straler"),
         "sekunder": meta.get("sekunder"),
+        "strimler": meta.get("strimler", 1),
         "eksponering": round(visning["eksponering"], 2),
         "utjevning": round(styrke, 2),
         "loft_median_trinn": round(loft, 2),
@@ -420,7 +507,9 @@ def fremkall(a):
 
 def liste(a):
     for pid in ferdige(a.inn):
-        m = les_meta(a.inn, pid)
+        deler = strimler(a.inn, pid)
+        m = les_meta(a.inn, pid) if os.path.exists(os.path.join(a.inn, pid + ".json")) else dict(
+            deler[0][0], sekunder=sum(d.get("sekunder", 0) for d, _ in deler))
         print(f"{pid:26s} {m.get('kvalitet', ''):8s} {m['px'][0]}x{m['px'][1]} {m.get('sekunder', 0) / 60:6.1f} min  {m.get('rendret', '')}")
 
 

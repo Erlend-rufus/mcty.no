@@ -269,7 +269,15 @@ def rendre(a):
     p = dict(p, retning=midtretning(blikk, None if sol is None else float(sol)))
     b, h, kant = sett_kamera(sc, p, px)
     os.makedirs(a.ut, exist_ok=True)
-    sti = os.path.join(a.ut, p["id"] + ".exr")
+    strimmel = None
+    if a.strimmel:
+        strimmel = tuple(int(v) for v in a.strimmel.split("/"))
+        if len(strimmel) != 2 or not 0 <= strimmel[0] < strimmel[1] or px % strimmel[1]:
+            sys.exit("--strimmel k/n: k fra 0 til n - 1, og bredden %d må gå opp i n" % px)
+        if render_scene is None:
+            sys.exit("--strimmel krever den kanoniske scenen")
+    navn = p["id"] + (".s%dav%d" % strimmel if strimmel else "")
+    sti = os.path.join(a.ut, navn + ".exr")
     info = {
         "id": p["id"], "navn": p["navn"], "gruppe": p["gruppe"], "inne": p["inne"],
         "utsiktspunkt": p.get("utsiktspunkt"),
@@ -278,6 +286,10 @@ def rendre(a):
         "start_retning": round(blikk, 3), "start_helning": round(p.get("helning", 0.0), 1),
         "px": [b, h], "kant": kant, "kvalitet": a.kvalitet,
     }
+    if strimmel:
+        # Kolonnene strimmelen dekker i det brede bildet (med overlapp på begge sider), fra og med, til.
+        x0 = strimmel[0] * px // strimmel[1]
+        info["strimmel"], info["strimmel_px"] = list(strimmel), [x0, x0 + px // strimmel[1] + 2 * kant]
     if render_scene is not None:
         sek = _rendre_kanonisk(a, sc, render_scene, p, sk, (b, h), sti, info)
     else:
@@ -299,9 +311,46 @@ def rendre(a):
         "sol_asimut": None if sol is None else round(float(sol), 2),
         "rendret": time.strftime("%Y-%m-%dT%H:%M:%S"),
     })
-    with open(os.path.join(a.ut, p["id"] + ".json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(a.ut, navn + ".json"), "w", encoding="utf-8") as f:
         json.dump(info, f, indent=1, ensure_ascii=False)
-    print("rendret %s: %d x %d, %.0f s" % (sti, b, h, sek), flush=True)
+    print("rendret %s: %d x %d%s, %.0f s" % (sti, b, h, " (strimmel %d av %d)" % (strimmel[0] + 1, strimmel[1]) if strimmel else "", sek), flush=True)
+
+
+def symmetrisk_glass():
+    """Lar glasset speile likt fra begge sider. Returnerer navnene på materialene som ble endret.
+
+    Rutene i scenen er tynne bokser, og glasset er en blanding av gjennomsiktig og blankt, styrt av
+    Fresnel-noden. Noden regner baksiden av en flate som overgangen fra glass til luft. Strålen som
+    har gått inn i ruta treffer den andre siden innenfra, og mer enn 41,8 grader fra flatens normal
+    blir det totalrefleksjon: ruta slipper ingenting gjennom, og blir en mørk, skarpt avgrenset
+    sirkel rundt punktet rett foran kameraet. I et 360-bilde ser en alltid glass i slike vinkler.
+    Her byttes noden mot samme kurve regnet fra vinkelen alene (Schlicks tilnærming), så ruta er
+    like gjennomsiktig og like blank fra begge sider. Endringen gjelder bare denne renderingen.
+    """
+    import bpy
+    endret = []
+    for m in bpy.data.materials:
+        nt = m.node_tree
+        if nt is None or not any(n.bl_idname == "ShaderNodeBsdfTransparent" for n in nt.nodes):
+            continue
+        for fr in [n for n in nt.nodes if n.bl_idname == "ShaderNodeFresnel" and n.outputs[0].links]:
+            ior = float(fr.inputs["IOR"].default_value)
+            f0 = ((ior - 1.0) / (ior + 1.0)) ** 2
+            lw = nt.nodes.new("ShaderNodeLayerWeight")       # Facing: 1 - |cos| av vinkelen mot normalen
+            lw.inputs["Blend"].default_value = 0.5
+            pot = nt.nodes.new("ShaderNodeMath")
+            pot.operation = "POWER"
+            pot.inputs[1].default_value = 5.0
+            nt.links.new(lw.outputs["Facing"], pot.inputs[0])
+            sch = nt.nodes.new("ShaderNodeMath")
+            sch.operation = "MULTIPLY_ADD"                   # f0 + (1 - f0) * (1 - |cos|)^5
+            sch.inputs[1].default_value = 1.0 - f0
+            sch.inputs[2].default_value = f0
+            nt.links.new(pot.outputs[0], sch.inputs[0])
+            for lenke in list(fr.outputs[0].links):
+                nt.links.new(sch.outputs[0], lenke.to_socket)
+            endret.append(m.name)
+    return sorted(set(endret))
 
 
 def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
@@ -345,6 +394,8 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
             "styrke": float(glod.inputs["Strength"].default_value),
             "storrelse": float(glod.inputs["Size"].default_value),
         }
+    if a.glass == "symmetrisk":
+        info["glass_symmetrisk"] = symmetrisk_glass()
     if a.cycles:
         # Enkeltinnstillinger i Cycles, til målinger: navn=verdi,navn=verdi
         import ast
@@ -361,6 +412,11 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
         r.use_border, r.use_crop_to_border = True, True
         r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0, x1, 1.0 - y1, 1.0 - y0
         info["utsnitt"] = [x0, x1, y0, y1]
+    elif info.get("strimmel"):
+        # En loddrett strimmel av bildet. Litt over hele piksler, så avrundingen i Blender treffer riktig kolonne.
+        x0, x1 = info["strimmel_px"]
+        r.use_border, r.use_crop_to_border = True, True
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (x0 + 0.01) / px[0], (x1 + 0.01) / px[0], 0.0, 1.0
     else:
         r.use_border = False
     if a.lagre_blend:
@@ -371,6 +427,10 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
     for_ = (im.file_format, im.color_mode, im.color_depth)
     im.file_format, im.color_mode, im.color_depth, im.exr_codec = "OPEN_EXR", "RGB", "16", "ZIP"
     bpy.data.images["Render Result"].save_render(sti, scene=sc)
+    if info.get("strimmel"):
+        bredde = bpy.data.images["Render Result"].size[0]
+        if bredde != info["strimmel_px"][1] - info["strimmel_px"][0]:
+            sys.exit("Strimmelen ble %d piksler bred, ventet %d" % (bredde, info["strimmel_px"][1] - info["strimmel_px"][0]))
     im.file_format = for_[0]
     im.color_mode, im.color_depth = for_[1], for_[2]
     info["visning"] = {"transform": vs.view_transform, "look": vs.look, "eksponering": round(eksponering, 3)}
@@ -382,26 +442,35 @@ def _rendre_kanonisk(a, sc, rs, p, sk, px, sti, info):
 # ---------------------------------------------------------------- kø
 
 def ko(a):
-    """Rendrer alle punktene, ett om gangen. Låsen tas per bilde, så andre slipper til mellom bildene."""
+    """Rendrer alle punktene, ett om gangen. Låsen tas per bilde, så andre slipper til mellom bildene.
+
+    Med --strimler n deles hvert bilde i n loddrette strimler som rendres hver for seg og settes sammen av
+    fremkall_360.py. Da slipper andre til oftere, minnebruken faller, og et avbrutt bilde mister bare én strimmel.
+    """
     modell = les_modell()
     ids = [p["id"] for p in punkter(modell)]
     if a.punkt:
         ids = [i for i in ids if i in a.punkt.split(",")]
     logg = os.path.join(a.ut, "ko.log")
     os.makedirs(a.ut, exist_ok=True)
-    for i in ids:
-        sidefil = os.path.join(a.ut, i + ".json")
-        if os.path.exists(sidefil) and os.path.exists(os.path.join(a.ut, i + ".exr")) and not a.tving:
+    n = a.strimler or 1
+    for i, k in [(i, k) for i in ids for k in range(n)]:
+        navn = i + (".s%dav%d" % (k, n) if n > 1 else "")
+        merke = navn if n == 1 else "%s, strimmel %d av %d" % (i, k + 1, n)
+        sidefil = os.path.join(a.ut, navn + ".json")
+        if os.path.exists(sidefil) and os.path.exists(os.path.join(a.ut, navn + ".exr")) and not a.tving:
             gammel = json.load(open(sidefil, encoding="utf-8"))
             if gammel.get("kvalitet") == a.kvalitet and gammel.get("scene_endret") == time.strftime(
                     "%Y-%m-%dT%H:%M:%S", time.localtime(os.path.getmtime(a.blend))):
-                print("hopper over", i, "(ferdig)", flush=True)
+                print("hopper over", merke, "(ferdig)", flush=True)
                 continue
         kmd = ["flock", LAS, sys.executable, os.path.abspath(__file__), "rendre", "--punkt", i,
                "--kvalitet", a.kvalitet, "--blend", a.blend, "--ut", a.ut]
+        if n > 1:
+            kmd += ["--strimmel", "%d/%d" % (k, n)]
         for flagg, verdi in (("--px", a.px), ("--straler", a.straler), ("--terskel", a.terskel),
                              ("--scenekode", a.scenekode), ("--eksponering", a.eksponering), ("--glod", a.glod),
-                             ("--cycles", a.cycles)):
+                             ("--cycles", a.cycles), ("--glass", a.glass)):
             if verdi:
                 kmd += [flagg, str(verdi)]
         t0 = time.time()
@@ -409,7 +478,8 @@ def ko(a):
             f.write("\n=== %s %s\n" % (time.strftime("%H:%M:%S"), " ".join(kmd)))
             f.flush()
             kode = subprocess.call(kmd, stdout=f, stderr=subprocess.STDOUT, cwd=ROT)
-        print("%s: %s etter %.0f s (medregnet venting på låsen)" % (i, "ferdig" if kode == 0 else "FEIL %d" % kode, time.time() - t0), flush=True)
+        print("%s %s: %s etter %.0f s (medregnet venting på låsen)" % (
+            time.strftime("%H:%M:%S"), merke, "ferdig" if kode == 0 else "FEIL %d" % kode, time.time() - t0), flush=True)
 
 
 # ---------------------------------------------------------------- kontroll av retningen
@@ -515,6 +585,8 @@ def main():
         s.add_argument("--glod", choices=("egen", "kanon"), default="egen",
                        help="egen: scenens glød slås av og legges på av fremkall_360.py. kanon: scenens egen glød")
         s.add_argument("--cycles", help="navn=verdi,navn=verdi: enkeltinnstillinger i Cycles, til målinger")
+        s.add_argument("--glass", choices=("symmetrisk", "kanon"), default="symmetrisk",
+                       help="symmetrisk: glasset speiler likt fra begge sider, se symmetrisk_glass(). kanon: som i scenen")
 
     r = sub.add_parser("rendre", help="ett punkt")
     felles(r)
@@ -522,11 +594,13 @@ def main():
     r.add_argument("--lagre-blend", help="lagre en kopi av scenen slik den rendres, til feilsøking")
     r.add_argument("--flytt", help="x,y,z i scenens akser: prøv et annet ståsted uten å endre modelldataene")
     r.add_argument("--utsnitt", help="x0,x1,y0,y1 som brøker av bildet: rendre bare en del, for å måle tid og støy")
+    r.add_argument("--strimmel", help="k/n: rendre strimmel k (fra 0) av n loddrette strimler, med overlapp mot naboene")
     r.set_defaults(f=rendre)
     q = sub.add_parser("ko", help="alle punktene, ett om gangen under låsen")
     felles(q)
     q.add_argument("--punkt", help="kommaliste, ellers alle")
     q.add_argument("--tving", action="store_true", help="rendre også punkter som er ferdige")
+    q.add_argument("--strimler", type=int, help="del hvert bilde i så mange loddrette strimler")
     q.set_defaults(f=ko)
     t = sub.add_parser("retningstest", help="kontroller at retning og søm stemmer med visningen")
     t.add_argument("--ut", default=os.path.join(tempfile.gettempdir(), "mcty-360-retningstest"))
