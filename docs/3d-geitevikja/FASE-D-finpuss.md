@@ -354,8 +354,8 @@ scenen er rendret med samme innstillinger.
   for andre eller tredje gang i samme Python-prosess. Det skjedde både i den nye scenen og i
   den låste, så det skyldes ikke endringene her. Én gang endte samme forløp med
   segmenteringsfeil. Med én prosess per kamera gikk alle kjøringene bra.
-  Årsaken er ikke funnet. Inntil den er det, bør `render_scene.render()` brukes med én prosess
-  per soltid, og med tidsgrense.
+  Årsaken er funnet og rettet i etterkant: materialene med dis var lyskilder i lystreet. Se
+  `FASE-D-lystre.md`.
 - **Nodetest uten lås.** Materialene ble én gang bygget i minnet uten scenen og uten rendering,
   for å finne feil før en låst kjøring (392 MB toppminne, ingen filer skrevet). All bygging av
   scenen, all rendering og all pakking har gått under `render.lock`.
