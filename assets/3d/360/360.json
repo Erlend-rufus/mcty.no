@@ -76,29 +76,63 @@
      "fil": "hus-nedre-a-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 12620,
+     "byte": 13364,
      "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 59146,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 190370,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 412704,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-stue-8192-0-0.webp",
+       "hus-nedre-a-stue-8192-0-1.webp",
+       "hus-nedre-a-stue-8192-0-2.webp",
+       "hus-nedre-a-stue-8192-0-3.webp",
+       "hus-nedre-a-stue-8192-1-0.webp",
+       "hus-nedre-a-stue-8192-1-1.webp",
+       "hus-nedre-a-stue-8192-1-2.webp",
+       "hus-nedre-a-stue-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 94.3,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 231.5,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
-   "loft_median_trinn": 2.69,
+   "loft_median_trinn": 2.67,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.148,
+    1.149,
     1.0,
-    0.579
+    0.574
    ],
    "som": {
-    "sprang": 0.1214,
-    "nabokolonner": 0.0197,
-    "andel_storre": 0.076
+    "sprang": 0.0065,
+    "nabokolonner": 0.0044,
+    "andel_storre": 0.326
    }
   },
   {
@@ -452,15 +486,49 @@
      "fil": "ute-tomta-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 29346,
+     "byte": 38606,
      "kvalitet": 80
+    },
+    {
+     "fil": "ute-tomta-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 293136,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-tomta-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 932854,
+     "kvalitet": 88
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2933086,
+     "kvalitet": 88,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-tomta-8192-0-0.webp",
+       "ute-tomta-8192-0-1.webp",
+       "ute-tomta-8192-0-2.webp",
+       "ute-tomta-8192-0-3.webp",
+       "ute-tomta-8192-1-0.webp",
+       "ute-tomta-8192-1-1.webp",
+       "ute-tomta-8192-1-2.webp",
+       "ute-tomta-8192-1-3.webp"
+      ]
+     }
     }
    ],
-   "test": true,
+   "test": false,
    "rendret": "2026-12-13",
-   "kvalitet": "prove",
-   "straler": 24,
-   "sekunder": 66.4,
+   "kvalitet": "gpu",
+   "straler": 128,
+   "sekunder": 139.5,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -468,9 +536,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.1031,
-    "nabokolonner": 0.0839,
-    "andel_storre": 0.337
+    "sprang": 0.0989,
+    "nabokolonner": 0.0796,
+    "andel_storre": 0.299
    }
   }
  ]

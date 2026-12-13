@@ -85,7 +85,7 @@ en_rekke() {            # $1: nummeret på rekka (0 til SAMTIDIG - 1). Tar hver 
     [ "$grense" -gt "$igjen" ] && grense=$igjen
     t0=$(date +%s)
     # shellcheck disable=SC2086
-    PYTHONPATH="$HER/stedfortredere" timeout -k 20 "${grense}s" "$BLENDER" -b --python-exit-code 1 \
+    PYTHONPATH="$HER/stedfortredere" timeout -k 20 "${grense}s" "$BLENDER" -b --python-use-system-env --python-exit-code 1 \
       --python "$HER/mitt/docs/3d-geitevikja/tools/scene/rendre_360.py" -- rendre \
       --punkt "$punkt" --kvalitet "$kvalitet" --enhet "$ENHET" --blend "$HER/scene.blend" \
       --ut "$HER/ut/$kvalitet" --scenekode "$HER/kanon/docs/3d-geitevikja/tools/scene" $rest \
