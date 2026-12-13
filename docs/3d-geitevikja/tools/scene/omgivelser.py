@@ -12,7 +12,7 @@ import hus as H
 
 ETASJE_M = 2.7
 SKYLYS = 1.6            # hvor lyse skyene er i forhold til himmelen
-SOLTID = "2027-06-15T21:30+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
+SOLTID = "2027-06-15T21:00+02:00"       # sommerkveld med lav sol fra nordvest. Ikke en solstudie
 
 
 # ------------------------------------------------------------------ sol
@@ -48,9 +48,14 @@ def sol_for(mod, soltid=SOLTID):
 
 # ------------------------------------------------------------------ himmel
 
-SLOR_JEVNT = 0.10       # tynt, jevnt slør over hele himmelen (cirrostratus), 0 til 1
-SLOR_STRIPER = 0.62     # dekning i stripene av høye skyer
-AEROSOL = 2.4           # dis i lufta. Høyere tall gir blekere horisont og rødere, svakere sol
+SLOR_JEVNT = 0.06       # tynt, jevnt slør over hele himmelen (cirrostratus), 0 til 1
+SLOR_STRIPER = 0.45     # dekning i stripene av høye skyer
+SLOR_DEKKER = 0.55      # hvor mye av himmelen bak et tett slør som skjules. Under 1 skinner det blå gjennom
+SLOR_LYS_FRA = 1.5      # skyenes lyshet i forhold til horisonten bort fra sola
+SLOR_LYS_MOT = 0.03     # og i forhold til horisonten mot sola
+SOL_GJENNOM = 0.5       # andel av det direkte sollyset som når fram gjennom slør og dis lavt på himmelen.
+                        # Gir mykere skygger og en himmel som er lys i forhold til landskapet, som i kveldsbilder
+AEROSOL = 1.6           # dis i lufta. Høyere tall gir blekere horisont og rødere, svakere sol
 SKIVE_GRADER = 0.9      # solskiva slik kameraet ser den. Litt større enn den virkelige (0,53), med samme lysmengde
 SKIVE_AVSTAND_M = 25000.0
 
@@ -114,10 +119,10 @@ def bygg_verden(sc, sol, styrke=1.0):
     mot_sol = t.math("POWER", t.trapp(0.0, 1.0, prikk.outputs["Value"]), 4.0)
     varm = t.ny("ShaderNodeVectorMath", operation="SCALE")
     t.kobl(mot.outputs[0], varm.inputs[0])
-    varm.inputs["Scale"].default_value = 0.055
+    varm.inputs["Scale"].default_value = SLOR_LYS_MOT
     kjolig = t.ny("ShaderNodeVectorMath", operation="SCALE")
     t.kobl(fra.outputs[0], kjolig.inputs[0])
-    kjolig.inputs["Scale"].default_value = 0.85
+    kjolig.inputs["Scale"].default_value = SLOR_LYS_FRA
     grunn = t.ny("ShaderNodeVectorMath", operation="ADD")
     t.kobl(varm.outputs[0], grunn.inputs[0])
     t.kobl(kjolig.outputs[0], grunn.inputs[1])
@@ -128,7 +133,17 @@ def bygg_verden(sc, sol, styrke=1.0):
     # Himmelen har ingen solskive. Lyset fra sola kommer fra en sollampe med samme lysmengde og farge som
     # skiva i himmelmodellen (mal_himmel), som gir langt mindre støy enn en liten, sterk flekk i himmelen.
     # Speilinger ser lampa, og kameraet ser en lysende skive langt borte (objektet solskive).
-    farge = t.bland(dekke, sky.outputs[0], skyfarge)
+    # sløret er tynt: det legger lys til, og skjuler bare delvis det blå bak
+    bak = t.ny("ShaderNodeVectorMath", operation="SCALE")
+    t.kobl(sky.outputs[0], bak.inputs[0])
+    t.kobl(t.math("SUBTRACT", 1.0, t.math("MULTIPLY", dekke, SLOR_DEKKER)), bak.inputs["Scale"])
+    lagt = t.ny("ShaderNodeVectorMath", operation="SCALE")
+    t.kobl(skyfarge, lagt.inputs[0])
+    t.kobl(dekke, lagt.inputs["Scale"])
+    sum_ = t.ny("ShaderNodeVectorMath", operation="ADD")
+    t.kobl(bak.outputs[0], sum_.inputs[0])
+    t.kobl(lagt.outputs[0], sum_.inputs[1])
+    farge = sum_.outputs[0]
     bg = t.ny("ShaderNodeBackground")
     t.kobl(farge, bg.inputs["Color"])
     bg.inputs["Strength"].default_value = styrke
@@ -277,7 +292,8 @@ def mal_himmel(sc, px=96, ut=None):
     # lysmengden i skiva: summen av det som er lysere enn himmelen rundt, ganget med romvinkelen til hvert bildepunkt
     rundt = np.median(np.concatenate([s[:6].reshape(-1, 3), s[-6:].reshape(-1, 3)]), axis=0)
     punkt = (2 * math.tan(vinkel / 2) / n) ** 2
-    E = np.clip(s - rundt, 0.0, None).sum((0, 1)) * punkt * max(0.0, math.sin(math.radians(90.0)))
+    E = np.clip(s - rundt, 0.0, None).sum((0, 1)) * punkt
+    E = E * SOL_GJENNOM                                 # slør og dis tar noe av det direkte lyset
     sc["mcty_sollys"] = [float(x) for x in E]
     lo = bpy.data.objects.get("sollys")
     if lo is not None:
@@ -474,6 +490,40 @@ def bygg_nabobygg_glb(sti, mats, mod):
 
 # ------------------------------------------------------------------ kameraer
 
+NABO_METNING = 0.45     # veggfargene på nabobyggene er antatt, ikke målt. De dempes så de ikke trekker blikket
+NABO_VERDI = 0.7
+
+
+def demp_nabobygg():
+    """Demper de antatte veggfargene på nabobyggene (materialene fra blender_nabobygg.py)."""
+    m = bpy.data.materials.get("NB_vegg")
+    if m is None or m.get("mcty_dempet"):
+        return False
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.bl_idname != "ShaderNodeAttribute":
+            continue
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        hs.inputs["Saturation"].default_value = NABO_METNING
+        hs.inputs["Value"].default_value = NABO_VERDI
+        for l in list(n.outputs["Color"].links):
+            nt.links.new(hs.outputs["Color"], l.to_socket)
+        nt.links.new(n.outputs["Color"], hs.inputs["Color"])
+    m["mcty_dempet"] = True
+    tk = bpy.data.materials.get("NB_tak")
+    if tk is not None:                                   # takstein og papp glinser lite i motlys
+        for n in tk.node_tree.nodes:
+            if n.bl_idname == "ShaderNodeBsdfPrincipled":
+                n.inputs["Specular IOR Level"].default_value = 0.2
+    k = bpy.data.materials.get("NB_karm")
+    if k is not None:
+        for n in k.node_tree.nodes:
+            if n.bl_idname == "ShaderNodeRGB":
+                c = n.outputs[0].default_value
+                n.outputs[0].default_value = (c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, 1.0)
+    return True
+
+
 def bebyggelsens_midte(husobjekter):
     hj = [o.matrix_world @ Vector(c) for o in husobjekter for c in o.bound_box]
     return Vector([(min(h[i] for h in hj) + max(h[i] for h in hj)) / 2 for i in range(3)])
@@ -530,9 +580,9 @@ def bygg_kameraer(mod, midt):
 
 # ------------------------------------------------------------------ kompositor: dis og glød
 
-DIS_LENGDE_M = 3600.0    # avstanden der disen har tatt omtrent to tredeler av sikten
+DIS_LENGDE_M = 6000.0    # avstanden der disen har tatt omtrent to tredeler av sikten
 DIS_MAKS = 0.92
-DIS_SOLPREG = 0.10      # hvor mye av gjenskinnet rundt sola disen tar opp. 0 gir samme disfarge i alle retninger
+DIS_SOLPREG = 0.06      # hvor mye av gjenskinnet rundt sola disen tar opp. 0 gir samme disfarge i alle retninger
 GLOD_TERSKEL = 5.0      # glød rundt det som er lysere enn dette etter eksponering (1.0 er middels lyst)
 
 

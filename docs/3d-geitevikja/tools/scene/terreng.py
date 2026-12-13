@@ -22,7 +22,8 @@ MIN_SJO_M2 = 500
 SJOBUNN_MAKS = -0.5
 OVERGANG_M = 12.0
 KART_RUTE = 0.5         # meter per bildepunkt i kartene
-BERG_LYSHET = 1.45      # teksturene er mørkere enn lys, lavkledd gneis i sol
+BERG_LYSHET = 1.1       # teksturene er mørkere enn lys, lavkledd gneis i sol
+MATTE_LYSHET = 0.65     # lyng og gress i forhold til fargene som var stilt inn før lyset ble lagt om
 
 
 def glatt(t):
@@ -435,10 +436,11 @@ def mat_terreng(felt, kartmappe, res):
     # lyng: brun og olivengrønn bunn, med lilla slør der den blomstrer og gult gress imellom
     lv = m.stoy(pos, 0.45, 3.0, 0.6)
     lyng = m.vmath("MULTIPLY", lyng_c, m.rampe(lv, [(0.25, (2.2, 1.6, 1.1, 1)), (0.5, (1.9, 1.8, 1.1, 1)), (0.75, (2.6, 1.45, 1.6, 1))]))
-    lyng = m.vmath("SCALE", lyng, skala=m.math("ADD", 0.55, m.math("MULTIPLY", d["l1"], 0.9)))
+    lyng = m.vmath("SCALE", lyng, skala=m.math("MULTIPLY", m.math("ADD", 0.55, m.math("MULTIPLY", d["l1"], 0.9)), MATTE_LYSHET))
     # gress: gulgrønt og tørt på toppene, grønnere i søkk
     gv = m.stoy(pos, 0.3, 3.0, 0.6)
     gress = m.bland(m.trapp(0.3, 0.65, gv), m.fsm(gress_c, fargetone=0.47, metning=0.7, verdi=1.5), m.vmath("MULTIPLY", strå, (1.25, 1.15, 0.8)))
+    gress = m.vmath("SCALE", gress, skala=MATTE_LYSHET)
     mose = m.fsm(mose_c, metning=0.8, verdi=0.9)
     # skogbunn: mørkere, med strø
     skogbunn = m.vmath("MULTIPLY", strå, (0.42, 0.34, 0.2))

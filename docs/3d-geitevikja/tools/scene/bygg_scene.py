@@ -27,7 +27,7 @@ import terreng as T
 import vegetasjon as V
 
 RESSURSER = "/home/user/mcty-ressurser"
-EKSPONERING = -3.3      # blendertrinn. Himmelen er fysisk, så bildet må mørknes som i et kamera
+EKSPONERING = -2.3      # blendertrinn. Himmelen er fysisk, så bildet må mørknes som i et kamera
 
 
 def finn_nabobygg(ressurser, glb=None):
@@ -142,6 +142,7 @@ def bygg(ressurser=RESSURSER, ut=None, nabobygg_glb=None, soltid=O.SOLTID, lagre
         nb = nabo_modul.importer(nabo_glb, os.path.join(ressurser, "materialer", "mcty"))
         for o in nb:
             o["mcty_kilde"] = "Kartverket NHM DOM 1 m: fotavtrykk, høyder og takform (bygg_nabobygg.py). Farge og vinduer er illustrasjon"
+        O.demp_nabobygg()
         logg["nabobygg"] = {"kilde": nabo_glb, "data": nabo_json, "antall": len(nb)}
     else:
         nb = O.bygg_nabobygg(nabo, mats)

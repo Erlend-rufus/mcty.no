@@ -101,7 +101,7 @@ def mat_enkel(navn, farge, ruhet=0.5, metall=0.0, stoy=0.06, bump=0.0, skala=6.0
     return m.ferdig(m.prinsipiell(c, r, nrm, Metallic=metall))
 
 
-def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0, normalstyrke=1.0):
+def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0, normalstyrke=1.0, speil=0.5):
     """Materiale fra biblioteket, lagt i verdenskoordinater. ovenfra: i grunnplanet. Ellers boksprojeksjon."""
     m = Mat("MCTY_" + navn)
     cyc = os.path.join(res, "materialer", "mcty")
@@ -115,7 +115,7 @@ def mat_tekstur(navn, res, flis, tone=1.0, metning=1.0, ovenfra=False, bump=0.0,
         nrm = m.normal_ovenfra(m.tekstur(f"{cyc}/{navn}_normal_2k.png", vek, False), normalstyrke)
     else:
         nrm = m.bump(m.gra(c), bump, 0.01) if bump else None
-    return m.ferdig(m.prinsipiell(c, r, nrm))
+    return m.ferdig(m.prinsipiell(c, r, nrm, Specular_IOR_Level=speil))
 
 
 def mat_betong(navn, res, tone=0.32):
@@ -196,7 +196,7 @@ def husmaterialer(mod, res):
         "mork": mat_enkel("mork", srgb(34, 34, 36), 0.5, stoy=0.08),
         "karm": mat_enkel("karm", srgb(28, 29, 31), 0.38, stoy=0.03),
         "beslag": mat_enkel("beslag", srgb(70, 72, 75), 0.32, metall=1.0, stoy=0.04),
-        "tak": mat_tekstur("tak", res, 2.0, tone=0.75, ovenfra=True),
+        "tak": mat_tekstur("tak", res, 2.0, tone=0.75, ovenfra=True, speil=0.2),       # strødd takbelegg glinser lite
         "glass": mat_glass("glass"),
         "rekkverk": mat_glass("rekkverk", (0.88, 0.94, 0.92), 0.06, 1.5),
         "sokkel": mat_tekstur("sokkel", res, 2.0, tone=0.36, metning=0.6, bump=0.15),

@@ -74,7 +74,8 @@ def hent_bibliotek(res):
     lyng = M["kvist_lyng"]
     tint = next(n for n in lyng.node_tree.nodes if n.name == "Mix.001")
     tint.inputs[7].default_value = (1.0, 1.0, 1.0, 1.0)
-    _varier(lyng, [(1.5, 1.3, 0.75), (2.0, 1.3, 0.85), (2.3, 1.15, 1.3), (1.7, 1.4, 0.8), (2.6, 1.2, 1.55), (1.35, 1.3, 0.7)])
+    k = T.MATTE_LYSHET
+    _varier(lyng, [tuple(k * v for v in c) for c in ((1.5, 1.3, 0.75), (2.0, 1.3, 0.85), (2.3, 1.15, 1.3), (1.7, 1.4, 0.8), (2.6, 1.2, 1.55), (1.35, 1.3, 0.7))])
     return arter
 
 
@@ -89,6 +90,7 @@ def lag_gress(rng):
     tipp = m.bland(0.5, gronn, srgb(206, 186, 130))
     c = m.bland(m.trapp(0.25, 1.0, langs), gronn, tipp)
     c = m.bland(m.trapp(0.3, 0.0, langs), c, srgb(58, 52, 30))
+    c = m.vmath("SCALE", c, skala=T.MATTE_LYSHET)
     pb = m.prinsipiell(c, 0.55)
     pb.inputs["Specular IOR Level"].default_value = 0.3
     tl = m.ny("ShaderNodeBsdfTranslucent")
