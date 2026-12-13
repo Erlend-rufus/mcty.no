@@ -544,7 +544,50 @@
     0.8,
     0.67
    ],
-   "kilde": "A40-02 fyllfarge"
+   "kilde": "A40-02 fyllfarge",
+   "tre": {
+    "_merknad": "Eierens beslutning: kledningen vises som stående trekledning. Tresort, overflate og farge er valgt som illustrasjon og er ikke et materialvalg. Feltet leses av docs/3d-geitevikja/tools/scene/hus.py (Cycles) og av webviseren (assets/3d/viser-lys.js). AR-filene bruker fortsatt 'farge' over.",
+    "status": "illustrasjon, ikke materialvalg",
+    "type": "stående trekledning, lys furu eller gran som har begynt å gråne",
+    "retning": "stående",
+    "bordbredde_mm": 148,
+    "spalte_mm": 9,
+    "farge": [
+     0.76,
+     0.65,
+     0.51
+    ],
+    "farger_srgb": {
+     "lys": [
+      203,
+      176,
+      138
+     ],
+     "mork": [
+      184,
+      152,
+      112
+     ],
+     "graning": [
+      160,
+      151,
+      138
+     ]
+    },
+    "kilde": "Valgt i fase C for å ligne lys, ubehandlet kledning i stillbildene. Bordbredden er et vanlig dekkmål, ikke hentet fra tegningene."
+   },
+   "historikk": [
+    {
+     "farge": [
+      0.94,
+      0.8,
+      0.67
+     ],
+     "kilde": "A40-02 fyllfarge",
+     "brukt": "Fase 1 til B, og fortsatt i webviseren og AR",
+     "merknad": "Arbeidsfarge fra fasadetegningen. Ikke en bekreftet kulør."
+    }
+   ]
   },
   "mork": {
    "farge": [
@@ -4261,27 +4304,58 @@
     "merknad": "Flo, fjære og bølger er ikke med. Krusninger og speiling i vannflaten er illustrasjon."
    },
    "vegetasjon": {
-    "navn": "Vegetasjon utenfor tomta",
+    "navn": "Kronetak utenfor tomta, brukt i solstudien",
     "klasse": "kartverket",
     "tegning": [],
-    "tekst": "Hentet fra Kartverket: det som står 2 m eller mer over terrenget i overflatemodellen og ikke er regnet som bygg. Vist som et glattet kronetak, ikke som enkelttrær.",
+    "tekst": "Hentet fra Kartverket: det som står 2 m eller mer over terrenget i overflatemodellen og ikke er regnet som bygg, som et glattet kronetak. Kronetaket vises ikke når trærne er lastet, se «Trær og kratt utenfor tomta». Soltidene for terrassene regnes mot kronetaket.",
     "begrunnelse": "Overflatemodell minus terrengmodell, klassifisert etter form i tools/bygg_omgivelser.py. Ikke hentet fra et register.",
     "merknad": "Høyden er glattet over 2,5 m og kanten er rundet av over 3 m, så enkelttopper og smale trær er lavere enn målt. Trær kan være felt siden skanningen."
+   },
+   "traer": {
+    "navn": "Trær og kratt utenfor tomta",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: hvert tre står der laserdataene viser en trekrone, med målt høyde og kronebredde. Kratt er vegetasjon på 2 til 5 m som ikke lar seg skille i enkelttrær.",
+    "begrunnelse": "Trekronene er funnet i overflatemodellen minus terrengmodellen med tools/finn_traer.py. Se docs/3d-geitevikja/FASEA-traer.md og FASE-C-web.md.",
+    "merknad": "Treslaget er tolket ut fra kroneform og høyde, og kan være feil. Trærne som tegnes, er illustrasjoner fra et bibliotek, ikke oppmålte trær. Trær kan være felt eller ha vokst siden skanningen. Vegetasjon lavere enn 2 m er ikke med."
    },
    "nabobygg": {
     "navn": "Bygg utenfor tomta",
     "klasse": "kartverket",
     "tegning": [],
-    "tekst": "Hentet fra Kartverket: plane flater i overflatemodellen, vist med forenklet fotavtrykk og flatt tak på målt høyde.",
-    "begrunnelse": "Skilt fra vegetasjon ut fra hvor plan overflaten er, i tools/bygg_omgivelser.py. Ikke hentet fra et bygningsregister.",
-    "merknad": "Takform, vinduer og farger er ikke målt og vises ikke. Bygg som står tett, vises som ett volum. Bygg kan være kommet til eller revet siden skanningen."
+    "tekst": "Hentet fra Kartverket: takflatene i overflatemodellen, vist med målt takomriss, målt gesims- og mønehøyde og målt takform.",
+    "begrunnelse": "Takflatene er skilt fra vegetasjon og tilpasset plan i tools/bygg_nabobygg.py. Matrikkelens bygningspunkter er brukt som kontroll. Se docs/3d-geitevikja/FASE-C-nabobygg.md.",
+    "merknad": "Veggfarger, vinduer og takutstikk er ikke målt og er illustrasjon. Arker, piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen. Kan filen med takformer ikke lastes, vises byggene som enkle volumer med flatt tak på målt høyde."
+   },
+   "nabovindu": {
+    "navn": "Vinduer på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tegning": [],
+    "tekst": "Antatt: vinduene på byggene utenfor tomta er ikke målt. De er satt inn for at veggene skal ligne bebodde hus.",
+    "begrunnelse": "Laserdataene viser tak og terreng, ikke fasader. Vinduene lages av tools/bygg_nabobygg.py og er merket som ikke målt i docs/3d-geitevikja/data/nabobygg.json.",
+    "merknad": "Illustrasjon. Antall, størrelse og plassering sier ingenting om de virkelige vinduene."
    }
   },
   "generelt": [
    {
     "navn": "Farger",
     "klasse": "antatt",
-    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene. NCS- eller RAL-koder er ikke oppgitt."
+    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene, bortsett fra kledningen, som er vist som tre. NCS- eller RAL-koder er ikke oppgitt."
+   },
+   {
+    "navn": "Trekledning",
+    "klasse": "antatt",
+    "tekst": "Kledningen er vist som tre. Tresort, bordbredde og farge er illustrasjon og ikke et materialvalg."
+   },
+   {
+    "navn": "Treslag",
+    "klasse": "antatt",
+    "tekst": "Laserdataene viser hvor trærne står og hvor høye og brede de er, ikke hvilket treslag det er. Treslaget er tolket ut fra kroneform og høyde, og fordelt etter en fast regel der formen ikke avgjør det."
+   },
+   {
+    "navn": "Veggfarger på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. Ti dempede veggfarger er fordelt etter en fast regel, og sier ingenting om de virkelige fargene."
    },
    {
     "navn": "Speiling",

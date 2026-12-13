@@ -163,7 +163,10 @@ export function koble({ T, rot, modell, kamera, lerret, deler, inne, tegn }) {
     alle().forEach((o) => {
       if (!o.userData.kildeOpprinnelig) o.userData.kildeOpprinnelig = o.userData.eget;
       const id = delId(o);
-      const ny = !pa ? o.userData.kildeOpprinnelig : (id === valgt ? lys : materialer[klasseAv(id)]);
+      /* Nett med gjennomsiktig form, som trærne, lager sitt eget materiale i klassens farge (userData.kildemateriale). */
+      const farget = id === valgt ? lys : materialer[klasseAv(id)];
+      const ny = !pa ? o.userData.kildeOpprinnelig
+        : (o.userData.kildemateriale ? o.userData.kildemateriale(farget.color, id === valgt ? 'valgt' : klasseAv(id)) : farget);
       if (o.material === o.userData.eget) o.material = ny;
       o.userData.eget = ny;
     });

@@ -9,7 +9,8 @@
  * Krever Playwright med Chromium. Regnestykkene for solas posisjon testes for seg i
  * test_sol.mjs. Her testes det som skjer i viseren: at skyggekartet stemmer med stråler
  * regnet for hånd, at kameraene står der dataene sier, tastatur, mobil, redusert
- * bevegelse, kildelag og kommentarer samtidig, og vekten.
+ * bevegelse, kildelag og kommentarer samtidig, vekten, trærne, kvalitetsprofilene og
+ * taket for trekanter og tegnekall (fase C, se FASE-C-web.md).
  */
 const { chromium, devices } = require('playwright');
 const zlib = require('node:zlib');
@@ -23,24 +24,42 @@ let antallFeil = 0;
 const ok = (navn, c, x = '') => { if (!c) antallFeil += 1; console.log(c ? 'OK  ' : 'FEIL', navn, x); };
 const STOY = /ReadPixels/; /* advarsel fra testens egen avlesning av bildet */
 
-async function apne(br, opt, sti = '/prosjekter/geitevikja/') {
+async function apne(br, opt, sti = '/prosjekter/geitevikja/', kvalitet = '') {
   const ctx = await br.newContext(opt);
   const p = await ctx.newPage();
   const feil = [];
   const hentet = [];
   p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !STOY.test(m.text())) feil.push(m.type() + ': ' + m.text()); });
   p.on('pageerror', (e) => feil.push('pageerror: ' + e.message + ' ' + String(e.stack).split('\n').slice(1, 4).join(' ')));
-  p.on('response', async (r) => { try { hentet.push({ url: r.url(), gz: zlib.gzipSync(await r.body(), { level: 9 }).length }); } catch (e) { /* omdirigering */ } });
+  p.on('response', async (r) => { const t = Date.now(); try { hentet.push({ url: r.url(), t, gz: zlib.gzipSync(await r.body(), { level: 9 }).length }); } catch (e) { /* omdirigering */ } });
   await p.goto(B + sti, { waitUntil: 'load' });
   await p.waitForTimeout(300);
   const for3d = hentet.length;
+  /* Kvalitetsprofilen velges ellers automatisk. Med programvare-GL blir den lav. */
+  if (kvalitet) await p.evaluate((k) => { document.querySelector('[data-viser]').dataset.kvalitet = k; }, kvalitet);
   await p.click('.viser-start');
   await p.waitForSelector('.viser--aktiv', { timeout: 120000 });
+  const brukbar = Date.now(); /* modellen kan brukes. Trær, teksturer og himmel kommer etterpå */
   await p.evaluate(() => document.querySelector('[data-viser]').omgivelser);
   await p.waitForFunction(() => !!document.querySelector('[data-viser]').solstyring, null, { timeout: 30000 });
+  /* Steg to: trær, teksturer og himmel. Testene under gjelder viseren med alt lastet. */
+  await p.evaluate(() => document.querySelector('[data-viser]').viserAlt);
   await p.waitForTimeout(500);
-  return { ctx, p, feil, hentet, for3d };
+  return { ctx, p, feil, hentet, for3d, brukbar };
 }
+/*
+ * Vekt etter trykk: alt 3D-visningen har hentet siden startknappen, også teksturer, himmel,
+ * trær og interiøret som øyehøyde henter. Sidens egne bilder (stillbilder, film, plakat),
+ * som nettleseren henter når de rulles inn, er ikke en del av 3D-visningen.
+ */
+const vekt = (hentet, for3d, brukbar) => {
+  const i3d = (h) => h.url.startsWith(B) && /\/assets\/3d\/|\/data\//.test(h.url) && !/\/assets\/3d\/(stills|film)\/|geitevikja-poster/.test(h.url);
+  const alle = hentet.slice(for3d).filter(i3d);
+  const liste = (l) => l.map((h) => h.url.split('/').pop() + ' ' + (h.gz / 1000).toFixed(1)).join(', ');
+  const sum = (l) => l.reduce((a, h) => a + h.gz, 0);
+  const forBruk = alle.filter((h) => h.t <= brukbar);
+  return { sum: sum(alle), sumBruk: sum(forBruk), forBruk: liste(forBruk), etterpa: liste(alle.filter((h) => h.t > brukbar)) };
+};
 const bilde = async (p, navn) => { await p.waitForTimeout(600); await p.locator('.viser-flate').screenshot({ path: path.join(UT, navn), type: 'jpeg', quality: 86 }); };
 const sett = (p, mnd, dag, min) => p.evaluate(([mnd, dag, min]) => {
   const r = document.querySelector('[data-viser]');
@@ -54,16 +73,36 @@ const ovenfra = (p, h) => p.evaluate((h) => {
   v.kamera.position.set(v.midt.x, v.midt.y + h, v.midt.z + 0.01); v.styring.target.copy(v.midt); v.styring.update(); v.tegn();
 }, h);
 const fugl = (p) => p.click('[data-viser-utsikt] [data-id="fugl"]');
+/*
+ * Til et utsiktspunkt i øyehøyde. Kameraet er framme når det er låst til punktet og
+ * interiøret vises. Bildetiden varierer mye med programvare-GL, så det ventes på
+ * tilstanden og ikke bare på klokka. Kommer kameraet aldri fram, feiler kontrollene etterpå.
+ */
+const tilOye = async (p, id, ms = 1300) => {
+  await p.selectOption('.viser-oye select', id);
+  await p.waitForFunction(() => {
+    const v = document.querySelector('[data-viser]').viserTillegg;
+    /* Under bevegelsen er grensene løst opp (maxDistance er uendelig). Framme er avstanden låst til 0,1 m. */
+    return !!v.oye() && v.styring.maxDistance === 0.1 && Math.abs(v.kamera.position.distanceTo(v.styring.target) - 0.1) < 1e-6 && v.inne.some((o) => o.visible);
+  }, null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(ms);
+};
 
 /*
  * Skyggekartet mot stråler. For tilfeldige punkter sett rett ovenfra: er punktet i skygge
  * ifølge en stråle mot sola (three.js sin Raycaster, alle trekanter), og er bildepunktet
  * mørkere med skygger enn uten? Punkter som vender bort fra sola er like mørke uansett
  * og holdes utenfor.
+ *
+ * Kontrollen gjøres med det målte kronetaket vist og de tegnede trærne skjult
+ * (viserTraer.vis(false)). Det er kronetaket solstudien regner terrassenes soltider mot,
+ * og trærne er instanser uten trekanter en stråle kan treffe. At de tegnede trærne
+ * kaster skygge, kontrolleres for seg i treskygger() under.
  */
 const kartMotStraler = (p) => p.evaluate(async () => {
   const rot = document.querySelector('[data-viser]'); const v = rot.viserTillegg; const T = v.T;
   const og = await rot.omgivelser; const masker = [];
+  const traer = rot.viserTraer; if (traer) traer.vis(false);
   v.scene.traverse((o) => { if (o.isMesh && o.visible && o.castShadow) masker.push(o); });
   const alle = []; v.scene.traverse((o) => { if (o.isMesh && o.visible) alle.push(o); });
   const [dx, dy, dz] = [0, 1, 2].map((i) => v.sol.position.clone().sub(v.sol.target.position).normalize().getComponent(i));
@@ -76,7 +115,8 @@ const kartMotStraler = (p) => p.evaluate(async () => {
   const prove = rot.solstyring.skygget();
   let s = 12345; const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
   const ut = { punkter: 0, enige: 0, kartSkyggeStraleSol: 0, kartSolStraleSkygge: 0, iSkygge: 0, proveUlik: 0, uenige: [] };
-  for (let i = 0; i < 900; i += 1) {
+  /* 1300 forsøk. Med sterkere sollys (fase C) regnes flere punkter som skyggekant og holdes utenfor, så det trengs flere forsøk for like mange punkter. */
+  for (let i = 0; i < 1300; i += 1) {
     const px = Math.floor(rnd() * (w - 40)) + 20; const py = Math.floor(rnd() * (h - 40)) + 20;
     ned.setFromCamera(new T.Vector2((px + 0.5) / w * 2 - 1, (py + 0.5) / h * 2 - 1), v.kamera);
     const t = ned.intersectObjects(alle, false)[0];
@@ -103,14 +143,33 @@ const kartMotStraler = (p) => p.evaluate(async () => {
     if (kartSkygge === straleSkygge) ut.enige += 1;
     else { if (kartSkygge) ut.kartSkyggeStraleSol += 1; else ut.kartSolStraleSkygge += 1; if (ut.uenige.length < 4) ut.uenige.push(t.object.name + ' ' + t.point.toArray().map((x) => x.toFixed(1)).join(',')); }
   }
+  if (traer) { traer.vis(true); v.renderer.render(v.scene, v.kamera); }
   return ut;
+});
+/*
+ * De tegnede trærne i skyggekartet. Samme bilde med og uten trærnes skyggekastere: hvor
+ * stor del av bildet blir mørkere? Sier også om kronetaket er skjult og trærne lastet.
+ */
+const treskygger = (p) => p.evaluate(async () => {
+  const rot = document.querySelector('[data-viser]'); const v = rot.viserTillegg;
+  const gl = v.renderer.getContext(); const w = gl.drawingBufferWidth; const h = gl.drawingBufferHeight;
+  const les = () => { v.renderer.render(v.scene, v.kamera); const b = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; };
+  const kastere = []; v.scene.traverse((o) => { if (o.isInstancedMesh && o.castShadow && /-skygge$/.test(o.name)) kastere.push(o); });
+  const med = les();
+  kastere.forEach((o) => { o.visible = false; }); const uten = les();
+  kastere.forEach((o) => { o.visible = true; }); v.renderer.render(v.scene, v.kamera);
+  let morkere = 0;
+  for (let i = 0; i < med.length; i += 4) if (med[i] + med[i + 1] + med[i + 2] < (uten[i] + uten[i + 1] + uten[i + 2]) * 0.92 - 3) morkere += 1;
+  const st = rot.viserTraer.status();
+  const kronetak = []; v.scene.traverse((o) => { if (o.isMesh && o.userData.objekt === 'omgivelser' && o.userData.materiale === 'vegetasjon') kronetak.push(o.visible); });
+  return { andel: morkere / (med.length / 4), kastere: kastere.length, status: st, kronetakSynlig: kronetak.some(Boolean) };
 });
 
 (async () => {
   const br = await chromium.launch({ args: ARGS });
 
   /* ---------- 1. Skrivebord: sol ---------- */
-  let { ctx, p, feil, hentet, for3d } = await apne(br, { viewport: { width: 1280, height: 900 } });
+  let { ctx, p, feil, hentet, for3d, brukbar } = await apne(br, { viewport: { width: 1280, height: 900 } });
   const tunge = hentet.slice(0, for3d).filter((h) => /\.glb|three-viser|draco|viser-sol/.test(h.url));
   ok('ingen 3D lastet før trykk', tunge.length === 0, tunge.map((h) => h.url).join(' '));
   const uten = await p.evaluate(async () => {
@@ -153,6 +212,11 @@ const kartMotStraler = (p) => p.evaluate(async () => {
     ok('skyggekart mot stråler, ' + navn + ' (sol ' + s.asimut.toFixed(0) + '°, ' + s.hoyde.toFixed(1) + '° høyt)', andel >= 0.97 && k.punkter > 150 && k.proveUlik <= k.punkter * 0.01,
       k.enige + ' av ' + k.punkter + ' punkter enige (' + (andel * 100).toFixed(1) + ' %), ' + k.iSkygge + ' i skygge, kart skygge/stråle sol ' + k.kartSkyggeStraleSol + ', kart sol/stråle skygge ' + k.kartSolStraleSkygge
       + ', egen skyggeprøve ulik Raycaster i ' + k.proveUlik + ' punkter' + (k.uenige.length ? ' | ' + k.uenige.join(' | ') : ''));
+    if (navn === 'sommer-kveld') {
+      const ts = await treskygger(p);
+      ok('trærne er lastet, kronetaket er skjult, og trærne kaster skygge i skyggekartet', ts.status.modeller && ts.status.kronetakSkjult && !ts.kronetakSynlig && ts.status.skygger > 50 && ts.andel > 0.003,
+        (ts.andel * 100).toFixed(1) + ' % av bildet er mørkere med trærnes skygger, ' + ts.status.skygger + ' trær og kratt kaster skygge, ' + ts.status.planter + ' planter i alt (' + ts.status.naer + ' nær, ' + ts.status.middels + ' middels, ' + ts.status.fjern + ' som kryssplan)');
+    }
     await fugl(p); await p.waitForTimeout(1200);
     await bilde(p, 'fase8-sol-' + navn + '.jpg');
   }
@@ -213,8 +277,7 @@ const kartMotStraler = (p) => p.evaluate(async () => {
   const ider = await p.evaluate(() => [...document.querySelectorAll('.viser-oye option')].map((o) => o.value).filter(Boolean));
   ok('åtte utsiktspunkter i øyehøyde, to hus, to boliger, terrasse og stue', ider.length === 8, ider.join(' '));
   for (const id of ider) {
-    await p.selectOption('.viser-oye select', id);
-    await p.waitForTimeout(1500);
+    await tilOye(p, id);
     const r = await p.evaluate((id) => {
       const rot = document.querySelector('[data-viser]'); const v = rot.viserTillegg; const T = v.T; const m = v.modell;
       const u = m.viser.utsiktspunkt.find((q) => q.id === id);
@@ -257,7 +320,7 @@ const kartMotStraler = (p) => p.evaluate(async () => {
     await bilde(p, 'fase8-utsikt-' + id + '.jpg');
   }
   /* Se seg rundt med tastatur og mus */
-  await p.selectOption('.viser-oye select', 'hus-nedre-a-terrasse'); await p.waitForTimeout(1500);
+  await tilOye(p, 'hus-nedre-a-terrasse');
   const blikk = () => p.evaluate(() => { const v = document.querySelector('[data-viser]').viserTillegg; const d = new v.T.Vector3(); v.kamera.getWorldDirection(d); return { a: (Math.atan2(d.x, -d.z) * 180 / Math.PI + 360) % 360, h: Math.asin(d.y) * 180 / Math.PI, pos: v.kamera.position.toArray() }; });
   const b0 = await blikk();
   await p.locator('.viser-flate canvas').focus();
@@ -273,7 +336,7 @@ const kartMotStraler = (p) => p.evaluate(async () => {
   ok('piltaster i øyehøyde: venstre dreier blikket mot venstre, ned dreier ned, kameraet står på stedet',
     Math.abs(((b0.a - b1.a + 540) % 360) - 180 - 30) < 0.5 && b2.h < b1.h - 10 && b3.h > -40 && flyttet < 0.21,
     'retning ' + b0.a.toFixed(0) + ' til ' + b1.a.toFixed(0) + ', helning ' + b1.h.toFixed(0) + ' til ' + b2.h.toFixed(0) + ', lavest ' + b3.h.toFixed(0) + ', flyttet ' + flyttet.toFixed(2) + ' m');
-  await p.selectOption('.viser-oye select', 'hus-nedre-a-terrasse'); await p.waitForTimeout(1300);
+  await tilOye(p, 'hus-nedre-a-terrasse');
   await p.locator('.viser-flate canvas').scrollIntoViewIfNeeded();
   const c = await p.locator('.viser-flate canvas').boundingBox();
   await p.mouse.move(c.x + c.width / 2, c.y + c.height / 2); await p.mouse.down(); await p.mouse.move(c.x + c.width / 2 + 150, c.y + c.height / 2, { steps: 5 }); await p.mouse.up();
@@ -284,21 +347,58 @@ const kartMotStraler = (p) => p.evaluate(async () => {
   const ute = await p.evaluate(() => { const v = document.querySelector('[data-viser]').viserTillegg; return { fov: v.kamera.fov, near: v.kamera.near, min: v.styring.minDistance, pan: v.styring.enablePan, polar: v.styring.maxPolarAngle, valgt: document.querySelector('.viser-oye select').value, inne: v.inne.filter((o) => o.visible).length, d: v.kamera.position.distanceTo(v.styring.target) }; });
   ok('ut av øyehøyde: fri bane, linse og grenser som før', ute.fov === 38 && ute.near === 0.5 && ute.min === 3 && ute.pan && ute.valgt === '' && ute.inne === 0 && ute.d > 50, JSON.stringify(ute));
   /* Etasjevalg fra øyehøyde */
-  await p.selectOption('.viser-oye select', 'hus-ovre-b-stue'); await p.waitForTimeout(1300);
+  await tilOye(p, 'hus-ovre-b-stue');
   await p.locator('[data-viser-etasjer] button', { hasText: '2. etasje' }).click(); await p.waitForTimeout(1500);
   const et = await p.evaluate(() => { const v = document.querySelector('[data-viser]').viserTillegg; return { oye: !!v.oye(), d: v.kamera.position.distanceTo(v.styring.target), valgt: document.querySelector('.viser-oye select').value, rom: !document.querySelector('[data-viser-romgruppe]').hidden }; });
   ok('etasjevalg fra øyehøyde går til etasjevisningen', !et.oye && et.d > 20 && et.valgt === '' && et.rom, JSON.stringify(et));
-  await p.selectOption('.viser-oye select', 'hus-ovre-b-stue'); await p.waitForTimeout(1300);
+  await tilOye(p, 'hus-ovre-b-stue');
   const tilbake = await p.evaluate(() => ({ trykket: [...document.querySelectorAll('[data-viser-etasjer] button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true'), tak: document.querySelector('[data-viser]').viserTillegg.deler.filter((o) => o.userData.gruppe === 'tak' && o.visible).length }));
   ok('øyehøyde fra etasjevisning: hele bygget med tak vises igjen', tilbake.trykket === 0 && tilbake.tak > 0, JSON.stringify(tilbake));
   ok('ingen feil eller advarsler i konsollen, skrivebord', feil.length === 0, feil.join(' | '));
 
-  /* Vekt etter trykk: alt som er hentet siden startknappen, også interiøret som øyehøyde henter */
-  /* Bildene er sidens egne, som nettleseren henter når de rulles inn. De er ikke en del av 3D-visningen. */
-  const etterTrykk = hentet.slice(for3d).filter((h) => h.url.startsWith(B) && !/\.(jpg|png|webp|svg)$/.test(h.url));
-  const sum = etterTrykk.reduce((a, h) => a + h.gz, 0);
-  console.log('     hentet etter trykk: ' + etterTrykk.map((h) => h.url.split('/').pop() + ' ' + (h.gz / 1000).toFixed(1)).join(', '));
-  ok('3D-vekt etter trykk under 600 kB gzippet', sum < 600000, (sum / 1000).toFixed(0) + ' kB, medregnet interiør, kildelag og sol');
+  /* Vekt. To tak (fase C): 1,5 MB før modellen kan brukes, 5 MB med alle detaljer. */
+  const v1 = vekt(hentet, for3d, brukbar);
+  v1.profil = await p.evaluate(() => document.querySelector('[data-viser]').viserKvalitet().navn);
+  console.log('     hentet før modellen kan brukes: ' + v1.forBruk);
+  console.log('     hentet etterpå: ' + v1.etterpa);
+  ok('3D-vekt før modellen kan brukes under 1,5 MB gzippet', v1.sumBruk < 1500000, (v1.sumBruk / 1000).toFixed(0) + ' kB');
+  ok('3D-vekt med alle detaljer under 5 MB gzippet, profilen viseren valgte selv (' + v1.profil + ')', v1.sum < 5000000, (v1.sum / 1000).toFixed(0) + ' kB, medregnet teksturer, himmel, trær, interiør, kildelag og sol');
+  /* Trekanter og tegnekall i vanlig visning: et bilde uten nytt skyggekart, fra fugleperspektivet med sol på. */
+  await fugl(p); await p.waitForTimeout(1500);
+  const vanlig = await p.evaluate(() => {
+    const r = document.querySelector('[data-viser]'); const v = r.viserTillegg;
+    v.renderer.render(v.scene, v.kamera); v.renderer.render(v.scene, v.kamera);
+    return { trekanter: v.renderer.info.render.triangles, kall: v.renderer.info.render.calls, profil: r.viserKvalitet().navn };
+  });
+  ok('skrivebord: under 300 000 trekanter og 100 tegnekall i vanlig visning', vanlig.trekanter < 300000 && vanlig.kall < 100, JSON.stringify(vanlig));
+  /* Kvalitetsprofilene: lavere profil gir færre trekanter. Samme utsnitt, bilde uten nytt skyggekart. */
+  const profiler = await p.evaluate(() => {
+    const r = document.querySelector('[data-viser]'); const v = r.viserTillegg; const ut = [];
+    for (const trinn of [2, 1, 0]) {
+      v.settKvalitet(trinn); v.renderer.render(v.scene, v.kamera); v.renderer.render(v.scene, v.kamera);
+      ut.push({ navn: r.viserKvalitet().navn, trekanter: v.renderer.info.render.triangles, kall: v.renderer.info.render.calls, piksler: v.renderer.getPixelRatio() });
+    }
+    return ut;
+  });
+  ok('kvalitetsprofilene: høy, middels og lav gir synkende antall trekanter, alle under taket',
+    profiler[0].trekanter > profiler[1].trekanter && profiler[1].trekanter > profiler[2].trekanter && profiler.every((q) => q.trekanter < 300000 && q.kall < 100), JSON.stringify(profiler));
+  await ctx.close();
+
+  /* ---------- 2b. Vekt med høyeste profil, som henter mest ---------- */
+  ({ ctx, p, feil, hentet, for3d, brukbar } = await apne(br, { viewport: { width: 1280, height: 900 } }, '/prosjekter/geitevikja/', 'hoy'));
+  await p.locator('.viser-sol > button').click();
+  if (await p.locator('.viser-kilder button').count()) await p.locator('.viser-kilder button').first().click();
+  await tilOye(p, 'hus-nedre-a-stue');
+  const v2 = vekt(hentet, for3d, brukbar);
+  const hoy = await p.evaluate(() => {
+    const q = document.querySelector('[data-viser]').viserKvalitet();
+    return { navn: q.navn, laast: q.laast };
+  });
+  console.log('     høy profil, hentet før modellen kan brukes: ' + v2.forBruk);
+  console.log('     høy profil, hentet etterpå: ' + v2.etterpa);
+  ok('høy profil, låst med data-kvalitet: 3D-vekt før bruk under 1,5 MB og i alt under 5 MB gzippet', hoy.navn === 'hoy' && hoy.laast && v2.sumBruk < 1500000 && v2.sum < 5000000,
+    (v2.sumBruk / 1000).toFixed(0) + ' kB før bruk, ' + (v2.sum / 1000).toFixed(0) + ' kB i alt');
+  ok('ingen feil i konsollen, høy profil', feil.length === 0, feil.join(' | '));
   await ctx.close();
 
   /* ---------- 3. Redusert bevegelse ---------- */
@@ -324,7 +424,13 @@ const kartMotStraler = (p) => p.evaluate(async () => {
     t.sort((a, b) => a - b);
     return { median: t[4], storst: t[7], trekanter: v.renderer.info.render.triangles };
   });
-  console.log('     mobil, programvare-GL: ett bilde med nytt skyggekart tar ' + tid.median.toFixed(0) + ' ms (median), ' + tid.storst.toFixed(0) + ' ms på det meste, ' + tid.trekanter + ' trekanter i bildet');
+  console.log('     mobil, programvare-GL: ett bilde med nytt skyggekart tar ' + tid.median.toFixed(0) + ' ms (median), ' + tid.storst.toFixed(0) + ' ms på det meste, ' + tid.trekanter + ' trekanter i bildet medregnet skyggekartet');
+  const mobVanlig = await p.evaluate(() => {
+    const r = document.querySelector('[data-viser]'); const v = r.viserTillegg;
+    v.renderer.render(v.scene, v.kamera); v.renderer.render(v.scene, v.kamera);
+    return { trekanter: v.renderer.info.render.triangles, kall: v.renderer.info.render.calls, profil: r.viserKvalitet().navn, piksler: v.renderer.getPixelRatio() };
+  });
+  ok('mobil: enklere profil enn høy, under 300 000 trekanter og 100 tegnekall i vanlig visning', mobVanlig.profil !== 'hoy' && mobVanlig.trekanter < 300000 && mobVanlig.kall < 100, JSON.stringify(mobVanlig));
   const glider = await p.locator('.viser-glider').boundingBox();
   ok('mobil: glidebryteren er minst 44 px høy og bred nok', glider.height >= 44 && glider.width > 200, JSON.stringify(glider));
   await p.waitForFunction(() => [...document.querySelectorAll('.viser-solliste li')].every((l) => !/regner ut/.test(l.textContent)), null, { timeout: 120000 });
@@ -333,7 +439,7 @@ const kartMotStraler = (p) => p.evaluate(async () => {
   await p.waitForFunction(() => [...document.querySelectorAll('.viser-solliste li')].every((l) => !/regner ut/.test(l.textContent)), null, { timeout: 120000 });
   console.log('     mobil: dagen for fire terrasser regnet på ' + (Date.now() - t0) + ' ms');
   await bilde(p, 'fase8-mobil-sol.jpg');
-  await p.selectOption('.viser-oye select', 'hus-nedre-a-terrasse'); await p.waitForTimeout(1500);
+  await tilOye(p, 'hus-nedre-a-terrasse');
   await bilde(p, 'fase8-mobil-utsikt.jpg');
   const bredde = await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   ok('mobil: siden ruller ikke sidelengs', bredde);

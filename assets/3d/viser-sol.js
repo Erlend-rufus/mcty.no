@@ -156,8 +156,9 @@ const TEKST = {
   ingenSol: 'ingen sol på minst halve terrassen denne dagen',
   dagen: 'Sol på minst halve terrassen',
   om: 'Solbanen er regnet ut for tomta, med dato og klokkeslett i norsk tid. Skyggene kommer fra modellen av husene og fra '
-    + 'Kartverkets laserdata for terreng, nabobygg og vegetasjon. Vegetasjon vokser og blir felt, og alt som er lavere enn '
-    + '2 meter mangler i dataene. Tidene for terrassene er regnet i steg på 10 minutter. Dette er en beregning, ikke en garanti for solforholdene.',
+    + 'Kartverkets laserdata for terreng, nabobygg og trær. Trærne i bildet er illustrasjoner med målt høyde og bredde. Tidene for '
+    + 'terrassene er regnet mot det målte kronetaket, i steg på 10 minutter. Vegetasjon vokser og blir felt, og alt som er lavere enn '
+    + '2 meter mangler i dataene. Dette er en beregning, ikke en garanti for solforholdene.',
 };
 const kl = (min) => 'kl. ' + String(Math.floor(min / 60) % 24).padStart(2, '0') + '.' + String(min % 60).padStart(2, '0');
 
@@ -314,7 +315,12 @@ export function koble(v) {
   let topp = midt.y + radius;
   let ytterst = radius * 2;
   let skygget = null;
-  const kastere = () => deler.filter((o) => !o.userData.eget.transparent).concat(omgivelser.filter((o) => o.userData.materiale !== 'sjo'));
+  /*
+   * Det strålene regner mot. Trærne som tegnes (viser-traer.js) er illustrasjoner og er
+   * merket utenStrale. Vegetasjonen i regnestykket er det målte kronetaket i
+   * omgivelsesfilen, som ligger i scenen også når det er skjult.
+   */
+  const kastere = () => deler.filter((o) => !o.userData.eget.transparent && !o.userData.utenStrale).concat(omgivelser.filter((o) => o.userData.materiale !== 'sjo'));
   const fra = { intensitet: sol.intensity, pos: sol.position.clone(), kamera: Object.fromEntries(['left', 'right', 'top', 'bottom', 'near', 'far'].map((k) => [k, sol.shadow.camera[k]])), bias: sol.shadow.bias, normalBias: sol.shadow.normalBias, kart: sol.shadow.mapSize.x };
   (rot.omgivelser || Promise.resolve(null)).then((g) => {
     if (!g) return;

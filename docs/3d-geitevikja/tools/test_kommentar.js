@@ -86,7 +86,10 @@ const midt = async (p, fx = 0.5, fy = 0.5) => { const b = await p.locator('.vise
   await p.screenshot({ path: path.join(UT, '3-sendt.png') });
   await p.locator('[data-viser-kommentar]').screenshot({ path: path.join(UT, '3b-liste.png') });
   // --- etasje + rom ---
-  await p.locator('[data-viser-etasjer] button').nth(2).click(); await p.waitForTimeout(2000);
+  await p.locator('[data-viser-etasjer] button').nth(2).click();
+  /* Interiøret hentes ved første etasjevalg. Det ventes på at rommene vises, ikke bare på klokka. */
+  await p.waitForFunction(() => document.querySelector('[data-viser]').viserTillegg.inne.some(x => x.userData.rom && x.visible && x.userData.gruppe === 'e2'), null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(2000);
   const fr = await p.evaluate(() => { const v = document.querySelector('[data-viser]').viserTillegg; const o = v.inne.find(x => x.userData.rom && x.visible && x.userData.gruppe === 'e2');
     o.geometry.computeBoundingBox(); const c = o.geometry.boundingBox.getCenter(new v.T.Vector3()); o.localToWorld(c); c.project(v.kamera); return { fx: (c.x + 1) / 2, fy: (1 - c.y) / 2, rom: o.userData.rom }; });
   await p.locator('.viser-flate canvas').scrollIntoViewIfNeeded();
