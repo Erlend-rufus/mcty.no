@@ -579,12 +579,12 @@ async function last(rot, flate) {
   rot.viserTillegg = { ...rot.viser, T, rot, modell, lerret, tegn, etasjer: ETASJER, etasje: () => aktivEtasje, rom: () => valgtRom,
     sol, midt, radius, deler, fraBygg, friKamera, oye: () => oye };
   rot.dispatchEvent(new CustomEvent('viser:klar', { detail: rot.viserTillegg }));
+  /* 360-bilder ligger i egen fil. Bildene lastes først når besøkende velger et ståsted. */
+  if (modell.viser.panorama) import('./viser-360.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
   /* Kildelaget ligger i egen fil og kobles på her. */
   /* Sol og skygge ligger i egen fil. Den styrer retningslyset og skyggekartet. */
   import('./viser-sol.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
   import('./viser-kilder.js').then((m) => m.koble({ T, rot, modell, kamera, lerret, deler, inne, tegn })).catch((e) => console.error(e));
-  /* 360-bilder ligger i egen fil. Bildene lastes først når besøkende velger et ståsted. */
-  if (modell.viser.panorama) import('./viser-360.js').then((m) => m.koble(rot.viserTillegg)).catch((e) => console.error(e));
 }
 
 document.querySelectorAll('[data-viser]').forEach(init);

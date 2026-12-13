@@ -628,7 +628,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     const rot = path.resolve(__dirname, '..', '..', '..');
     const js = gz(path.join(rot, 'assets/3d/viser-360.js'));
     const css = gz(path.join(rot, 'assets/3d/viser-360.css'));
-    ok('koden for 360-visningen er under 17 kB komprimert', js + css < 17000, `${js} + ${css} byte`);
+    ok('koden for 360-visningen er under 17,5 kB komprimert', js + css < 17500, `${js} + ${css} byte`);
     const mappe = MAPPE || path.join(rot, 'assets/3d/360');
     for (const b of bilder) {
       const s = Object.fromEntries(hele(b).map((n) => [n.bredde, fs.statSync(path.join(mappe, n.fil)).size]));

@@ -284,7 +284,13 @@ export function koble(v) {
   });
   const utknapp = el('button', { type: 'button', class: 'viser-valg', text: TEKST.tilbake, hidden: '' }, rad);
   el('p', { class: 'viser-note', id: 'v360-om-' + nr, text: TEKST.om }, gruppe);
-  kontroller.insertBefore(gruppe, kontroller.querySelector(':scope > .viser-hjelp'));
+  /* Gruppen står sist blant valgene, foran hjelpeteksten, uansett hvilken fil som ble ferdig lastet først. */
+  const sist = () => {
+    const hjelp = kontroller.querySelector(':scope > .viser-hjelp');
+    if (gruppe.parentNode !== kontroller || gruppe.nextElementSibling !== hjelp) kontroller.insertBefore(gruppe, hjelp);
+  };
+  sist();
+  new MutationObserver(sist).observe(kontroller, { childList: true });
 
   /* I bildet: eget lerret rett over 3D-lerretet, under markører og knapper. Lerretet står bare
      i siden mens et 360-bilde vises, så viseren ellers har ett lerret som før. */
@@ -785,9 +791,21 @@ export function koble(v) {
     let start = null;
     if (!bytte) {
       if (framme()) start = kamerablikk();
-      else if (punkt) { sendKamera(punkt, !!valg.straks); await ventTil(framme, 1500); }
+      else if (punkt) {
+        /* Flygingen er ferdig når kameraet er framme og står stille. Til slutt settes det nøyaktig i
+           ståstedet, så bildet åpner i ståstedets retning også når flygingen går tregt. */
+        let sist = '';
+        const stille = () => {
+          const na = [...kamera.position.toArray(), ...kamera.quaternion.toArray()].map((x) => x.toFixed(4)).join();
+          const lik = na === sist;
+          sist = na;
+          return lik;
+        };
+        sendKamera(punkt, !!valg.straks);
+        await ventTil(() => framme() && stille(), 1500);
+      }
       if (!gyldig()) { forste.avbryt(); return false; }
-      if (!framme() && punkt) sendKamera(punkt, true);
+      if (!start && punkt) sendKamera(punkt, true);
     }
     let bilde;
     try {
