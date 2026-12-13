@@ -245,7 +245,8 @@ rendret, så tallene er usikre. Bildetid på ekte skjermkort er ikke målt.
 Forhåndsvisning 640 x 360, nivå `prove`, 4 kjerner: 53 til 67 s per bilde i den gamle scenen
 og 65 til 103 s i den nye, med 5,0 til 5,4 GB toppminne i begge. Flere av kjøringene gikk
 mens maskinen gjorde annet arbeid. Terrengmaterialet har flere noder enn før (395), og det
-koster noe. Full kvalitet er ikke målt.
+koster noe. I nivå `middels`, 960 x 540, tok `film.fra-sjosiden` 395 s og `film.fra-vika`
+709 s i den nye scenen. Full kvalitet er ikke målt.
 
 ## Tester
 
@@ -270,7 +271,8 @@ Kjørt mot `python3 -m http.server 8791` fra repo-roten, etter siste endring:
 ## Kontrollbilder
 
 Alle er merket «Illustrasjon» og er under 400 kB. Blender-bildene er forhåndsvisninger i
-640 x 360 med 24 stråler. Den gamle og den nye scenen er rendret med samme innstillinger.
+640 x 360 med 24 stråler, unntatt `faseD-finpuss-scene-middels.jpg`. Den gamle og den nye
+scenen er rendret med samme innstillinger.
 
 | Fil i `kontroll/` | Viser |
 |---|---|
@@ -279,6 +281,7 @@ Alle er merket «Illustrasjon» og er under 400 kB. Blender-bildene er forhånds
 | `faseD-finpuss-scene-berg.jpg` | Sleppene i berget sett ovenfra, før og etter |
 | `faseD-finpuss-scene-vika.jpg` | `film.fra-vika` før og etter flytting |
 | `faseD-finpuss-scene-vika-kandidater.jpg` | Ståstedene som ble prøvd |
+| `faseD-finpuss-scene-middels.jpg` | To bilder i nivå `middels`, 960 x 540, fra den nye scenen |
 | `faseD-finpuss-web-fugl.jpg` | Nettleseren, fugleperspektiv før og etter |
 | `faseD-finpuss-web-sjo.jpg` | Nettleseren, fra sjøsiden før og etter |
 | `faseD-finpuss-web-terrasse.jpg` | Nettleseren, terrassen på nedre hus før og etter |
@@ -301,7 +304,8 @@ Alle er merket «Illustrasjon» og er under 400 kB. Blender-bildene er forhånds
 
 ## Ikke testet
 
-- Ingen bilder i full kvalitet (1600 x 900, 320 stråler) av den nye scenen. Et fullt bilde tar
+- Ingen bilder i full kvalitet (1600 x 900, 320 stråler) av den nye scenen. To bilder er
+  rendret i nivå `middels` i 960 x 540. Et fullt bilde tar
   44 til 53 minutter på denne maskinen. GPU ble ikke leid: 0 kreditter brukt.
 - De publiserte stillbildene og 360-bildene er ikke rendret på nytt. De viser den gamle scenen.
 - Film (kamerabanene) er ikke rendret med den nye scenen.
