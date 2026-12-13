@@ -1,0 +1,29 @@
+{
+ "om": "Runde 2: trekantene var det eneste som felte runde 1. Her prøves to grep: trærne holdes som renderingens egne bildepunkter (las bygg+tre), og bildemodellen arbeider i dobbel størrelse før bildet forminskes (sett 4k, ned 2). Ledetekstene sier juni og grønt løv, fordi runde 1 ga nakne trær. Alle bildene er illustrasjoner.",
+ "felles": {
+  "grunn": "realvis",
+  "modus": "union",
+  "steg": 30,
+  "cfg": 5.0,
+  "fro": 1,
+  "kameraer": ["fra-sjosiden", "fugleperspektiv", "viser-fugl"],
+  "negativ": "cgi, 3d render, illustration, painting, cartoon, plastic, smooth, repeating pattern, oversaturated, hdr, lens flare, blur, depth of field, vignette, text, watermark, people, cars, boats, birds, dark clouds, autumn, winter, snow, bare trees, leafless branches, dead vegetation, brown grass",
+  "ledetekst": {
+   "fra-sjosiden": "photograph taken in June of two modern timber-clad houses on a rocky coastal hillside in western Norway, weathered grey gneiss bedrock with lichen, heather, juniper and green summer grass, scots pine and birch trees in full green leaf, low evening sun, clear sky, natural colours, sharp focus, 35mm full-frame photo",
+   "fugleperspektiv": "aerial drone photograph taken in June of a coastal neighbourhood in western Norway, houses among green scots pine and birch trees in full leaf, rocky knolls of grey gneiss with heather and green summer grass, calm sea, early morning sun with long soft shadows, clear sky, natural colours, sharp focus",
+   "viser-fugl": "aerial drone photograph taken in June of two modern timber-clad houses in a coastal neighbourhood in western Norway, green scots pine and birch trees in full leaf, rocky knolls of grey gneiss with heather and green summer grass, calm sea, low evening sun, clear sky, natural colours, sharp focus",
+   "*": "photograph taken in June of a rocky coastal landscape in western Norway, grey gneiss bedrock, heather, green pine and birch trees, natural colours, sharp focus"
+  }
+ },
+ "jobber": [
+  {"navn": "t65f", "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg+tre"},
+  {"navn": "t50f", "styrke": 0.50, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg+tre"},
+  {"navn": "t80f", "styrke": 0.80, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.6}, "slutt": {"flis": 0.7}, "las": "bygg+tre"},
+  {"navn": "t65",  "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6}, "las": "bygg+tre"},
+  {"navn": "b65k", "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 1.0, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg"},
+  {"navn": "x50f", "styrke": 0.50, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg", "sett": "4k", "ned": 2, "steg": 24},
+  {"navn": "x65f", "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg", "sett": "4k", "ned": 2, "steg": 24},
+  {"navn": "x65t", "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg+tre", "sett": "4k", "ned": 2, "steg": 24},
+  {"navn": "x35f", "styrke": 0.35, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}, "las": "bygg", "sett": "4k", "ned": 2, "steg": 24}
+ ]
+}

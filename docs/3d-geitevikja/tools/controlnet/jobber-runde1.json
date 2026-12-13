@@ -1,0 +1,32 @@
+{
+ "om": "Runde 1: hvor mye av renderingen kan males om før kontrollen sier nei, med og uten ControlNet. Alle bildene er illustrasjoner.",
+ "felles": {
+  "grunn": "realvis",
+  "modus": "union",
+  "steg": 30,
+  "cfg": 5.0,
+  "fro": 1,
+  "kameraer": ["fra-sjosiden", "fugleperspektiv", "viser-fugl"],
+  "negativ": "cgi, 3d render, illustration, painting, cartoon, plastic, smooth, repeating pattern, oversaturated, hdr, lens flare, blur, depth of field, vignette, text, watermark, people, cars, boats, birds, dark clouds",
+  "ledetekst": {
+   "fra-sjosiden": "photograph of two modern timber-clad houses on a rocky coastal hillside in western Norway, weathered grey gneiss bedrock with lichen, heather, juniper and coarse dry grass, scots pine and birch trees, low evening sun, clear sky, natural colours, sharp focus, 35mm full-frame photo",
+   "fugleperspektiv": "aerial drone photograph of a coastal neighbourhood in western Norway, houses among scots pine and birch trees, rocky knolls of grey gneiss with heather and coarse grass, calm sea, early morning sun with long soft shadows, clear sky, natural colours, sharp focus",
+   "viser-fugl": "aerial drone photograph of two modern timber-clad houses in a coastal neighbourhood in western Norway, scots pine and birch trees, rocky knolls of grey gneiss with heather and coarse grass, calm sea, low evening sun, clear sky, natural colours, sharp focus",
+   "*": "photograph of a rocky coastal landscape in western Norway, grey gneiss bedrock, heather, pine and birch trees, natural colours, sharp focus"
+  }
+ },
+ "jobber": [
+  {"navn": "u50",   "styrke": 0.50, "kart": {"dybde": 0.8, "kant": 0.6}},
+  {"navn": "u65",   "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6}},
+  {"navn": "u65f",  "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.5}, "slutt": {"flis": 0.6}},
+  {"navn": "u80f",  "styrke": 0.80, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.6}, "slutt": {"flis": 0.7}},
+  {"navn": "i50",   "styrke": 0.50, "modus": "ingen"},
+  {"navn": "u35",   "styrke": 0.35, "kart": {"dybde": 0.8, "kant": 0.6}},
+  {"navn": "u80",   "styrke": 0.80, "kart": {"dybde": 0.8, "kant": 0.6}},
+  {"navn": "u100f", "styrke": 1.00, "kart": {"dybde": 0.8, "kant": 0.6, "flis": 0.7}, "slutt": {"flis": 0.8}},
+  {"navn": "u65n",  "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6, "normal": 0.5}},
+  {"navn": "u65l",  "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6}, "las": true},
+  {"navn": "u65ip", "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6}, "ip": 0.5},
+  {"navn": "s65",   "styrke": 0.65, "kart": {"dybde": 0.8, "kant": 0.6}, "grunn": "sdxl"}
+ ]
+}
