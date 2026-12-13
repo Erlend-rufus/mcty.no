@@ -103,16 +103,63 @@
     <h1 class="serif">Geitevikja</h1>
   </div>
 
-  <section class="viser" data-viser data-modell="/data/geitevikja.modell.json" data-glb="/assets/3d/geitevikja.glb" data-glb-interior="/assets/3d/geitevikja-interior.glb" aria-labelledby="viser-tittel">
+  <section class="viser" data-viser data-modell="/data/geitevikja.modell.json" data-glb="/assets/3d/geitevikja.glb" data-glb-interior="/assets/3d/geitevikja-interior.glb" data-glb-omgivelser="/assets/3d/geitevikja-omgivelser.glb" data-glb-nabobygg="/assets/3d/geitevikja-nabobygg.glb" data-traer="/assets/3d/geitevikja-traer.json" aria-labelledby="viser-tittel">
     <h2 class="viser-tittel" id="viser-tittel">3D-modell av prosjektet</h2>
     <div class="viser-flate">
-      <img class="viser-poster" src="/assets/3d/geitevikja-poster.jpg" width="1600" height="900" alt="Illustrasjon: to tomannsboliger i to etasjer med flatt tak, plassert i skrånende terreng med støttemurer. Sett ovenfra, fra sørvest." fetchpriority="high">
+      <img class="viser-poster" src="/assets/3d/geitevikja-poster.jpg" width="1600" height="900" alt="Illustrasjon: to tomannsboliger i to etasjer med flatt tak, plassert i skrånende terreng med støttemurer og nabobygg rundt. Sett ovenfra fra sørvest, i kveldssol." fetchpriority="high">
       <canvas hidden tabindex="0" role="application" aria-label="3D-modell av Geitevikja. Piltastene roterer modellen, pluss og minus zoomer. Knappene under velger utsiktspunkt og etasje."></canvas>
       <span class="viser-merke">Illustrasjon</span>
       <button class="btn btn--primar viser-start" type="button" hidden>Åpne 3D-modellen</button>
     </div>
     <p class="viser-status" role="status" aria-live="polite"></p>
     <noscript><p class="viser-status">3D-modellen krever JavaScript. Bildet viser prosjektet fra samme modell.</p></noscript>
+    <div class="viser-ar" data-viser-ar data-ar-fil="/assets/3d/ar/geitevikja" data-ar-tittel="Geitevikja. Illustrasjon" hidden>
+      <span class="viser-navn" id="viser-ar-navn">Se i AR</span>
+      <div class="viser-knapper" role="group" aria-labelledby="viser-ar-navn">
+        <a class="viser-valg" data-ar-variant="bord">Bordmodell, 1:100</a>
+        <a class="viser-valg" data-ar-variant="full" data-ar-last-storrelse>Full størrelse, 1:1</a>
+      </div>
+      <p class="viser-ar-status" role="status" data-ar-status="AR kunne ikke åpnes på denne enheten. 3D-modellen over virker i nettleseren."></p>
+      <p class="viser-hjelp">Åpner modellen gjennom kameraet på telefonen eller nettbrettet. Du plasserer og dreier modellen selv. Den finner ikke riktig sted på tomta av seg selv. I full størrelse er hvert hus 14,4 m langt, så det krever god plass ute. Modellen er en illustrasjon i arbeidsfarger, uten omgivelsene rundt tomta.</p>
+    </div>
+    <p class="viser-hjelp viser-ar-merknad" data-viser-ar-merknad hidden>Modellen kan også vises i AR, gjennom kameraet på iPhone, iPad og Android-telefoner som støtter det. Åpne siden på mobilen for å prøve.</p>
+    <div class="viser-kommentar" data-viser-kommentar hidden>
+      <div class="vk-linje">
+        <button class="viser-valg" type="button" data-vk-modus aria-pressed="false" aria-describedby="vk-hjelp">Kommenter</button>
+        <p class="vk-hjelp" id="vk-hjelp">Ser du noe som er feil eller uklart? Slå på Kommenter og trykk på stedet i modellen. Med tastatur: flytt siktet med Shift og piltastene, og trykk Enter.</p>
+      </div>
+      <p class="vk-status" data-vk-status role="status" aria-live="polite"></p>
+      <form class="vk-skjema" name="kommentar-geitevikja" method="POST" action="/takk/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="vk-tittel" hidden>
+        <input type="hidden" name="form-name" value="kommentar-geitevikja" />
+        <p hidden><label>Ikke fyll ut: <input name="bot-field" /></label></p>
+        <h3 class="vk-tittel" id="vk-tittel">Kommentar til punktet</h3>
+        <p class="vk-sted" data-vk-sted></p>
+        <label for="vk-kommentar">Hva er feil eller uklart</label>
+        <textarea id="vk-kommentar" name="kommentar" rows="3" maxlength="2000" required aria-describedby="vk-om"></textarea>
+        <label for="vk-navn">Navn (valgfritt)</label>
+        <input id="vk-navn" name="navn" type="text" autocomplete="name" maxlength="80" />
+        <input type="hidden" name="punkt" />
+        <input type="hidden" name="punkt_utm" />
+        <input type="hidden" name="del" />
+        <input type="hidden" name="rom" />
+        <input type="hidden" name="kamera" />
+        <input type="hidden" name="kamera_mal" />
+        <input type="hidden" name="kamera_retning" />
+        <input type="hidden" name="side" />
+        <input type="hidden" name="visning" />
+        <input type="hidden" name="skjerm" />
+        <input type="hidden" name="lenke" />
+        <p class="vk-om" id="vk-om">Kommentaren sendes til oss. Den vises ikke for andre. Sammen med teksten sender vi hvor i modellen du trykket og hvordan modellen ble vist, så vi kan se det samme som deg.</p>
+        <div class="vk-knapper">
+          <button class="btn btn--primar" type="submit">Send kommentar</button>
+          <button class="viser-valg" type="button" data-vk-avbryt>Avbryt</button>
+        </div>
+      </form>
+      <div class="vk-egne" data-vk-egne hidden>
+        <h3 class="vk-tittel" id="vk-egne-tittel">Kommentarer du har sendt fra denne nettleseren</h3>
+        <ol class="vk-liste" data-vk-liste aria-labelledby="vk-egne-tittel"></ol>
+      </div>
+    </div>
     <div class="viser-kontroller" hidden>
       <div class="viser-gruppe" role="group" aria-labelledby="viser-utsikt-navn">
         <span class="viser-navn" id="viser-utsikt-navn">Utsiktspunkt</span>
@@ -128,12 +175,14 @@
         <p class="viser-rominfo" data-viser-rominfo role="status" aria-live="polite"></p>
       </div>
       <p class="viser-hjelp">Dra for å rotere. Knip med to fingre, eller hold Ctrl og rull, for å zoome. Høyreklikk og dra for å flytte. Velg en etasje for å se rommene.</p>
+      <p class="viser-hjelp">Terrenget, sjøen, byggene og trærne utenfor tomta er hentet fra Kartverkets høydedata. Trærne er plassert etter laserdata, med målt høyde og kronebredde. Treslaget er tolket, og trærne er tegnet som illustrasjoner. Byggene utenfor tomta har målt omriss, høyde og takform. Veggfargene og vinduene på dem er ikke målt og er illustrasjon. Bygg og vegetasjon vises slik de sto da området ble laserskannet. Høydedata: © Kartverket. Farger, overflater, himmel og lys i modellen er illustrasjon, ikke materialvalg.</p>
     </div>
   </section>
 
   <div class="smal" style="margin-top:3rem;">
     <p>Geitevikja ligger i Øygarden. Prosjektet er to tomannsboliger, altså fire boliger, i to etasjer med flatt tak og terrasse i 2. etasje. Tomta faller mot sjøen i vest.</p>
-    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som enkle volumer for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Vegetasjon er ikke med. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
+    <p>Modellen er bygget målriktig fra arkitektens tegninger i byggemeldingsfasen. Den viser volum, åpninger, terreng, støttemurer, innvendige vegger, rom og trapp. Møbler og kjøkkeninnredning er lagt inn som enkle volumer for å vise størrelsen på rommene. De er ikke hentet fra tegningene. Arealene på rommene er arkitektens påskrift på plantegningene, og fargene er arbeidsfarger hentet fra fasadetegningene, ikke endelige materialvalg.</p>
+    <p>Omgivelsene utenfor tomta er ikke tegnet, men regnet ut fra Kartverkets høydedata fra laserskanning: terrenget, sjøen på kote 0, bygg med målt takomriss, høyde og takform, og trær og kratt der de sto da området ble skannet. Hvert tre har målt høyde og kronebredde. Treslaget er tolket ut fra formen og kan være feil, og trærne i modellen er illustrasjoner. Skillet mellom bygg og vegetasjon er regnet ut fra formen på overflaten og kan være feil for enkelte volumer. Veggfarger og vinduer på nabobyggene er ikke målt og er illustrasjon. Arker, piper og små tilbygg vises ikke. Vegetasjon lavere enn 2 meter er ikke målt. I 360-bildene, stillbildene og filmen er lyng, gress og einer strødd ut på bakken som illustrasjon. Vegetasjonen som står på selve tomta i dag, er ikke vist. Høydedata: © Kartverket.</p>
   </div>
 
   <section class="veivalg" aria-labelledby="veivalg-tittel">
@@ -172,27 +221,29 @@
   <section class="prosjektfilm" aria-labelledby="film-tittel">
     <h2 class="serif" id="film-tittel">Film</h2>
     <div class="film-flate">
-      <video muted loop playsinline preload="none" poster="/assets/3d/film/geitevikja-poster.jpg" width="960" height="540" aria-label="Illustrasjon: kameraet flyr i en bue rundt de to tomannsboligene, fra nordvest til sør. Filmen er uten lyd.">
+      <video muted loop playsinline preload="none" poster="/assets/3d/film/geitevikja-poster.jpg" width="1280" height="720" aria-label="Illustrasjon: kameraet flyr i en bue rundt de to tomannsboligene, fra vest til sørvest, i lav kveldssol. Filmen er uten lyd.">
+        <source src="/assets/3d/film/geitevikja-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
         <source src="/assets/3d/film/geitevikja.mp4" type="video/mp4">
       </video>
       <button class="video-knapp" type="button" aria-label="Spill av filmen">&#9654;</button>
     </div>
-    <p class="film-tekst">Filmen er rendret fra samme modell som 3D-visningen, med solretning regnet ut for tomta en ettermiddag i juni. Den viser bygningene i arbeidsfarger, uten vegetasjon og uten omgivelsene utenfor tomta.</p>
+    <p class="film-tekst">Filmen er rendret fra samme scene som bildene under, med sola der den står over tomta 15. juni klokka 20.30. Den viser husene sammen med omgivelsene fra Kartverkets høydedata: terreng, trær og nabobygg. Materialer, treslag, lyng og gress på bakken og nabobyggenes farger og vinduer er antatt.</p>
   </section>
 
   <section class="stillbilder" aria-labelledby="bilder-tittel">
     <h2 class="serif" id="bilder-tittel">Bilder</h2>
-    <p class="film-tekst">Bildene er rendret fra modellen og deretter bearbeidet med KI for materialer, landskap og lys. Bygningene og støttemurene er låst til modellen. Terrengformen og strandlinjen i bildene er hentet fra Kartverkets høydedata. Bergoverflate, vegetasjon, lys og himmel er laget med KI. Bebyggelse, veier og annet som ligger rundt tomta i dag, er ikke vist. Terrengdata: © Kartverket. Møbler og kjøkkeninnredning er ikke hentet fra tegningene. De to siste bildene viser modellen uten bearbeiding.</p>
+    <p class="film-tekst">Bildene er rendret direkte fra den målte scenen og er ikke bearbeidet med KI. Målt eller tegnet: husene og støttemurene fra arkitektens tegninger, og terrenget, strandlinjen, trærnes plassering, høyde og kronebredde og nabobyggenes takomriss, høyde og takform fra Kartverkets høydedata. Antatt: materialer og farger på husene, treslag, lyng, gress og einer på bakken, bergoverflaten, og nabobyggenes veggfarger og vinduer. Sola står der den står over tomta på tidspunktet som er oppgitt under hvert bilde. Skyer og dis er illustrasjon. Veier og annet som ikke er bygg, terreng eller trær, er ikke vist. Møbler og kjøkkeninnredning er ikke hentet fra tegningene. Høydedata: © Kartverket.</p>
     <div class="stillbilder-rutenett">
-      <figure><img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på begge tomannsboligene sett fra vest, med lys trekledning, terrasser med glassrekkverk i 2. etasje og støttemur i forkant. Lyng og svaberg i forgrunnen."><figcaption>Terrassesiden sett fra vest</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-parkeringen.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett fra nordøst, med inngangssiden og carportene. Bak husene ligger vika, med land på den andre siden."><figcaption>Sett fra parkeringen i nordøst, med vika bak</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fugleperspektiv.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: tomta sett ovenfra fra sørøst, med begge husene, platåene og støttemurene. Vika ligger vest for husene, øverst til venstre i bildet."><figcaption>Fugleperspektiv fra sørøst</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-vika.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett på avstand fra sørvest, over vika. Husene står på en hylle i terrenget, og en bratt bergskråning går ned til sjøen."><figcaption>Husene sett fra vika i sørvest</figcaption></figure>
-      <figure><img src="/assets/3d/stills/fra-sor.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: de to husene sett fra sør, det øvre huset ligger en meter høyere enn det nedre. Svaberg i forgrunnen og en kolle bak husene."><figcaption>Begge husene sett fra sør</figcaption></figure>
-      <figure><img src="/assets/3d/stills/inne-stue.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen."><figcaption>Stue mot terrassen, 2. etasje</figcaption></figure>
-      <figure><img src="/assets/3d/stills/inne-kjokken.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene."><figcaption>Stue og kjøkken, 2. etasje</figcaption></figure>
-      <figure><img src="/assets/3d/stills/plan-2-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen."><figcaption>2. etasje, vist uten tak</figcaption></figure>
-      <figure><img src="/assets/3d/stills/plan-1-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot sør, gang, bad og trapp i midten, og carport på hver side."><figcaption>1. etasje, vist uten etasjen over</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på begge tomannsboligene sett fra vest i lav kveldssol. Lys trekledning, terrasser med glassrekkverk i 2. etasje, gjerde langs platåkanten og skåret berg under. Lyng og gress i forgrunnen, furu og bjørk på kollen bak."><figcaption>Terrassesiden sett fra vest. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-plataet.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: det nedre huset sett i øyehøyde fra platået i sørvest. Terrassen i 2. etasje har glassrekkverk og står på søyler, kledningen er lys og vindusrammene mørke. Et nabobygg ses til venstre, og muren mot det øvre platået til høyre."><figcaption>Nedre hus i øyehøyde, fra platået i sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-sor.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: de to husene sett fra sørvest, fra skråningen nedenfor. Det nedre huset står nærmest på et platå med støttemur og gjerde, det øvre huset ligger en meter høyere bak. Lyng i forgrunnen, furu til høyre og et nabobygg bak til venstre."><figcaption>Begge husene sett fra sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-parkeringen.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett fra nordøst i morgensol, med inngangssiden og carportene. Svaberg i forgrunnen. Bak husene ligger vika, med land på den andre siden."><figcaption>Sett fra nordøst, med vika bak. Sol som 15. juni klokka 09.15.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fugleperspektiv.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: tomta sett ovenfra fra sørvest i kveldssol, med begge husene, platåene og støttemurene. Rundt tomta ligger nabobygg med grå vegger og tak, svaberg, lyng og trær."><figcaption>Fugleperspektiv fra sørvest. Sol som 15. juni klokka 20.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/fra-vika.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: husene sett på avstand fra vest, nedenfra. Husene står på en hylle øverst i en skråning med svaberg, lyng, furu og gran."><figcaption>Husene sett fra vest, på avstand. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-stue.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: stue i 2. etasje med sofa, bord og to glassdører ut mot terrassen. Lav kveldssol faller inn gjennom glassdørene, og utenfor ses terreng, trær og tak på nabobygg."><figcaption>Stue mot terrassen, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/inne-kjokken.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: åpen stue og kjøkken i 2. etasje med kjøkkenøy, høyskap og spisebord ved vinduene. Lav kveldssol tegner striper over gulvet."><figcaption>Stue og kjøkken, 2. etasje. Sol som 15. juni klokka 21.00.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/plan-2-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 2. etasje i det nedre huset uten tak. To boliger med stue og kjøkken mot terrassen, soverom og bad mot bakveggen, og trapp ved skilleveggen."><figcaption>2. etasje, vist uten tak. Sol som 15. juni klokka 18.30.</figcaption></figure>
+      <figure><img src="/assets/3d/stills/plan-1-etasje.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: 1. etasje i det nedre huset uten etasjen over. To boliger med to soverom og sportsbod mot terrassesiden, gang, bad og trapp i midten, og carport på hver side."><figcaption>1. etasje, vist uten etasjen over. Sol som 15. juni klokka 18.30.</figcaption></figure>
     </div>
   </section>
 </div>
@@ -290,6 +341,8 @@
   </div>
 </footer>
 <script type="module" src="/assets/3d/viser.js"></script>
+<script type="module" src="/assets/3d/viser-kommentar.js"></script>
+<script type="module" src="/assets/3d/viser-ar.js"></script>
 <script>
   /* Filmen hentes først når den kommer i synsfeltet, og starter ikke ved redusert bevegelse. */
   (function () {

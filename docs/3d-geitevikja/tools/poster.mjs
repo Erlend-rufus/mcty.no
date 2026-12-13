@@ -20,13 +20,18 @@ if (!url || !ut) {
 const nettleser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const side = await nettleser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
 await side.goto(url, { waitUntil: 'load' });
+/* Posteren tas med høyeste kvalitetsprofil. Med programvare-GL ville viseren ellers valgt den laveste. */
+await side.evaluate(() => { document.querySelector('[data-viser]').dataset.kvalitet = 'hoy'; });
 await side.click('.viser-start');
-await side.waitForSelector('.viser--aktiv', { timeout: 60000 });
+await side.waitForSelector('.viser--aktiv', { timeout: 120000 });
+/* Omgivelser, trær, teksturer og himmel lastes etter hovedmodellen. Posteren skal ha alt med. */
+await side.evaluate(() => document.querySelector('[data-viser]').omgivelser);
+await side.evaluate(() => document.querySelector('[data-viser]').viserAlt);
 await side.evaluate(() => {
   document.querySelector('.viser-flate').style.cssText =
     'position:fixed;inset:0;width:1600px;height:900px;max-height:none;aspect-ratio:auto;z-index:99;border:0';
 });
-await side.waitForTimeout(500);
+await side.waitForTimeout(2500);
 const data = await side.evaluate((q) => {
   const v = document.querySelector('[data-viser]').viser;
   v.renderer.render(v.scene, v.kamera);

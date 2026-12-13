@@ -23,6 +23,7 @@
  "bygg": [
   {
    "id": "hus-nedre",
+   "navn": "Nedre hus",
    "gulv_kote": 23.55,
    "planert_kote": 23.3,
    "gesims_kote": 29.79,
@@ -30,6 +31,7 @@
   },
   {
    "id": "hus-ovre",
+   "navn": "Øvre hus",
    "gulv_kote": 24.55,
    "planert_kote": 24.3,
    "gesims_kote": 30.79,
@@ -542,7 +544,50 @@
     0.8,
     0.67
    ],
-   "kilde": "A40-02 fyllfarge"
+   "kilde": "A40-02 fyllfarge",
+   "tre": {
+    "_merknad": "Eierens beslutning: kledningen vises som stående trekledning. Tresort, overflate og farge er valgt som illustrasjon og er ikke et materialvalg. Feltet leses av docs/3d-geitevikja/tools/scene/hus.py (Cycles) og av webviseren (assets/3d/viser-lys.js). AR-filene bruker fortsatt 'farge' over.",
+    "status": "illustrasjon, ikke materialvalg",
+    "type": "stående trekledning, lys furu eller gran som har begynt å gråne",
+    "retning": "stående",
+    "bordbredde_mm": 148,
+    "spalte_mm": 9,
+    "farge": [
+     0.76,
+     0.65,
+     0.51
+    ],
+    "farger_srgb": {
+     "lys": [
+      203,
+      176,
+      138
+     ],
+     "mork": [
+      184,
+      152,
+      112
+     ],
+     "graning": [
+      160,
+      151,
+      138
+     ]
+    },
+    "kilde": "Valgt i fase C for å ligne lys, ubehandlet kledning i stillbildene. Bordbredden er et vanlig dekkmål, ikke hentet fra tegningene."
+   },
+   "historikk": [
+    {
+     "farge": [
+      0.94,
+      0.8,
+      0.67
+     ],
+     "kilde": "A40-02 fyllfarge",
+     "brukt": "Fase 1 til B, og fortsatt i webviseren og AR",
+     "merknad": "Arbeidsfarge fra fasadetegningen. Ikke en bekreftet kulør."
+    }
+   ]
   },
   "mork": {
    "farge": [
@@ -3545,7 +3590,7 @@
   "kilde": "A20-02 og A20-03, symboler. Stoler, sanitærutstyr og hvitevarer utover kjøleskapet er ikke med."
  },
  "viser": {
-  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. «Fra terrassen» er utelatt i fase 2: omgivelsene utenfor tomta er ikke modellert, så utsikten ville vært en tom flate.",
+  "_merknad": "Leses av webviseren i assets/3d/viser.js. Type 'bane' er et kamera i en kompassretning fra midten av bebyggelsen: retning i grader (0 er nord, 90 er øst), vannrett avstand i meter, kamerahøyde som kote. Type 'bygg' er et kamera i husets lokale akser, i millimeter. Med 'oyehoyde' står kameraet fast i punktet og besøkende ser seg rundt: lokal_mm er øyet, ser_mot_lokal_mm gir blikkretningen, 'interior' er gruppene i interiørfilen som vises. Omgivelsene utenfor tomta ligger i en egen fil, se docs/3d-geitevikja/FASE7-omgivelser.md. Sol og utsikt er beskrevet i docs/3d-geitevikja/FASE8-sol-utsikt.md.",
   "standard": "fugl",
   "utsiktspunkt": [
    {
@@ -3563,7 +3608,7 @@
     "retning_grader": 270,
     "avstand_m": 58,
     "kote": 31,
-    "kilde": "A10-01: sjøen ligger vest for tomta. Kameraet står på kote 31, like over midten av bebyggelsen, ikke ved vannflaten, fordi terrenget mellom tomta og sjøen ikke er modellert."
+    "kilde": "A10-01: sjøen ligger vest for tomta. Kameraet står på kote 31, like over midten av bebyggelsen, ikke ved vannflaten."
    },
    {
     "id": "parkering",
@@ -3573,6 +3618,190 @@
     "avstand_m": 44,
     "kote": 35,
     "kilde": "A10-01: parkeringen ligger nordøst på tomta. Terrenget der er eksisterende terreng, se FUNN.md punkt 11."
+   },
+   {
+    "id": "hus-nedre-a-terrasse",
+    "navn": "Bolig A, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2000,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2000,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-nedre-a-stue",
+    "navn": "Bolig A, fra stua",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2220,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2220,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 1645)."
+   },
+   {
+    "id": "hus-nedre-b-terrasse",
+    "navn": "Bolig B, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12400,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12400,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-nedre-b-stue",
+    "navn": "Bolig B, fra stua",
+    "type": "bygg",
+    "bygg": "hus-nedre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12180,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12180,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 12755)."
+   },
+   {
+    "id": "hus-ovre-a-terrasse",
+    "navn": "Bolig A, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2000,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2000,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-ovre-a-stue",
+    "navn": "Bolig A, fra stua",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     2220,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     2220,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 1645)."
+   },
+   {
+    "id": "hus-ovre-b-terrasse",
+    "navn": "Bolig B, fra terrassen",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12400,
+     -600,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12400,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over terrassedekket (gulv 2. etasje 2 886), 600 fra fasaden på en terrasse som er 1 257 dyp, og ser rett ut fra fasaden. Rekkverket går til 3 740."
+   },
+   {
+    "id": "hus-ovre-b-stue",
+    "navn": "Bolig B, fra stua",
+    "type": "bygg",
+    "bygg": "hus-ovre",
+    "oyehoyde": true,
+    "lokal_mm": [
+     12180,
+     2250,
+     4486
+    ],
+    "ser_mot_lokal_mm": [
+     12180,
+     -30000,
+     4486
+    ],
+    "synsfelt_grader": 65,
+    "interior": [
+     "e2",
+     "trapp"
+    ],
+    "kilde": "Øyet står 1 600 over gulvet i 2. etasje (2 886), 2 250 innenfor fasaden, og ser rett ut gjennom det ene feltet i skyvedøra (A20-03, dør 2 300 bred med senter 12755)."
    }
   ],
   "etasjevisning": {
@@ -3582,8 +3811,58 @@
    "kote": 72,
    "_merknad": "Kameraet viseren går til når en etasje velges, høyt nok til å se ned i rommene."
   },
+  "inne": {
+   "_merknad": "«Gå inn» i webviseren, se assets/3d/viser-inne.js. Start er der besøkende står og hvor de ser når de går inn, i husets lokale akser i millimeter. Uten denne seksjonen starter viseren i første rom av typen stue.",
+   "start": {
+    "bygg": "hus-nedre",
+    "etasje": "e2",
+    "lokal_mm": [3000, 3250],
+    "ser_mot_lokal_mm": [5400, 600]
+   }
+  },
   "vis_areal": false,
-  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort."
+  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort.",
+  "bygg_navn": {
+   "hus-nedre": "Nedre hus",
+   "hus-ovre": "Øvre hus"
+  },
+  "panorama": {
+   "_merknad": "360-bilder i fotokvalitet. Leses av assets/3d/viser-360.js og av docs/3d-geitevikja/tools/scene/rendre_360.py, se docs/3d-geitevikja/FASE-D-360.md. Alle utsiktspunkt i øyehøyde får et 360-bilde. 'ute' er ståsteder utenfor boligene: UTM og kote for kameraet, eller over_bakken_m for et punkt som står på terrenget. ser_mot_grader og helning_grader er retningen bildet åpnes i, i rutenettets kompassretning. 'utsiktspunkt' peker på utsiktspunktet i 3D-visningen som står på samme sted. Posisjonene for fugl og sjo er regnet ut med samme formel som viseren bruker for type 'bane'. ute-tomta står på det nedre platået sør for nedre hus, 1,6 m over terrenget, og har ikke noe utsiktspunkt i 3D-visningen fra før. 'manifest' er listen over bildefilene, som skrives av fremkall_360.py og lastes først når besøkende velger et ståsted.",
+   "manifest": "/assets/3d/360/360.json",
+   "ute": [
+    {
+     "id": "ute-fugl",
+     "navn": "Fugleperspektiv",
+     "utsiktspunkt": "fugl",
+     "utm": [286131.08, 6696615.44],
+     "kote": 64,
+     "ser_mot_grader": 55.0,
+     "helning_grader": -27.6
+    },
+    {
+     "id": "ute-sjo",
+     "navn": "Fra sjøsiden",
+     "utsiktspunkt": "sjo",
+     "utm": [286130.42, 6696655.59],
+     "kote": 31,
+     "ser_mot_grader": 90.0,
+     "helning_grader": -3.6
+    },
+    {
+     "id": "ute-tomta",
+     "navn": "På tomta, i øyehøyde",
+     "utm": [286183.5, 6696642.5],
+     "over_bakken_m": 1.6,
+     "ser_mot_grader": 355.0,
+     "helning_grader": 0.0
+    }
+   ]
+  },
+  "sol": {
+   "_merknad": "Leses av assets/3d/viser-sol.js. Målepunktene for sol på terrassen står malehoyde_mm over dekket. Skyggekartet dekker skygge_radius_m til hver side for midten av bebyggelsen.",
+   "malehoyde_mm": 1000,
+   "skygge_radius_m": 110
+  }
  },
  "film": {
   "_merknad": "Leses av tools/render_film.py. Kameraene følger samme mønster som 'viser': type 'bane' er retning i grader fra nord, avstand og kote fra midten av bebyggelsen, type 'bygg' er punkter i husets lokale aksesystem i millimeter. Solretningen regnes ut for tomtas posisjon på tidspunktet under.",
@@ -3613,47 +3892,77 @@
     "id": "fra-sjosiden",
     "navn": "Terrassesiden på begge husene, sett fra vest",
     "type": "bane",
-    "retning_grader": 275,
-    "avstand_m": 55,
-    "kote": 29,
-    "ser_mot_kote": 25
+    "retning_grader": 272,
+    "avstand_m": 46,
+    "kote": 27,
+    "ser_mot_kote": 26.5,
+    "ser_mot_forskyvning_m": [
+     0,
+     -6
+    ],
+    "bildevinkel_grader": 34,
+    "soltid": "2027-06-15T21:00+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-vika",
-    "navn": "Husene sett fra vika i sørvest",
+    "navn": "Husene sett fra vest, på 120 meters avstand",
     "type": "bane",
-    "retning_grader": 235,
-    "avstand_m": 150,
-    "kote": 30,
-    "ser_mot_kote": 5,
-    "bildevinkel_grader": 40
+    "retning_grader": 266,
+    "avstand_m": 120,
+    "kote": 12,
+    "ser_mot_kote": 21,
+    "bildevinkel_grader": 17,
+    "ser_mot_forskyvning_m": [
+     0,
+     -16
+    ],
+    "soltid": "2027-06-15T21:00+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-parkeringen",
-    "navn": "Sett fra parkeringen i nordøst",
+    "navn": "Sett fra nordøst, med vika bak",
     "type": "bane",
-    "retning_grader": 50,
-    "avstand_m": 52,
-    "kote": 38,
-    "ser_mot_kote": 27
+    "retning_grader": 45,
+    "avstand_m": 42,
+    "kote": 30.5,
+    "ser_mot_kote": 27,
+    "ser_mot_forskyvning_m": [
+     -3,
+     -4
+    ],
+    "bildevinkel_grader": 36,
+    "soltid": "2027-06-15T09:15+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fugleperspektiv",
-    "navn": "Fugleperspektiv fra sørøst, med vika i vest",
+    "navn": "Fugleperspektiv fra sørvest",
     "type": "bane",
-    "retning_grader": 120,
-    "avstand_m": 110,
-    "kote": 85,
-    "ser_mot_kote": 15
+    "retning_grader": 225,
+    "avstand_m": 80,
+    "kote": 66,
+    "ser_mot_kote": 23,
+    "bildevinkel_grader": 30,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "fra-sor",
-    "navn": "Begge husene sett fra sør",
+    "navn": "Husene sett fra sørvest, fra skråningen nedenfor",
     "type": "bane",
-    "retning_grader": 185,
-    "avstand_m": 60,
-    "kote": 40,
-    "ser_mot_kote": 27
+    "retning_grader": 212,
+    "avstand_m": 44,
+    "kote": 25.5,
+    "ser_mot_kote": 29,
+    "ser_mot_forskyvning_m": [
+     -2,
+     0
+    ],
+    "bildevinkel_grader": 33,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    },
    {
     "id": "plan-2-etasje",
@@ -3672,7 +3981,8 @@
     ],
     "skjul": [
      "tak"
-    ]
+    ],
+    "soltid": "2027-06-15T18:30+02:00"
    },
    {
     "id": "plan-1-etasje",
@@ -3692,7 +4002,8 @@
     "skjul": [
      "tak",
      "e2"
-    ]
+    ],
+    "soltid": "2027-06-15T18:30+02:00"
    },
    {
     "id": "inne-stue",
@@ -3710,7 +4021,8 @@
      3700
     ],
     "bildevinkel_grader": 70,
-    "eksponering": 3.2
+    "eksponering": 3.2,
+    "soltid": "2027-06-15T21:00+02:00"
    },
    {
     "id": "inne-kjokken",
@@ -3728,7 +4040,8 @@
      3800
     ],
     "bildevinkel_grader": 62,
-    "eksponering": 3.2
+    "eksponering": 3.2,
+    "soltid": "2027-06-15T21:00+02:00"
    },
    {
     "id": "inne-soverom-2",
@@ -3765,35 +4078,421 @@
     ],
     "bildevinkel_grader": 62,
     "eksponering": 3.2
+   },
+   {
+    "id": "fra-plataet",
+    "navn": "Nedre hus i øyehøyde, fra platået i sørvest",
+    "type": "bane",
+    "retning_grader": 234.8,
+    "avstand_m": 26.2,
+    "kote": 25.0,
+    "ser_mot_kote": 27.5,
+    "ser_mot_forskyvning_m": [
+     -8,
+     -2
+    ],
+    "bildevinkel_grader": 50,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
+   },
+   {
+    "id": "viser-poster",
+    "navn": "Samme ståsted og bildevinkel som startbildet i 3D-visningen (fugl)",
+    "type": "bane",
+    "retning_grader": 235,
+    "avstand_m": 70,
+    "kote": 64,
+    "ser_mot_kote": 27.3,
+    "bildevinkel_grader": 38,
+    "soltid": "2027-06-15T20:30+02:00",
+    "eksponering": 0.0
    }
   ],
   "bane": [
    {
-    "retning_grader": 300,
-    "avstand_m": 78,
-    "kote": 52,
-    "ser_mot_kote": 27
+    "retning_grader": 268,
+    "avstand_m": 66,
+    "kote": 53,
+    "ser_mot_kote": 26
    },
    {
-    "retning_grader": 255,
-    "avstand_m": 64,
-    "kote": 41,
-    "ser_mot_kote": 27
+    "retning_grader": 250,
+    "avstand_m": 60,
+    "kote": 49,
+    "ser_mot_kote": 26
    },
    {
-    "retning_grader": 212,
-    "avstand_m": 58,
-    "kote": 38,
-    "ser_mot_kote": 27
+    "retning_grader": 234,
+    "avstand_m": 55,
+    "kote": 45,
+    "ser_mot_kote": 25.5
    },
    {
-    "retning_grader": 172,
-    "avstand_m": 62,
-    "kote": 46,
-    "ser_mot_kote": 27
+    "retning_grader": 220,
+    "avstand_m": 52,
+    "kote": 42,
+    "ser_mot_kote": 25
    }
   ],
-  "glass_alfa": 0.2
+  "glass_alfa": 0.2,
+  "soltid": "2027-06-15T20:30+02:00",
+  "film_bildevinkel_grader": 32,
+  "_merknad_fase_e": "Fase E: stillbildene har egen soltid per kamera (feltet soltid), og filmen bruker film.soltid. Banen og soltidene leses av tools/scene/gpuE/rendre_e.py. Feltet sol over brukes bare av den gamle tools/render_film.py."
+ },
+ "kilder": {
+  "_merknad": "Kildelaget i webviseren (assets/3d/viser-kilder.js). Hver del av geometrien har én oppføring i 'deler'. Nøkkelen er det fjerde leddet i nodenavnet i GLB-filene: <objekt>__<gruppe>__<materiale>__<del>. tools/bygg_modell.py avbryter hvis en del mangler her. En del uten dokumentert kilde skal ha klassen 'udokumentert', aldri 'tegning'. 'tekst' vises i klartekst til besøkende, 'begrunnelse' sier hvorfor delen har fått klassen sin, 'merknad' er det som bør kontrolleres. Se docs/3d-geitevikja/FASE7-kildelag.md.",
+  "klasser": {
+   "tegning": {
+    "navn": "Målt på arkitekttegning",
+    "farge": "#56B4E9",
+    "forklaring": "Målsatt på tegningen, eller målt i tegningens vektorlinjer. Tegningsnummeret står på hver del."
+   },
+   "kartverket": {
+    "navn": "Hentet fra Kartverket",
+    "farge": "#F0E442",
+    "forklaring": "Høydedata fra Kartverket."
+   },
+   "antatt": {
+    "navn": "Antatt eller tolket",
+    "farge": "#D55E00",
+    "forklaring": "Står ikke på tegningene, eller er tolket ut fra dem. Bør kontrolleres."
+   },
+   "udokumentert": {
+    "navn": "Ikke dokumentert",
+    "farge": "#CC79A7",
+    "forklaring": "Kilden er ikke oppgitt i modelldataene."
+   }
+  },
+  "deler": {
+   "yttervegg": {
+    "navn": "Yttervegger",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A30-01"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: ytre mål 14 400 × 8 400 mm er målsatt. Høydene er fra snitt A30-01.",
+    "begrunnelse": "Ytre mål er målsatt i plan, og etasjehøydene er målsatt i snitt. Se typologi.ytre_mal, typologi.hoyder og typologi.vegg."
+   },
+   "apninger": {
+    "navn": "Vinduer og ytterdører",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A40-01",
+     "A40-02"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: bredde og høyde er påskrevet hver åpning. Plasseringen er lest av fasadene A40-01 og A40-02.",
+    "begrunnelse": "Størrelsene er påskrevet. Plassering, losholt og karmbredde er målt i tegningens vektorlinjer. Se kilde per åpning i typologi.apninger.",
+    "merknad": "Karmbredden er lest av tegningene og er ikke målsatt. Ett vindu i 1. etasje på terrassefasaden er tegnet 44 mm høyere enn de tre andre på A40-02, og modellen bruker samme brystning på alle fire. Hvor dypt karm og glass står i veggen, er ikke hentet fra tegningene."
+   },
+   "sokkel": {
+    "navn": "Sokkel",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-02",
+     "A30-01"
+    ],
+    "tekst": "Målt på A40-02: det lyse feltet mellom kledning og terreng. Overkanten er gulvet i 1. etasje fra A30-01.",
+    "begrunnelse": "Feltet er lest av fasadetegningen. Gulv og planert terreng er målsatt i snitt. Se typologi.hoyder og materialer.sokkel.",
+    "merknad": "Underkanten, 60 mm under planert terreng, har ingen oppgitt kilde."
+   },
+   "carport": {
+    "navn": "Carport: søyle og dekke",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A40-01"
+    ],
+    "tekst": "Målt på A20-02: 3 000 mm bred, 4 713 mm under bygget og 1 357 mm foran. Søylen i ytre hjørne er lest av A40-01.",
+    "begrunnelse": "Aksemålene er målsatt i plan. Søylen er målt i tegningens vektorlinjer. Se typologi.carport.",
+    "merknad": "Tykkelsen på dekket har ingen oppgitt kilde. Arealet på carporten er oppgitt ulikt på A10-01 og A20-02, og er ikke avklart."
+   },
+   "terrasse": {
+    "navn": "Terrasse: gulv, rekkverk, skillevegg og søyler",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-03",
+     "A40-02"
+    ],
+    "tekst": "Målt på A20-03: dybden 1 257 mm er målsatt. Rekkverk, skillevegg og søyler er lest av A40-02.",
+    "begrunnelse": "Dybden er målsatt. Resten er målt i fyllflatene på fasadetegningen. Se typologi.terrasse.",
+    "merknad": "Rekkverk, skillevegg og søyler er ikke målsatt."
+   },
+   "band": {
+    "navn": "Etasjeskiller med mørkt bånd",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02",
+     "A30-01"
+    ],
+    "tekst": "Målt på A40-01 og A40-02: båndet er 400 mm høyt og går ut til terrassekanten. Høyden over gulv følger snitt A30-01.",
+    "begrunnelse": "Båndet er målt i fyllflatene på fasadetegningene, etasjeskilleren er målsatt i snitt. Se typologi.band og typologi.hoyder."
+   },
+   "hjornebord": {
+    "navn": "Mørke hjørnebord og midtfelt",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01"
+    ],
+    "tekst": "Målt på A40-01: mørke loddrette felt, 300 mm brede, i hjørnene i 2. etasje og midt på bakveggen.",
+    "begrunnelse": "Feltene er målt i fyllflatene på fasadetegningen. Se typologi.hjornebord.",
+    "merknad": "Feltene er ikke målsatt. Tykkelsen ut fra veggen har ingen oppgitt kilde."
+   },
+   "tak": {
+    "navn": "Tak og gesims",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02",
+     "A30-01",
+     "A30-02"
+    ],
+    "tekst": "Målt på A40-01 og A40-02: gesimskassen er 600 mm høy, med utstikk hele veien rundt. Topp gesims er kontrollert mot A30-01 og A30-02.",
+    "begrunnelse": "Gesimskassen er målt i fyllflatene på fasadetegningene. Gesimskoten er målsatt og kontrolleres av byggeskriptet. Se typologi.tak og bygg.",
+    "merknad": "Takfall og sluk står ikke på tegningene. Taket er bygget flatt."
+   },
+   "piper": {
+    "navn": "Lufterør på taket",
+    "klasse": "tegning",
+    "tegning": [
+     "A40-01",
+     "A40-02"
+    ],
+    "tekst": "Lest av A40-01 og A40-02. Diameter og høyde er ikke målsatt.",
+    "begrunnelse": "Målt i tegningens vektorlinjer. Se typologi.piper_kilde.",
+    "merknad": "Diameter og høyde bør bekreftes."
+   },
+   "mur": {
+    "navn": "Støttemurer",
+    "klasse": "tegning",
+    "tegning": [
+     "A30-03",
+     "A10-01"
+    ],
+    "tekst": "Målt på A30-03 for høyder og A10-01 for plassering.",
+    "begrunnelse": "Høydene er målsatt på murtegningen, planlinjene er lest maskinelt fra situasjonsplanen. Se murer og tomt.murlinjer.",
+    "merknad": "Mur 2 og Mur 6 har avvik mellom målsatt lengde og planlinje, og Mur 5 er ikke målsatt. Murtykkelsen og dybden under terreng har ingen oppgitt kilde."
+   },
+   "gjerde": {
+    "navn": "Gjerde på murene",
+    "klasse": "tegning",
+    "tegning": [
+     "A30-03"
+    ],
+    "tekst": "Lest av A30-03, som viser spilegjerde på alle murene. Høyden 1 000 mm er ikke målsatt.",
+    "begrunnelse": "Høyden er målt i tegningens vektorlinjer. Se murer.gjerde_kilde.",
+    "merknad": "Gjerdet er bygget som en tett plate. Spilene er ikke modellert, og tykkelsen har ingen oppgitt kilde."
+   },
+   "plata": {
+    "navn": "Planert terreng på tomta",
+    "klasse": "antatt",
+    "tegning": [
+     "A30-02"
+    ],
+    "tekst": "Tolket: kotene 23,30 og 24,30 står på A30-02, men tegningene viser bare fire profiler. Utstrekningen av platåene mellom profilene er en tolkning.",
+    "begrunnelse": "Modelldataene sier selv at regelen for nytt terreng er en tolkning av profilene, ikke en innmålt flate. Se terreng.",
+    "merknad": "Grensen mellom øvre og nedre platå og skjæringen bak husene bør kontrolleres mot utomhusplanen."
+   },
+   "terreng": {
+    "navn": "Terreng rundt platåene",
+    "klasse": "antatt",
+    "tegning": [
+     "A30-02"
+    ],
+    "tekst": "Tolket: interpolert mellom de fire terrengprofilene på A30-02. Utenfor tomta er terrenget ekstrapolert og kan bare brukes som bakgrunn.",
+    "begrunnelse": "Bare fire profiler finnes. Flaten mellom dem er regnet ut, ikke målt. Se terreng og tomt.profiler.",
+    "merknad": "Profil 5 mangler på A30-02, så terrenget ved parkeringen i nordøst er ikke dokumentert. Terrenget på tomta er ikke hentet fra Kartverket. Terrenget utenfor tomteutsnittet er det, se «Terreng utenfor tomta»."
+   },
+   "innervegg": {
+    "navn": "Innervegger",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03",
+     "A30-01"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: veggflatene er lest maskinelt fra plantegningene. Takhøydene er fra A30-01, og innerdørene er påskrevet 9x21.",
+    "begrunnelse": "Veggflatene er vektorflater i plantegningene. Høydene er målsatt i snitt. Se interior.",
+    "merknad": "Veggene rundt trapperommet i 2. etasje er bygget i full høyde. Tegningen oppgir ikke om de er lave rekkverksvegger."
+   },
+   "romgulv": {
+    "navn": "Romflater",
+    "klasse": "tegning",
+    "tegning": [
+     "A20-02",
+     "A20-03"
+    ],
+    "tekst": "Målt på A20-02 og A20-03: hvert rom er soneflaten fra plantegningen.",
+    "begrunnelse": "Soneflatene er vektorflater i plantegningene, og byggeskriptet kontrollerer flatene mot påskriften. Se kilde per rom i interior.",
+    "merknad": "Terrassen er bygget som hele dekket mellom skillevegg og gavl, som er noe større enn flaten på tegningen. Fargene i vanlig visning er sonefarger fra plantegningene, ikke materialvalg."
+   },
+   "mobler": {
+    "navn": "Møbler og kjøkkeninnredning",
+    "klasse": "antatt",
+    "tegning": [
+     "A20-02",
+     "A20-03"
+    ],
+    "tekst": "Antatt: møbler og kjøkken er ikke en del av tegningsgrunnlaget. Plasseringen følger symbolene på A20-02 og A20-03, og høydene er vanlige standardmål.",
+    "begrunnelse": "Symbolene på plantegningene er arkitektens illustrasjon og har ingen høyder. Se mobler.",
+    "merknad": "Illustrasjon, ikke en leveransebeskrivelse. Bolig B er speilet om skilleveggen."
+   },
+   "trapp": {
+    "navn": "Trapp",
+    "klasse": "antatt",
+    "tegning": [
+     "A20-03",
+     "A20-02"
+    ],
+    "tekst": "Antatt: tegningene oppgir ikke antall opptrinn. Modellen har 16 opptrinn à 180,4 mm. Inntrinnene på 198 mm er lest av A20-03.",
+    "begrunnelse": "Antall opptrinn er ikke målsatt, og snittene skjærer ikke gjennom trappa. Se interior.trapp.antakelse.",
+    "merknad": "Alternativet er 17 opptrinn à 169,8 mm. Inntrinn på 198 mm er grunnere enn vanlig i en boligtrapp. Trinnene er bygget som massive blokker, uten vanger og rekkverk. Bør bekreftes med Aasebø Sag."
+   },
+   "omland": {
+    "navn": "Terreng utenfor tomta",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: terrengmodell med 1 m ruter ut til 200 m fra tomta, grovere lenger ut. De nærmeste 12 m rundt tomteutsnittet er en jevnet overgang til tomtas eget terreng.",
+    "begrunnelse": "Bygget av tools/bygg_omgivelser.py fra Kartverkets høydedata, lisens CC BY 4.0. Se docs/3d-geitevikja/FASE7-omgivelser.md.",
+    "merknad": "Viser terrenget slik det var da området ble laserskannet. Skannetidspunktet er ikke kjent. Fargen og overflaten er illustrasjon."
+   },
+   "sjo": {
+    "navn": "Sjø",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: havflaten ligger på kote 0, og strandlinjen er der terrengmodellen krysser kote 0.",
+    "begrunnelse": "Sammenhengende flater under 0,3 m i terrengmodellen regnes som sjø. Se docs/3d-geitevikja/FASE7-omgivelser.md.",
+    "merknad": "Flo, fjære og bølger er ikke med. Krusninger og speiling i vannflaten er illustrasjon."
+   },
+   "vegetasjon": {
+    "navn": "Kronetak utenfor tomta, brukt i solstudien",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: det som står 2 m eller mer over terrenget i overflatemodellen og ikke er regnet som bygg, som et glattet kronetak. Kronetaket vises ikke når trærne er lastet, se «Trær og kratt utenfor tomta». Soltidene for terrassene regnes mot kronetaket.",
+    "begrunnelse": "Overflatemodell minus terrengmodell, klassifisert etter form i tools/bygg_omgivelser.py. Ikke hentet fra et register.",
+    "merknad": "Høyden er glattet over 2,5 m og kanten er rundet av over 3 m, så enkelttopper og smale trær er lavere enn målt. Trær kan være felt siden skanningen."
+   },
+   "traer": {
+    "navn": "Trær og kratt utenfor tomta",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: hvert tre står der laserdataene viser en trekrone, med målt høyde og kronebredde. Kratt er vegetasjon på 2 til 5 m som ikke lar seg skille i enkelttrær.",
+    "begrunnelse": "Trekronene er funnet i overflatemodellen minus terrengmodellen med tools/finn_traer.py. Se docs/3d-geitevikja/FASEA-traer.md og FASE-C-web.md.",
+    "merknad": "Treslaget er tolket ut fra kroneform og høyde, og kan være feil. Trærne som tegnes, er illustrasjoner fra et bibliotek, ikke oppmålte trær. Trær kan være felt eller ha vokst siden skanningen. Vegetasjon lavere enn 2 m er ikke med."
+   },
+   "nabobygg": {
+    "navn": "Bygg utenfor tomta",
+    "klasse": "kartverket",
+    "tegning": [],
+    "tekst": "Hentet fra Kartverket: takflatene i overflatemodellen, vist med målt takomriss, målt gesims- og mønehøyde og målt takform.",
+    "begrunnelse": "Takflatene er skilt fra vegetasjon og tilpasset plan i tools/bygg_nabobygg.py. Matrikkelens bygningspunkter er brukt som kontroll. Se docs/3d-geitevikja/FASE-C-nabobygg.md.",
+    "merknad": "Veggfarger, vinduer, aldring og takutstikk er ikke målt. De er antatt og er illustrasjon: dempede farger som på vanlig bebyggelse på Vestlandet. Arker, piper og små tilbygg vises ikke. Bygg kan være kommet til eller revet siden skanningen. Kan filen med takformer ikke lastes, vises byggene som enkle volumer med flatt tak på målt høyde."
+   },
+   "nabovindu": {
+    "navn": "Vinduer på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tegning": [],
+    "tekst": "Antatt: vinduene på byggene utenfor tomta er ikke målt. De er satt inn for at veggene skal ligne bebodde hus. Det er få vinduer, og de står uregelmessig, så byggene ikke trekker blikket.",
+    "begrunnelse": "Laserdataene viser tak og terreng, ikke fasader. Vinduene lages av tools/bygg_nabobygg.py og er merket som ikke målt i docs/3d-geitevikja/data/nabobygg.json.",
+    "merknad": "Illustrasjon. Antall, størrelse og plassering sier ingenting om de virkelige vinduene."
+   },
+   "lavvekst": {
+    "navn": "Lyng- og gresstuer nær kameraet",
+    "klasse": "antatt",
+    "tegning": [],
+    "tekst": "Antatt: tuene er ikke målt. De står der terrengkartet viser lyng, gress eller mose, og tegnes bare nær kameraet.",
+    "begrunnelse": "Laserdataene har ikke med vegetasjon lavere enn 2 m. Tuene lages i nettleseren av assets/3d/viser-lavvekst.js. Se docs/3d-geitevikja/FASE-D-finpuss.md.",
+    "merknad": "Illustrasjon. Tuene sier ingenting om hva som faktisk vokser på stedet."
+   }
+  },
+  "generelt": [
+   {
+    "navn": "Farger",
+    "klasse": "antatt",
+    "tekst": "Fargene i vanlig visning er arbeidsfarger hentet fra fyllfargene på fasadetegningene, bortsett fra kledningen, som er vist som tre. NCS- eller RAL-koder er ikke oppgitt."
+   },
+   {
+    "navn": "Trekledning",
+    "klasse": "antatt",
+    "tekst": "Kledningen er vist som tre. Tresort, bordbredde og farge er illustrasjon og ikke et materialvalg."
+   },
+   {
+    "navn": "Treslag",
+    "klasse": "antatt",
+    "tekst": "Laserdataene viser hvor trærne står og hvor høye og brede de er, ikke hvilket treslag det er. Treslaget er tolket ut fra kroneform og høyde, og fordelt etter en fast regel der formen ikke avgjør det."
+   },
+   {
+    "navn": "Veggfarger på bygg utenfor tomta",
+    "klasse": "antatt",
+    "tekst": "Fargene på vegger og tak utenfor tomta er ikke målt. Elleve dempede veggfarger er fordelt etter en fast regel, og bygg med stor fasade får ikke gråhvit, lys grå, sand eller oker. Veggene har svake flekker og striper som skal ligne vær og alder. Alt dette er antatt og sier ingenting om de virkelige fargene."
+   },
+   {
+    "navn": "Vekst og farge på bakken",
+    "klasse": "antatt",
+    "tekst": "Lyng, mose, gress, visne tuer og fuktige flekker på bakken er illustrasjon. Kartet sier hvor det er berg, og hvor det er flatt og fuktig nok til at noe gror, ikke hva som vokser der."
+   },
+   {
+    "navn": "Speiling",
+    "klasse": "antatt",
+    "tekst": "Begge husene er plassert uten speiling. Tegningene avgjør ikke om de to husene er speilvendte."
+   },
+   {
+    "navn": "Plassering og høyde",
+    "klasse": "tegning",
+    "tekst": "Husenes plassering og dreining er lest av situasjonsplanen A10-01. Gulvkotene 23,55 og 24,55 følger av A30-02."
+   }
+  ],
+  "udokumenterte_verdier": [
+   {
+    "del": "mur",
+    "verdi": "Murtykkelse 150 mm",
+    "sted": "murer.tykkelse"
+   },
+   {
+    "del": "mur",
+    "verdi": "Muren går 0,3 m under eksisterende terreng",
+    "sted": "tools/bygg_modell.py, murer()"
+   },
+   {
+    "del": "gjerde",
+    "verdi": "Gjerdet er en tett plate, 40 mm tykk",
+    "sted": "tools/bygg_modell.py, murer()"
+   },
+   {
+    "del": "sokkel",
+    "verdi": "Underkant sokkel 310 mm under gulv, 60 mm under planert terreng",
+    "sted": "typologi.hoyder.underkant_sokkel"
+   },
+   {
+    "del": "carport",
+    "verdi": "Dekket i carporten er 30 mm tykt",
+    "sted": "tools/bygg_modell.py, bygg_hus()"
+   },
+   {
+    "del": "hjornebord",
+    "verdi": "Hjørnebordene står 15 mm ut fra kledningen",
+    "sted": "tools/bygg_modell.py, bygg_hus()"
+   },
+   {
+    "del": "apninger",
+    "verdi": "Karm står 40 til 140 mm og glass 80 til 100 mm innenfor kledningsflaten",
+    "sted": "tools/bygg_modell.py, vegg()"
+   },
+   {
+    "del": "terreng",
+    "verdi": "Overgangssone på 2 m mot eksisterende terreng der grensen ikke har mur, og margin på 8 m rundt tomta",
+    "sted": "terreng.overgang_ved_grense_m og terreng.margin_m"
+   },
+   {
+    "del": "generelt",
+    "verdi": "Fargene på dekke, mur, terreng og platå har ingen kilde per farge",
+    "sted": "materialer"
+   }
+  ]
  },
  "avvik": [
   "Gesims: tegningenes 6 490 er målt fra planert terreng, ikke fra gulv. Over gulv 1. etasje er gesimsen 6 240.",

@@ -1,0 +1,837 @@
+{
+ "_merknad": "360-bilder til assets/3d/viser-360.js. Skrives av docs/3d-geitevikja/tools/scene/fremkall_360.py. pos er x øst, y nord og kote i meter fra modellorigo. midt_retning er kompassretningen i rutenettet midt i bildet, og retningen øker mot høyre. Bildene er illustrasjoner.",
+ "versjon": 1,
+ "oppdatert": "2026-12-13",
+ "bilder": [
+  {
+   "id": "hus-nedre-a-terrasse",
+   "navn": "Bolig A, fra terrassen",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": "hus-nedre-a-terrasse",
+   "inne": false,
+   "pos": [
+    -13.302,
+    1.458,
+    28.036
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-terrasse-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 29406,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 180598,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 731778,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1844492,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-terrasse-8192-0-0.webp",
+       "hus-nedre-a-terrasse-8192-0-1.webp",
+       "hus-nedre-a-terrasse-8192-0-2.webp",
+       "hus-nedre-a-terrasse-8192-0-3.webp",
+       "hus-nedre-a-terrasse-8192-1-0.webp",
+       "hus-nedre-a-terrasse-8192-1-1.webp",
+       "hus-nedre-a-terrasse-8192-1-2.webp",
+       "hus-nedre-a-terrasse-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 105.8,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0212,
+    "nabokolonner": 0.045,
+    "andel_storre": 0.732
+   }
+  },
+  {
+   "id": "hus-nedre-a-stue",
+   "navn": "Bolig A, fra stua",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": "hus-nedre-a-stue",
+   "inne": true,
+   "pos": [
+    -10.452,
+    1.238,
+    28.036
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-stue-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 13360,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 58156,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 186586,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 410888,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-stue-8192-0-0.webp",
+       "hus-nedre-a-stue-8192-0-1.webp",
+       "hus-nedre-a-stue-8192-0-2.webp",
+       "hus-nedre-a-stue-8192-0-3.webp",
+       "hus-nedre-a-stue-8192-1-0.webp",
+       "hus-nedre-a-stue-8192-1-1.webp",
+       "hus-nedre-a-stue-8192-1-2.webp",
+       "hus-nedre-a-stue-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 114.8,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.67,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.148,
+    1.0,
+    0.575
+   ],
+   "som": {
+    "sprang": 0.0066,
+    "nabokolonner": 0.004,
+    "andel_storre": 0.313
+   }
+  },
+  {
+   "id": "hus-nedre-b-terrasse",
+   "navn": "Bolig B, fra terrassen",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": "hus-nedre-b-terrasse",
+   "inne": false,
+   "pos": [
+    -13.302,
+    -8.942,
+    28.036
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-b-terrasse-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 30824,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-b-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 195276,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-b-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 795338,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2056644,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-b-terrasse-8192-0-0.webp",
+       "hus-nedre-b-terrasse-8192-0-1.webp",
+       "hus-nedre-b-terrasse-8192-0-2.webp",
+       "hus-nedre-b-terrasse-8192-0-3.webp",
+       "hus-nedre-b-terrasse-8192-1-0.webp",
+       "hus-nedre-b-terrasse-8192-1-1.webp",
+       "hus-nedre-b-terrasse-8192-1-2.webp",
+       "hus-nedre-b-terrasse-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 111.4,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0828,
+    "nabokolonner": 0.0455,
+    "andel_storre": 0.144
+   }
+  },
+  {
+   "id": "hus-nedre-b-stue",
+   "navn": "Bolig B, fra stua",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": "hus-nedre-b-stue",
+   "inne": true,
+   "pos": [
+    -10.452,
+    -8.722,
+    28.036
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-b-stue-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 12184,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-b-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 53726,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-b-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 171284,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 403532,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-b-stue-8192-0-0.webp",
+       "hus-nedre-b-stue-8192-0-1.webp",
+       "hus-nedre-b-stue-8192-0-2.webp",
+       "hus-nedre-b-stue-8192-0-3.webp",
+       "hus-nedre-b-stue-8192-1-0.webp",
+       "hus-nedre-b-stue-8192-1-1.webp",
+       "hus-nedre-b-stue-8192-1-2.webp",
+       "hus-nedre-b-stue-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 117.5,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.54,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.185,
+    1.0,
+    0.544
+   ],
+   "som": {
+    "sprang": 0.0019,
+    "nabokolonner": 0.0035,
+    "andel_storre": 1.0
+   }
+  },
+  {
+   "id": "hus-ovre-a-terrasse",
+   "navn": "Bolig A, fra terrassen",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": "hus-ovre-a-terrasse",
+   "inne": false,
+   "pos": [
+    11.072,
+    10.483,
+    29.036
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-a-terrasse-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 26580,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-a-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 173836,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-a-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 713938,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1868416,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-a-terrasse-8192-0-0.webp",
+       "hus-ovre-a-terrasse-8192-0-1.webp",
+       "hus-ovre-a-terrasse-8192-0-2.webp",
+       "hus-ovre-a-terrasse-8192-0-3.webp",
+       "hus-ovre-a-terrasse-8192-1-0.webp",
+       "hus-ovre-a-terrasse-8192-1-1.webp",
+       "hus-ovre-a-terrasse-8192-1-2.webp",
+       "hus-ovre-a-terrasse-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 105.7,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0111,
+    "nabokolonner": 0.0449,
+    "andel_storre": 0.969
+   }
+  },
+  {
+   "id": "hus-ovre-a-stue",
+   "navn": "Bolig A, fra stua",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": "hus-ovre-a-stue",
+   "inne": true,
+   "pos": [
+    13.329,
+    8.729,
+    29.036
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-a-stue-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 12764,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-a-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 55914,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-a-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 174498,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 401956,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-a-stue-8192-0-0.webp",
+       "hus-ovre-a-stue-8192-0-1.webp",
+       "hus-ovre-a-stue-8192-0-2.webp",
+       "hus-ovre-a-stue-8192-0-3.webp",
+       "hus-ovre-a-stue-8192-1-0.webp",
+       "hus-ovre-a-stue-8192-1-1.webp",
+       "hus-ovre-a-stue-8192-1-2.webp",
+       "hus-ovre-a-stue-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 122.9,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.3,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.249,
+    1.0,
+    0.482
+   ],
+   "som": {
+    "sprang": 0.0021,
+    "nabokolonner": 0.0039,
+    "andel_storre": 0.956
+   }
+  },
+  {
+   "id": "hus-ovre-b-terrasse",
+   "navn": "Bolig B, fra terrassen",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": "hus-ovre-b-terrasse",
+   "inne": false,
+   "pos": [
+    5.343,
+    1.802,
+    29.036
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-terrasse-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 27968,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-terrasse-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 169934,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-terrasse-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 680544,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 1757134,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-terrasse-8192-0-0.webp",
+       "hus-ovre-b-terrasse-8192-0-1.webp",
+       "hus-ovre-b-terrasse-8192-0-2.webp",
+       "hus-ovre-b-terrasse-8192-0-3.webp",
+       "hus-ovre-b-terrasse-8192-1-0.webp",
+       "hus-ovre-b-terrasse-8192-1-1.webp",
+       "hus-ovre-b-terrasse-8192-1-2.webp",
+       "hus-ovre-b-terrasse-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 98.4,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0091,
+    "nabokolonner": 0.0327,
+    "andel_storre": 0.98
+   }
+  },
+  {
+   "id": "hus-ovre-b-stue",
+   "navn": "Bolig B, fra stua",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": "hus-ovre-b-stue",
+   "inne": true,
+   "pos": [
+    7.843,
+    0.415,
+    29.036
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-stue-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 12368,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-stue-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 53168,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-stue-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 161954,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 369880,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-stue-8192-0-0.webp",
+       "hus-ovre-b-stue-8192-0-1.webp",
+       "hus-ovre-b-stue-8192-0-2.webp",
+       "hus-ovre-b-stue-8192-0-3.webp",
+       "hus-ovre-b-stue-8192-1-0.webp",
+       "hus-ovre-b-stue-8192-1-1.webp",
+       "hus-ovre-b-stue-8192-1-2.webp",
+       "hus-ovre-b-stue-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 120.7,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.3,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.254,
+    1.0,
+    0.48
+   ],
+   "som": {
+    "sprang": 0.0017,
+    "nabokolonner": 0.0039,
+    "andel_storre": 0.999
+   }
+  },
+  {
+   "id": "ute-fugl",
+   "navn": "Fugleperspektiv",
+   "gruppe": "Ute",
+   "utsiktspunkt": "fugl",
+   "inne": false,
+   "pos": [
+    -53.92,
+    -39.56,
+    64.0
+   ],
+   "midt_retning": 359.895,
+   "start_retning": 55.0,
+   "start_helning": -27.6,
+   "nivaer": [
+    {
+     "fil": "ute-fugl-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 36204,
+     "kvalitet": 80
+    },
+    {
+     "fil": "ute-fugl-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 225452,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-fugl-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 905256,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2309942,
+     "kvalitet": 88,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-fugl-8192-0-0.webp",
+       "ute-fugl-8192-0-1.webp",
+       "ute-fugl-8192-0-2.webp",
+       "ute-fugl-8192-0-3.webp",
+       "ute-fugl-8192-1-0.webp",
+       "ute-fugl-8192-1-1.webp",
+       "ute-fugl-8192-1-2.webp",
+       "ute-fugl-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 200.4,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0686,
+    "nabokolonner": 0.0579,
+    "andel_storre": 0.26
+   }
+  },
+  {
+   "id": "ute-sjo",
+   "navn": "Fra sjøsiden",
+   "gruppe": "Ute",
+   "utsiktspunkt": "sjo",
+   "inne": false,
+   "pos": [
+    -54.58,
+    0.59,
+    31.0
+   ],
+   "midt_retning": 17.395,
+   "start_retning": 90.0,
+   "start_helning": -3.6,
+   "nivaer": [
+    {
+     "fil": "ute-sjo-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 48386,
+     "kvalitet": 80
+    },
+    {
+     "fil": "ute-sjo-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 288806,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-sjo-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 943768,
+     "kvalitet": 89
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2252938,
+     "kvalitet": 83,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-sjo-8192-0-0.webp",
+       "ute-sjo-8192-0-1.webp",
+       "ute-sjo-8192-0-2.webp",
+       "ute-sjo-8192-0-3.webp",
+       "ute-sjo-8192-1-0.webp",
+       "ute-sjo-8192-1-1.webp",
+       "ute-sjo-8192-1-2.webp",
+       "ute-sjo-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 133.9,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.0707,
+    "nabokolonner": 0.0757,
+    "andel_storre": 0.59
+   }
+  },
+  {
+   "id": "ute-tomta",
+   "navn": "På tomta, i øyehøyde",
+   "gruppe": "Ute",
+   "utsiktspunkt": null,
+   "inne": false,
+   "pos": [
+    -1.5,
+    -12.5,
+    24.9
+   ],
+   "midt_retning": 329.895,
+   "start_retning": 355.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "ute-tomta-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 37890,
+     "kvalitet": 80
+    },
+    {
+     "fil": "ute-tomta-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 292370,
+     "kvalitet": 90
+    },
+    {
+     "fil": "ute-tomta-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 931960,
+     "kvalitet": 88
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 2966472,
+     "kvalitet": 88,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "ute-tomta-8192-0-0.webp",
+       "ute-tomta-8192-0-1.webp",
+       "ute-tomta-8192-0-2.webp",
+       "ute-tomta-8192-0-3.webp",
+       "ute-tomta-8192-1-0.webp",
+       "ute-tomta-8192-1-1.webp",
+       "ute-tomta-8192-1-2.webp",
+       "ute-tomta-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-13",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 164.8,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.0,
+   "loft_median_trinn": 0.0,
+   "hvitbalanse": 0.0,
+   "lysfarge_inne": null,
+   "som": {
+    "sprang": 0.1044,
+    "nabokolonner": 0.0795,
+    "andel_storre": 0.273
+   }
+  }
+ ]
+}

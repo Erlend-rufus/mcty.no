@@ -1,0 +1,301 @@
+{
+ "_merknad": "Laget av docs/3d-geitevikja/tools/bibliotek/lag_materialer.py. Toner i lineært lys. flis_m er sidelengden én flis dekker i terrenget eller på fasaden.",
+ "materialer": {
+  "berg": {
+   "gruppe": "terreng",
+   "beskrivelse": "Grå gneis, med lav lagt på prosedyrisk",
+   "kilde": "Poly Haven: rock_boulder_dry (CC0)",
+   "tone_lin": [
+    0.189,
+    0.184,
+    0.164
+   ],
+   "flis_m": 4.0,
+   "ruhet": 0.86,
+   "metall": 0.0,
+   "filer": {
+    "farge": "berg_farge.webp",
+    "normal": "berg_normal.webp",
+    "ruhet": "berg_ruhet.webp"
+   }
+  },
+  "lyng": {
+   "gruppe": "terreng",
+   "beskrivelse": "Røsslyng og krekling, tørr og mørk",
+   "kilde": "Poly Haven: sparse_grass (CC0)",
+   "tone_lin": [
+    0.098,
+    0.088,
+    0.042
+   ],
+   "flis_m": 2.5,
+   "ruhet": 0.92,
+   "metall": 0.0,
+   "filer": {
+    "farge": "lyng_farge.webp",
+    "normal": "lyng_normal.webp",
+    "ruhet": "lyng_ruhet.webp"
+   }
+  },
+  "gress": {
+   "gruppe": "terreng",
+   "beskrivelse": "Gress og urter i slake søkk",
+   "kilde": "Poly Haven: forrest_ground_01 (CC0)",
+   "tone_lin": [
+    0.115,
+    0.15,
+    0.048
+   ],
+   "flis_m": 2.5,
+   "ruhet": 0.9,
+   "metall": 0.0,
+   "filer": {
+    "farge": "gress_farge.webp",
+    "normal": "gress_normal.webp",
+    "ruhet": "gress_ruhet.webp"
+   }
+  },
+  "mose": {
+   "gruppe": "terreng",
+   "beskrivelse": "Mose i fuktige sprekker og skygge",
+   "kilde": "Poly Haven: aerial_grass_rock (CC0)",
+   "tone_lin": [
+    0.075,
+    0.11,
+    0.03
+   ],
+   "flis_m": 2.0,
+   "ruhet": 0.95,
+   "metall": 0.0,
+   "filer": {
+    "farge": "mose_farge.webp",
+    "normal": "mose_normal.webp",
+    "ruhet": "mose_ruhet.webp"
+   }
+  },
+  "grus": {
+   "gruppe": "terreng",
+   "beskrivelse": "Pukk og grus på den planerte tomta",
+   "kilde": "Poly Haven: gravel_floor_02 (CC0)",
+   "tone_lin": [
+    0.27,
+    0.262,
+    0.245
+   ],
+   "flis_m": 1.5,
+   "ruhet": 0.88,
+   "metall": 0.0,
+   "filer": {
+    "farge": "grus_farge.webp",
+    "normal": "grus_normal.webp",
+    "ruhet": "grus_ruhet.webp"
+   }
+  },
+  "fjaere": {
+   "gruppe": "terreng",
+   "beskrivelse": "Tang og vått berg i fjæra",
+   "kilde": "Poly Haven: coast_land_rocks_01 (CC0)",
+   "tone_lin": [
+    0.055,
+    0.047,
+    0.032
+   ],
+   "flis_m": 3.0,
+   "ruhet": 0.55,
+   "metall": 0.0,
+   "filer": {
+    "farge": "fjaere_farge.webp",
+    "normal": "fjaere_normal.webp",
+    "ruhet": "fjaere_ruhet.webp"
+   }
+  },
+  "kledning": {
+   "gruppe": "hus",
+   "beskrivelse": "Stående kledning, 148 mm bord",
+   "kilde": "Prosedyrisk (egen)",
+   "tone_lin": [
+    0.938,
+    0.8,
+    0.67
+   ],
+   "flis_m": 1.184,
+   "ruhet": 0.65,
+   "metall": 0.0,
+   "filer": {
+    "farge": "kledning_farge.webp",
+    "normal": "kledning_normal.webp",
+    "ruhet": "kledning_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.kledning"
+  },
+  "mork": {
+   "gruppe": "hus",
+   "beskrivelse": "Mørke bånd, gesims, søyler, dører",
+   "kilde": "Prosedyrisk (egen)",
+   "tone_lin": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "flis_m": 1.0,
+   "ruhet": 0.45,
+   "metall": 0.0,
+   "filer": {
+    "farge": "mork_farge.webp",
+    "normal": "mork_normal.webp",
+    "ruhet": "mork_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.mork"
+  },
+  "tak": {
+   "gruppe": "hus",
+   "beskrivelse": "Takbelegg i samme tone som de mørke båndene",
+   "kilde": "Poly Haven: bitumen (CC0)",
+   "tone_lin": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "flis_m": 2.0,
+   "ruhet": 0.85,
+   "metall": 0.0,
+   "filer": {
+    "farge": "tak_farge.webp",
+    "normal": "tak_normal.webp",
+    "ruhet": "tak_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.mork"
+  },
+  "betong": {
+   "gruppe": "hus",
+   "beskrivelse": "Betong, søylefot",
+   "kilde": "Poly Haven: concrete_wall_008 (CC0)",
+   "tone_lin": [
+    0.65,
+    0.66,
+    0.68
+   ],
+   "flis_m": 2.5,
+   "ruhet": 0.8,
+   "metall": 0.0,
+   "filer": {
+    "farge": "betong_farge.webp",
+    "normal": "betong_normal.webp",
+    "ruhet": "betong_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.betong"
+  },
+  "mur": {
+   "gruppe": "hus",
+   "beskrivelse": "Støttemurer",
+   "kilde": "Poly Haven: rough_concrete (CC0)",
+   "tone_lin": [
+    0.62,
+    0.61,
+    0.58
+   ],
+   "flis_m": 2.0,
+   "ruhet": 0.88,
+   "metall": 0.0,
+   "filer": {
+    "farge": "mur_farge.webp",
+    "normal": "mur_normal.webp",
+    "ruhet": "mur_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.mur"
+  },
+  "dekke": {
+   "gruppe": "hus",
+   "beskrivelse": "Terrassedekke",
+   "kilde": "Poly Haven: brushed_concrete (CC0)",
+   "tone_lin": [
+    0.86,
+    0.86,
+    0.86
+   ],
+   "flis_m": 2.0,
+   "ruhet": 0.75,
+   "metall": 0.0,
+   "filer": {
+    "farge": "dekke_farge.webp",
+    "normal": "dekke_normal.webp",
+    "ruhet": "dekke_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.dekke"
+  },
+  "sokkel": {
+   "gruppe": "hus",
+   "beskrivelse": "Lyst felt mellom kledning og terreng",
+   "kilde": "Poly Haven: rough_concrete (CC0)",
+   "tone_lin": [
+    0.88,
+    0.88,
+    0.87
+   ],
+   "flis_m": 2.0,
+   "ruhet": 0.85,
+   "metall": 0.0,
+   "filer": {
+    "farge": "sokkel_farge.webp",
+    "normal": "sokkel_normal.webp",
+    "ruhet": "sokkel_ruhet.webp"
+   },
+   "tone_fra": "data/geitevikja.modell.json materialer.sokkel"
+  },
+  "sjo": {
+   "gruppe": "sjo",
+   "beskrivelse": "Sjø: mørk blågrønn flate, blank, to lag bølgenormaler som glir i hver sin retning",
+   "kilde": "Prosedyrisk (egen)",
+   "tone_lin": [
+    0.012,
+    0.035,
+    0.045
+   ],
+   "grunt_lin": [
+    0.035,
+    0.085,
+    0.075
+   ],
+   "ruhet": 0.08,
+   "metall": 0.0,
+   "ior": 1.33,
+   "flis_m": 18.0,
+   "flis2_m": 5.5,
+   "normalstyrke": 0.6,
+   "filer": {
+    "normal": "sjo_normal.webp"
+   }
+  },
+  "glass": {
+   "gruppe": "hus",
+   "beskrivelse": "Vindusglass. Ingen tekstur: tone og gjennomsikt fra modellen, blank flate",
+   "kilde": "Tall",
+   "tone_lin": [
+    0.73,
+    0.78,
+    0.82
+   ],
+   "alfa": 0.55,
+   "ruhet": 0.04,
+   "metall": 0.0,
+   "ior": 1.5,
+   "tone_fra": "data/geitevikja.modell.json materialer.glass",
+   "cycles": "Principled: transmission 1, ruhet 0,02, tone lysnet mot hvitt så rommene bak synes"
+  },
+  "rekkverk": {
+   "gruppe": "hus",
+   "beskrivelse": "Glassrekkverk. Ingen tekstur",
+   "kilde": "Tall",
+   "tone_lin": [
+    0.82,
+    0.85,
+    0.87
+   ],
+   "alfa": 0.45,
+   "ruhet": 0.04,
+   "metall": 0.0,
+   "ior": 1.5,
+   "tone_fra": "data/geitevikja.modell.json materialer.rekkverk"
+  }
+ }
+}

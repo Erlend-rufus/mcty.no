@@ -1,0 +1,8 @@
+Stedfortredere for scipy, Pillow, trimesh og matplotlib på den leide maskinen.
+
+Scenekoden (terreng.py, vegetasjon.py og bygg_modell.py) importerer disse pakkene øverst i
+filen, men bruker dem bare når modellen og scenen bygges. render_scene.render() trenger bare at
+importen går. Blender fra blender.org har ikke pakkene, så boks_kjor_360.sh legger denne mappa
+i PYTHONPATH. Blir noe herfra brukt likevel, stopper kjøringen med en tydelig feil.
+
+Kontrollert: samme bilde med stedfortrederne som med de ekte pakkene, se FASE-D-360.md.

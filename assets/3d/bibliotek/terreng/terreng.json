@@ -1,0 +1,26 @@
+{
+ "_merknad": "Laget av docs/3d-geitevikja/tools/bibliotek/terrengoppskrift.py. Regelen står i terrengoppskrift.js og i RESSURSER.md.",
+ "splat": "terreng-splat.png",
+ "kanaler": {
+  "R": "berg",
+  "G": "gress",
+  "B": "mose",
+  "rest": "lyng"
+ },
+ "fjaere": "regnes fra høyden: 1 - smoothstep(0.4, 1.4, kote)",
+ "vest": 285985,
+ "sor": 6696455,
+ "side_m": 400,
+ "rute_m": 1,
+ "koordinatsystem": "EPSG:25832",
+ "forste_rad": "nord",
+ "forste_kolonne": "vest",
+ "andel_av_land": {
+  "berg": 0.291,
+  "lyng": 0.415,
+  "gress": 0.171,
+  "mose": 0.118,
+  "fjaere": 0.004
+ },
+ "kilde": "Kartverket, Nasjonal høydemodell: nhm_dom_topo og nhm_dtm_topo, 1 m, via wcs.geonorge.no. CC BY 4.0"
+}

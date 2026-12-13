@@ -77,6 +77,7 @@ skrivebord og med iPhone 13-emulering.
 1. **«Fra terrassen» er utelatt.** Omgivelsene utenfor tomta er ikke modellert, så
    utsikten fra terrassen var en tom flate. Viseren støtter kameratypen, og punktet
    kan legges inn i `viser.utsiktspunkt` når sjø og omgivelser finnes.
+   Lagt inn i fase 8, se `FASE8-sol-utsikt.md`.
 2. **«Fra veien» heter «Fra parkeringen».** Tegningene dokumenterer parkeringen i
    nordøst, ikke hvor veien går.
 3. **«Fra sjøen» heter «Fra sjøsiden»**, og kameraet står på kote 31, ikke ved

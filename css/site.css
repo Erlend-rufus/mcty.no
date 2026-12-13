@@ -391,6 +391,20 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .viser-velger:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
 .viser-rominfo { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--lys); max-width: none; }
 .viser-hjelp { grid-column: 1 / -1; font-size: 0.82rem; color: var(--note); margin: 0; max-width: none; }
+/* «Gå inn» i 3D-viseren. Brukes av /assets/3d/viser-inne.js. */
+.viser-inne { grid-column: 1 / -1; }
+.viser-inne-valg { align-items: center; }
+.viser-inne-valg[hidden], .viser-inne-topp[hidden], .viser-inne-styr[hidden] { display: none; }
+.viser-inne-merke { margin: 0 0 0 0.5rem; }
+.viser--inne .viser-gruppe:not(.viser-inne) { display: none; }
+.viser--inne .viser-flate canvas { cursor: crosshair; }
+.viser-inne-topp { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; max-width: calc(100% - 9rem); pointer-events: none; }
+.viser-inne-rom { margin: 0; min-height: 1.6em; font-size: 0.85rem; font-weight: 600; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.4rem 0.7rem; max-width: none; }
+.viser-inne-rom:empty { display: none; }
+.viser-inne-topp .viser-valg, .viser-inne-styr .viser-valg { pointer-events: auto; background: rgba(11,10,9,0.72); color: var(--lys); border-color: rgba(242,240,234,0.35); }
+.viser-inne-topp .viser-valg:hover, .viser-inne-styr .viser-valg:hover { border-color: var(--sand); }
+.viser-inne-styr { position: absolute; left: 50%; bottom: 0.8rem; transform: translateX(-50%); z-index: 2; display: flex; gap: 0.4rem; }
+.viser-inne-styr .viser-valg { min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; line-height: 1; letter-spacing: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 
 /* Film og stillbilder på prosjektsidene. */
 .prosjektfilm, .stillbilder { margin-top: 4rem; }
@@ -432,3 +446,16 @@ main.side { padding: 3.5rem 0 4.5rem; }
 /* Kontrast: menyknappen arvet lys tekst fra menylenkene, og personvernlinjen i mørke skjema var for mørk. */
 nav.hoved a.btn--primar, nav.hoved a.btn--primar:hover { color: #1A1712; }
 .skjema--lys-side .gdpr { color: var(--note); }
+/* Sol og skygge, og utsikt fra boligen. Bygges av /assets/3d/viser-sol.js og viser.js. */
+.viser-oye, .viser-sol { grid-column: 1 / -1; }
+.viser-note { font-size: 0.82rem; color: var(--note); margin: 0; max-width: none; }
+.viser-oye .viser-note { margin-top: 0.6rem; }
+.viser-solfelt { display: grid; gap: 0.9rem; margin-top: 0.9rem; }
+.viser-solfelt[hidden] { display: none; }
+.viser-solrad { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.viser-solrad .viser-navn { margin-bottom: 0; min-width: 6.5rem; }
+.viser-glider { flex: 1 1 14rem; min-height: 44px; accent-color: var(--sand); cursor: pointer; }
+.viser-glider:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.viser-solklokke { font-size: 0.95rem; color: var(--lys); min-width: 4.5rem; font-variant-numeric: tabular-nums; }
+.viser-solstatus { margin: 0; }
+.viser-solliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.88rem; color: var(--dus); }

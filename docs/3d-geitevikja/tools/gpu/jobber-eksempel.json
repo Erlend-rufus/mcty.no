@@ -1,0 +1,143 @@
+{
+ "_merknad": "Eksempel på jobbliste til render_gpu.py. Posisjoner i meter i scenens koordinater: x øst, y nord, z opp. Feltene i felles gjelder alle jobber, og en jobb kan overstyre dem. pakk_scene.py --testjobber skriver en fullstendig liste for testscenen, med alle 576 kamerastillinger for filmen.",
+ "felles": {
+  "px": [
+   1600,
+   900
+  ],
+  "straler": 128,
+  "terskel": 0.02,
+  "stoyfjerning": true,
+  "format": "PNG"
+ },
+ "jobber": [
+  {
+   "navn": "fra-sjosiden",
+   "type": "still",
+   "kamera": {
+    "pos": [
+     -51.367,
+     5.38,
+     29.0
+    ],
+    "ser_mot": [
+     3.423,
+     0.586,
+     25.0
+    ],
+    "bildevinkel_grader": 38
+   }
+  },
+  {
+   "navn": "fra-sjosiden-4k",
+   "type": "still",
+   "px": [
+    3840,
+    2160
+   ],
+   "straler": 512,
+   "terskel": 0.01,
+   "kamera": {
+    "pos": [
+     -51.367,
+     5.38,
+     29.0
+    ],
+    "ser_mot": [
+     3.423,
+     0.586,
+     25.0
+    ],
+    "bildevinkel_grader": 38
+   }
+  },
+  {
+   "navn": "pano-parkering",
+   "type": "360",
+   "px": [
+    4096,
+    2048
+   ],
+   "kamera": {
+    "pos": [
+     34.536,
+     31.699,
+     35.0
+    ],
+    "retning_grader": 225
+   }
+  },
+  {
+   "navn": "film-del-1",
+   "type": "film",
+   "px": [
+    1920,
+    1080
+   ],
+   "bilder": [
+    1,
+    3
+   ],
+   "kamera": {
+    "forste_bilde": 1,
+    "per_bilde": [
+     {
+      "pos": [
+       -64.127,
+       39.586,
+       52.0
+      ],
+      "ser_mot": [
+       3.423,
+       0.586,
+       27.0
+      ],
+      "bildevinkel_grader": 38
+     },
+     {
+      "pos": [
+       -64.127,
+       39.584,
+       52.0
+      ],
+      "ser_mot": [
+       3.423,
+       0.586,
+       27.0
+      ],
+      "bildevinkel_grader": 38
+     },
+     {
+      "pos": [
+       -64.128,
+       39.579,
+       51.999
+      ],
+      "ser_mot": [
+       3.423,
+       0.586,
+       27.0
+      ],
+      "bildevinkel_grader": 38
+     }
+    ]
+   }
+  },
+  {
+   "navn": "film-fra-scenen",
+   "type": "film",
+   "px": [
+    1920,
+    1080
+   ],
+   "bilder": [
+    1,
+    48
+   ],
+   "steg": 1,
+   "kamera": {
+    "objekt": "kamera"
+   }
+  }
+ ]
+}
