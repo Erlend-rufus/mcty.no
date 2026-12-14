@@ -681,6 +681,10 @@ const somITegningen = (p) => p.evaluate(async () => {
     ok('omvisningen har 28 punkter i fire deler', punkter.length === 28 && await omv.locator('ol').count() === 4, punkter.length + ' punkter');
     const iManifest = punkter.filter((id) => bilder.some((b) => b.id === id));
     ok('alle punktene har bilde i manifestet', iManifest.length === punkter.length, `${iManifest.length} av ${punkter.length}`);
+    /* Fase K: hver bolig er en details med summary. På bred skjerm er alle åpne. */
+    const delerB = await omv.locator('details.v360-omv-del').evaluateAll((l) => l.map((d) => ({ open: d.open, sum: d.querySelector('summary').textContent, ol: d.querySelector('ol').getAttribute('aria-labelledby') === d.querySelector('summary').id })));
+    ok('bred skjerm: fire boliger som kan legges sammen, alle åpne, listene har navn', delerB.length === 4 && delerB.every((d) => d.open && d.ol && /\d+ punkter/.test(d.sum)), JSON.stringify(delerB));
+    ok('rekkefølgen i listen er som i dataene', JSON.stringify(punkter) === JSON.stringify(await p.evaluate(async () => (await (await fetch(document.querySelector('[data-viser]').dataset.modell)).json()).viser.panorama.omvisning.deler.flatMap((d) => d.punkter))));
     await omv.locator('.v360-omv-start').click();
     await ventPa(p);
     let t = await tilstand(p);
@@ -756,6 +760,52 @@ const somITegningen = (p) => p.evaluate(async () => {
     await ctx.close();
   }
 
+  /* ---------------- Sammenleggbar omvisning på mobil (fase K) ---------------- */
+  {
+    console.log('\nOmvisning på mobil');
+    const { ctx, p, feil } = await apne(br, { ...devices['iPhone 13'] });
+    const omv = p.locator('.v360-omvisning');
+    const apen = () => omv.locator('details.v360-omv-del').evaluateAll((l) => l.map((d) => d.open));
+    ok('mobil: bare første bolig er åpen fra start', JSON.stringify(await apen()) === '[true,false,false,false]', JSON.stringify(await apen()));
+    const h = (await omv.boundingBox()).height;
+    ok('mobil: listen er under 700 px høy (var 1080)', h < 700, Math.round(h) + ' px');
+    ok('mobil: alle 28 punktene er fortsatt i listen, i samme rekkefølge', await omv.locator('ol button[data-sted]').count() === 28);
+    const sum = omv.locator('summary').nth(2);
+    await sum.focus(); await p.keyboard.press('Enter');
+    ok('mobil: Enter på boligens navn åpner den', (await apen())[2] === true && await sum.evaluate((e) => e.parentElement.open));
+    await p.keyboard.press('Space');
+    ok('mobil: mellomrom legger den sammen igjen', (await apen())[2] === false);
+    await p.keyboard.press('Enter');
+    await p.keyboard.press('Tab');
+    const fokus = await p.evaluate(() => document.activeElement && document.activeElement.dataset.sted);
+    ok('mobil: Tab går fra boligens navn til første punkt i boligen', !!fokus, String(fokus));
+    await p.keyboard.press('Enter');
+    await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, fokus, { timeout: 30000 }).catch(() => {});
+    await ventPa(p);
+    ok('mobil: den aktive boligen er åpen, de andre lagt sammen', JSON.stringify(await apen()) === '[false,false,true,false]', JSON.stringify(await apen()));
+    /* Start omvisningen: første bolig åpnes igjen, og Escape gir fokus til punktet i listen. */
+    const forste = await omv.locator('ol button[data-sted]').first().getAttribute('data-sted');
+    await omv.locator('.v360-omv-start').click();
+    await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, forste, { timeout: 30000 }).catch(() => {});
+    await ventPa(p);
+    ok('mobil: start åpner første bolig og legger sammen de andre', JSON.stringify(await apen()) === '[true,false,false,false]', JSON.stringify(await apen()));
+    await omv.locator(`button[data-sted="${forste}"]`).focus();
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(600);
+    ok('mobil: Escape lukker bildet og fokus står på punktet i listen', (await tilstand(p)).tilstand !== 'pa' && await p.evaluate((id) => document.activeElement && document.activeElement.dataset.sted === id, forste));
+    /* Bolig lukket for hånd, så Escape fra boligens navn: fokus til et synlig punkt. */
+    await omv.locator(`button[data-sted="${forste}"]`).click();
+    await ventPa(p);
+    const s0 = omv.locator('summary').first();
+    await s0.focus(); await p.keyboard.press('Enter');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(600);
+    ok('mobil: Escape fra en sammenlagt bolig åpner den og gir fokus til punktet', await p.evaluate((id) => document.activeElement && document.activeElement.dataset.sted === id && document.activeElement.closest('details').open, forste));
+    ok('mobil: siden ruller ikke sidelengs', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    ok('ingen feil eller advarsler i konsollen, mobil', feil.length === 0, feil.slice(0, 4).join(' | '));
+    await ctx.close();
+  }
+
   /* ---------------- Vekt ---------------- */
   {
     console.log('\nVekt');
@@ -763,7 +813,8 @@ const somITegningen = (p) => p.evaluate(async () => {
     const rot = path.resolve(__dirname, '..', '..', '..');
     const js = gz(path.join(rot, 'assets/3d/viser-360.js'));
     const css = gz(path.join(rot, 'assets/3d/viser-360.css'));
-    ok('koden for 360-visningen er under 20 kB komprimert', js + css < 20000, `${js} + ${css} byte`);
+    /* Fase K: sammenleggbar omvisning la til rundt 0,6 kB. */
+    ok('koden for 360-visningen er under 21 kB komprimert', js + css < 21000, `${js} + ${css} byte`);
     const vei = gz(path.join(rot, 'assets/3d/viser-360-vei.js'));
     ok('veifinneren for omvisningen, som hentes først når et bilde har markører, er under 2,5 kB komprimert', vei < 2500, `${vei} byte`);
     const mappe = MAPPE || path.join(rot, 'assets/3d/360');

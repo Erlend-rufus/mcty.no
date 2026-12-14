@@ -155,6 +155,9 @@ const TEKST = {
   regner: 'regner ut dagen',
   ingenSol: 'ingen sol på minst halve terrassen denne dagen',
   dagen: 'Sol på minst halve terrassen',
+  dokk: 'Dato og klokkeslett for sola',
+  dokkNote: 'Dato og klokkeslett står rett under 3D-vinduet, så du ser skyggene mens du flytter glidebryteren.',
+  tilDokk: 'Gå til klokkeslettet',
   om: 'Solbanen er regnet ut for tomta, med dato og klokkeslett i norsk tid. Skyggene kommer fra modellen av husene og fra '
     + 'Kartverkets laserdata for terreng, nabobygg og trær. Trærne i bildet er illustrasjoner med målt høyde og bredde. Tidene for '
     + 'terrassene er regnet mot det målte kronetaket, i steg på 10 minutter. Vegetasjon vokser og blir felt, og alt som er lavere enn '
@@ -286,6 +289,40 @@ export function koble(v) {
   el('p', { class: 'viser-note', text: TEKST.om }, felt);
   const hjelp = kontroller.querySelector(':scope > .viser-hjelp');
   kontroller.insertBefore(gruppe, hjelp);
+
+  /*
+   * Fase K: på smal skjerm ligger kontrollene langt under 3D-vinduet. Der flyttes dato og
+   * klokkeslett til et kompakt felt rett under vinduet, så skyggene og glidebryteren synes
+   * samtidig. Det er de samme elementene som flyttes, så id, label og fokus følger med.
+   * På bred skjerm står de der de stod.
+   */
+  const flate = rot.querySelector('.viser-flate');
+  const dokk = el('div', { class: 'viser-soldokk', role: 'group', 'aria-labelledby': 'sol-dokk-' + nr, hidden: '' });
+  el('span', { class: 'viser-navn', id: 'sol-dokk-' + nr, text: TEKST.dokk }, dokk);
+  if (flate) flate.insertAdjacentElement('afterend', dokk);
+  const dokkinfo = el('div', { class: 'viser-soldokk-info' });
+  el('p', { class: 'viser-note', text: TEKST.dokkNote }, dokkinfo);
+  const tilDokk = el('button', { type: 'button', class: 'viser-valg', text: TEKST.tilDokk }, dokkinfo);
+  felt.insertBefore(dokkinfo, status);
+  const smal = window.matchMedia('(max-width: 700px)');
+  const rolig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const plasser = () => {
+    const iDokk = smal.matches && !!flate;
+    const mal = iDokk ? dokk : felt;
+    if (rad.parentNode !== mal) { mal.insertBefore(rad2, iDokk ? null : dokkinfo); mal.insertBefore(rad, rad2); }
+    dokk.hidden = !(iDokk && pa);
+    dokkinfo.hidden = !iDokk;
+  };
+  /* Viser vinduet og feltet under, og setter fokus på glidebryteren. */
+  const visDokk = () => {
+    if (dokk.hidden) return;
+    const f = flate.getBoundingClientRect();
+    const d = dokk.getBoundingClientRect();
+    if (f.top < 0 || d.bottom > window.innerHeight) flate.scrollIntoView({ block: 'start', behavior: rolig.matches ? 'auto' : 'smooth' });
+    glider.focus({ preventScroll: true });
+  };
+  tilDokk.addEventListener('click', visDokk);
+  (smal.addEventListener ? smal.addEventListener('change', plasser) : smal.addListener(plasser));
 
   /* Målepunkter på terrassene: tre langs og to i dybden, en gitt høyde over dekket. */
   const terrasser = [];
@@ -502,6 +539,7 @@ export function koble(v) {
     pa = til;
     bryter.setAttribute('aria-pressed', String(pa));
     felt.hidden = !pa;
+    plasser();
     omgiv();
     if (!pa) hurtigknapper.forEach((b) => b.setAttribute('aria-pressed', 'false')); /* kommentarskjemaet leser trykte knapper */
     if (pa) {
@@ -522,7 +560,7 @@ export function koble(v) {
       tegn();
     }
   };
-  bryter.addEventListener('click', () => sla(!pa));
+  bryter.addEventListener('click', () => { sla(!pa); if (pa) visDokk(); });
   datofelt.addEventListener('change', () => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datofelt.value);
     if (!m) return;
@@ -531,6 +569,7 @@ export function koble(v) {
   });
   glider.addEventListener('input', () => { minutter = +glider.value; oppdater(); });
   /* Etasjevelgeren endrer hva som kaster skygge. Strålene bruker alltid hele bygget. */
+  plasser();
   nyDato();
   rot.solstyring = { sla, sett: (d, min) => { dato = d; minutter = min; nyDato(); }, skygget: () => skygget || (skygget = lagSkyggeprove(T, kastere())) };
 }
