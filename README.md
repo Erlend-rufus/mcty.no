@@ -36,6 +36,8 @@ Gjenstår (MCTY må levere eller bestemme):
 
 Alle sider er selvstendige `index.html` i egne mapper. Delt CSS i `css/site.css`, bilder/video i `assets/`, logo-favicon i `favicon.svg`.
 
+Modelldataene for 3D-visningen har to filer. `data/geitevikja.modell.json` er kildefilen med alle mål, kilder, notater og romarealer. Den serveres ikke (404-regel for `/data/*` i `netlify.toml`). Nettsiden laster `assets/3d/geitevikja-modell.json`, en kopi uten arealer og interne felt. Kopien lages med `python3 docs/3d-geitevikja/tools/lag_offentlig_modell.py` og må lages på nytt hver gang kildefilen endres. Arealer slås på ved å sette `viser.vis_areal` til `true` i kildefilen og kjøre skriptet.
+
 ## Endringer via @claude (for Marie og Anders)
 
 Repoet har en Claude-integrasjon: skriv hva du vil endre, så gjør Claude det.

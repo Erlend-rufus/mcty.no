@@ -95,7 +95,7 @@ if 'geitevikja-vei' not in s:
 p.write_text(s)
 
 # ---------- Boligkjøper ----------
-fig = lambda fn, alt, cap: f'      <figure><img src="/assets/3d/stills/{fn}.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: {alt}"><figcaption>{cap}</figcaption></figure>\n'
+fig = lambda fn, alt, cap: f'      <figure><img src="/assets/3d/stills/{fn}.jpg" srcset="/assets/3d/stills/{fn}-800.jpg 800w, /assets/3d/stills/{fn}.jpg 1600w" sizes="(max-width: 700px) 100vw, 550px" width="1600" height="900" loading="lazy" alt="Illustrasjon: {alt}"><figcaption>{cap}</figcaption></figure>\n'
 bolig = '''  <div class="side-hode">
     <p class="brodsmule"><a href="/prosjekter/">Prosjekter</a> / <a href="/prosjekter/geitevikja/">Geitevikja</a> / Bolig</p>
     <span class="eyebrow">For boligkjøper</span>

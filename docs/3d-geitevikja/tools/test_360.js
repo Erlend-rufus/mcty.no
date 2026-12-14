@@ -677,7 +677,8 @@ const somITegningen = (p) => p.evaluate(async () => {
     const omv = p.locator('.v360-omvisning');
     ok('omvisningen har egen gruppe med overskrift', await omv.count() === 1 && /Omvisning/.test(await omv.locator('h3').textContent()));
     const punkter = await omv.locator('ol button[data-sted]').evaluateAll((l) => l.map((b) => b.dataset.sted));
-    ok('omvisningen har mellom 10 og 15 punkter', punkter.length >= 10 && punkter.length <= 15, punkter.length + ' punkter');
+    /* Fase J: alle fire boligene har full omvisning, 8 punkter i bolig A og 6 i bolig B. */
+    ok('omvisningen har 28 punkter i fire deler', punkter.length === 28 && await omv.locator('ol').count() === 4, punkter.length + ' punkter');
     const iManifest = punkter.filter((id) => bilder.some((b) => b.id === id));
     ok('alle punktene har bilde i manifestet', iManifest.length === punkter.length, `${iManifest.length} av ${punkter.length}`);
     await omv.locator('.v360-omv-start').click();
@@ -688,6 +689,31 @@ const somITegningen = (p) => p.evaluate(async () => {
     const naboer = p.locator('.v360-naboer .v360-nabo');
     ok('panoramaet har markører mot naborommene', await naboer.count() > 0, (await naboer.count()) + ' markører');
     ok('markørene har tilgjengelig navn', (await naboer.evaluateAll((l) => l.every((b) => /^Gå til /.test(b.getAttribute('aria-label') || '')))));
+    /* Fase J: markørene står i døråpningen, trappa eller fasadeåpningen, ikke rett mot naborommets ståsted. */
+    const veier = await p.evaluate(async () => {
+      const { passasje } = await import('/assets/3d/viser-360-vei.js');
+      const m = await (await fetch(document.querySelector('[data-viser]').dataset.modell)).json();
+      const pkt = new Map();
+      m.viser.utsiktspunkt.filter((u) => u.type === 'bygg').forEach((u) => pkt.set(u.id, u));
+      m.viser.panorama.inne.forEach((u) => pkt.set(u.id, { ...u, interior: [u.etasje] }));
+      const ut = [];
+      Object.entries(m.viser.panorama.omvisning.naboer).forEach(([fra, liste]) => liste.forEach((til) => {
+        const r = passasje(m, pkt.get(fra), pkt.get(til));
+        ut.push({ fra, til, via: r ? r.via : 'fri', mm: r && r.mm, dor: r && r.via === 'dor' && m.interior.etasjer.some((e) => e.dorer.some((d) => {
+          const xs = d.map((q) => q[0]); const ys = d.map((q) => q[1]);
+          return r.mm[0] >= Math.min(...xs) && r.mm[0] <= Math.max(...xs) && r.mm[1] >= Math.min(...ys) && r.mm[1] <= Math.max(...ys);
+        })) });
+      }));
+      return ut;
+    });
+    const fri = veier.filter((w) => w.via === 'fri');
+    ok('markører med fri sikt gjelder bare stue og kjøkken i samme rom, og terrasse mot terrasse',
+      fri.every((w) => (/-(stue|kjokken)$/.test(w.fra) && /-(stue|kjokken)$/.test(w.til)) || (/-terrasse$/.test(w.fra) && /-terrasse$/.test(w.til) && w.fra.slice(0, 9) !== w.til.slice(0, 9))), JSON.stringify(fri.map((w) => w.fra + ' > ' + w.til)));
+    ok('markører gjennom en dør står i døråpningen', veier.filter((w) => w.via === 'dor').length >= 20 && veier.filter((w) => w.via === 'dor').every((w) => w.dor), JSON.stringify(veier.filter((w) => w.via === 'dor' && !w.dor)));
+    ok('mellom etasjene står markøren i trappa, og mot terrassen i fasaden', veier.filter((w) => w.via === 'trapp').length === 8 && veier.filter((w) => w.via === 'fasade').length === 12
+      && veier.every((w) => (/-terrasse$/.test(w.fra) !== /-terrasse$/.test(w.til) || (/-terrasse$/.test(w.fra) && w.fra.slice(0, 9) === w.til.slice(0, 9) && w.fra !== w.til)) === (w.via === 'fasade')), veier.map((w) => w.via).join(' '));
+    const a0 = await p.evaluate(() => document.querySelector('[data-viser]').viser360.omvisning().naboer);
+    ok('markørene i bildet oppgir hvilken åpning de står i', a0.every((n) => ['dor', 'trapp', 'fasade', 'fri'].includes(n.via)), JSON.stringify(a0));
     /* Klikk på en synlig markør. */
     const api = () => p.evaluate(() => document.querySelector('[data-viser]').viser360.omvisning());
     let a = await api();
@@ -738,6 +764,8 @@ const somITegningen = (p) => p.evaluate(async () => {
     const js = gz(path.join(rot, 'assets/3d/viser-360.js'));
     const css = gz(path.join(rot, 'assets/3d/viser-360.css'));
     ok('koden for 360-visningen er under 20 kB komprimert', js + css < 20000, `${js} + ${css} byte`);
+    const vei = gz(path.join(rot, 'assets/3d/viser-360-vei.js'));
+    ok('veifinneren for omvisningen, som hentes først når et bilde har markører, er under 2,5 kB komprimert', vei < 2500, `${vei} byte`);
     const mappe = MAPPE || path.join(rot, 'assets/3d/360');
     for (const b of bilder) {
       const s = Object.fromEntries(hele(b).map((n) => [n.bredde, fs.statSync(path.join(mappe, n.fil)).size]));

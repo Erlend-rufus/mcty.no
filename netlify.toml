@@ -18,6 +18,15 @@
   status = 404
   force = true
 
+# Kildefilen for 3D-modellen (data/geitevikja.modell.json) inneholder romarealer og interne
+# notater som ikke skal publiseres. Nettsiden laster den offentlige kopien
+# assets/3d/geitevikja-modell.json, se docs/3d-geitevikja/tools/lag_offentlig_modell.py.
+[[redirects]]
+  from = "/data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # AR-filer til iPhone og iPad (AR Quick Look). Safari åpner dem bare som AR når de
 # serveres som model/vnd.usdz+zip. Regelen gjelder kun disse to filene og setter kun
 # innholdstypen. Sikkerhetsheaderne over gjelder fortsatt.
@@ -30,3 +39,33 @@
   for = "/assets/3d/ar/geitevikja-full.usdz"
   [headers.values]
     Content-Type = "model/vnd.usdz+zip"
+
+# Mellomlagring av tunge bilde- og filmfiler. Filnavnene har ikke versjon, så tiden er kort:
+# ett døgn, og nettleseren kan vise den gamle filen mens den henter ny i bakgrunnen.
+# Skript, stilark, modelldata og manifestene (JSON) er med vilje ikke med, så et nytt
+# opplegg aldri blandes med gamle filer. Reglene setter bare Cache-Control.
+# Sikkerhetsheaderne øverst gjelder fortsatt.
+[[headers]]
+  for = "/assets/3d/stills/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/3d/film/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/3d/bibliotek/materialer/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/3d/bibliotek/himmel/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

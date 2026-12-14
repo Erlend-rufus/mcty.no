@@ -464,18 +464,27 @@ export function koble(v) {
   const gaVidere = (id, mal3) => {
     apne(id, { retning: retningMot(mal3) }).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); });
   };
+  /* Veifinneren hentes første gang et bilde har markører. */
+  let vei = null;
   const byggNaboer = (s, bilder) => {
     ryddNaboer();
+    if (!vei && naboerAv(s.id).length) {
+      import('./viser-360-vei.js').then((m) => { vei = m; }, () => { vei = { passasje: () => null, navn: (a, b) => b.valg }; })
+        .then(() => { if (aktiv === s && tilstand !== 'av') byggNaboer(s, bilder); });
+      return;
+    }
     naboerAv(s.id).forEach((id) => {
       const b2 = bilder.get(id);
       const s2 = steder.find((q) => q.id === id);
       if (!b2 || !s2) return;
-      /* Markøren står litt under øyehøyde i naboens ståsted, så den leses som et sted å gå. */
-      const mal3 = sted3(b2, new T.Vector3());
-      mal3.y -= 0.7;
+      /* Markøren står i åpningen en går gjennom (viser-360-vei.js), ellers litt under øyehøyde i
+         naboens ståsted. To naboer gjennom samme åpning står over hverandre. */
+      const via = v.fraBygg && s.punkt && s2.punkt ? vei.passasje(modell, s.punkt, s2.punkt, naboer.map((n) => n.via)) : null;
+      const mal3 = via ? v.fraBygg(s.punkt.bygg, via.mm) : sted3(b2, new T.Vector3());
+      if (!via) mal3.y -= 0.7;
       const knapp = el('button', { type: 'button', class: 'v360-nabo', 'aria-label': TEKST.tilNabo(s2.navn) }, naboflate);
       el('span', { class: 'v360-nabo-ring', 'aria-hidden': 'true' }, knapp);
-      el('span', { class: 'v360-nabo-navn', text: s2.valg.replace(/^Bolig [A-Z], /, '').replace(/^fra /, '') }, knapp);
+      el('span', { class: 'v360-nabo-navn', text: vei.navn(s, s2) }, knapp);
       knapp.addEventListener('click', () => gaVidere(id, mal3));
       /* En markør som får fokus fra tastaturet utenfor bildet, dreier blikket dit. */
       knapp.addEventListener('focus', () => {
@@ -484,7 +493,7 @@ export function koble(v) {
         mal.helning = 0;
         be();
       });
-      naboer.push({ id, knapp, mal: mal3 });
+      naboer.push({ id, knapp, mal: mal3, via });
     });
     naboflate.hidden = !naboer.length;
     plasserNaboer();
@@ -1233,7 +1242,7 @@ export function koble(v) {
     apne,
     lukk,
     steder: steder.map((s) => ({ id: s.id, navn: s.navn, gruppe: s.gruppe })),
-    omvisning: () => ({ punkter: [...turknapper.keys()], naboer: naboer.map((n) => ({ id: n.id, synlig: !n.knapp.classList.contains('v360-nabo--ute') })) }),
+    omvisning: () => ({ punkter: [...turknapper.keys()], naboer: naboer.map((n) => ({ id: n.id, synlig: !n.knapp.classList.contains('v360-nabo--ute'), via: n.via ? n.via.via : 'fri', mm: n.via ? n.via.mm : null })) }),
     aktiv: () => (aktiv && tilstand !== 'av' ? { id: aktiv.id, navn: aktiv.navn } : null),
     tilstand: () => ({
       tilstand, sted: aktiv ? aktiv.id : null, retning: blikk.retning, helning: blikk.helning, synsfelt: blikk.synsfelt,

@@ -157,7 +157,7 @@
           <h2 class="serif" style="font-size:1.7rem; margin-bottom:1rem;">Be om en uforpliktende vurdering</h2>
           <p>Svar innen 2&ndash;3 virkedager. Konfidensielt og kostnadsfritt.</p>
           <div class="kontaktkort">
-            <img class="portrett" src="/assets/anders.jpg" alt="">
+            <img class="portrett" src="/assets/anders-320.jpg" width="320" height="400" loading="lazy" decoding="async" alt="">
             <div><strong style="color:var(--lys);">Anders McIntyre</strong><span>Daglig leder &middot; <a href="mailto:anders@mcty.no">anders@mcty.no</a> &middot; <a href="tel:+4748114147">481 14 147</a></span></div>
           </div>
         </div>
@@ -179,7 +179,11 @@
     </div>
   </section>
 </div>
-<style>@media (max-width:860px){ .vk-bunn { grid-template-columns: 1fr !important; } }</style>
+<style>@media (max-width:860px){ .vk-bunn { grid-template-columns: 1fr !important; } }
+/* Blokka står på mørk bakgrunn her, så teksten får sidens lyse farger. */
+.vk-bunn > div > h2 { color: var(--lys); }
+.vk-bunn > div > p { color: var(--dus); }
+.vk-bunn .kontaktkort span { color: var(--note); }</style>
 </main>
 <footer class="site">
   <div class="wrap">
