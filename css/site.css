@@ -450,3 +450,12 @@ nav.hoved a.btn--primar, nav.hoved a.btn--primar:hover { color: #1A1712; }
 .prosjekt-hoved-tekst h2, .prosjekt-hoved-tekst h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.15; }
 .prosjekt-hoved-lenke { color: var(--sand); margin-top: 0.6rem; }
 @media (max-width: 780px) { .prosjekt-hoved { grid-template-columns: 1fr; } }
+
+/* Fase K: dato og klokkeslett for sola rett under 3D-vinduet på smal skjerm (viser-sol.js). */
+.viser-soldokk { display: grid; gap: 0.4rem; padding: 0.6rem 0.8rem 0.7rem; background: var(--flate); border: 1px solid var(--linje); border-top: 0; }
+.viser-soldokk[hidden], .viser-soldokk-info[hidden] { display: none; }
+.viser-soldokk > .viser-navn { margin: 0; }
+.viser-soldokk .viser-solrad { gap: 0.2rem 0.8rem; }
+.viser-soldokk .viser-solrad .viser-navn { min-width: 5.5rem; }
+.viser-soldokk .viser-glider { flex-basis: 100%; order: 3; }
+.viser-soldokk-info { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }

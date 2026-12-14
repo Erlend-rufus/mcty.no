@@ -183,6 +183,8 @@ const treskygger = (p) => p.evaluate(async () => {
   ok('bryteren virker med tastatur', await bryter.getAttribute('aria-pressed') === 'true' && await p.locator('.viser-solfelt').isVisible());
   const merket = await p.evaluate(() => [...document.querySelectorAll('.viser-solfelt input')].every((i) => document.querySelector('label[for="' + i.id + '"]')) && !!document.querySelector('.viser-oye select').labels.length);
   ok('dato, klokkeslett og utsiktsvelger har label', merket);
+  /* Fase K: på bred skjerm står dato og klokkeslett i kontrollene som før. */
+  ok('bred skjerm: feltet under 3D-vinduet er skjult, glidebryteren står i kontrollene', await p.locator('.viser-soldokk').isHidden() && await p.locator('.viser-solfelt .viser-glider').count() === 1 && await p.locator('.viser-soldokk-info').isHidden());
   const pa = await p.evaluate(async () => { const r = document.querySelector('[data-viser]'); const og = await r.omgivelser; const n = []; og.traverse((o) => { if (o.isMesh && o.castShadow) n.push(o.userData.materiale); }); return { n, kart: r.sol.kart, R: r.sol.R }; });
   ok('med sol: terreng, fjernterreng, vegetasjon og nabobygg kaster skygge', ['terreng', 'fjernterreng', 'vegetasjon', 'nabobygg'].every((x) => pa.n.includes(x)) && !pa.n.includes('sjo'), JSON.stringify(pa));
 
@@ -421,6 +423,26 @@ const treskygger = (p) => p.evaluate(async () => {
   /* ---------- 4. iPhone-emulering ---------- */
   ({ ctx, p, feil } = await apne(br, { ...devices['iPhone 13'] }));
   await p.locator('.viser-sol > button').tap();
+  /* Fase K: dato og klokkeslett rett under 3D-vinduet, og begge synlige samtidig. */
+  await p.waitForTimeout(1500);
+  const dokk = await p.evaluate(() => {
+    const f = document.querySelector('.viser-flate').getBoundingClientRect(); const d = document.querySelector('.viser-soldokk'); const r = d.getBoundingClientRect();
+    const m = document.querySelector('.viser-merke').getBoundingClientRect(); const g = document.querySelector('.viser-glider');
+    return { synlig: !d.hidden, rett: d.previousElementSibling === document.querySelector('.viser-flate'), iDokk: !!d.querySelector('.viser-glider') && !!d.querySelector('input[type=date]'),
+      innenfor: f.top >= -1 && r.bottom <= innerHeight + 1, ftop: f.top, dbunn: r.bottom, hoyde: innerHeight, merkeFritt: m.bottom <= r.top || m.top >= r.bottom,
+      fokus: document.activeElement === g, label: [...d.querySelectorAll('input')].every((i) => i.labels.length === 1), navn: !!document.getElementById(d.getAttribute('aria-labelledby')) };
+  });
+  ok('mobil: dato og klokkeslett står rett under 3D-vinduet', dokk.synlig && dokk.rett && dokk.iDokk, JSON.stringify(dokk));
+  ok('mobil: 3D-vinduet og glidebryteren er synlige samtidig etter at sol slås på', dokk.innenfor, JSON.stringify(dokk));
+  ok('mobil: feltet dekker ikke merket «Illustrasjon»', dokk.merkeFritt);
+  ok('mobil: fokus står på glidebryteren, feltene har label og gruppen har navn', dokk.fokus && dokk.label && dokk.navn);
+  const forM = await p.locator('.viser-glider').inputValue();
+  await p.keyboard.press('ArrowLeft');
+  ok('mobil: piltast virker på glidebryteren under vinduet', +forM - +(await p.locator('.viser-glider').inputValue()) === 5);
+  await p.locator('.viser-sol > button').scrollIntoViewIfNeeded();
+  await p.locator('.viser-soldokk-info button').tap();
+  await p.waitForTimeout(1200);
+  ok('mobil: knappen i kontrollene viser vinduet og glidebryteren igjen', await p.evaluate(() => { const f = document.querySelector('.viser-flate').getBoundingClientRect(); return f.top >= -1 && document.querySelector('.viser-soldokk').getBoundingClientRect().bottom <= innerHeight + 1 && document.activeElement.classList.contains('viser-glider'); }));
   const mob = await sett(p, 6, 21, 1080);
   ok('mobil: skyggekartet er 2048', mob.kart === 2048, String(mob.kart));
   const tid = await p.evaluate(async () => {
@@ -450,6 +472,17 @@ const treskygger = (p) => p.evaluate(async () => {
   const bredde = await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   ok('mobil: siden ruller ikke sidelengs', bredde);
   ok('ingen feil i konsollen, mobil', feil.length === 0, feil.join(' | '));
+  await p.locator('.viser-sol > button').scrollIntoViewIfNeeded();
+  await p.locator('.viser-sol > button').tap();
+  ok('mobil: feltet under vinduet skjules når sol slås av', await p.locator('.viser-soldokk').isHidden());
+  await ctx.close();
+
+  /* Fase K: redusert bevegelse på mobil hopper rett til vinduet, uten myk rulling. */
+  ({ ctx, p, feil } = await apne(br, { ...devices['iPhone 13'], reducedMotion: 'reduce' }));
+  await p.locator('.viser-sol > button').tap();
+  await p.waitForTimeout(150);
+  ok('mobil, redusert bevegelse: vinduet og glidebryteren vises straks', await p.evaluate(() => { const f = document.querySelector('.viser-flate').getBoundingClientRect(); return f.top >= -1 && document.querySelector('.viser-soldokk').getBoundingClientRect().bottom <= innerHeight + 1; }));
+  ok('ingen feil i konsollen, mobil med redusert bevegelse', feil.length === 0, feil.join(' | '));
   await ctx.close();
 
   /* ---------- 5. Boligsiden ---------- */

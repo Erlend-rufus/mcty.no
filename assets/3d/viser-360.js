@@ -56,6 +56,7 @@ const TEKST = {
   omvisningOm: 'Illustrasjon. Gå gjennom boligene i bilder rendret fra tegningene. '
     + 'Velg et punkt i listen, eller trykk på markørene i bildet for å gå videre til neste rom. '
     + 'Med tastatur: Tab går til markørene, Enter går dit.',
+  punkter: (n) => n + (n === 1 ? ' punkt' : ' punkter'),
   omvisningStart: 'Start omvisningen',
   tilNabo: (navn) => 'Gå til ' + navn,
   naboer: 'Gå videre',
@@ -313,6 +314,9 @@ export function koble(v) {
   const naboerAv = (id) => ((tur && tur.naboer && tur.naboer[id]) || []).filter((n) => steder.some((s) => s.id === n));
   let omv = null;
   const turknapper = new Map();
+  let omvdeler = [];
+  let sistMerket = null;
+  const omvSmal = window.matchMedia('(max-width: 700px)');
   if (tur && Array.isArray(tur.deler)) {
     omv = el('div', { class: 'viser-gruppe v360-omvisning', role: 'group', 'aria-labelledby': 'v360-omv-' + nr });
     el('h3', { class: 'viser-navn', id: 'v360-omv-' + nr, text: TEKST.omvisning }, omv);
@@ -320,9 +324,14 @@ export function koble(v) {
     const startknapp = el('button', { type: 'button', class: 'viser-valg v360-omv-start', text: TEKST.omvisningStart }, omv);
     startknapp.addEventListener('click', () => { if (forstePunkt) apne(forstePunkt).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); }); });
     const deler = el('div', { class: 'v360-omv-deler' }, omv);
+    omvdeler = [];
     tur.deler.forEach((d, i) => {
-      const del = el('div', { class: 'v360-omv-del' }, deler);
-      el('p', { class: 'v360-omv-tittel', id: 'v360-omv-' + nr + '-' + i, text: d.navn }, del);
+      /* Fase K: hver bolig kan legges sammen, så listen ikke blir over 1000 px høy på mobil. */
+      const del = el('details', { class: 'v360-omv-del' }, deler);
+      const tittel = el('summary', { class: 'v360-omv-tittel', id: 'v360-omv-' + nr + '-' + i }, del);
+      el('span', { text: d.navn }, tittel);
+      el('span', { class: 'v360-omv-antall', text: TEKST.punkter(d.punkter.filter((id) => steder.some((q) => q.id === id)).length) }, tittel);
+      omvdeler.push(del);
       const liste = el('ol', { class: 'v360-omv-liste', 'aria-labelledby': 'v360-omv-' + nr + '-' + i }, del);
       d.punkter.forEach((id) => {
         const s = steder.find((q) => q.id === id);
@@ -335,6 +344,8 @@ export function koble(v) {
       });
     });
     el('p', { class: 'viser-note', text: TEKST.omvisningOm }, omv);
+    /* På bred skjerm er alle boligene åpne. På smal skjerm bare den første, til et punkt åpnes. */
+    omvdeler.forEach((d, i) => { d.open = !omvSmal.matches || i === 0; });
   }
   sist();
   new MutationObserver(sist).observe(kontroller, { childList: true });
@@ -443,6 +454,14 @@ export function koble(v) {
       if (aktiv && aktiv.id === id && tilstand !== 'av') k.setAttribute('aria-current', 'true');
       else k.removeAttribute('aria-current');
     });
+    /* Boligen med punktet som vises, er åpen. På smal skjerm lukkes de andre. */
+    const k = aktiv && tilstand !== 'av' ? turknapper.get(aktiv.id) : null;
+    const her = k && k.closest('details');
+    if (her && k !== sistMerket) {
+      if (omvSmal.matches) omvdeler.forEach((d) => { if (d !== her && !d.contains(document.activeElement)) d.open = false; });
+      her.open = true;
+    }
+    if (k) sistMerket = k;
   };
   const plasserNaboer = () => {
     if (!naboer.length || naboflate.hidden) return;
@@ -1058,7 +1077,7 @@ export function koble(v) {
       if ((tilstand === 'av' && !venter) || !(e.target instanceof Element)) return;
       const felt = e.target.closest('button, a[href], input, select, textarea');
       if (!felt || (type === 'click' && felt.matches('select'))) return;
-      const andre = (felt.closest('.viser-kontroller') && !felt.closest('.viser-360, .v360-omvisning')) || felt.closest('[data-vk-egne]');
+      const andre = (felt.closest('.viser-kontroller') && !felt.closest('.viser-360, .v360-omvisning')) || felt.closest('[data-vk-egne], .viser-soldokk');
       if (!andre) return;
       avbrytVenting();
       if (tilstand !== 'av') { forsok += 1; gjenopprett(true); si(TEKST.lukket); }
@@ -1071,6 +1090,7 @@ export function koble(v) {
     e.preventDefault();
     const fra = e.target.closest('.v360-omvisning') ? (turknapper.get(aktiv && aktiv.id) || e.target) : null;
     lukk();
+    if (fra && fra.closest('details') && !fra.closest('details').open) fra.closest('details').open = true;
     (fra || (e.target.closest('.viser-360') ? velger : lerret)).focus({ preventScroll: true });
   });
 

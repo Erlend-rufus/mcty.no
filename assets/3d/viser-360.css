@@ -52,3 +52,14 @@
 /* Utenfor bildet: usynlig, men fortsatt med i tabulatorrekkefølgen. Fokus dreier blikket dit. */
 .v360-nabo.v360-nabo--ute { opacity: 0; pointer-events: none; transform: translate(-200px, -200px); }
 @media (prefers-reduced-motion: no-preference) { .v360-nabo-ring { transition: border-color 0.15s, background 0.15s; } }
+
+/* Fase K: hver bolig i omvisningen kan legges sammen (details og summary). */
+.v360-omv-del { min-width: 0; }
+.v360-omv-tittel { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; padding: 0 0.2rem; cursor: pointer; list-style: none; color: var(--lys); font-size: 0.85rem; }
+.v360-omv-tittel::-webkit-details-marker { display: none; }
+.v360-omv-tittel::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--sand); border-bottom: 2px solid var(--sand); transform: rotate(-45deg); }
+.v360-omv-del[open] > .v360-omv-tittel::before { transform: rotate(45deg); }
+.v360-omv-tittel:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+.v360-omv-antall { color: var(--dus); font-size: 0.8rem; }
+.v360-omv-del > .v360-omv-liste { margin: 0.2rem 0 0.6rem; }
+@media (prefers-reduced-motion: no-preference) { .v360-omv-tittel::before { transition: transform 0.15s; } }
