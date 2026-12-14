@@ -9,7 +9,9 @@
  * Prosjektuavhengig, som viseren. Ståstedene leses fra modelldataene:
  *  - utsiktspunktene i øyehøyde (viser.utsiktspunkt med oyehoyde),
  *  - viser.panorama.ute: punkter ute, med UTM, kote og startretning,
- *  - viser.panorama.manifest: adressen til manifestet med bildefilene.
+ *  - viser.panorama.manifest: adressen til manifestet med bildefilene,
+ *  - viser.panorama.inne og viser.panorama.omvisning: omvisningen inne (fase H), med
+ *    punktliste og klikkbare markører mot naborommene. Se docs/3d-geitevikja/FASE-H.md.
  *
  * Ingenting under manifestet lastes før besøkende velger et ståsted. Da hentes
  * manifestet, så en liten forhåndsvisning, og til slutt bildet i full oppløsning.
@@ -50,6 +52,13 @@ const TEKST = {
   utenWebgl: 'Nettleseren din kan ikke vise 360-bildet. 3D-modellen vises i stedet.',
   tapt: '360-bildet måtte lukkes fordi grafikkminnet ble frigitt. Velg ståstedet på nytt for å åpne det igjen.',
   tilbud: 'Se 360-bilde herfra',
+  omvisning: 'Omvisning i 360-bilder',
+  omvisningOm: 'Illustrasjon. Gå gjennom boligene i bilder rendret fra tegningene. '
+    + 'Velg et punkt i listen, eller trykk på markørene i bildet for å gå videre til neste rom. '
+    + 'Med tastatur: Tab går til markørene, Enter går dit.',
+  omvisningStart: 'Start omvisningen',
+  tilNabo: (navn) => 'Gå til ' + navn,
+  naboer: 'Gå videre',
   zoomInn: 'Zoom inn',
   zoomUt: 'Zoom ut',
   gyro: 'Styr med bevegelse',
@@ -265,6 +274,14 @@ export function koble(v) {
     const hus = husnavn[u.bygg] || u.bygg;
     steder.push({ id: u.id, valg: u.navn, navn: hus + ', ' + u.navn.charAt(0).toLowerCase() + u.navn.slice(1), gruppe: hus, punkt: u, oye: true });
   });
+  /* Omvisningen inne: punkter uten eget utsiktspunkt i 3D-visningen. De står ikke i listen
+     over 360-bilder, bare i omvisningen, men 3D-kameraet går til dem i øyehøyde som ellers. */
+  (oppsett.inne || []).forEach((u) => {
+    const hus = husnavn[u.bygg] || u.bygg;
+    const punkt = { id: u.id, navn: u.navn, type: 'bygg', bygg: u.bygg, oyehoyde: true, synsfelt_grader: SYNSFELT,
+      interior: [u.etasje, 'trapp'], lokal_mm: u.lokal_mm, ser_mot_lokal_mm: u.ser_mot_lokal_mm };
+    steder.push({ id: u.id, valg: u.navn, navn: hus + ', ' + u.navn.charAt(0).toLowerCase() + u.navn.slice(1), gruppe: hus, punkt, oye: true, bareOmvisning: true });
+  });
   (oppsett.ute || []).forEach((u) => {
     const punkt = u.utsiktspunkt ? modell.viser.utsiktspunkt.find((q) => q.id === u.utsiktspunkt) : null;
     steder.push({ id: u.id, valg: u.navn, navn: u.navn, gruppe: TEKST.ute, punkt: punkt || null, oye: false, ute: u });
@@ -280,15 +297,45 @@ export function koble(v) {
   velger.add(new Option(TEKST.velg, ''));
   [...new Set(steder.map((s) => s.gruppe))].forEach((g) => {
     const og = el('optgroup', { label: g }, velger);
-    steder.filter((s) => s.gruppe === g).forEach((s) => { s.valgEl = new Option(s.valg, s.id); og.appendChild(s.valgEl); });
+    steder.filter((s) => s.gruppe === g).forEach((s) => { s.valgEl = new Option(s.valg, s.id); if (!s.bareOmvisning) og.appendChild(s.valgEl); });
   });
   const utknapp = el('button', { type: 'button', class: 'viser-valg', text: TEKST.tilbake, hidden: '' }, rad);
   el('p', { class: 'viser-note', id: 'v360-om-' + nr, text: TEKST.om }, gruppe);
-  /* Gruppen står sist blant valgene, foran hjelpeteksten, uansett hvilken fil som ble ferdig lastet først. */
+  /* Gruppen står sist blant valgene, foran «Mål og planløsning» og hjelpeteksten, uansett hvilken fil
+     som ble ferdig lastet først. Omvisningen står først. */
   const sist = () => {
-    const hjelp = kontroller.querySelector(':scope > .viser-hjelp');
-    if (gruppe.parentNode !== kontroller || gruppe.nextElementSibling !== hjelp) kontroller.insertBefore(gruppe, hjelp);
+    const etter = kontroller.querySelector(':scope > .viser-inne') || kontroller.querySelector(':scope > .viser-hjelp');
+    if (gruppe.parentNode !== kontroller || gruppe.nextElementSibling !== etter) kontroller.insertBefore(gruppe, etter);
+    if (omv && kontroller.firstElementChild !== omv) kontroller.insertBefore(omv, kontroller.firstElementChild);
   };
+  /* Omvisningen: punktliste per bolig, øverst blant valgene. */
+  const tur = oppsett.omvisning || null;
+  const naboerAv = (id) => ((tur && tur.naboer && tur.naboer[id]) || []).filter((n) => steder.some((s) => s.id === n));
+  let omv = null;
+  const turknapper = new Map();
+  if (tur && Array.isArray(tur.deler)) {
+    omv = el('div', { class: 'viser-gruppe v360-omvisning', role: 'group', 'aria-labelledby': 'v360-omv-' + nr });
+    el('h3', { class: 'viser-navn', id: 'v360-omv-' + nr, text: TEKST.omvisning }, omv);
+    const forstePunkt = tur.deler[0] && tur.deler[0].punkter[0];
+    const startknapp = el('button', { type: 'button', class: 'viser-valg v360-omv-start', text: TEKST.omvisningStart }, omv);
+    startknapp.addEventListener('click', () => { if (forstePunkt) apne(forstePunkt).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); }); });
+    const deler = el('div', { class: 'v360-omv-deler' }, omv);
+    tur.deler.forEach((d, i) => {
+      const del = el('div', { class: 'v360-omv-del' }, deler);
+      el('p', { class: 'v360-omv-tittel', id: 'v360-omv-' + nr + '-' + i, text: d.navn }, del);
+      const liste = el('ol', { class: 'v360-omv-liste', 'aria-labelledby': 'v360-omv-' + nr + '-' + i }, del);
+      d.punkter.forEach((id) => {
+        const s = steder.find((q) => q.id === id);
+        if (!s) return;
+        const li = el('li', {}, liste);
+        const k = el('button', { type: 'button', class: 'viser-valg', text: s.valg.replace(/^Bolig [A-Z], /, '').replace(/^fra /, ''), 'data-sted': id }, li);
+        k.setAttribute('aria-label', s.navn);
+        k.addEventListener('click', () => apne(id).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); }));
+        turknapper.set(id, k);
+      });
+    });
+    el('p', { class: 'viser-note', text: TEKST.omvisningOm }, omv);
+  }
   sist();
   new MutationObserver(sist).observe(kontroller, { childList: true });
 
@@ -311,6 +358,8 @@ export function koble(v) {
   const innzoom = el('button', { type: 'button', class: 'viser-valg v360-zoom', 'aria-label': TEKST.zoomInn, text: '+' }, verktoy);
   const tilbud = el('button', { type: 'button', class: 'viser-valg v360-tilbud', text: TEKST.tilbud, hidden: '' }, flate);
   const lastetekst = el('p', { class: 'v360-laster', text: TEKST.laster, 'aria-hidden': 'true', hidden: '' }, flate);
+  const naboflate = el('div', { class: 'v360-naboer', role: 'group', 'aria-label': TEKST.naboer, hidden: '' }, flate);
+  let naboer = [];          /* { s, knapp, mal: Vector3 } for markørene i bildet som vises */
 
   /* ---------- Tilstand ---------- */
   let tilstand = 'av';       /* av, inn (laster og går over), pa, ut (går tilbake) */
@@ -388,8 +437,62 @@ export function koble(v) {
     tegner.storrelse(Math.max(1, Math.round(flate.clientWidth * tetthet)), Math.max(1, Math.round(flate.clientHeight * tetthet)));
   };
 
+  /* ---------- Markørene mot naborommene ---------- */
+  const markerTur = () => {
+    turknapper.forEach((k, id) => {
+      if (aktiv && aktiv.id === id && tilstand !== 'av') k.setAttribute('aria-current', 'true');
+      else k.removeAttribute('aria-current');
+    });
+  };
+  const plasserNaboer = () => {
+    if (!naboer.length || naboflate.hidden) return;
+    const b = flate.clientWidth;
+    const h = flate.clientHeight;
+    naboer.forEach((n) => {
+      prove3.copy(n.mal).project(kamera);
+      const synlig = prove3.z < 1 && Math.abs(prove3.x) < 1.05 && Math.abs(prove3.y) < 1.05;
+      n.knapp.classList.toggle('v360-nabo--ute', !synlig);
+      if (synlig) n.knapp.style.transform = 'translate(' + Math.round(((prove3.x + 1) / 2) * b) + 'px,' + Math.round(((1 - prove3.y) / 2) * h) + 'px) translate(-50%, -50%)';
+    });
+  };
+  const ryddNaboer = () => {
+    naboer = [];
+    naboflate.replaceChildren();
+    naboflate.hidden = true;
+  };
+  const retningMot = (mal3) => Math.atan2(mal3.x - p3.x, -(mal3.z - p3.z)) / RAD;
+  const gaVidere = (id, mal3) => {
+    apne(id, { retning: retningMot(mal3) }).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); });
+  };
+  const byggNaboer = (s, bilder) => {
+    ryddNaboer();
+    naboerAv(s.id).forEach((id) => {
+      const b2 = bilder.get(id);
+      const s2 = steder.find((q) => q.id === id);
+      if (!b2 || !s2) return;
+      /* Markøren står litt under øyehøyde i naboens ståsted, så den leses som et sted å gå. */
+      const mal3 = sted3(b2, new T.Vector3());
+      mal3.y -= 0.7;
+      const knapp = el('button', { type: 'button', class: 'v360-nabo', 'aria-label': TEKST.tilNabo(s2.navn) }, naboflate);
+      el('span', { class: 'v360-nabo-ring', 'aria-hidden': 'true' }, knapp);
+      el('span', { class: 'v360-nabo-navn', text: s2.valg.replace(/^Bolig [A-Z], /, '').replace(/^fra /, '') }, knapp);
+      knapp.addEventListener('click', () => gaVidere(id, mal3));
+      /* En markør som får fokus fra tastaturet utenfor bildet, dreier blikket dit. */
+      knapp.addEventListener('focus', () => {
+        if (!knapp.classList.contains('v360-nabo--ute') || tilstand !== 'pa') return;
+        mal.retning = blikk.retning + vinkel(blikk.retning, retningMot(mal3));
+        mal.helning = 0;
+        be();
+      });
+      naboer.push({ id, knapp, mal: mal3 });
+    });
+    naboflate.hidden = !naboer.length;
+    plasserNaboer();
+  };
+
   const tegnNa = () => {
     if (!tegner || tilstand === 'av') return;
+    plasserNaboer();
     tilpass();
     tegner.tegn(lag, blikk.retning, blikk.helning, blikk.synsfelt);
   };
@@ -651,6 +754,7 @@ export function koble(v) {
     stansGyro(true);
     ryddLag();
     settVisning(false);
+    ryddNaboer();
     pano.style.opacity = '';
     lastetekst.hidden = true;
     dekker = false;
@@ -659,6 +763,7 @@ export function koble(v) {
     aktiv = null;
     post = null;
     velger.value = '';
+    markerTur();
     if (lagret) {
       lerret.style.touchAction = lagret.beroring;
       lerret.setAttribute('aria-label', lagret.etikett);
@@ -715,6 +820,7 @@ export function koble(v) {
     };
     if (tilstand !== 'pa' || valg.straks || rolig()) { ferdig(); return; }
     tilstand = 'ut';
+    ryddNaboer();
     const oye = v.oye && v.oye();
     fart.retning = 0;
     fart.helning = 0;
@@ -864,7 +970,9 @@ export function koble(v) {
     aktiv = s;
     post = b;
     const fraSynsfelt = bytte ? blikk.synsfelt : kamera.fov;
-    blikk.retning = start ? start.retning : (b.start_retning !== undefined ? b.start_retning : b.midt_retning);
+    /* Fra en markør: blikket fortsetter i retningen en gikk. */
+    if (valg.retning !== undefined) blikk.retning = valg.retning;
+    else blikk.retning = start ? start.retning : (b.start_retning !== undefined ? b.start_retning : b.midt_retning);
     blikk.helning = start ? start.helning : (b.start_helning || 0);
     blikk.synsfelt = fraSynsfelt;
     Object.assign(mal, blikk, { synsfelt: SYNSFELT });
@@ -880,11 +988,15 @@ export function koble(v) {
     lerret.style.touchAction = 'none';
     lastetekst.hidden = true;
     settVisning(true);
+    ryddNaboer();
+    markerTur();
     const vist = () => {
       tilstand = 'pa';
       pano.style.opacity = '';
       meldt = sektorAv(blikk.retning);
       si(TEKST.klar(s.navn, serMot(meldt)));
+      byggNaboer(s, bilder);
+      markerTur();
       const niva = malniva(b, false);
       ventOppgradering = !sparData() && !!malniva(b, true) && malniva(b, true).bredde > (niva ? niva.bredde : 0);
       /* Litt ventetid, så den som blar gjennom listen ikke laster alle bildene i full oppløsning. */
@@ -937,7 +1049,7 @@ export function koble(v) {
       if ((tilstand === 'av' && !venter) || !(e.target instanceof Element)) return;
       const felt = e.target.closest('button, a[href], input, select, textarea');
       if (!felt || (type === 'click' && felt.matches('select'))) return;
-      const andre = (felt.closest('.viser-kontroller') && !felt.closest('.viser-360')) || felt.closest('[data-vk-egne]');
+      const andre = (felt.closest('.viser-kontroller') && !felt.closest('.viser-360, .v360-omvisning')) || felt.closest('[data-vk-egne]');
       if (!andre) return;
       avbrytVenting();
       if (tilstand !== 'av') { forsok += 1; gjenopprett(true); si(TEKST.lukket); }
@@ -946,10 +1058,11 @@ export function koble(v) {
   /* Esc lukker bildet også når fokus står på knappene i bildet eller i listen. */
   rot.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || (tilstand === 'av' && !venter) || !(e.target instanceof Element)) return;
-    if (!e.target.closest('.viser-360, .v360-topp, .v360-fot')) return;
+    if (!e.target.closest('.viser-360, .v360-topp, .v360-fot, .v360-naboer, .v360-omvisning')) return;
     e.preventDefault();
+    const fra = e.target.closest('.v360-omvisning') ? (turknapper.get(aktiv && aktiv.id) || e.target) : null;
     lukk();
-    (e.target.closest('.viser-360') ? velger : lerret).focus({ preventScroll: true });
+    (fra || (e.target.closest('.viser-360') ? velger : lerret)).focus({ preventScroll: true });
   });
 
   const zoom = (faktor) => {
@@ -1120,6 +1233,7 @@ export function koble(v) {
     apne,
     lukk,
     steder: steder.map((s) => ({ id: s.id, navn: s.navn, gruppe: s.gruppe })),
+    omvisning: () => ({ punkter: [...turknapper.keys()], naboer: naboer.map((n) => ({ id: n.id, synlig: !n.knapp.classList.contains('v360-nabo--ute') })) }),
     aktiv: () => (aktiv && tilstand !== 'av' ? { id: aktiv.id, navn: aktiv.navn } : null),
     tilstand: () => ({
       tilstand, sted: aktiv ? aktiv.id : null, retning: blikk.retning, helning: blikk.helning, synsfelt: blikk.synsfelt,

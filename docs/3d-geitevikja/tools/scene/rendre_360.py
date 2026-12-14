@@ -117,6 +117,16 @@ def punkter(modell, bakke=None):
             # inne: øyet står bak glass. lokal y er dybden inn i huset, fasaden mot sjøen er y = 0.
             "inne": u["lokal_mm"][1] > 0, "kamera": "viser." + u["id"],
         })
+    # Fase H: punktene i omvisningen inne, uten eget utsiktspunkt i 3D-visningen.
+    for u in modell["viser"].get("panorama", {}).get("inne", []):
+        pos = fra_bygg(modell, u["bygg"], u["lokal_mm"])
+        mot = fra_bygg(modell, u["bygg"], u["ser_mot_lokal_mm"])
+        ut.append({
+            "id": u["id"], "navn": u["navn"], "gruppe": navn_bygg.get(u["bygg"], u["bygg"]),
+            "utsiktspunkt": None, "bygg": u["bygg"], "pos": pos, "retning": retning(pos, mot), "helning": 0.0,
+            "inne": True, "kamera": "viser." + u.get("eksponering_som", ""),
+            "eksponering_som": u.get("eksponering_som"),
+        })
     for u in modell["viser"].get("panorama", {}).get("ute", []):
         o = modell["modellorigo"]
         p = {"id": u["id"], "navn": u["navn"], "gruppe": u.get("gruppe", "Ute"), "inne": False,
@@ -316,7 +326,10 @@ def rendre(a):
     # kamera for utsiktspunktet brukes til eksponeringen og til å oppdage at scenen og
     # modelldataene er ute av takt.
     sk = bpy.data.objects.get("viser." + p["utsiktspunkt"]) if p.get("utsiktspunkt") else None
-    if sk is not None and not a.flytt:
+    if sk is None and p.get("eksponering_som"):
+        # Punkt i omvisningen (fase H): eksponering og nærgrense fra scenens kamera i stua i samme bolig.
+        sk = bpy.data.objects.get("viser." + p["eksponering_som"])
+    if sk is not None and not a.flytt and p.get("utsiktspunkt"):
         avvik = math.dist(tuple(sk.matrix_world.translation), p["pos"])
         if avvik > 0.02:
             print("ADVARSEL: scenens kamera %s står %.3f m fra punktet regnet fra modelldataene" % (sk.name, avvik), flush=True)

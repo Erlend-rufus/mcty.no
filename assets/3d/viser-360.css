@@ -33,3 +33,22 @@
   .v360-merke, .v360-niva { max-width: 100%; font-size: 0.7rem; }
   .v360-sted { font-size: 0.8rem; }
 }
+
+/* Omvisningen (fase H): punktliste øverst blant valgene, og markører mot naborommene i bildet. */
+.v360-omvisning { grid-column: 1 / -1; }
+.v360-omvisning h3.viser-navn { margin: 0 0 0.5rem; font-family: inherit; }
+.v360-omv-start { margin-bottom: 0.7rem; }
+.v360-omv-deler { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.6rem 1.2rem; }
+.v360-omv-tittel { margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--dus); max-width: none; }
+.v360-omv-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.v360-omv-liste .viser-valg[aria-current="true"] { background: var(--sand); color: #1A1712; border-color: var(--sand); }
+.v360-naboer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.v360-naboer[hidden] { display: none; }
+.v360-nabo { position: absolute; left: 0; top: 0; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 44px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--lys); font: inherit; cursor: pointer; }
+.v360-nabo-ring { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid var(--lys); background: rgba(11,10,9,0.45); box-shadow: 0 0 0 1px rgba(11,10,9,0.5); }
+.v360-nabo-navn { font-size: 0.75rem; font-weight: 600; line-height: 1.3; background: rgba(11,10,9,0.72); padding: 0.25rem 0.5rem; white-space: nowrap; }
+.v360-nabo:hover .v360-nabo-ring, .v360-nabo:focus-visible .v360-nabo-ring { border-color: var(--sand); background: rgba(199,178,135,0.35); }
+.v360-nabo:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+/* Utenfor bildet: usynlig, men fortsatt med i tabulatorrekkefølgen. Fokus dreier blikket dit. */
+.v360-nabo.v360-nabo--ute { opacity: 0; pointer-events: none; transform: translate(-200px, -200px); }
+@media (prefers-reduced-motion: no-preference) { .v360-nabo-ring { transition: border-color 0.15s, background 0.15s; } }
