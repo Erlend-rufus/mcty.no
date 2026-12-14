@@ -29,6 +29,43 @@ Bildene er illustrasjoner.
 #geitevikja #øygarden #nybygg #mcty
 ```
 
+## Variant med sol og skygge
+
+Til `geitevikja-reel-sol.mp4` (9:16) og `geitevikja-reel-sol-4x5.mp4` (4:5). Filmen er 30 sekunder
+og har en del som viser sol og skygge på husene, terrassene og tomta 21. juni, fra kl. 07.00 til
+kl. 22.00. Forsidebilde: `geitevikja-reel-sol-forside.jpg`.
+
+```
+Geitevikja i Øygarden. Fire boliger fordelt på to hus.
+
+Hvor er det sol på terrassen om morgenen, og hvor lenge varer kveldssola?
+I filmen følger vi sol og skygge gjennom 21. juni, fra kl. 07.00 til kl. 22.00.
+På nettsiden kan du velge dato og klokkeslett selv, og gå rundt i boligene i 360 grader.
+
+Se prosjektet: mcty.no/prosjekter/geitevikja
+
+Bildene er illustrasjoner. Solas plass er beregnet for tomta. Skygge fra terreng, nabohus og trær
+er med slik de er i modellen. Endringer kan forekomme.
+
+#geitevikja #øygarden #nybygg #boligprosjekt #solforhold #mcty
+```
+
+Kortere:
+
+```
+Geitevikja, Øygarden. Se sol og skygge gjennom 21. juni, fra kl. 07.00 til kl. 22.00.
+Velg dato og klokkeslett selv på mcty.no/prosjekter/geitevikja
+
+Bildene er illustrasjoner.
+
+#geitevikja #øygarden #nybygg #solforhold #mcty
+```
+
+- Datoen og klokkeslettene står i bildet. Behold «21. juni» i teksten, så ingen tror at filmen
+  viser hele året. Om vinteren står sola lavere, og skyggene er lengre.
+- Teksten lover ikke et visst antall soltimer. Legg ikke til slike tall uten at de er regnet ut
+  og godkjent.
+
 ## Praktisk
 
 - Lenker i innleggstekst kan ikke trykkes på i Instagram. Legg lenken i profilen eller i en

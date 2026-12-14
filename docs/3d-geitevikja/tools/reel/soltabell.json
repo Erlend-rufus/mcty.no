@@ -1,0 +1,6787 @@
+{
+ "_merknad": "Laget av sol_tabell.mjs med regnestykket i assets/3d/viser-sol.js. Ikke rett for hånd.",
+ "dato": "2027-06-21",
+ "fra_minutter": 420,
+ "til_minutter": 1320,
+ "antall": 451,
+ "sted": {
+  "utm32": [
+   286185,
+   6696655
+  ],
+  "bredde": 60.34978,
+  "lengde": 5.12418,
+  "konvergens": -3.3697
+ },
+ "utc_forskyvning_minutter": 120,
+ "sol_opp": "04.12",
+ "sol_ned": "23.11",
+ "sann_middag": "13.41",
+ "bilder": [
+  {
+   "k": 0,
+   "minutter": 420,
+   "klokke": "07.00",
+   "utc": "2027-06-21T05:00:00.000Z",
+   "asimut": 69.3957,
+   "hoyde": 15.3938,
+   "geometrisk": 15.3359,
+   "asimut_rutenett": 72.7654,
+   "retning_scene": [
+    0.920834,
+    0.285655,
+    0.265452
+   ]
+  },
+  {
+   "k": 1,
+   "minutter": 422,
+   "klokke": "07.02",
+   "utc": "2027-06-21T05:02:00.000Z",
+   "asimut": 69.8063,
+   "hoyde": 15.6248,
+   "geometrisk": 15.5677,
+   "asimut_rutenett": 73.176,
+   "retning_scene": [
+    0.921826,
+    0.278736,
+    0.269336
+   ]
+  },
+  {
+   "k": 2,
+   "minutter": 424,
+   "klokke": "07.04",
+   "utc": "2027-06-21T05:04:00.000Z",
+   "asimut": 70.2171,
+   "hoyde": 15.8563,
+   "geometrisk": 15.8001,
+   "asimut_rutenett": 73.5868,
+   "retning_scene": [
+    0.922749,
+    0.271811,
+    0.273226
+   ]
+  },
+  {
+   "k": 3,
+   "minutter": 426,
+   "klokke": "07.06",
+   "utc": "2027-06-21T05:06:00.000Z",
+   "asimut": 70.6279,
+   "hoyde": 16.0885,
+   "geometrisk": 16.0332,
+   "asimut_rutenett": 73.9976,
+   "retning_scene": [
+    0.923603,
+    0.264881,
+    0.277122
+   ]
+  },
+  {
+   "k": 4,
+   "minutter": 428,
+   "klokke": "07.08",
+   "utc": "2027-06-21T05:08:00.000Z",
+   "asimut": 71.0388,
+   "hoyde": 16.3213,
+   "geometrisk": 16.2668,
+   "asimut_rutenett": 74.4086,
+   "retning_scene": [
+    0.924386,
+    0.257945,
+    0.281024
+   ]
+  },
+  {
+   "k": 5,
+   "minutter": 430,
+   "klokke": "07.10",
+   "utc": "2027-06-21T05:10:00.000Z",
+   "asimut": 71.4499,
+   "hoyde": 16.5547,
+   "geometrisk": 16.501,
+   "asimut_rutenett": 74.8196,
+   "retning_scene": [
+    0.925101,
+    0.251004,
+    0.284931
+   ]
+  },
+  {
+   "k": 6,
+   "minutter": 432,
+   "klokke": "07.12",
+   "utc": "2027-06-21T05:12:00.000Z",
+   "asimut": 71.8612,
+   "hoyde": 16.7887,
+   "geometrisk": 16.7357,
+   "asimut_rutenett": 75.2309,
+   "retning_scene": [
+    0.925746,
+    0.244059,
+    0.288842
+   ]
+  },
+  {
+   "k": 7,
+   "minutter": 434,
+   "klokke": "07.14",
+   "utc": "2027-06-21T05:14:00.000Z",
+   "asimut": 72.2726,
+   "hoyde": 17.0232,
+   "geometrisk": 16.971,
+   "asimut_rutenett": 75.6423,
+   "retning_scene": [
+    0.926321,
+    0.237111,
+    0.292759
+   ]
+  },
+  {
+   "k": 8,
+   "minutter": 436,
+   "klokke": "07.16",
+   "utc": "2027-06-21T05:16:00.000Z",
+   "asimut": 72.6841,
+   "hoyde": 17.2583,
+   "geometrisk": 17.2068,
+   "asimut_rutenett": 76.0538,
+   "retning_scene": [
+    0.926827,
+    0.230159,
+    0.29668
+   ]
+  },
+  {
+   "k": 9,
+   "minutter": 438,
+   "klokke": "07.18",
+   "utc": "2027-06-21T05:18:00.000Z",
+   "asimut": 73.0959,
+   "hoyde": 17.494,
+   "geometrisk": 17.4432,
+   "asimut_rutenett": 76.4656,
+   "retning_scene": [
+    0.927263,
+    0.223205,
+    0.300605
+   ]
+  },
+  {
+   "k": 10,
+   "minutter": 440,
+   "klokke": "07.20",
+   "utc": "2027-06-21T05:20:00.000Z",
+   "asimut": 73.5079,
+   "hoyde": 17.7301,
+   "geometrisk": 17.6801,
+   "asimut_rutenett": 76.8776,
+   "retning_scene": [
+    0.927629,
+    0.216249,
+    0.304534
+   ]
+  },
+  {
+   "k": 11,
+   "minutter": 442,
+   "klokke": "07.22",
+   "utc": "2027-06-21T05:22:00.000Z",
+   "asimut": 73.9201,
+   "hoyde": 17.9668,
+   "geometrisk": 17.9175,
+   "asimut_rutenett": 77.2898,
+   "retning_scene": [
+    0.927925,
+    0.209291,
+    0.308467
+   ]
+  },
+  {
+   "k": 12,
+   "minutter": 444,
+   "klokke": "07.24",
+   "utc": "2027-06-21T05:24:00.000Z",
+   "asimut": 74.3325,
+   "hoyde": 18.2041,
+   "geometrisk": 18.1554,
+   "asimut_rutenett": 77.7022,
+   "retning_scene": [
+    0.928152,
+    0.202332,
+    0.312402
+   ]
+  },
+  {
+   "k": 13,
+   "minutter": 446,
+   "klokke": "07.26",
+   "utc": "2027-06-21T05:26:00.000Z",
+   "asimut": 74.7452,
+   "hoyde": 18.4418,
+   "geometrisk": 18.3938,
+   "asimut_rutenett": 78.1149,
+   "retning_scene": [
+    0.928309,
+    0.195373,
+    0.316341
+   ]
+  },
+  {
+   "k": 14,
+   "minutter": 448,
+   "klokke": "07.28",
+   "utc": "2027-06-21T05:28:00.000Z",
+   "asimut": 75.1582,
+   "hoyde": 18.68,
+   "geometrisk": 18.6326,
+   "asimut_rutenett": 78.5279,
+   "retning_scene": [
+    0.928396,
+    0.188414,
+    0.320282
+   ]
+  },
+  {
+   "k": 15,
+   "minutter": 450,
+   "klokke": "07.30",
+   "utc": "2027-06-21T05:30:00.000Z",
+   "asimut": 75.5714,
+   "hoyde": 18.9186,
+   "geometrisk": 18.8719,
+   "asimut_rutenett": 78.9411,
+   "retning_scene": [
+    0.928414,
+    0.181456,
+    0.324225
+   ]
+  },
+  {
+   "k": 16,
+   "minutter": 452,
+   "klokke": "07.32",
+   "utc": "2027-06-21T05:32:00.000Z",
+   "asimut": 75.985,
+   "hoyde": 19.1577,
+   "geometrisk": 19.1116,
+   "asimut_rutenett": 79.3547,
+   "retning_scene": [
+    0.928361,
+    0.174498,
+    0.32817
+   ]
+  },
+  {
+   "k": 17,
+   "minutter": 454,
+   "klokke": "07.34",
+   "utc": "2027-06-21T05:34:00.000Z",
+   "asimut": 76.3988,
+   "hoyde": 19.3973,
+   "geometrisk": 19.3518,
+   "asimut_rutenett": 79.7685,
+   "retning_scene": [
+    0.928239,
+    0.167543,
+    0.332117
+   ]
+  },
+  {
+   "k": 18,
+   "minutter": 456,
+   "klokke": "07.36",
+   "utc": "2027-06-21T05:36:00.000Z",
+   "asimut": 76.813,
+   "hoyde": 19.6373,
+   "geometrisk": 19.5924,
+   "asimut_rutenett": 80.1827,
+   "retning_scene": [
+    0.928047,
+    0.160589,
+    0.336065
+   ]
+  },
+  {
+   "k": 19,
+   "minutter": 458,
+   "klokke": "07.38",
+   "utc": "2027-06-21T05:38:00.000Z",
+   "asimut": 77.2276,
+   "hoyde": 19.8777,
+   "geometrisk": 19.8334,
+   "asimut_rutenett": 80.5973,
+   "retning_scene": [
+    0.927785,
+    0.153639,
+    0.340014
+   ]
+  },
+  {
+   "k": 20,
+   "minutter": 460,
+   "klokke": "07.40",
+   "utc": "2027-06-21T05:40:00.000Z",
+   "asimut": 77.6425,
+   "hoyde": 20.1185,
+   "geometrisk": 20.0748,
+   "asimut_rutenett": 81.0122,
+   "retning_scene": [
+    0.927454,
+    0.146691,
+    0.343963
+   ]
+  },
+  {
+   "k": 21,
+   "minutter": 462,
+   "klokke": "07.42",
+   "utc": "2027-06-21T05:42:00.000Z",
+   "asimut": 78.0579,
+   "hoyde": 20.3598,
+   "geometrisk": 20.3165,
+   "asimut_rutenett": 81.4276,
+   "retning_scene": [
+    0.927053,
+    0.139747,
+    0.347914
+   ]
+  },
+  {
+   "k": 22,
+   "minutter": 464,
+   "klokke": "07.44",
+   "utc": "2027-06-21T05:44:00.000Z",
+   "asimut": 78.4736,
+   "hoyde": 20.6014,
+   "geometrisk": 20.5587,
+   "asimut_rutenett": 81.8433,
+   "retning_scene": [
+    0.926582,
+    0.132808,
+    0.351864
+   ]
+  },
+  {
+   "k": 23,
+   "minutter": 466,
+   "klokke": "07.46",
+   "utc": "2027-06-21T05:46:00.000Z",
+   "asimut": 78.8897,
+   "hoyde": 20.8433,
+   "geometrisk": 20.8012,
+   "asimut_rutenett": 82.2594,
+   "retning_scene": [
+    0.926041,
+    0.125874,
+    0.355814
+   ]
+  },
+  {
+   "k": 24,
+   "minutter": 468,
+   "klokke": "07.48",
+   "utc": "2027-06-21T05:48:00.000Z",
+   "asimut": 79.3063,
+   "hoyde": 21.0857,
+   "geometrisk": 21.0441,
+   "asimut_rutenett": 82.676,
+   "retning_scene": [
+    0.925431,
+    0.118944,
+    0.359763
+   ]
+  },
+  {
+   "k": 25,
+   "minutter": 470,
+   "klokke": "07.50",
+   "utc": "2027-06-21T05:50:00.000Z",
+   "asimut": 79.7233,
+   "hoyde": 21.3283,
+   "geometrisk": 21.2872,
+   "asimut_rutenett": 83.093,
+   "retning_scene": [
+    0.924751,
+    0.112021,
+    0.363712
+   ]
+  },
+  {
+   "k": 26,
+   "minutter": 472,
+   "klokke": "07.52",
+   "utc": "2027-06-21T05:52:00.000Z",
+   "asimut": 80.1409,
+   "hoyde": 21.5713,
+   "geometrisk": 21.5308,
+   "asimut_rutenett": 83.5106,
+   "retning_scene": [
+    0.924002,
+    0.105104,
+    0.367659
+   ]
+  },
+  {
+   "k": 27,
+   "minutter": 474,
+   "klokke": "07.54",
+   "utc": "2027-06-21T05:54:00.000Z",
+   "asimut": 80.5589,
+   "hoyde": 21.8147,
+   "geometrisk": 21.7746,
+   "asimut_rutenett": 83.9286,
+   "retning_scene": [
+    0.923183,
+    0.098194,
+    0.371606
+   ]
+  },
+  {
+   "k": 28,
+   "minutter": 476,
+   "klokke": "07.56",
+   "utc": "2027-06-21T05:56:00.000Z",
+   "asimut": 80.9774,
+   "hoyde": 22.0583,
+   "geometrisk": 22.0187,
+   "asimut_rutenett": 84.3471,
+   "retning_scene": [
+    0.922295,
+    0.091292,
+    0.37555
+   ]
+  },
+  {
+   "k": 29,
+   "minutter": 478,
+   "klokke": "07.58",
+   "utc": "2027-06-21T05:58:00.000Z",
+   "asimut": 81.3964,
+   "hoyde": 22.3022,
+   "geometrisk": 22.2631,
+   "asimut_rutenett": 84.7661,
+   "retning_scene": [
+    0.921338,
+    0.084398,
+    0.379492
+   ]
+  },
+  {
+   "k": 30,
+   "minutter": 480,
+   "klokke": "08.00",
+   "utc": "2027-06-21T06:00:00.000Z",
+   "asimut": 81.816,
+   "hoyde": 22.5464,
+   "geometrisk": 22.5077,
+   "asimut_rutenett": 85.1857,
+   "retning_scene": [
+    0.920311,
+    0.077512,
+    0.383432
+   ]
+  },
+  {
+   "k": 31,
+   "minutter": 482,
+   "klokke": "08.02",
+   "utc": "2027-06-21T06:02:00.000Z",
+   "asimut": 82.2362,
+   "hoyde": 22.7909,
+   "geometrisk": 22.7527,
+   "asimut_rutenett": 85.6059,
+   "retning_scene": [
+    0.919215,
+    0.070635,
+    0.387369
+   ]
+  },
+  {
+   "k": 32,
+   "minutter": 484,
+   "klokke": "08.04",
+   "utc": "2027-06-21T06:04:00.000Z",
+   "asimut": 82.6569,
+   "hoyde": 23.0356,
+   "geometrisk": 22.9978,
+   "asimut_rutenett": 86.0266,
+   "retning_scene": [
+    0.91805,
+    0.063768,
+    0.391303
+   ]
+  },
+  {
+   "k": 33,
+   "minutter": 486,
+   "klokke": "08.06",
+   "utc": "2027-06-21T06:06:00.000Z",
+   "asimut": 83.0783,
+   "hoyde": 23.2806,
+   "geometrisk": 23.2432,
+   "asimut_rutenett": 86.448,
+   "retning_scene": [
+    0.916816,
+    0.05691,
+    0.395234
+   ]
+  },
+  {
+   "k": 34,
+   "minutter": 488,
+   "klokke": "08.08",
+   "utc": "2027-06-21T06:08:00.000Z",
+   "asimut": 83.5003,
+   "hoyde": 23.5258,
+   "geometrisk": 23.4889,
+   "asimut_rutenett": 86.87,
+   "retning_scene": [
+    0.915513,
+    0.050064,
+    0.399161
+   ]
+  },
+  {
+   "k": 35,
+   "minutter": 490,
+   "klokke": "08.10",
+   "utc": "2027-06-21T06:10:00.000Z",
+   "asimut": 83.9229,
+   "hoyde": 23.7712,
+   "geometrisk": 23.7347,
+   "asimut_rutenett": 87.2926,
+   "retning_scene": [
+    0.914141,
+    0.043228,
+    0.403085
+   ]
+  },
+  {
+   "k": 36,
+   "minutter": 492,
+   "klokke": "08.12",
+   "utc": "2027-06-21T06:12:00.000Z",
+   "asimut": 84.3462,
+   "hoyde": 24.0168,
+   "geometrisk": 23.9807,
+   "asimut_rutenett": 87.7159,
+   "retning_scene": [
+    0.912701,
+    0.036405,
+    0.407004
+   ]
+  },
+  {
+   "k": 37,
+   "minutter": 494,
+   "klokke": "08.14",
+   "utc": "2027-06-21T06:14:00.000Z",
+   "asimut": 84.7701,
+   "hoyde": 24.2626,
+   "geometrisk": 24.2269,
+   "asimut_rutenett": 88.1398,
+   "retning_scene": [
+    0.911191,
+    0.029593,
+    0.410919
+   ]
+  },
+  {
+   "k": 38,
+   "minutter": 496,
+   "klokke": "08.16",
+   "utc": "2027-06-21T06:16:00.000Z",
+   "asimut": 85.1948,
+   "hoyde": 24.5085,
+   "geometrisk": 24.4733,
+   "asimut_rutenett": 88.5645,
+   "retning_scene": [
+    0.909614,
+    0.022794,
+    0.414829
+   ]
+  },
+  {
+   "k": 39,
+   "minutter": 498,
+   "klokke": "08.18",
+   "utc": "2027-06-21T06:18:00.000Z",
+   "asimut": 85.6202,
+   "hoyde": 24.7547,
+   "geometrisk": 24.7198,
+   "asimut_rutenett": 88.9899,
+   "retning_scene": [
+    0.907968,
+    0.016009,
+    0.418734
+   ]
+  },
+  {
+   "k": 40,
+   "minutter": 500,
+   "klokke": "08.20",
+   "utc": "2027-06-21T06:20:00.000Z",
+   "asimut": 86.0464,
+   "hoyde": 25.0009,
+   "geometrisk": 24.9665,
+   "asimut_rutenett": 89.4161,
+   "retning_scene": [
+    0.906254,
+    0.009237,
+    0.422633
+   ]
+  },
+  {
+   "k": 41,
+   "minutter": 502,
+   "klokke": "08.22",
+   "utc": "2027-06-21T06:22:00.000Z",
+   "asimut": 86.4733,
+   "hoyde": 25.2474,
+   "geometrisk": 25.2133,
+   "asimut_rutenett": 89.843,
+   "retning_scene": [
+    0.904471,
+    0.002479,
+    0.426527
+   ]
+  },
+  {
+   "k": 42,
+   "minutter": 504,
+   "klokke": "08.24",
+   "utc": "2027-06-21T06:24:00.000Z",
+   "asimut": 86.901,
+   "hoyde": 25.4939,
+   "geometrisk": 25.4602,
+   "asimut_rutenett": 90.2707,
+   "retning_scene": [
+    0.902621,
+    -0.004264,
+    0.430415
+   ]
+  },
+  {
+   "k": 43,
+   "minutter": 506,
+   "klokke": "08.26",
+   "utc": "2027-06-21T06:26:00.000Z",
+   "asimut": 87.3295,
+   "hoyde": 25.7405,
+   "geometrisk": 25.7072,
+   "asimut_rutenett": 90.6992,
+   "retning_scene": [
+    0.900703,
+    -0.010992,
+    0.434296
+   ]
+  },
+  {
+   "k": 44,
+   "minutter": 508,
+   "klokke": "08.28",
+   "utc": "2027-06-21T06:28:00.000Z",
+   "asimut": 87.7588,
+   "hoyde": 25.9872,
+   "geometrisk": 25.9543,
+   "asimut_rutenett": 91.1285,
+   "retning_scene": [
+    0.898717,
+    -0.017703,
+    0.438171
+   ]
+  },
+  {
+   "k": 45,
+   "minutter": 510,
+   "klokke": "08.30",
+   "utc": "2027-06-21T06:30:00.000Z",
+   "asimut": 88.189,
+   "hoyde": 26.2341,
+   "geometrisk": 26.2014,
+   "asimut_rutenett": 91.5587,
+   "retning_scene": [
+    0.896664,
+    -0.024399,
+    0.442039
+   ]
+  },
+  {
+   "k": 46,
+   "minutter": 512,
+   "klokke": "08.32",
+   "utc": "2027-06-21T06:32:00.000Z",
+   "asimut": 88.62,
+   "hoyde": 26.4809,
+   "geometrisk": 26.4486,
+   "asimut_rutenett": 91.9897,
+   "retning_scene": [
+    0.894543,
+    -0.031078,
+    0.4459
+   ]
+  },
+  {
+   "k": 47,
+   "minutter": 514,
+   "klokke": "08.34",
+   "utc": "2027-06-21T06:34:00.000Z",
+   "asimut": 89.052,
+   "hoyde": 26.7278,
+   "geometrisk": 26.6959,
+   "asimut_rutenett": 92.4217,
+   "retning_scene": [
+    0.892355,
+    -0.037739,
+    0.449753
+   ]
+  },
+  {
+   "k": 48,
+   "minutter": 516,
+   "klokke": "08.36",
+   "utc": "2027-06-21T06:36:00.000Z",
+   "asimut": 89.4849,
+   "hoyde": 26.9748,
+   "geometrisk": 26.9432,
+   "asimut_rutenett": 92.8546,
+   "retning_scene": [
+    0.8901,
+    -0.044383,
+    0.453599
+   ]
+  },
+  {
+   "k": 49,
+   "minutter": 518,
+   "klokke": "08.38",
+   "utc": "2027-06-21T06:38:00.000Z",
+   "asimut": 89.9187,
+   "hoyde": 27.2218,
+   "geometrisk": 27.1905,
+   "asimut_rutenett": 93.2884,
+   "retning_scene": [
+    0.887778,
+    -0.051008,
+    0.457436
+   ]
+  },
+  {
+   "k": 50,
+   "minutter": 520,
+   "klokke": "08.40",
+   "utc": "2027-06-21T06:40:00.000Z",
+   "asimut": 90.3534,
+   "hoyde": 27.4688,
+   "geometrisk": 27.4378,
+   "asimut_rutenett": 93.7231,
+   "retning_scene": [
+    0.88539,
+    -0.057615,
+    0.461265
+   ]
+  },
+  {
+   "k": 51,
+   "minutter": 522,
+   "klokke": "08.42",
+   "utc": "2027-06-21T06:42:00.000Z",
+   "asimut": 90.7892,
+   "hoyde": 27.7158,
+   "geometrisk": 27.6851,
+   "asimut_rutenett": 94.1589,
+   "retning_scene": [
+    0.882935,
+    -0.064202,
+    0.465086
+   ]
+  },
+  {
+   "k": 52,
+   "minutter": 524,
+   "klokke": "08.44",
+   "utc": "2027-06-21T06:44:00.000Z",
+   "asimut": 91.2259,
+   "hoyde": 27.9627,
+   "geometrisk": 27.9324,
+   "asimut_rutenett": 94.5956,
+   "retning_scene": [
+    0.880413,
+    -0.070769,
+    0.468897
+   ]
+  },
+  {
+   "k": 53,
+   "minutter": 526,
+   "klokke": "08.46",
+   "utc": "2027-06-21T06:46:00.000Z",
+   "asimut": 91.6637,
+   "hoyde": 28.2096,
+   "geometrisk": 28.1797,
+   "asimut_rutenett": 95.0334,
+   "retning_scene": [
+    0.877826,
+    -0.077316,
+    0.472699
+   ]
+  },
+  {
+   "k": 54,
+   "minutter": 528,
+   "klokke": "08.48",
+   "utc": "2027-06-21T06:48:00.000Z",
+   "asimut": 92.1026,
+   "hoyde": 28.4565,
+   "geometrisk": 28.4268,
+   "asimut_rutenett": 95.4723,
+   "retning_scene": [
+    0.875172,
+    -0.083842,
+    0.476492
+   ]
+  },
+  {
+   "k": 55,
+   "minutter": 530,
+   "klokke": "08.50",
+   "utc": "2027-06-21T06:50:00.000Z",
+   "asimut": 92.5425,
+   "hoyde": 28.7033,
+   "geometrisk": 28.6739,
+   "asimut_rutenett": 95.9122,
+   "retning_scene": [
+    0.872453,
+    -0.090347,
+    0.480275
+   ]
+  },
+  {
+   "k": 56,
+   "minutter": 532,
+   "klokke": "08.52",
+   "utc": "2027-06-21T06:52:00.000Z",
+   "asimut": 92.9835,
+   "hoyde": 28.9501,
+   "geometrisk": 28.921,
+   "asimut_rutenett": 96.3532,
+   "retning_scene": [
+    0.869668,
+    -0.09683,
+    0.484047
+   ]
+  },
+  {
+   "k": 57,
+   "minutter": 534,
+   "klokke": "08.54",
+   "utc": "2027-06-21T06:54:00.000Z",
+   "asimut": 93.4256,
+   "hoyde": 29.1967,
+   "geometrisk": 29.1679,
+   "asimut_rutenett": 96.7953,
+   "retning_scene": [
+    0.866818,
+    -0.10329,
+    0.48781
+   ]
+  },
+  {
+   "k": 58,
+   "minutter": 536,
+   "klokke": "08.56",
+   "utc": "2027-06-21T06:56:00.000Z",
+   "asimut": 93.8689,
+   "hoyde": 29.4432,
+   "geometrisk": 29.4147,
+   "asimut_rutenett": 97.2386,
+   "retning_scene": [
+    0.863902,
+    -0.109728,
+    0.491561
+   ]
+  },
+  {
+   "k": 59,
+   "minutter": 538,
+   "klokke": "08.58",
+   "utc": "2027-06-21T06:58:00.000Z",
+   "asimut": 94.3134,
+   "hoyde": 29.6896,
+   "geometrisk": 29.6614,
+   "asimut_rutenett": 97.6831,
+   "retning_scene": [
+    0.860922,
+    -0.116143,
+    0.495302
+   ]
+  },
+  {
+   "k": 60,
+   "minutter": 540,
+   "klokke": "09.00",
+   "utc": "2027-06-21T07:00:00.000Z",
+   "asimut": 94.7591,
+   "hoyde": 29.9359,
+   "geometrisk": 29.9079,
+   "asimut_rutenett": 98.1288,
+   "retning_scene": [
+    0.857877,
+    -0.122533,
+    0.499031
+   ]
+  },
+  {
+   "k": 61,
+   "minutter": 542,
+   "klokke": "09.02",
+   "utc": "2027-06-21T07:02:00.000Z",
+   "asimut": 95.2059,
+   "hoyde": 30.182,
+   "geometrisk": 30.1543,
+   "asimut_rutenett": 98.5756,
+   "retning_scene": [
+    0.854768,
+    -0.1289,
+    0.502749
+   ]
+  },
+  {
+   "k": 62,
+   "minutter": 544,
+   "klokke": "09.04",
+   "utc": "2027-06-21T07:04:00.000Z",
+   "asimut": 95.6541,
+   "hoyde": 30.4279,
+   "geometrisk": 30.4005,
+   "asimut_rutenett": 99.0238,
+   "retning_scene": [
+    0.851595,
+    -0.135242,
+    0.506454
+   ]
+  },
+  {
+   "k": 63,
+   "minutter": 546,
+   "klokke": "09.06",
+   "utc": "2027-06-21T07:06:00.000Z",
+   "asimut": 96.1035,
+   "hoyde": 30.6737,
+   "geometrisk": 30.6466,
+   "asimut_rutenett": 99.4732,
+   "retning_scene": [
+    0.848357,
+    -0.141558,
+    0.510148
+   ]
+  },
+  {
+   "k": 64,
+   "minutter": 548,
+   "klokke": "09.08",
+   "utc": "2027-06-21T07:08:00.000Z",
+   "asimut": 96.5542,
+   "hoyde": 30.9192,
+   "geometrisk": 30.8924,
+   "asimut_rutenett": 99.9239,
+   "retning_scene": [
+    0.845056,
+    -0.147849,
+    0.513829
+   ]
+  },
+  {
+   "k": 65,
+   "minutter": 550,
+   "klokke": "09.10",
+   "utc": "2027-06-21T07:10:00.000Z",
+   "asimut": 97.0062,
+   "hoyde": 31.1646,
+   "geometrisk": 31.1379,
+   "asimut_rutenett": 100.3759,
+   "retning_scene": [
+    0.841692,
+    -0.154113,
+    0.517498
+   ]
+  },
+  {
+   "k": 66,
+   "minutter": 552,
+   "klokke": "09.12",
+   "utc": "2027-06-21T07:12:00.000Z",
+   "asimut": 97.4595,
+   "hoyde": 31.4097,
+   "geometrisk": 31.3833,
+   "asimut_rutenett": 100.8292,
+   "retning_scene": [
+    0.838264,
+    -0.160351,
+    0.521154
+   ]
+  },
+  {
+   "k": 67,
+   "minutter": 554,
+   "klokke": "09.14",
+   "utc": "2027-06-21T07:14:00.000Z",
+   "asimut": 97.9143,
+   "hoyde": 31.6545,
+   "geometrisk": 31.6284,
+   "asimut_rutenett": 101.284,
+   "retning_scene": [
+    0.834773,
+    -0.166562,
+    0.524796
+   ]
+  },
+  {
+   "k": 68,
+   "minutter": 556,
+   "klokke": "09.16",
+   "utc": "2027-06-21T07:16:00.000Z",
+   "asimut": 98.3704,
+   "hoyde": 31.8991,
+   "geometrisk": 31.8732,
+   "asimut_rutenett": 101.7401,
+   "retning_scene": [
+    0.83122,
+    -0.172745,
+    0.528425
+   ]
+  },
+  {
+   "k": 69,
+   "minutter": 558,
+   "klokke": "09.18",
+   "utc": "2027-06-21T07:18:00.000Z",
+   "asimut": 98.828,
+   "hoyde": 32.1434,
+   "geometrisk": 32.1177,
+   "asimut_rutenett": 102.1977,
+   "retning_scene": [
+    0.827604,
+    -0.1789,
+    0.53204
+   ]
+  },
+  {
+   "k": 70,
+   "minutter": 560,
+   "klokke": "09.20",
+   "utc": "2027-06-21T07:20:00.000Z",
+   "asimut": 99.287,
+   "hoyde": 32.3874,
+   "geometrisk": 32.362,
+   "asimut_rutenett": 102.6567,
+   "retning_scene": [
+    0.823926,
+    -0.185026,
+    0.535641
+   ]
+  },
+  {
+   "k": 71,
+   "minutter": 562,
+   "klokke": "09.22",
+   "utc": "2027-06-21T07:22:00.000Z",
+   "asimut": 99.7475,
+   "hoyde": 32.631,
+   "geometrisk": 32.6059,
+   "asimut_rutenett": 103.1172,
+   "retning_scene": [
+    0.820187,
+    -0.191123,
+    0.539227
+   ]
+  },
+  {
+   "k": 72,
+   "minutter": 564,
+   "klokke": "09.24",
+   "utc": "2027-06-21T07:24:00.000Z",
+   "asimut": 100.2095,
+   "hoyde": 32.8744,
+   "geometrisk": 32.8495,
+   "asimut_rutenett": 103.5792,
+   "retning_scene": [
+    0.816385,
+    -0.197191,
+    0.542799
+   ]
+  },
+  {
+   "k": 73,
+   "minutter": 566,
+   "klokke": "09.26",
+   "utc": "2027-06-21T07:26:00.000Z",
+   "asimut": 100.6731,
+   "hoyde": 33.1174,
+   "geometrisk": 33.0927,
+   "asimut_rutenett": 104.0428,
+   "retning_scene": [
+    0.812523,
+    -0.203229,
+    0.546356
+   ]
+  },
+  {
+   "k": 74,
+   "minutter": 568,
+   "klokke": "09.28",
+   "utc": "2027-06-21T07:28:00.000Z",
+   "asimut": 101.1382,
+   "hoyde": 33.36,
+   "geometrisk": 33.3355,
+   "asimut_rutenett": 104.5079,
+   "retning_scene": [
+    0.808599,
+    -0.209236,
+    0.549898
+   ]
+  },
+  {
+   "k": 75,
+   "minutter": 570,
+   "klokke": "09.30",
+   "utc": "2027-06-21T07:30:00.000Z",
+   "asimut": 101.6048,
+   "hoyde": 33.6022,
+   "geometrisk": 33.578,
+   "asimut_rutenett": 104.9745,
+   "retning_scene": [
+    0.804615,
+    -0.215213,
+    0.553424
+   ]
+  },
+  {
+   "k": 76,
+   "minutter": 572,
+   "klokke": "09.32",
+   "utc": "2027-06-21T07:32:00.000Z",
+   "asimut": 102.0731,
+   "hoyde": 33.8441,
+   "geometrisk": 33.8201,
+   "asimut_rutenett": 105.4428,
+   "retning_scene": [
+    0.80057,
+    -0.221158,
+    0.556935
+   ]
+  },
+  {
+   "k": 77,
+   "minutter": 574,
+   "klokke": "09.34",
+   "utc": "2027-06-21T07:34:00.000Z",
+   "asimut": 102.5431,
+   "hoyde": 34.0855,
+   "geometrisk": 34.0617,
+   "asimut_rutenett": 105.9128,
+   "retning_scene": [
+    0.796466,
+    -0.227071,
+    0.560429
+   ]
+  },
+  {
+   "k": 78,
+   "minutter": 576,
+   "klokke": "09.36",
+   "utc": "2027-06-21T07:36:00.000Z",
+   "asimut": 103.0147,
+   "hoyde": 34.3265,
+   "geometrisk": 34.3029,
+   "asimut_rutenett": 106.3844,
+   "retning_scene": [
+    0.792301,
+    -0.232953,
+    0.563908
+   ]
+  },
+  {
+   "k": 79,
+   "minutter": 578,
+   "klokke": "09.38",
+   "utc": "2027-06-21T07:38:00.000Z",
+   "asimut": 103.488,
+   "hoyde": 34.567,
+   "geometrisk": 34.5436,
+   "asimut_rutenett": 106.8577,
+   "retning_scene": [
+    0.788077,
+    -0.238801,
+    0.567369
+   ]
+  },
+  {
+   "k": 80,
+   "minutter": 580,
+   "klokke": "09.40",
+   "utc": "2027-06-21T07:40:00.000Z",
+   "asimut": 103.9631,
+   "hoyde": 34.807,
+   "geometrisk": 34.7839,
+   "asimut_rutenett": 107.3328,
+   "retning_scene": [
+    0.783794,
+    -0.244617,
+    0.570814
+   ]
+  },
+  {
+   "k": 81,
+   "minutter": 582,
+   "klokke": "09.42",
+   "utc": "2027-06-21T07:42:00.000Z",
+   "asimut": 104.4399,
+   "hoyde": 35.0466,
+   "geometrisk": 35.0236,
+   "asimut_rutenett": 107.8096,
+   "retning_scene": [
+    0.779453,
+    -0.250398,
+    0.574242
+   ]
+  },
+  {
+   "k": 82,
+   "minutter": 584,
+   "klokke": "09.44",
+   "utc": "2027-06-21T07:44:00.000Z",
+   "asimut": 104.9184,
+   "hoyde": 35.2856,
+   "geometrisk": 35.2629,
+   "asimut_rutenett": 108.2881,
+   "retning_scene": [
+    0.775052,
+    -0.256146,
+    0.577653
+   ]
+  },
+  {
+   "k": 83,
+   "minutter": 586,
+   "klokke": "09.46",
+   "utc": "2027-06-21T07:46:00.000Z",
+   "asimut": 105.3988,
+   "hoyde": 35.5241,
+   "geometrisk": 35.5016,
+   "asimut_rutenett": 108.7685,
+   "retning_scene": [
+    0.770594,
+    -0.261859,
+    0.581046
+   ]
+  },
+  {
+   "k": 84,
+   "minutter": 588,
+   "klokke": "09.48",
+   "utc": "2027-06-21T07:48:00.000Z",
+   "asimut": 105.8811,
+   "hoyde": 35.7621,
+   "geometrisk": 35.7397,
+   "asimut_rutenett": 109.2508,
+   "retning_scene": [
+    0.766078,
+    -0.267538,
+    0.584421
+   ]
+  },
+  {
+   "k": 85,
+   "minutter": 590,
+   "klokke": "09.50",
+   "utc": "2027-06-21T07:50:00.000Z",
+   "asimut": 106.3652,
+   "hoyde": 35.9995,
+   "geometrisk": 35.9773,
+   "asimut_rutenett": 109.7349,
+   "retning_scene": [
+    0.761504,
+    -0.273181,
+    0.587778
+   ]
+  },
+  {
+   "k": 86,
+   "minutter": 592,
+   "klokke": "09.52",
+   "utc": "2027-06-21T07:52:00.000Z",
+   "asimut": 106.8512,
+   "hoyde": 36.2363,
+   "geometrisk": 36.2143,
+   "asimut_rutenett": 110.2209,
+   "retning_scene": [
+    0.756874,
+    -0.278788,
+    0.591117
+   ]
+  },
+  {
+   "k": 87,
+   "minutter": 594,
+   "klokke": "09.54",
+   "utc": "2027-06-21T07:54:00.000Z",
+   "asimut": 107.3391,
+   "hoyde": 36.4725,
+   "geometrisk": 36.4507,
+   "asimut_rutenett": 110.7088,
+   "retning_scene": [
+    0.752186,
+    -0.28436,
+    0.594437
+   ]
+  },
+  {
+   "k": 88,
+   "minutter": 596,
+   "klokke": "09.56",
+   "utc": "2027-06-21T07:56:00.000Z",
+   "asimut": 107.829,
+   "hoyde": 36.7081,
+   "geometrisk": 36.6865,
+   "asimut_rutenett": 111.1987,
+   "retning_scene": [
+    0.747442,
+    -0.289894,
+    0.597738
+   ]
+  },
+  {
+   "k": 89,
+   "minutter": 598,
+   "klokke": "09.58",
+   "utc": "2027-06-21T07:58:00.000Z",
+   "asimut": 108.3209,
+   "hoyde": 36.943,
+   "geometrisk": 36.9216,
+   "asimut_rutenett": 111.6906,
+   "retning_scene": [
+    0.742643,
+    -0.295392,
+    0.60102
+   ]
+  },
+  {
+   "k": 90,
+   "minutter": 600,
+   "klokke": "10.00",
+   "utc": "2027-06-21T08:00:00.000Z",
+   "asimut": 108.8148,
+   "hoyde": 37.1773,
+   "geometrisk": 37.156,
+   "asimut_rutenett": 112.1845,
+   "retning_scene": [
+    0.737787,
+    -0.300852,
+    0.604283
+   ]
+  },
+  {
+   "k": 91,
+   "minutter": 602,
+   "klokke": "10.02",
+   "utc": "2027-06-21T08:02:00.000Z",
+   "asimut": 109.3107,
+   "hoyde": 37.4109,
+   "geometrisk": 37.3898,
+   "asimut_rutenett": 112.6804,
+   "retning_scene": [
+    0.732876,
+    -0.306274,
+    0.607526
+   ]
+  },
+  {
+   "k": 92,
+   "minutter": 604,
+   "klokke": "10.04",
+   "utc": "2027-06-21T08:04:00.000Z",
+   "asimut": 109.8087,
+   "hoyde": 37.6437,
+   "geometrisk": 37.6228,
+   "asimut_rutenett": 113.1784,
+   "retning_scene": [
+    0.727911,
+    -0.311658,
+    0.61075
+   ]
+  },
+  {
+   "k": 93,
+   "minutter": 606,
+   "klokke": "10.06",
+   "utc": "2027-06-21T08:06:00.000Z",
+   "asimut": 110.3088,
+   "hoyde": 37.8759,
+   "geometrisk": 37.8551,
+   "asimut_rutenett": 113.6785,
+   "retning_scene": [
+    0.722891,
+    -0.317004,
+    0.613953
+   ]
+  },
+  {
+   "k": 94,
+   "minutter": 608,
+   "klokke": "10.08",
+   "utc": "2027-06-21T08:08:00.000Z",
+   "asimut": 110.8111,
+   "hoyde": 38.1073,
+   "geometrisk": 38.0867,
+   "asimut_rutenett": 114.1808,
+   "retning_scene": [
+    0.717816,
+    -0.32231,
+    0.617136
+   ]
+  },
+  {
+   "k": 95,
+   "minutter": 610,
+   "klokke": "10.10",
+   "utc": "2027-06-21T08:10:00.000Z",
+   "asimut": 111.3155,
+   "hoyde": 38.3379,
+   "geometrisk": 38.3175,
+   "asimut_rutenett": 114.6852,
+   "retning_scene": [
+    0.712688,
+    -0.327577,
+    0.620298
+   ]
+  },
+  {
+   "k": 96,
+   "minutter": 612,
+   "klokke": "10.12",
+   "utc": "2027-06-21T08:12:00.000Z",
+   "asimut": 111.8221,
+   "hoyde": 38.5677,
+   "geometrisk": 38.5475,
+   "asimut_rutenett": 115.1918,
+   "retning_scene": [
+    0.707507,
+    -0.332804,
+    0.623439
+   ]
+  },
+  {
+   "k": 97,
+   "minutter": 614,
+   "klokke": "10.14",
+   "utc": "2027-06-21T08:14:00.000Z",
+   "asimut": 112.3309,
+   "hoyde": 38.7967,
+   "geometrisk": 38.7767,
+   "asimut_rutenett": 115.7006,
+   "retning_scene": [
+    0.702272,
+    -0.33799,
+    0.626559
+   ]
+  },
+  {
+   "k": 98,
+   "minutter": 616,
+   "klokke": "10.16",
+   "utc": "2027-06-21T08:16:00.000Z",
+   "asimut": 112.842,
+   "hoyde": 39.0249,
+   "geometrisk": 39.005,
+   "asimut_rutenett": 116.2117,
+   "retning_scene": [
+    0.696985,
+    -0.343136,
+    0.629658
+   ]
+  },
+  {
+   "k": 99,
+   "minutter": 618,
+   "klokke": "10.18",
+   "utc": "2027-06-21T08:18:00.000Z",
+   "asimut": 113.3554,
+   "hoyde": 39.2522,
+   "geometrisk": 39.2325,
+   "asimut_rutenett": 116.7251,
+   "retning_scene": [
+    0.691646,
+    -0.348241,
+    0.632736
+   ]
+  },
+  {
+   "k": 100,
+   "minutter": 620,
+   "klokke": "10.20",
+   "utc": "2027-06-21T08:20:00.000Z",
+   "asimut": 113.8711,
+   "hoyde": 39.4787,
+   "geometrisk": 39.4591,
+   "asimut_rutenett": 117.2408,
+   "retning_scene": [
+    0.686255,
+    -0.353304,
+    0.635791
+   ]
+  },
+  {
+   "k": 101,
+   "minutter": 622,
+   "klokke": "10.22",
+   "utc": "2027-06-21T08:22:00.000Z",
+   "asimut": 114.3891,
+   "hoyde": 39.7042,
+   "geometrisk": 39.6848,
+   "asimut_rutenett": 117.7588,
+   "retning_scene": [
+    0.680812,
+    -0.358326,
+    0.638825
+   ]
+  },
+  {
+   "k": 102,
+   "minutter": 624,
+   "klokke": "10.24",
+   "utc": "2027-06-21T08:24:00.000Z",
+   "asimut": 114.9095,
+   "hoyde": 39.9289,
+   "geometrisk": 39.9096,
+   "asimut_rutenett": 118.2792,
+   "retning_scene": [
+    0.675319,
+    -0.363305,
+    0.641836
+   ]
+  },
+  {
+   "k": 103,
+   "minutter": 626,
+   "klokke": "10.26",
+   "utc": "2027-06-21T08:26:00.000Z",
+   "asimut": 115.4323,
+   "hoyde": 40.1525,
+   "geometrisk": 40.1334,
+   "asimut_rutenett": 118.802,
+   "retning_scene": [
+    0.669775,
+    -0.368242,
+    0.644825
+   ]
+  },
+  {
+   "k": 104,
+   "minutter": 628,
+   "klokke": "10.28",
+   "utc": "2027-06-21T08:28:00.000Z",
+   "asimut": 115.9575,
+   "hoyde": 40.3753,
+   "geometrisk": 40.3563,
+   "asimut_rutenett": 119.3272,
+   "retning_scene": [
+    0.664181,
+    -0.373136,
+    0.647791
+   ]
+  },
+  {
+   "k": 105,
+   "minutter": 630,
+   "klokke": "10.30",
+   "utc": "2027-06-21T08:30:00.000Z",
+   "asimut": 116.4852,
+   "hoyde": 40.597,
+   "geometrisk": 40.5782,
+   "asimut_rutenett": 119.8549,
+   "retning_scene": [
+    0.658537,
+    -0.377986,
+    0.650734
+   ]
+  },
+  {
+   "k": 106,
+   "minutter": 632,
+   "klokke": "10.32",
+   "utc": "2027-06-21T08:32:00.000Z",
+   "asimut": 117.0154,
+   "hoyde": 40.8177,
+   "geometrisk": 40.799,
+   "asimut_rutenett": 120.3851,
+   "retning_scene": [
+    0.652844,
+    -0.382793,
+    0.653654
+   ]
+  },
+  {
+   "k": 107,
+   "minutter": 634,
+   "klokke": "10.34",
+   "utc": "2027-06-21T08:34:00.000Z",
+   "asimut": 117.5481,
+   "hoyde": 41.0373,
+   "geometrisk": 41.0188,
+   "asimut_rutenett": 120.9178,
+   "retning_scene": [
+    0.647103,
+    -0.387555,
+    0.656551
+   ]
+  },
+  {
+   "k": 108,
+   "minutter": 636,
+   "klokke": "10.36",
+   "utc": "2027-06-21T08:36:00.000Z",
+   "asimut": 118.0833,
+   "hoyde": 41.2559,
+   "geometrisk": 41.2376,
+   "asimut_rutenett": 121.453,
+   "retning_scene": [
+    0.641313,
+    -0.392273,
+    0.659424
+   ]
+  },
+  {
+   "k": 109,
+   "minutter": 638,
+   "klokke": "10.38",
+   "utc": "2027-06-21T08:38:00.000Z",
+   "asimut": 118.6211,
+   "hoyde": 41.4734,
+   "geometrisk": 41.4552,
+   "asimut_rutenett": 121.9908,
+   "retning_scene": [
+    0.635475,
+    -0.396947,
+    0.662273
+   ]
+  },
+  {
+   "k": 110,
+   "minutter": 640,
+   "klokke": "10.40",
+   "utc": "2027-06-21T08:40:00.000Z",
+   "asimut": 119.1615,
+   "hoyde": 41.6898,
+   "geometrisk": 41.6717,
+   "asimut_rutenett": 122.5312,
+   "retning_scene": [
+    0.629589,
+    -0.401575,
+    0.665098
+   ]
+  },
+  {
+   "k": 111,
+   "minutter": 642,
+   "klokke": "10.42",
+   "utc": "2027-06-21T08:42:00.000Z",
+   "asimut": 119.7046,
+   "hoyde": 41.9051,
+   "geometrisk": 41.8871,
+   "asimut_rutenett": 123.0743,
+   "retning_scene": [
+    0.623656,
+    -0.406157,
+    0.667899
+   ]
+  },
+  {
+   "k": 112,
+   "minutter": 644,
+   "klokke": "10.44",
+   "utc": "2027-06-21T08:44:00.000Z",
+   "asimut": 120.2503,
+   "hoyde": 42.1192,
+   "geometrisk": 42.1014,
+   "asimut_rutenett": 123.62,
+   "retning_scene": [
+    0.617677,
+    -0.410694,
+    0.670675
+   ]
+  },
+  {
+   "k": 113,
+   "minutter": 646,
+   "klokke": "10.46",
+   "utc": "2027-06-21T08:46:00.000Z",
+   "asimut": 120.7987,
+   "hoyde": 42.3321,
+   "geometrisk": 42.3144,
+   "asimut_rutenett": 124.1684,
+   "retning_scene": [
+    0.611652,
+    -0.415185,
+    0.673427
+   ]
+  },
+  {
+   "k": 114,
+   "minutter": 648,
+   "klokke": "10.48",
+   "utc": "2027-06-21T08:48:00.000Z",
+   "asimut": 121.3498,
+   "hoyde": 42.5438,
+   "geometrisk": 42.5262,
+   "asimut_rutenett": 124.7195,
+   "retning_scene": [
+    0.605581,
+    -0.419629,
+    0.676154
+   ]
+  },
+  {
+   "k": 115,
+   "minutter": 650,
+   "klokke": "10.50",
+   "utc": "2027-06-21T08:50:00.000Z",
+   "asimut": 121.9036,
+   "hoyde": 42.7543,
+   "geometrisk": 42.7368,
+   "asimut_rutenett": 125.2733,
+   "retning_scene": [
+    0.599464,
+    -0.424026,
+    0.678855
+   ]
+  },
+  {
+   "k": 116,
+   "minutter": 652,
+   "klokke": "10.52",
+   "utc": "2027-06-21T08:52:00.000Z",
+   "asimut": 122.4602,
+   "hoyde": 42.9635,
+   "geometrisk": 42.9461,
+   "asimut_rutenett": 125.8299,
+   "retning_scene": [
+    0.593303,
+    -0.428375,
+    0.681532
+   ]
+  },
+  {
+   "k": 117,
+   "minutter": 654,
+   "klokke": "10.54",
+   "utc": "2027-06-21T08:54:00.000Z",
+   "asimut": 123.0197,
+   "hoyde": 43.1714,
+   "geometrisk": 43.1542,
+   "asimut_rutenett": 126.3894,
+   "retning_scene": [
+    0.587098,
+    -0.432678,
+    0.684183
+   ]
+  },
+  {
+   "k": 118,
+   "minutter": 656,
+   "klokke": "10.56",
+   "utc": "2027-06-21T08:56:00.000Z",
+   "asimut": 123.5819,
+   "hoyde": 43.3779,
+   "geometrisk": 43.3609,
+   "asimut_rutenett": 126.9516,
+   "retning_scene": [
+    0.580849,
+    -0.436932,
+    0.686808
+   ]
+  },
+  {
+   "k": 119,
+   "minutter": 658,
+   "klokke": "10.58",
+   "utc": "2027-06-21T08:58:00.000Z",
+   "asimut": 124.147,
+   "hoyde": 43.5832,
+   "geometrisk": 43.5662,
+   "asimut_rutenett": 127.5167,
+   "retning_scene": [
+    0.574556,
+    -0.441138,
+    0.689407
+   ]
+  },
+  {
+   "k": 120,
+   "minutter": 660,
+   "klokke": "11.00",
+   "utc": "2027-06-21T09:00:00.000Z",
+   "asimut": 124.7149,
+   "hoyde": 43.787,
+   "geometrisk": 43.7702,
+   "asimut_rutenett": 128.0846,
+   "retning_scene": [
+    0.568221,
+    -0.445296,
+    0.69198
+   ]
+  },
+  {
+   "k": 121,
+   "minutter": 662,
+   "klokke": "11.02",
+   "utc": "2027-06-21T09:02:00.000Z",
+   "asimut": 125.2857,
+   "hoyde": 43.9895,
+   "geometrisk": 43.9728,
+   "asimut_rutenett": 128.6554,
+   "retning_scene": [
+    0.561843,
+    -0.449405,
+    0.694527
+   ]
+  },
+  {
+   "k": 122,
+   "minutter": 664,
+   "klokke": "11.04",
+   "utc": "2027-06-21T09:04:00.000Z",
+   "asimut": 125.8595,
+   "hoyde": 44.1906,
+   "geometrisk": 44.174,
+   "asimut_rutenett": 129.2292,
+   "retning_scene": [
+    0.555424,
+    -0.453464,
+    0.697047
+   ]
+  },
+  {
+   "k": 123,
+   "minutter": 666,
+   "klokke": "11.06",
+   "utc": "2027-06-21T09:06:00.000Z",
+   "asimut": 126.4362,
+   "hoyde": 44.3902,
+   "geometrisk": 44.3737,
+   "asimut_rutenett": 129.8059,
+   "retning_scene": [
+    0.548963,
+    -0.457474,
+    0.699541
+   ]
+  },
+  {
+   "k": 124,
+   "minutter": 668,
+   "klokke": "11.08",
+   "utc": "2027-06-21T09:08:00.000Z",
+   "asimut": 127.0159,
+   "hoyde": 44.5883,
+   "geometrisk": 44.5719,
+   "asimut_rutenett": 130.3856,
+   "retning_scene": [
+    0.542461,
+    -0.461435,
+    0.702007
+   ]
+  },
+  {
+   "k": 125,
+   "minutter": 670,
+   "klokke": "11.10",
+   "utc": "2027-06-21T09:10:00.000Z",
+   "asimut": 127.5985,
+   "hoyde": 44.7849,
+   "geometrisk": 44.7686,
+   "asimut_rutenett": 130.9682,
+   "retning_scene": [
+    0.535919,
+    -0.465345,
+    0.704447
+   ]
+  },
+  {
+   "k": 126,
+   "minutter": 672,
+   "klokke": "11.12",
+   "utc": "2027-06-21T09:12:00.000Z",
+   "asimut": 128.1842,
+   "hoyde": 44.9799,
+   "geometrisk": 44.9638,
+   "asimut_rutenett": 131.5539,
+   "retning_scene": [
+    0.529336,
+    -0.469205,
+    0.706859
+   ]
+  },
+  {
+   "k": 127,
+   "minutter": 674,
+   "klokke": "11.14",
+   "utc": "2027-06-21T09:14:00.000Z",
+   "asimut": 128.7728,
+   "hoyde": 45.1734,
+   "geometrisk": 45.1574,
+   "asimut_rutenett": 132.1425,
+   "retning_scene": [
+    0.522715,
+    -0.473014,
+    0.709244
+   ]
+  },
+  {
+   "k": 128,
+   "minutter": 676,
+   "klokke": "11.16",
+   "utc": "2027-06-21T09:16:00.000Z",
+   "asimut": 129.3645,
+   "hoyde": 45.3653,
+   "geometrisk": 45.3494,
+   "asimut_rutenett": 132.7342,
+   "retning_scene": [
+    0.516054,
+    -0.476772,
+    0.711601
+   ]
+  },
+  {
+   "k": 129,
+   "minutter": 678,
+   "klokke": "11.18",
+   "utc": "2027-06-21T09:18:00.000Z",
+   "asimut": 129.9593,
+   "hoyde": 45.5556,
+   "geometrisk": 45.5398,
+   "asimut_rutenett": 133.329,
+   "retning_scene": [
+    0.509355,
+    -0.480479,
+    0.713931
+   ]
+  },
+  {
+   "k": 130,
+   "minutter": 680,
+   "klokke": "11.20",
+   "utc": "2027-06-21T09:20:00.000Z",
+   "asimut": 130.5572,
+   "hoyde": 45.7443,
+   "geometrisk": 45.7285,
+   "asimut_rutenett": 133.9269,
+   "retning_scene": [
+    0.502618,
+    -0.484135,
+    0.716232
+   ]
+  },
+  {
+   "k": 131,
+   "minutter": 682,
+   "klokke": "11.22",
+   "utc": "2027-06-21T09:22:00.000Z",
+   "asimut": 131.1582,
+   "hoyde": 45.9312,
+   "geometrisk": 45.9156,
+   "asimut_rutenett": 134.5279,
+   "retning_scene": [
+    0.495844,
+    -0.487739,
+    0.718505
+   ]
+  },
+  {
+   "k": 132,
+   "minutter": 684,
+   "klokke": "11.24",
+   "utc": "2027-06-21T09:24:00.000Z",
+   "asimut": 131.7622,
+   "hoyde": 46.1165,
+   "geometrisk": 46.1009,
+   "asimut_rutenett": 135.1319,
+   "retning_scene": [
+    0.489033,
+    -0.49129,
+    0.72075
+   ]
+  },
+  {
+   "k": 133,
+   "minutter": 686,
+   "klokke": "11.26",
+   "utc": "2027-06-21T09:26:00.000Z",
+   "asimut": 132.3694,
+   "hoyde": 46.3,
+   "geometrisk": 46.2845,
+   "asimut_rutenett": 135.7391,
+   "retning_scene": [
+    0.482185,
+    -0.494789,
+    0.722967
+   ]
+  },
+  {
+   "k": 134,
+   "minutter": 688,
+   "klokke": "11.28",
+   "utc": "2027-06-21T09:28:00.000Z",
+   "asimut": 132.9798,
+   "hoyde": 46.4817,
+   "geometrisk": 46.4664,
+   "asimut_rutenett": 136.3495,
+   "retning_scene": [
+    0.475302,
+    -0.498236,
+    0.725154
+   ]
+  },
+  {
+   "k": 135,
+   "minutter": 690,
+   "klokke": "11.30",
+   "utc": "2027-06-21T09:30:00.000Z",
+   "asimut": 133.5933,
+   "hoyde": 46.6616,
+   "geometrisk": 46.6464,
+   "asimut_rutenett": 136.963,
+   "retning_scene": [
+    0.468383,
+    -0.50163,
+    0.727313
+   ]
+  },
+  {
+   "k": 136,
+   "minutter": 692,
+   "klokke": "11.32",
+   "utc": "2027-06-21T09:32:00.000Z",
+   "asimut": 134.21,
+   "hoyde": 46.8397,
+   "geometrisk": 46.8246,
+   "asimut_rutenett": 137.5797,
+   "retning_scene": [
+    0.46143,
+    -0.50497,
+    0.729443
+   ]
+  },
+  {
+   "k": 137,
+   "minutter": 694,
+   "klokke": "11.34",
+   "utc": "2027-06-21T09:34:00.000Z",
+   "asimut": 134.8298,
+   "hoyde": 47.016,
+   "geometrisk": 47.0009,
+   "asimut_rutenett": 138.1995,
+   "retning_scene": [
+    0.454442,
+    -0.508258,
+    0.731544
+   ]
+  },
+  {
+   "k": 138,
+   "minutter": 696,
+   "klokke": "11.36",
+   "utc": "2027-06-21T09:36:00.000Z",
+   "asimut": 135.4529,
+   "hoyde": 47.1903,
+   "geometrisk": 47.1754,
+   "asimut_rutenett": 138.8226,
+   "retning_scene": [
+    0.447421,
+    -0.511491,
+    0.733615
+   ]
+  },
+  {
+   "k": 139,
+   "minutter": 698,
+   "klokke": "11.38",
+   "utc": "2027-06-21T09:38:00.000Z",
+   "asimut": 136.0791,
+   "hoyde": 47.3628,
+   "geometrisk": 47.3479,
+   "asimut_rutenett": 139.4488,
+   "retning_scene": [
+    0.440366,
+    -0.514671,
+    0.735657
+   ]
+  },
+  {
+   "k": 140,
+   "minutter": 700,
+   "klokke": "11.40",
+   "utc": "2027-06-21T09:40:00.000Z",
+   "asimut": 136.7086,
+   "hoyde": 47.5333,
+   "geometrisk": 47.5185,
+   "asimut_rutenett": 140.0783,
+   "retning_scene": [
+    0.433279,
+    -0.517796,
+    0.737669
+   ]
+  },
+  {
+   "k": 141,
+   "minutter": 702,
+   "klokke": "11.42",
+   "utc": "2027-06-21T09:42:00.000Z",
+   "asimut": 137.3412,
+   "hoyde": 47.7018,
+   "geometrisk": 47.6871,
+   "asimut_rutenett": 140.7109,
+   "retning_scene": [
+    0.42616,
+    -0.520868,
+    0.739652
+   ]
+  },
+  {
+   "k": 142,
+   "minutter": 704,
+   "klokke": "11.44",
+   "utc": "2027-06-21T09:44:00.000Z",
+   "asimut": 137.9771,
+   "hoyde": 47.8683,
+   "geometrisk": 47.8537,
+   "asimut_rutenett": 141.3468,
+   "retning_scene": [
+    0.419009,
+    -0.523884,
+    0.741604
+   ]
+  },
+  {
+   "k": 143,
+   "minutter": 706,
+   "klokke": "11.46",
+   "utc": "2027-06-21T09:46:00.000Z",
+   "asimut": 138.6161,
+   "hoyde": 48.0327,
+   "geometrisk": 48.0182,
+   "asimut_rutenett": 141.9858,
+   "retning_scene": [
+    0.411827,
+    -0.526846,
+    0.743527
+   ]
+  },
+  {
+   "k": 144,
+   "minutter": 708,
+   "klokke": "11.48",
+   "utc": "2027-06-21T09:48:00.000Z",
+   "asimut": 139.2584,
+   "hoyde": 48.1951,
+   "geometrisk": 48.1807,
+   "asimut_rutenett": 142.6281,
+   "retning_scene": [
+    0.404615,
+    -0.529753,
+    0.745419
+   ]
+  },
+  {
+   "k": 145,
+   "minutter": 710,
+   "klokke": "11.50",
+   "utc": "2027-06-21T09:50:00.000Z",
+   "asimut": 139.9039,
+   "hoyde": 48.3554,
+   "geometrisk": 48.341,
+   "asimut_rutenett": 143.2736,
+   "retning_scene": [
+    0.397372,
+    -0.532604,
+    0.747281
+   ]
+  },
+  {
+   "k": 146,
+   "minutter": 712,
+   "klokke": "11.52",
+   "utc": "2027-06-21T09:52:00.000Z",
+   "asimut": 140.5526,
+   "hoyde": 48.5135,
+   "geometrisk": 48.4992,
+   "asimut_rutenett": 143.9223,
+   "retning_scene": [
+    0.390101,
+    -0.5354,
+    0.749112
+   ]
+  },
+  {
+   "k": 147,
+   "minutter": 714,
+   "klokke": "11.54",
+   "utc": "2027-06-21T09:54:00.000Z",
+   "asimut": 141.2046,
+   "hoyde": 48.6695,
+   "geometrisk": 48.6553,
+   "asimut_rutenett": 144.5743,
+   "retning_scene": [
+    0.3828,
+    -0.53814,
+    0.750912
+   ]
+  },
+  {
+   "k": 148,
+   "minutter": 716,
+   "klokke": "11.56",
+   "utc": "2027-06-21T09:56:00.000Z",
+   "asimut": 141.8597,
+   "hoyde": 48.8232,
+   "geometrisk": 48.8091,
+   "asimut_rutenett": 145.2294,
+   "retning_scene": [
+    0.375472,
+    -0.540824,
+    0.752682
+   ]
+  },
+  {
+   "k": 149,
+   "minutter": 718,
+   "klokke": "11.58",
+   "utc": "2027-06-21T09:58:00.000Z",
+   "asimut": 142.518,
+   "hoyde": 48.9748,
+   "geometrisk": 48.9607,
+   "asimut_rutenett": 145.8877,
+   "retning_scene": [
+    0.368115,
+    -0.543453,
+    0.754421
+   ]
+  },
+  {
+   "k": 150,
+   "minutter": 720,
+   "klokke": "12.00",
+   "utc": "2027-06-21T10:00:00.000Z",
+   "asimut": 143.1795,
+   "hoyde": 49.1241,
+   "geometrisk": 49.1101,
+   "asimut_rutenett": 146.5492,
+   "retning_scene": [
+    0.360731,
+    -0.546024,
+    0.756128
+   ]
+  },
+  {
+   "k": 151,
+   "minutter": 722,
+   "klokke": "12.02",
+   "utc": "2027-06-21T10:02:00.000Z",
+   "asimut": 143.8442,
+   "hoyde": 49.2711,
+   "geometrisk": 49.2572,
+   "asimut_rutenett": 147.2139,
+   "retning_scene": [
+    0.353321,
+    -0.54854,
+    0.757805
+   ]
+  },
+  {
+   "k": 152,
+   "minutter": 724,
+   "klokke": "12.04",
+   "utc": "2027-06-21T10:04:00.000Z",
+   "asimut": 144.5121,
+   "hoyde": 49.4157,
+   "geometrisk": 49.4019,
+   "asimut_rutenett": 147.8818,
+   "retning_scene": [
+    0.345885,
+    -0.550998,
+    0.75945
+   ]
+  },
+  {
+   "k": 153,
+   "minutter": 726,
+   "klokke": "12.06",
+   "utc": "2027-06-21T10:06:00.000Z",
+   "asimut": 145.1831,
+   "hoyde": 49.5581,
+   "geometrisk": 49.5443,
+   "asimut_rutenett": 148.5528,
+   "retning_scene": [
+    0.338423,
+    -0.5534,
+    0.761064
+   ]
+  },
+  {
+   "k": 154,
+   "minutter": 728,
+   "klokke": "12.08",
+   "utc": "2027-06-21T10:08:00.000Z",
+   "asimut": 145.8572,
+   "hoyde": 49.698,
+   "geometrisk": 49.6843,
+   "asimut_rutenett": 149.2269,
+   "retning_scene": [
+    0.330937,
+    -0.555745,
+    0.762646
+   ]
+  },
+  {
+   "k": 155,
+   "minutter": 730,
+   "klokke": "12.10",
+   "utc": "2027-06-21T10:10:00.000Z",
+   "asimut": 146.5344,
+   "hoyde": 49.8355,
+   "geometrisk": 49.8219,
+   "asimut_rutenett": 149.9041,
+   "retning_scene": [
+    0.323426,
+    -0.558032,
+    0.764196
+   ]
+  },
+  {
+   "k": 156,
+   "minutter": 732,
+   "klokke": "12.12",
+   "utc": "2027-06-21T10:12:00.000Z",
+   "asimut": 147.2148,
+   "hoyde": 49.9706,
+   "geometrisk": 49.9571,
+   "asimut_rutenett": 150.5845,
+   "retning_scene": [
+    0.315892,
+    -0.560262,
+    0.765715
+   ]
+  },
+  {
+   "k": 157,
+   "minutter": 734,
+   "klokke": "12.14",
+   "utc": "2027-06-21T10:14:00.000Z",
+   "asimut": 147.8982,
+   "hoyde": 50.1032,
+   "geometrisk": 50.0898,
+   "asimut_rutenett": 151.2679,
+   "retning_scene": [
+    0.308334,
+    -0.562434,
+    0.767201
+   ]
+  },
+  {
+   "k": 158,
+   "minutter": 736,
+   "klokke": "12.16",
+   "utc": "2027-06-21T10:16:00.000Z",
+   "asimut": 148.5846,
+   "hoyde": 50.2334,
+   "geometrisk": 50.2199,
+   "asimut_rutenett": 151.9543,
+   "retning_scene": [
+    0.300753,
+    -0.564549,
+    0.768656
+   ]
+  },
+  {
+   "k": 159,
+   "minutter": 738,
+   "klokke": "12.18",
+   "utc": "2027-06-21T10:18:00.000Z",
+   "asimut": 149.2741,
+   "hoyde": 50.3609,
+   "geometrisk": 50.3476,
+   "asimut_rutenett": 152.6438,
+   "retning_scene": [
+    0.293151,
+    -0.566605,
+    0.770078
+   ]
+  },
+  {
+   "k": 160,
+   "minutter": 740,
+   "klokke": "12.20",
+   "utc": "2027-06-21T10:20:00.000Z",
+   "asimut": 149.9666,
+   "hoyde": 50.4859,
+   "geometrisk": 50.4726,
+   "asimut_rutenett": 153.3363,
+   "retning_scene": [
+    0.285527,
+    -0.568604,
+    0.771469
+   ]
+  },
+  {
+   "k": 161,
+   "minutter": 742,
+   "klokke": "12.22",
+   "utc": "2027-06-21T10:22:00.000Z",
+   "asimut": 150.662,
+   "hoyde": 50.6084,
+   "geometrisk": 50.5951,
+   "asimut_rutenett": 154.0317,
+   "retning_scene": [
+    0.277883,
+    -0.570544,
+    0.772826
+   ]
+  },
+  {
+   "k": 162,
+   "minutter": 744,
+   "klokke": "12.24",
+   "utc": "2027-06-21T10:24:00.000Z",
+   "asimut": 151.3603,
+   "hoyde": 50.7282,
+   "geometrisk": 50.715,
+   "asimut_rutenett": 154.73,
+   "retning_scene": [
+    0.270218,
+    -0.572426,
+    0.774152
+   ]
+  },
+  {
+   "k": 163,
+   "minutter": 746,
+   "klokke": "12.26",
+   "utc": "2027-06-21T10:26:00.000Z",
+   "asimut": 152.0616,
+   "hoyde": 50.8453,
+   "geometrisk": 50.8322,
+   "asimut_rutenett": 155.4313,
+   "retning_scene": [
+    0.262533,
+    -0.57425,
+    0.775444
+   ]
+  },
+  {
+   "k": 164,
+   "minutter": 748,
+   "klokke": "12.28",
+   "utc": "2027-06-21T10:28:00.000Z",
+   "asimut": 152.7656,
+   "hoyde": 50.9598,
+   "geometrisk": 50.9467,
+   "asimut_rutenett": 156.1353,
+   "retning_scene": [
+    0.254829,
+    -0.576014,
+    0.776704
+   ]
+  },
+  {
+   "k": 165,
+   "minutter": 750,
+   "klokke": "12.30",
+   "utc": "2027-06-21T10:30:00.000Z",
+   "asimut": 153.4725,
+   "hoyde": 51.0716,
+   "geometrisk": 51.0585,
+   "asimut_rutenett": 156.8422,
+   "retning_scene": [
+    0.247107,
+    -0.57772,
+    0.777932
+   ]
+  },
+  {
+   "k": 166,
+   "minutter": 752,
+   "klokke": "12.32",
+   "utc": "2027-06-21T10:32:00.000Z",
+   "asimut": 154.1822,
+   "hoyde": 51.1806,
+   "geometrisk": 51.1676,
+   "asimut_rutenett": 157.5519,
+   "retning_scene": [
+    0.239367,
+    -0.579367,
+    0.779126
+   ]
+  },
+  {
+   "k": 167,
+   "minutter": 754,
+   "klokke": "12.34",
+   "utc": "2027-06-21T10:34:00.000Z",
+   "asimut": 154.8946,
+   "hoyde": 51.2869,
+   "geometrisk": 51.274,
+   "asimut_rutenett": 158.2643,
+   "retning_scene": [
+    0.231609,
+    -0.580955,
+    0.780287
+   ]
+  },
+  {
+   "k": 168,
+   "minutter": 756,
+   "klokke": "12.36",
+   "utc": "2027-06-21T10:36:00.000Z",
+   "asimut": 155.6097,
+   "hoyde": 51.3904,
+   "geometrisk": 51.3775,
+   "asimut_rutenett": 158.9794,
+   "retning_scene": [
+    0.223835,
+    -0.582484,
+    0.781416
+   ]
+  },
+  {
+   "k": 169,
+   "minutter": 758,
+   "klokke": "12.38",
+   "utc": "2027-06-21T10:38:00.000Z",
+   "asimut": 156.3274,
+   "hoyde": 51.491,
+   "geometrisk": 51.4782,
+   "asimut_rutenett": 159.6971,
+   "retning_scene": [
+    0.216045,
+    -0.583953,
+    0.782511
+   ]
+  },
+  {
+   "k": 170,
+   "minutter": 760,
+   "klokke": "12.40",
+   "utc": "2027-06-21T10:40:00.000Z",
+   "asimut": 157.0477,
+   "hoyde": 51.5889,
+   "geometrisk": 51.5761,
+   "asimut_rutenett": 160.4174,
+   "retning_scene": [
+    0.208239,
+    -0.585363,
+    0.783573
+   ]
+  },
+  {
+   "k": 171,
+   "minutter": 762,
+   "klokke": "12.42",
+   "utc": "2027-06-21T10:42:00.000Z",
+   "asimut": 157.7705,
+   "hoyde": 51.6838,
+   "geometrisk": 51.6711,
+   "asimut_rutenett": 161.1402,
+   "retning_scene": [
+    0.200418,
+    -0.586714,
+    0.784601
+   ]
+  },
+  {
+   "k": 172,
+   "minutter": 764,
+   "klokke": "12.44",
+   "utc": "2027-06-21T10:44:00.000Z",
+   "asimut": 158.4957,
+   "hoyde": 51.7759,
+   "geometrisk": 51.7632,
+   "asimut_rutenett": 161.8654,
+   "retning_scene": [
+    0.192582,
+    -0.588005,
+    0.785597
+   ]
+  },
+  {
+   "k": 173,
+   "minutter": 766,
+   "klokke": "12.46",
+   "utc": "2027-06-21T10:46:00.000Z",
+   "asimut": 159.2234,
+   "hoyde": 51.8651,
+   "geometrisk": 51.8524,
+   "asimut_rutenett": 162.5931,
+   "retning_scene": [
+    0.184733,
+    -0.589236,
+    0.786559
+   ]
+  },
+  {
+   "k": 174,
+   "minutter": 768,
+   "klokke": "12.48",
+   "utc": "2027-06-21T10:48:00.000Z",
+   "asimut": 159.9534,
+   "hoyde": 51.9513,
+   "geometrisk": 51.9387,
+   "asimut_rutenett": 163.3231,
+   "retning_scene": [
+    0.176871,
+    -0.590407,
+    0.787487
+   ]
+  },
+  {
+   "k": 175,
+   "minutter": 770,
+   "klokke": "12.50",
+   "utc": "2027-06-21T10:50:00.000Z",
+   "asimut": 160.6857,
+   "hoyde": 52.0345,
+   "geometrisk": 52.0219,
+   "asimut_rutenett": 164.0554,
+   "retning_scene": [
+    0.168996,
+    -0.591519,
+    0.788382
+   ]
+  },
+  {
+   "k": 176,
+   "minutter": 772,
+   "klokke": "12.52",
+   "utc": "2027-06-21T10:52:00.000Z",
+   "asimut": 161.4203,
+   "hoyde": 52.1148,
+   "geometrisk": 52.1022,
+   "asimut_rutenett": 164.79,
+   "retning_scene": [
+    0.161109,
+    -0.59257,
+    0.789243
+   ]
+  },
+  {
+   "k": 177,
+   "minutter": 774,
+   "klokke": "12.54",
+   "utc": "2027-06-21T10:54:00.000Z",
+   "asimut": 162.157,
+   "hoyde": 52.1921,
+   "geometrisk": 52.1795,
+   "asimut_rutenett": 165.5267,
+   "retning_scene": [
+    0.153211,
+    -0.593562,
+    0.79007
+   ]
+  },
+  {
+   "k": 178,
+   "minutter": 776,
+   "klokke": "12.56",
+   "utc": "2027-06-21T10:56:00.000Z",
+   "asimut": 162.8957,
+   "hoyde": 52.2663,
+   "geometrisk": 52.2538,
+   "asimut_rutenett": 166.2654,
+   "retning_scene": [
+    0.145302,
+    -0.594493,
+    0.790864
+   ]
+  },
+  {
+   "k": 179,
+   "minutter": 778,
+   "klokke": "12.58",
+   "utc": "2027-06-21T10:58:00.000Z",
+   "asimut": 163.6365,
+   "hoyde": 52.3375,
+   "geometrisk": 52.325,
+   "asimut_rutenett": 167.0062,
+   "retning_scene": [
+    0.137383,
+    -0.595364,
+    0.791623
+   ]
+  },
+  {
+   "k": 180,
+   "minutter": 780,
+   "klokke": "13.00",
+   "utc": "2027-06-21T11:00:00.000Z",
+   "asimut": 164.3792,
+   "hoyde": 52.4056,
+   "geometrisk": 52.3931,
+   "asimut_rutenett": 167.7489,
+   "retning_scene": [
+    0.129454,
+    -0.596175,
+    0.792349
+   ]
+  },
+  {
+   "k": 181,
+   "minutter": 782,
+   "klokke": "13.02",
+   "utc": "2027-06-21T11:02:00.000Z",
+   "asimut": 165.1238,
+   "hoyde": 52.4706,
+   "geometrisk": 52.4582,
+   "asimut_rutenett": 168.4935,
+   "retning_scene": [
+    0.121516,
+    -0.596926,
+    0.793041
+   ]
+  },
+  {
+   "k": 182,
+   "minutter": 784,
+   "klokke": "13.04",
+   "utc": "2027-06-21T11:04:00.000Z",
+   "asimut": 165.8702,
+   "hoyde": 52.5325,
+   "geometrisk": 52.5201,
+   "asimut_rutenett": 169.2399,
+   "retning_scene": [
+    0.11357,
+    -0.597616,
+    0.793699
+   ]
+  },
+  {
+   "k": 183,
+   "minutter": 786,
+   "klokke": "13.06",
+   "utc": "2027-06-21T11:06:00.000Z",
+   "asimut": 166.6183,
+   "hoyde": 52.5913,
+   "geometrisk": 52.5789,
+   "asimut_rutenett": 169.988,
+   "retning_scene": [
+    0.105616,
+    -0.598245,
+    0.794322
+   ]
+  },
+  {
+   "k": 184,
+   "minutter": 788,
+   "klokke": "13.08",
+   "utc": "2027-06-21T11:08:00.000Z",
+   "asimut": 167.368,
+   "hoyde": 52.6469,
+   "geometrisk": 52.6346,
+   "asimut_rutenett": 170.7377,
+   "retning_scene": [
+    0.097655,
+    -0.598815,
+    0.794912
+   ]
+  },
+  {
+   "k": 185,
+   "minutter": 790,
+   "klokke": "13.10",
+   "utc": "2027-06-21T11:10:00.000Z",
+   "asimut": 168.1193,
+   "hoyde": 52.6994,
+   "geometrisk": 52.6871,
+   "asimut_rutenett": 171.489,
+   "retning_scene": [
+    0.089687,
+    -0.599323,
+    0.795467
+   ]
+  },
+  {
+   "k": 186,
+   "minutter": 792,
+   "klokke": "13.12",
+   "utc": "2027-06-21T11:12:00.000Z",
+   "asimut": 168.872,
+   "hoyde": 52.7487,
+   "geometrisk": 52.7364,
+   "asimut_rutenett": 172.2417,
+   "retning_scene": [
+    0.081714,
+    -0.599771,
+    0.795988
+   ]
+  },
+  {
+   "k": 187,
+   "minutter": 794,
+   "klokke": "13.14",
+   "utc": "2027-06-21T11:14:00.000Z",
+   "asimut": 169.6261,
+   "hoyde": 52.7948,
+   "geometrisk": 52.7826,
+   "asimut_rutenett": 172.9958,
+   "retning_scene": [
+    0.073735,
+    -0.600159,
+    0.796475
+   ]
+  },
+  {
+   "k": 188,
+   "minutter": 796,
+   "klokke": "13.16",
+   "utc": "2027-06-21T11:16:00.000Z",
+   "asimut": 170.3815,
+   "hoyde": 52.8377,
+   "geometrisk": 52.8255,
+   "asimut_rutenett": 173.7512,
+   "retning_scene": [
+    0.065751,
+    -0.600485,
+    0.796928
+   ]
+  },
+  {
+   "k": 189,
+   "minutter": 798,
+   "klokke": "13.18",
+   "utc": "2027-06-21T11:18:00.000Z",
+   "asimut": 171.1381,
+   "hoyde": 52.8774,
+   "geometrisk": 52.8652,
+   "asimut_rutenett": 174.5078,
+   "retning_scene": [
+    0.057763,
+    -0.600752,
+    0.797346
+   ]
+  },
+  {
+   "k": 190,
+   "minutter": 800,
+   "klokke": "13.20",
+   "utc": "2027-06-21T11:20:00.000Z",
+   "asimut": 171.8958,
+   "hoyde": 52.9139,
+   "geometrisk": 52.9017,
+   "asimut_rutenett": 175.2655,
+   "retning_scene": [
+    0.049772,
+    -0.600957,
+    0.79773
+   ]
+  },
+  {
+   "k": 191,
+   "minutter": 802,
+   "klokke": "13.22",
+   "utc": "2027-06-21T11:22:00.000Z",
+   "asimut": 172.6545,
+   "hoyde": 52.9471,
+   "geometrisk": 52.9349,
+   "asimut_rutenett": 176.0242,
+   "retning_scene": [
+    0.041778,
+    -0.601102,
+    0.79808
+   ]
+  },
+  {
+   "k": 192,
+   "minutter": 804,
+   "klokke": "13.24",
+   "utc": "2027-06-21T11:24:00.000Z",
+   "asimut": 173.4142,
+   "hoyde": 52.9771,
+   "geometrisk": 52.9649,
+   "asimut_rutenett": 176.7839,
+   "retning_scene": [
+    0.033781,
+    -0.601186,
+    0.798395
+   ]
+  },
+  {
+   "k": 193,
+   "minutter": 806,
+   "klokke": "13.26",
+   "utc": "2027-06-21T11:26:00.000Z",
+   "asimut": 174.1746,
+   "hoyde": 53.0038,
+   "geometrisk": 52.9917,
+   "asimut_rutenett": 177.5443,
+   "retning_scene": [
+    0.025783,
+    -0.601209,
+    0.798676
+   ]
+  },
+  {
+   "k": 194,
+   "minutter": 808,
+   "klokke": "13.28",
+   "utc": "2027-06-21T11:28:00.000Z",
+   "asimut": 174.9359,
+   "hoyde": 53.0273,
+   "geometrisk": 53.0151,
+   "asimut_rutenett": 178.3056,
+   "retning_scene": [
+    0.017784,
+    -0.601172,
+    0.798922
+   ]
+  },
+  {
+   "k": 195,
+   "minutter": 810,
+   "klokke": "13.30",
+   "utc": "2027-06-21T11:30:00.000Z",
+   "asimut": 175.6977,
+   "hoyde": 53.0475,
+   "geometrisk": 53.0353,
+   "asimut_rutenett": 179.0674,
+   "retning_scene": [
+    0.009784,
+    -0.601074,
+    0.799134
+   ]
+  },
+  {
+   "k": 196,
+   "minutter": 812,
+   "klokke": "13.32",
+   "utc": "2027-06-21T11:32:00.000Z",
+   "asimut": 176.4602,
+   "hoyde": 53.0644,
+   "geometrisk": 53.0522,
+   "asimut_rutenett": 179.8299,
+   "retning_scene": [
+    0.001784,
+    -0.600915,
+    0.799311
+   ]
+  },
+  {
+   "k": 197,
+   "minutter": 814,
+   "klokke": "13.34",
+   "utc": "2027-06-21T11:34:00.000Z",
+   "asimut": 177.223,
+   "hoyde": 53.078,
+   "geometrisk": 53.0659,
+   "asimut_rutenett": 180.5927,
+   "retning_scene": [
+    -0.006214,
+    -0.600695,
+    0.799454
+   ]
+  },
+  {
+   "k": 198,
+   "minutter": 816,
+   "klokke": "13.36",
+   "utc": "2027-06-21T11:36:00.000Z",
+   "asimut": 177.9862,
+   "hoyde": 53.0883,
+   "geometrisk": 53.0762,
+   "asimut_rutenett": 181.3559,
+   "retning_scene": [
+    -0.014212,
+    -0.600415,
+    0.799562
+   ]
+  },
+  {
+   "k": 199,
+   "minutter": 818,
+   "klokke": "13.38",
+   "utc": "2027-06-21T11:38:00.000Z",
+   "asimut": 178.7497,
+   "hoyde": 53.0954,
+   "geometrisk": 53.0833,
+   "asimut_rutenett": 182.1194,
+   "retning_scene": [
+    -0.022207,
+    -0.600074,
+    0.799636
+   ]
+  },
+  {
+   "k": 200,
+   "minutter": 820,
+   "klokke": "13.40",
+   "utc": "2027-06-21T11:40:00.000Z",
+   "asimut": 179.5134,
+   "hoyde": 53.0991,
+   "geometrisk": 53.087,
+   "asimut_rutenett": 182.8831,
+   "retning_scene": [
+    -0.0302,
+    -0.599673,
+    0.799675
+   ]
+  },
+  {
+   "k": 201,
+   "minutter": 822,
+   "klokke": "13.42",
+   "utc": "2027-06-21T11:42:00.000Z",
+   "asimut": 180.2771,
+   "hoyde": 53.0996,
+   "geometrisk": 53.0875,
+   "asimut_rutenett": 183.6468,
+   "retning_scene": [
+    -0.03819,
+    -0.59921,
+    0.79968
+   ]
+  },
+  {
+   "k": 202,
+   "minutter": 824,
+   "klokke": "13.44",
+   "utc": "2027-06-21T11:44:00.000Z",
+   "asimut": 181.0407,
+   "hoyde": 53.0967,
+   "geometrisk": 53.0846,
+   "asimut_rutenett": 184.4104,
+   "retning_scene": [
+    -0.046176,
+    -0.598688,
+    0.79965
+   ]
+  },
+  {
+   "k": 203,
+   "minutter": 826,
+   "klokke": "13.46",
+   "utc": "2027-06-21T11:46:00.000Z",
+   "asimut": 181.8043,
+   "hoyde": 53.0906,
+   "geometrisk": 53.0785,
+   "asimut_rutenett": 185.174,
+   "retning_scene": [
+    -0.054158,
+    -0.598105,
+    0.799586
+   ]
+  },
+  {
+   "k": 204,
+   "minutter": 828,
+   "klokke": "13.48",
+   "utc": "2027-06-21T11:48:00.000Z",
+   "asimut": 182.5676,
+   "hoyde": 53.0812,
+   "geometrisk": 53.069,
+   "asimut_rutenett": 185.9373,
+   "retning_scene": [
+    -0.062135,
+    -0.597461,
+    0.799487
+   ]
+  },
+  {
+   "k": 205,
+   "minutter": 830,
+   "klokke": "13.50",
+   "utc": "2027-06-21T11:50:00.000Z",
+   "asimut": 183.3306,
+   "hoyde": 53.0684,
+   "geometrisk": 53.0563,
+   "asimut_rutenett": 186.7003,
+   "retning_scene": [
+    -0.070106,
+    -0.596757,
+    0.799354
+   ]
+  },
+  {
+   "k": 206,
+   "minutter": 832,
+   "klokke": "13.52",
+   "utc": "2027-06-21T11:52:00.000Z",
+   "asimut": 184.0931,
+   "hoyde": 53.0524,
+   "geometrisk": 53.0403,
+   "asimut_rutenett": 187.4628,
+   "retning_scene": [
+    -0.07807,
+    -0.595992,
+    0.799186
+   ]
+  },
+  {
+   "k": 207,
+   "minutter": 834,
+   "klokke": "13.54",
+   "utc": "2027-06-21T11:54:00.000Z",
+   "asimut": 184.8551,
+   "hoyde": 53.0332,
+   "geometrisk": 53.021,
+   "asimut_rutenett": 188.2248,
+   "retning_scene": [
+    -0.086028,
+    -0.595167,
+    0.798984
+   ]
+  },
+  {
+   "k": 208,
+   "minutter": 836,
+   "klokke": "13.56",
+   "utc": "2027-06-21T11:56:00.000Z",
+   "asimut": 185.6165,
+   "hoyde": 53.0106,
+   "geometrisk": 52.9985,
+   "asimut_rutenett": 188.9862,
+   "retning_scene": [
+    -0.093979,
+    -0.594282,
+    0.798747
+   ]
+  },
+  {
+   "k": 209,
+   "minutter": 838,
+   "klokke": "13.58",
+   "utc": "2027-06-21T11:58:00.000Z",
+   "asimut": 186.3772,
+   "hoyde": 52.9848,
+   "geometrisk": 52.9726,
+   "asimut_rutenett": 189.7469,
+   "retning_scene": [
+    -0.101921,
+    -0.593337,
+    0.798476
+   ]
+  },
+  {
+   "k": 210,
+   "minutter": 840,
+   "klokke": "14.00",
+   "utc": "2027-06-21T12:00:00.000Z",
+   "asimut": 187.1371,
+   "hoyde": 52.9557,
+   "geometrisk": 52.9435,
+   "asimut_rutenett": 190.5068,
+   "retning_scene": [
+    -0.109855,
+    -0.592332,
+    0.79817
+   ]
+  },
+  {
+   "k": 211,
+   "minutter": 842,
+   "klokke": "14.02",
+   "utc": "2027-06-21T12:02:00.000Z",
+   "asimut": 187.8961,
+   "hoyde": 52.9234,
+   "geometrisk": 52.9112,
+   "asimut_rutenett": 191.2658,
+   "retning_scene": [
+    -0.11778,
+    -0.591266,
+    0.79783
+   ]
+  },
+  {
+   "k": 212,
+   "minutter": 844,
+   "klokke": "14.04",
+   "utc": "2027-06-21T12:04:00.000Z",
+   "asimut": 188.6541,
+   "hoyde": 52.8878,
+   "geometrisk": 52.8756,
+   "asimut_rutenett": 192.0238,
+   "retning_scene": [
+    -0.125695,
+    -0.590141,
+    0.797455
+   ]
+  },
+  {
+   "k": 213,
+   "minutter": 846,
+   "klokke": "14.06",
+   "utc": "2027-06-21T12:06:00.000Z",
+   "asimut": 189.411,
+   "hoyde": 52.849,
+   "geometrisk": 52.8367,
+   "asimut_rutenett": 192.7807,
+   "retning_scene": [
+    -0.133599,
+    -0.588955,
+    0.797046
+   ]
+  },
+  {
+   "k": 214,
+   "minutter": 848,
+   "klokke": "14.08",
+   "utc": "2027-06-21T12:08:00.000Z",
+   "asimut": 190.1667,
+   "hoyde": 52.8069,
+   "geometrisk": 52.7947,
+   "asimut_rutenett": 193.5364,
+   "retning_scene": [
+    -0.141492,
+    -0.58771,
+    0.796603
+   ]
+  },
+  {
+   "k": 215,
+   "minutter": 850,
+   "klokke": "14.10",
+   "utc": "2027-06-21T12:10:00.000Z",
+   "asimut": 190.9212,
+   "hoyde": 52.7617,
+   "geometrisk": 52.7494,
+   "asimut_rutenett": 194.2909,
+   "retning_scene": [
+    -0.149374,
+    -0.586406,
+    0.796126
+   ]
+  },
+  {
+   "k": 216,
+   "minutter": 852,
+   "klokke": "14.12",
+   "utc": "2027-06-21T12:12:00.000Z",
+   "asimut": 191.6743,
+   "hoyde": 52.7133,
+   "geometrisk": 52.701,
+   "asimut_rutenett": 195.044,
+   "retning_scene": [
+    -0.157243,
+    -0.585041,
+    0.795614
+   ]
+  },
+  {
+   "k": 217,
+   "minutter": 854,
+   "klokke": "14.14",
+   "utc": "2027-06-21T12:14:00.000Z",
+   "asimut": 192.426,
+   "hoyde": 52.6617,
+   "geometrisk": 52.6494,
+   "asimut_rutenett": 195.7957,
+   "retning_scene": [
+    -0.1651,
+    -0.583617,
+    0.795068
+   ]
+  },
+  {
+   "k": 218,
+   "minutter": 856,
+   "klokke": "14.16",
+   "utc": "2027-06-21T12:16:00.000Z",
+   "asimut": 193.1761,
+   "hoyde": 52.6069,
+   "geometrisk": 52.5946,
+   "asimut_rutenett": 196.5458,
+   "retning_scene": [
+    -0.172943,
+    -0.582134,
+    0.794488
+   ]
+  },
+  {
+   "k": 219,
+   "minutter": 858,
+   "klokke": "14.18",
+   "utc": "2027-06-21T12:18:00.000Z",
+   "asimut": 193.9247,
+   "hoyde": 52.549,
+   "geometrisk": 52.5366,
+   "asimut_rutenett": 197.2944,
+   "retning_scene": [
+    -0.180772,
+    -0.580592,
+    0.793873
+   ]
+  },
+  {
+   "k": 220,
+   "minutter": 860,
+   "klokke": "14.20",
+   "utc": "2027-06-21T12:20:00.000Z",
+   "asimut": 194.6716,
+   "hoyde": 52.4879,
+   "geometrisk": 52.4755,
+   "asimut_rutenett": 198.0413,
+   "retning_scene": [
+    -0.188586,
+    -0.57899,
+    0.793225
+   ]
+  },
+  {
+   "k": 221,
+   "minutter": 862,
+   "klokke": "14.22",
+   "utc": "2027-06-21T12:22:00.000Z",
+   "asimut": 195.4166,
+   "hoyde": 52.4238,
+   "geometrisk": 52.4113,
+   "asimut_rutenett": 198.7863,
+   "retning_scene": [
+    -0.196385,
+    -0.577329,
+    0.792543
+   ]
+  },
+  {
+   "k": 222,
+   "minutter": 864,
+   "klokke": "14.24",
+   "utc": "2027-06-21T12:24:00.000Z",
+   "asimut": 196.1599,
+   "hoyde": 52.3565,
+   "geometrisk": 52.3441,
+   "asimut_rutenett": 199.5296,
+   "retning_scene": [
+    -0.204169,
+    -0.57561,
+    0.791826
+   ]
+  },
+  {
+   "k": 223,
+   "minutter": 866,
+   "klokke": "14.26",
+   "utc": "2027-06-21T12:26:00.000Z",
+   "asimut": 196.9012,
+   "hoyde": 52.2862,
+   "geometrisk": 52.2737,
+   "asimut_rutenett": 200.2709,
+   "retning_scene": [
+    -0.211936,
+    -0.573831,
+    0.791076
+   ]
+  },
+  {
+   "k": 224,
+   "minutter": 868,
+   "klokke": "14.28",
+   "utc": "2027-06-21T12:28:00.000Z",
+   "asimut": 197.6405,
+   "hoyde": 52.2128,
+   "geometrisk": 52.2003,
+   "asimut_rutenett": 201.0102,
+   "retning_scene": [
+    -0.219685,
+    -0.571994,
+    0.790292
+   ]
+  },
+  {
+   "k": 225,
+   "minutter": 870,
+   "klokke": "14.30",
+   "utc": "2027-06-21T12:30:00.000Z",
+   "asimut": 198.3778,
+   "hoyde": 52.1363,
+   "geometrisk": 52.1238,
+   "asimut_rutenett": 201.7475,
+   "retning_scene": [
+    -0.227418,
+    -0.570099,
+    0.789474
+   ]
+  },
+  {
+   "k": 226,
+   "minutter": 872,
+   "klokke": "14.32",
+   "utc": "2027-06-21T12:32:00.000Z",
+   "asimut": 199.1129,
+   "hoyde": 52.0569,
+   "geometrisk": 52.0443,
+   "asimut_rutenett": 202.4826,
+   "retning_scene": [
+    -0.235132,
+    -0.568145,
+    0.788622
+   ]
+  },
+  {
+   "k": 227,
+   "minutter": 874,
+   "klokke": "14.34",
+   "utc": "2027-06-21T12:34:00.000Z",
+   "asimut": 199.8459,
+   "hoyde": 51.9745,
+   "geometrisk": 51.9619,
+   "asimut_rutenett": 203.2156,
+   "retning_scene": [
+    -0.242827,
+    -0.566133,
+    0.787736
+   ]
+  },
+  {
+   "k": 228,
+   "minutter": 876,
+   "klokke": "14.36",
+   "utc": "2027-06-21T12:36:00.000Z",
+   "asimut": 200.5765,
+   "hoyde": 51.8891,
+   "geometrisk": 51.8764,
+   "asimut_rutenett": 203.9462,
+   "retning_scene": [
+    -0.250503,
+    -0.564063,
+    0.786817
+   ]
+  },
+  {
+   "k": 229,
+   "minutter": 878,
+   "klokke": "14.38",
+   "utc": "2027-06-21T12:38:00.000Z",
+   "asimut": 201.3049,
+   "hoyde": 51.8007,
+   "geometrisk": 51.788,
+   "asimut_rutenett": 204.6746,
+   "retning_scene": [
+    -0.258159,
+    -0.561935,
+    0.785865
+   ]
+  },
+  {
+   "k": 230,
+   "minutter": 880,
+   "klokke": "14.40",
+   "utc": "2027-06-21T12:40:00.000Z",
+   "asimut": 202.0308,
+   "hoyde": 51.7094,
+   "geometrisk": 51.6967,
+   "asimut_rutenett": 205.4005,
+   "retning_scene": [
+    -0.265794,
+    -0.559749,
+    0.784879
+   ]
+  },
+  {
+   "k": 231,
+   "minutter": 882,
+   "klokke": "14.42",
+   "utc": "2027-06-21T12:42:00.000Z",
+   "asimut": 202.7543,
+   "hoyde": 51.6153,
+   "geometrisk": 51.6025,
+   "asimut_rutenett": 206.124,
+   "retning_scene": [
+    -0.273409,
+    -0.557506,
+    0.783859
+   ]
+  },
+  {
+   "k": 232,
+   "minutter": 884,
+   "klokke": "14.44",
+   "utc": "2027-06-21T12:44:00.000Z",
+   "asimut": 203.4753,
+   "hoyde": 51.5182,
+   "geometrisk": 51.5054,
+   "asimut_rutenett": 206.845,
+   "retning_scene": [
+    -0.281001,
+    -0.555205,
+    0.782806
+   ]
+  },
+  {
+   "k": 233,
+   "minutter": 886,
+   "klokke": "14.46",
+   "utc": "2027-06-21T12:46:00.000Z",
+   "asimut": 204.1937,
+   "hoyde": 51.4183,
+   "geometrisk": 51.4055,
+   "asimut_rutenett": 207.5634,
+   "retning_scene": [
+    -0.288572,
+    -0.552847,
+    0.78172
+   ]
+  },
+  {
+   "k": 234,
+   "minutter": 888,
+   "klokke": "14.48",
+   "utc": "2027-06-21T12:48:00.000Z",
+   "asimut": 204.9095,
+   "hoyde": 51.3156,
+   "geometrisk": 51.3027,
+   "asimut_rutenett": 208.2792,
+   "retning_scene": [
+    -0.296119,
+    -0.550432,
+    0.780601
+   ]
+  },
+  {
+   "k": 235,
+   "minutter": 890,
+   "klokke": "14.50",
+   "utc": "2027-06-21T12:50:00.000Z",
+   "asimut": 205.6226,
+   "hoyde": 51.2101,
+   "geometrisk": 51.1971,
+   "asimut_rutenett": 208.9923,
+   "retning_scene": [
+    -0.303643,
+    -0.547961,
+    0.779449
+   ]
+  },
+  {
+   "k": 236,
+   "minutter": 892,
+   "klokke": "14.52",
+   "utc": "2027-06-21T12:52:00.000Z",
+   "asimut": 206.333,
+   "hoyde": 51.1018,
+   "geometrisk": 51.0888,
+   "asimut_rutenett": 209.7027,
+   "retning_scene": [
+    -0.311143,
+    -0.545432,
+    0.778263
+   ]
+  },
+  {
+   "k": 237,
+   "minutter": 894,
+   "klokke": "14.54",
+   "utc": "2027-06-21T12:54:00.000Z",
+   "asimut": 207.0407,
+   "hoyde": 50.9908,
+   "geometrisk": 50.9777,
+   "asimut_rutenett": 210.4104,
+   "retning_scene": [
+    -0.318619,
+    -0.542847,
+    0.777045
+   ]
+  },
+  {
+   "k": 238,
+   "minutter": 896,
+   "klokke": "14.56",
+   "utc": "2027-06-21T12:56:00.000Z",
+   "asimut": 207.7456,
+   "hoyde": 50.8771,
+   "geometrisk": 50.864,
+   "asimut_rutenett": 211.1153,
+   "retning_scene": [
+    -0.326069,
+    -0.540206,
+    0.775794
+   ]
+  },
+  {
+   "k": 239,
+   "minutter": 898,
+   "klokke": "14.58",
+   "utc": "2027-06-21T12:58:00.000Z",
+   "asimut": 208.4476,
+   "hoyde": 50.7607,
+   "geometrisk": 50.7475,
+   "asimut_rutenett": 211.8173,
+   "retning_scene": [
+    -0.333494,
+    -0.537509,
+    0.77451
+   ]
+  },
+  {
+   "k": 240,
+   "minutter": 900,
+   "klokke": "15.00",
+   "utc": "2027-06-21T13:00:00.000Z",
+   "asimut": 209.1467,
+   "hoyde": 50.6416,
+   "geometrisk": 50.6283,
+   "asimut_rutenett": 212.5164,
+   "retning_scene": [
+    -0.340892,
+    -0.534755,
+    0.773194
+   ]
+  },
+  {
+   "k": 241,
+   "minutter": 902,
+   "klokke": "15.02",
+   "utc": "2027-06-21T13:02:00.000Z",
+   "asimut": 209.843,
+   "hoyde": 50.5199,
+   "geometrisk": 50.5066,
+   "asimut_rutenett": 213.2127,
+   "retning_scene": [
+    -0.348264,
+    -0.531947,
+    0.771845
+   ]
+  },
+  {
+   "k": 242,
+   "minutter": 904,
+   "klokke": "15.04",
+   "utc": "2027-06-21T13:04:00.000Z",
+   "asimut": 210.5362,
+   "hoyde": 50.3956,
+   "geometrisk": 50.3822,
+   "asimut_rutenett": 213.9059,
+   "retning_scene": [
+    -0.355608,
+    -0.529082,
+    0.770464
+   ]
+  },
+  {
+   "k": 243,
+   "minutter": 906,
+   "klokke": "15.06",
+   "utc": "2027-06-21T13:06:00.000Z",
+   "asimut": 211.2265,
+   "hoyde": 50.2687,
+   "geometrisk": 50.2553,
+   "asimut_rutenett": 214.5962,
+   "retning_scene": [
+    -0.362924,
+    -0.526163,
+    0.76905
+   ]
+  },
+  {
+   "k": 244,
+   "minutter": 908,
+   "klokke": "15.08",
+   "utc": "2027-06-21T13:08:00.000Z",
+   "asimut": 211.9138,
+   "hoyde": 50.1393,
+   "geometrisk": 50.1258,
+   "asimut_rutenett": 215.2835,
+   "retning_scene": [
+    -0.370212,
+    -0.523188,
+    0.767605
+   ]
+  },
+  {
+   "k": 245,
+   "minutter": 910,
+   "klokke": "15.10",
+   "utc": "2027-06-21T13:10:00.000Z",
+   "asimut": 212.5981,
+   "hoyde": 50.0073,
+   "geometrisk": 49.9938,
+   "asimut_rutenett": 215.9678,
+   "retning_scene": [
+    -0.377471,
+    -0.520159,
+    0.766127
+   ]
+  },
+  {
+   "k": 246,
+   "minutter": 912,
+   "klokke": "15.12",
+   "utc": "2027-06-21T13:12:00.000Z",
+   "asimut": 213.2792,
+   "hoyde": 49.8729,
+   "geometrisk": 49.8593,
+   "asimut_rutenett": 216.6489,
+   "retning_scene": [
+    -0.3847,
+    -0.517075,
+    0.764617
+   ]
+  },
+  {
+   "k": 247,
+   "minutter": 914,
+   "klokke": "15.14",
+   "utc": "2027-06-21T13:14:00.000Z",
+   "asimut": 213.9573,
+   "hoyde": 49.7361,
+   "geometrisk": 49.7224,
+   "asimut_rutenett": 217.327,
+   "retning_scene": [
+    -0.391899,
+    -0.513937,
+    0.763075
+   ]
+  },
+  {
+   "k": 248,
+   "minutter": 916,
+   "klokke": "15.16",
+   "utc": "2027-06-21T13:16:00.000Z",
+   "asimut": 214.6323,
+   "hoyde": 49.5968,
+   "geometrisk": 49.5831,
+   "asimut_rutenett": 218.002,
+   "retning_scene": [
+    -0.399067,
+    -0.510745,
+    0.761502
+   ]
+  },
+  {
+   "k": 249,
+   "minutter": 918,
+   "klokke": "15.18",
+   "utc": "2027-06-21T13:18:00.000Z",
+   "asimut": 215.3042,
+   "hoyde": 49.4551,
+   "geometrisk": 49.4413,
+   "asimut_rutenett": 218.6739,
+   "retning_scene": [
+    -0.406204,
+    -0.507499,
+    0.759897
+   ]
+  },
+  {
+   "k": 250,
+   "minutter": 920,
+   "klokke": "15.20",
+   "utc": "2027-06-21T13:20:00.000Z",
+   "asimut": 215.9729,
+   "hoyde": 49.3111,
+   "geometrisk": 49.2972,
+   "asimut_rutenett": 219.3426,
+   "retning_scene": [
+    -0.413309,
+    -0.504199,
+    0.75826
+   ]
+  },
+  {
+   "k": 251,
+   "minutter": 922,
+   "klokke": "15.22",
+   "utc": "2027-06-21T13:22:00.000Z",
+   "asimut": 216.6385,
+   "hoyde": 49.1647,
+   "geometrisk": 49.1508,
+   "asimut_rutenett": 220.0082,
+   "retning_scene": [
+    -0.420381,
+    -0.500846,
+    0.756593
+   ]
+  },
+  {
+   "k": 252,
+   "minutter": 924,
+   "klokke": "15.24",
+   "utc": "2027-06-21T13:24:00.000Z",
+   "asimut": 217.3008,
+   "hoyde": 49.0161,
+   "geometrisk": 49.002,
+   "asimut_rutenett": 220.6705,
+   "retning_scene": [
+    -0.427421,
+    -0.49744,
+    0.754893
+   ]
+  },
+  {
+   "k": 253,
+   "minutter": 926,
+   "klokke": "15.26",
+   "utc": "2027-06-21T13:26:00.000Z",
+   "asimut": 217.96,
+   "hoyde": 48.8651,
+   "geometrisk": 48.851,
+   "asimut_rutenett": 221.3297,
+   "retning_scene": [
+    -0.434428,
+    -0.493981,
+    0.753163
+   ]
+  },
+  {
+   "k": 254,
+   "minutter": 928,
+   "klokke": "15.28",
+   "utc": "2027-06-21T13:28:00.000Z",
+   "asimut": 218.616,
+   "hoyde": 48.712,
+   "geometrisk": 48.6978,
+   "asimut_rutenett": 221.9857,
+   "retning_scene": [
+    -0.4414,
+    -0.49047,
+    0.751402
+   ]
+  },
+  {
+   "k": 255,
+   "minutter": 930,
+   "klokke": "15.30",
+   "utc": "2027-06-21T13:30:00.000Z",
+   "asimut": 219.2689,
+   "hoyde": 48.5566,
+   "geometrisk": 48.5424,
+   "asimut_rutenett": 222.6386,
+   "retning_scene": [
+    -0.448338,
+    -0.486906,
+    0.74961
+   ]
+  },
+  {
+   "k": 256,
+   "minutter": 932,
+   "klokke": "15.32",
+   "utc": "2027-06-21T13:32:00.000Z",
+   "asimut": 219.9185,
+   "hoyde": 48.3991,
+   "geometrisk": 48.3847,
+   "asimut_rutenett": 223.2882,
+   "retning_scene": [
+    -0.455241,
+    -0.48329,
+    0.747787
+   ]
+  },
+  {
+   "k": 257,
+   "minutter": 934,
+   "klokke": "15.34",
+   "utc": "2027-06-21T13:34:00.000Z",
+   "asimut": 220.5648,
+   "hoyde": 48.2394,
+   "geometrisk": 48.225,
+   "asimut_rutenett": 223.9345,
+   "retning_scene": [
+    -0.462109,
+    -0.479623,
+    0.745934
+   ]
+  },
+  {
+   "k": 258,
+   "minutter": 936,
+   "klokke": "15.36",
+   "utc": "2027-06-21T13:36:00.000Z",
+   "asimut": 221.208,
+   "hoyde": 48.0776,
+   "geometrisk": 48.0631,
+   "asimut_rutenett": 224.5777,
+   "retning_scene": [
+    -0.46894,
+    -0.475904,
+    0.74405
+   ]
+  },
+  {
+   "k": 259,
+   "minutter": 938,
+   "klokke": "15.38",
+   "utc": "2027-06-21T13:38:00.000Z",
+   "asimut": 221.848,
+   "hoyde": 47.9137,
+   "geometrisk": 47.8991,
+   "asimut_rutenett": 225.2177,
+   "retning_scene": [
+    -0.475735,
+    -0.472134,
+    0.742136
+   ]
+  },
+  {
+   "k": 260,
+   "minutter": 940,
+   "klokke": "15.40",
+   "utc": "2027-06-21T13:40:00.000Z",
+   "asimut": 222.4847,
+   "hoyde": 47.7478,
+   "geometrisk": 47.7331,
+   "asimut_rutenett": 225.8544,
+   "retning_scene": [
+    -0.482493,
+    -0.468313,
+    0.740192
+   ]
+  },
+  {
+   "k": 261,
+   "minutter": 942,
+   "klokke": "15.42",
+   "utc": "2027-06-21T13:42:00.000Z",
+   "asimut": 223.1182,
+   "hoyde": 47.5798,
+   "geometrisk": 47.5651,
+   "asimut_rutenett": 226.4879,
+   "retning_scene": [
+    -0.489213,
+    -0.464441,
+    0.738218
+   ]
+  },
+  {
+   "k": 262,
+   "minutter": 944,
+   "klokke": "15.44",
+   "utc": "2027-06-21T13:44:00.000Z",
+   "asimut": 223.7486,
+   "hoyde": 47.4099,
+   "geometrisk": 47.395,
+   "asimut_rutenett": 227.1183,
+   "retning_scene": [
+    -0.495895,
+    -0.460519,
+    0.736214
+   ]
+  },
+  {
+   "k": 263,
+   "minutter": 946,
+   "klokke": "15.46",
+   "utc": "2027-06-21T13:46:00.000Z",
+   "asimut": 224.3757,
+   "hoyde": 47.238,
+   "geometrisk": 47.223,
+   "asimut_rutenett": 227.7454,
+   "retning_scene": [
+    -0.502538,
+    -0.456547,
+    0.73418
+   ]
+  },
+  {
+   "k": 264,
+   "minutter": 948,
+   "klokke": "15.48",
+   "utc": "2027-06-21T13:48:00.000Z",
+   "asimut": 224.9996,
+   "hoyde": 47.0641,
+   "geometrisk": 47.0491,
+   "asimut_rutenett": 228.3693,
+   "retning_scene": [
+    -0.509142,
+    -0.452526,
+    0.732117
+   ]
+  },
+  {
+   "k": 265,
+   "minutter": 950,
+   "klokke": "15.50",
+   "utc": "2027-06-21T13:50:00.000Z",
+   "asimut": 225.6203,
+   "hoyde": 46.8884,
+   "geometrisk": 46.8733,
+   "asimut_rutenett": 228.99,
+   "retning_scene": [
+    -0.515707,
+    -0.448455,
+    0.730024
+   ]
+  },
+  {
+   "k": 266,
+   "minutter": 952,
+   "klokke": "15.52",
+   "utc": "2027-06-21T13:52:00.000Z",
+   "asimut": 226.2379,
+   "hoyde": 46.7108,
+   "geometrisk": 46.6956,
+   "asimut_rutenett": 229.6076,
+   "retning_scene": [
+    -0.522231,
+    -0.444335,
+    0.727902
+   ]
+  },
+  {
+   "k": 267,
+   "minutter": 954,
+   "klokke": "15.54",
+   "utc": "2027-06-21T13:54:00.000Z",
+   "asimut": 226.8522,
+   "hoyde": 46.5314,
+   "geometrisk": 46.5161,
+   "asimut_rutenett": 230.2219,
+   "retning_scene": [
+    -0.528715,
+    -0.440166,
+    0.725751
+   ]
+  },
+  {
+   "k": 268,
+   "minutter": 956,
+   "klokke": "15.56",
+   "utc": "2027-06-21T13:56:00.000Z",
+   "asimut": 227.4635,
+   "hoyde": 46.3501,
+   "geometrisk": 46.3347,
+   "asimut_rutenett": 230.8332,
+   "retning_scene": [
+    -0.535158,
+    -0.435948,
+    0.723571
+   ]
+  },
+  {
+   "k": 269,
+   "minutter": 958,
+   "klokke": "15.58",
+   "utc": "2027-06-21T13:58:00.000Z",
+   "asimut": 228.0715,
+   "hoyde": 46.1671,
+   "geometrisk": 46.1516,
+   "asimut_rutenett": 231.4412,
+   "retning_scene": [
+    -0.541559,
+    -0.431683,
+    0.721363
+   ]
+  },
+  {
+   "k": 270,
+   "minutter": 960,
+   "klokke": "16.00",
+   "utc": "2027-06-21T14:00:00.000Z",
+   "asimut": 228.6765,
+   "hoyde": 45.9823,
+   "geometrisk": 45.9668,
+   "asimut_rutenett": 232.0462,
+   "retning_scene": [
+    -0.547918,
+    -0.427369,
+    0.719126
+   ]
+  },
+  {
+   "k": 271,
+   "minutter": 962,
+   "klokke": "16.02",
+   "utc": "2027-06-21T14:02:00.000Z",
+   "asimut": 229.2783,
+   "hoyde": 45.7959,
+   "geometrisk": 45.7802,
+   "asimut_rutenett": 232.648,
+   "retning_scene": [
+    -0.554234,
+    -0.423009,
+    0.71686
+   ]
+  },
+  {
+   "k": 272,
+   "minutter": 964,
+   "klokke": "16.04",
+   "utc": "2027-06-21T14:04:00.000Z",
+   "asimut": 229.877,
+   "hoyde": 45.6077,
+   "geometrisk": 45.5919,
+   "asimut_rutenett": 233.2467,
+   "retning_scene": [
+    -0.560507,
+    -0.418601,
+    0.714566
+   ]
+  },
+  {
+   "k": 273,
+   "minutter": 966,
+   "klokke": "16.06",
+   "utc": "2027-06-21T14:06:00.000Z",
+   "asimut": 230.4726,
+   "hoyde": 45.4178,
+   "geometrisk": 45.402,
+   "asimut_rutenett": 233.8423,
+   "retning_scene": [
+    -0.566737,
+    -0.414146,
+    0.712245
+   ]
+  },
+  {
+   "k": 274,
+   "minutter": 968,
+   "klokke": "16.08",
+   "utc": "2027-06-21T14:08:00.000Z",
+   "asimut": 231.0652,
+   "hoyde": 45.2264,
+   "geometrisk": 45.2104,
+   "asimut_rutenett": 234.4349,
+   "retning_scene": [
+    -0.572922,
+    -0.409645,
+    0.709895
+   ]
+  },
+  {
+   "k": 275,
+   "minutter": 970,
+   "klokke": "16.10",
+   "utc": "2027-06-21T14:10:00.000Z",
+   "asimut": 231.6547,
+   "hoyde": 45.0333,
+   "geometrisk": 45.0172,
+   "asimut_rutenett": 235.0244,
+   "retning_scene": [
+    -0.579064,
+    -0.405097,
+    0.707518
+   ]
+  },
+  {
+   "k": 276,
+   "minutter": 972,
+   "klokke": "16.12",
+   "utc": "2027-06-21T14:12:00.000Z",
+   "asimut": 232.2412,
+   "hoyde": 44.8387,
+   "geometrisk": 44.8225,
+   "asimut_rutenett": 235.6109,
+   "retning_scene": [
+    -0.58516,
+    -0.400504,
+    0.705113
+   ]
+  },
+  {
+   "k": 277,
+   "minutter": 974,
+   "klokke": "16.14",
+   "utc": "2027-06-21T14:14:00.000Z",
+   "asimut": 232.8247,
+   "hoyde": 44.6425,
+   "geometrisk": 44.6262,
+   "asimut_rutenett": 236.1944,
+   "retning_scene": [
+    -0.591211,
+    -0.395865,
+    0.702681
+   ]
+  },
+  {
+   "k": 278,
+   "minutter": 976,
+   "klokke": "16.16",
+   "utc": "2027-06-21T14:16:00.000Z",
+   "asimut": 233.4051,
+   "hoyde": 44.4448,
+   "geometrisk": 44.4284,
+   "asimut_rutenett": 236.7748,
+   "retning_scene": [
+    -0.597216,
+    -0.391182,
+    0.700222
+   ]
+  },
+  {
+   "k": 279,
+   "minutter": 978,
+   "klokke": "16.18",
+   "utc": "2027-06-21T14:18:00.000Z",
+   "asimut": 233.9826,
+   "hoyde": 44.2456,
+   "geometrisk": 44.2291,
+   "asimut_rutenett": 237.3523,
+   "retning_scene": [
+    -0.603174,
+    -0.386453,
+    0.697736
+   ]
+  },
+  {
+   "k": 280,
+   "minutter": 980,
+   "klokke": "16.20",
+   "utc": "2027-06-21T14:20:00.000Z",
+   "asimut": 234.5572,
+   "hoyde": 44.045,
+   "geometrisk": 44.0283,
+   "asimut_rutenett": 237.9269,
+   "retning_scene": [
+    -0.609086,
+    -0.38168,
+    0.695223
+   ]
+  },
+  {
+   "k": 281,
+   "minutter": 982,
+   "klokke": "16.22",
+   "utc": "2027-06-21T14:22:00.000Z",
+   "asimut": 235.1288,
+   "hoyde": 43.8429,
+   "geometrisk": 43.8261,
+   "asimut_rutenett": 238.4985,
+   "retning_scene": [
+    -0.61495,
+    -0.376864,
+    0.692683
+   ]
+  },
+  {
+   "k": 282,
+   "minutter": 984,
+   "klokke": "16.24",
+   "utc": "2027-06-21T14:24:00.000Z",
+   "asimut": 235.6976,
+   "hoyde": 43.6394,
+   "geometrisk": 43.6225,
+   "asimut_rutenett": 239.0673,
+   "retning_scene": [
+    -0.620767,
+    -0.372003,
+    0.690117
+   ]
+  },
+  {
+   "k": 283,
+   "minutter": 986,
+   "klokke": "16.26",
+   "utc": "2027-06-21T14:26:00.000Z",
+   "asimut": 236.2634,
+   "hoyde": 43.4345,
+   "geometrisk": 43.4175,
+   "asimut_rutenett": 239.6331,
+   "retning_scene": [
+    -0.626536,
+    -0.367099,
+    0.687525
+   ]
+  },
+  {
+   "k": 284,
+   "minutter": 988,
+   "klokke": "16.28",
+   "utc": "2027-06-21T14:28:00.000Z",
+   "asimut": 236.8265,
+   "hoyde": 43.2283,
+   "geometrisk": 43.2112,
+   "asimut_rutenett": 240.1962,
+   "retning_scene": [
+    -0.632256,
+    -0.362153,
+    0.684907
+   ]
+  },
+  {
+   "k": 285,
+   "minutter": 990,
+   "klokke": "16.30",
+   "utc": "2027-06-21T14:30:00.000Z",
+   "asimut": 237.3866,
+   "hoyde": 43.0208,
+   "geometrisk": 43.0035,
+   "asimut_rutenett": 240.7563,
+   "retning_scene": [
+    -0.637927,
+    -0.357164,
+    0.682264
+   ]
+  },
+  {
+   "k": 286,
+   "minutter": 992,
+   "klokke": "16.32",
+   "utc": "2027-06-21T14:32:00.000Z",
+   "asimut": 237.944,
+   "hoyde": 42.8119,
+   "geometrisk": 42.7945,
+   "asimut_rutenett": 241.3137,
+   "retning_scene": [
+    -0.643548,
+    -0.352132,
+    0.679594
+   ]
+  },
+  {
+   "k": 287,
+   "minutter": 994,
+   "klokke": "16.34",
+   "utc": "2027-06-21T14:34:00.000Z",
+   "asimut": 238.4986,
+   "hoyde": 42.6018,
+   "geometrisk": 42.5843,
+   "asimut_rutenett": 241.8683,
+   "retning_scene": [
+    -0.64912,
+    -0.347059,
+    0.676899
+   ]
+  },
+  {
+   "k": 288,
+   "minutter": 996,
+   "klokke": "16.36",
+   "utc": "2027-06-21T14:36:00.000Z",
+   "asimut": 239.0505,
+   "hoyde": 42.3905,
+   "geometrisk": 42.3728,
+   "asimut_rutenett": 242.4202,
+   "retning_scene": [
+    -0.654642,
+    -0.341945,
+    0.67418
+   ]
+  },
+  {
+   "k": 289,
+   "minutter": 998,
+   "klokke": "16.38",
+   "utc": "2027-06-21T14:38:00.000Z",
+   "asimut": 239.5996,
+   "hoyde": 42.1779,
+   "geometrisk": 42.1601,
+   "asimut_rutenett": 242.9693,
+   "retning_scene": [
+    -0.660112,
+    -0.336789,
+    0.671435
+   ]
+  },
+  {
+   "k": 290,
+   "minutter": 1000,
+   "klokke": "16.40",
+   "utc": "2027-06-21T14:40:00.000Z",
+   "asimut": 240.1461,
+   "hoyde": 41.9641,
+   "geometrisk": 41.9462,
+   "asimut_rutenett": 243.5158,
+   "retning_scene": [
+    -0.665532,
+    -0.331593,
+    0.668665
+   ]
+  },
+  {
+   "k": 291,
+   "minutter": 1002,
+   "klokke": "16.42",
+   "utc": "2027-06-21T14:42:00.000Z",
+   "asimut": 240.6898,
+   "hoyde": 41.7492,
+   "geometrisk": 41.7311,
+   "asimut_rutenett": 244.0595,
+   "retning_scene": [
+    -0.6709,
+    -0.326357,
+    0.665871
+   ]
+  },
+  {
+   "k": 292,
+   "minutter": 1004,
+   "klokke": "16.44",
+   "utc": "2027-06-21T14:44:00.000Z",
+   "asimut": 241.231,
+   "hoyde": 41.5331,
+   "geometrisk": 41.5149,
+   "asimut_rutenett": 244.6007,
+   "retning_scene": [
+    -0.676216,
+    -0.321081,
+    0.663053
+   ]
+  },
+  {
+   "k": 293,
+   "minutter": 1006,
+   "klokke": "16.46",
+   "utc": "2027-06-21T14:46:00.000Z",
+   "asimut": 241.7695,
+   "hoyde": 41.3159,
+   "geometrisk": 41.2975,
+   "asimut_rutenett": 245.1392,
+   "retning_scene": [
+    -0.68148,
+    -0.315766,
+    0.66021
+   ]
+  },
+  {
+   "k": 294,
+   "minutter": 1008,
+   "klokke": "16.48",
+   "utc": "2027-06-21T14:48:00.000Z",
+   "asimut": 242.3055,
+   "hoyde": 41.0976,
+   "geometrisk": 41.0791,
+   "asimut_rutenett": 245.6752,
+   "retning_scene": [
+    -0.686691,
+    -0.310411,
+    0.657344
+   ]
+  },
+  {
+   "k": 295,
+   "minutter": 1010,
+   "klokke": "16.50",
+   "utc": "2027-06-21T14:50:00.000Z",
+   "asimut": 242.8388,
+   "hoyde": 40.8782,
+   "geometrisk": 40.8596,
+   "asimut_rutenett": 246.2085,
+   "retning_scene": [
+    -0.691849,
+    -0.305018,
+    0.654453
+   ]
+  },
+  {
+   "k": 296,
+   "minutter": 1012,
+   "klokke": "16.52",
+   "utc": "2027-06-21T14:52:00.000Z",
+   "asimut": 243.3697,
+   "hoyde": 40.6578,
+   "geometrisk": 40.639,
+   "asimut_rutenett": 246.7394,
+   "retning_scene": [
+    -0.696953,
+    -0.299587,
+    0.65154
+   ]
+  },
+  {
+   "k": 297,
+   "minutter": 1014,
+   "klokke": "16.54",
+   "utc": "2027-06-21T14:54:00.000Z",
+   "asimut": 243.8981,
+   "hoyde": 40.4364,
+   "geometrisk": 40.4174,
+   "asimut_rutenett": 247.2678,
+   "retning_scene": [
+    -0.702003,
+    -0.294118,
+    0.648603
+   ]
+  },
+  {
+   "k": 298,
+   "minutter": 1016,
+   "klokke": "16.56",
+   "utc": "2027-06-21T14:56:00.000Z",
+   "asimut": 244.424,
+   "hoyde": 40.2139,
+   "geometrisk": 40.1949,
+   "asimut_rutenett": 247.7937,
+   "retning_scene": [
+    -0.706999,
+    -0.288612,
+    0.645643
+   ]
+  },
+  {
+   "k": 299,
+   "minutter": 1018,
+   "klokke": "16.58",
+   "utc": "2027-06-21T14:58:00.000Z",
+   "asimut": 244.9474,
+   "hoyde": 39.9905,
+   "geometrisk": 39.9713,
+   "asimut_rutenett": 248.3171,
+   "retning_scene": [
+    -0.71194,
+    -0.283069,
+    0.642661
+   ]
+  },
+  {
+   "k": 300,
+   "minutter": 1020,
+   "klokke": "17.00",
+   "utc": "2027-06-21T15:00:00.000Z",
+   "asimut": 245.4685,
+   "hoyde": 39.7661,
+   "geometrisk": 39.7468,
+   "asimut_rutenett": 248.8382,
+   "retning_scene": [
+    -0.716827,
+    -0.277489,
+    0.639656
+   ]
+  },
+  {
+   "k": 301,
+   "minutter": 1022,
+   "klokke": "17.02",
+   "utc": "2027-06-21T15:02:00.000Z",
+   "asimut": 245.9871,
+   "hoyde": 39.5408,
+   "geometrisk": 39.5213,
+   "asimut_rutenett": 249.3568,
+   "retning_scene": [
+    -0.721657,
+    -0.271874,
+    0.636628
+   ]
+  },
+  {
+   "k": 302,
+   "minutter": 1024,
+   "klokke": "17.04",
+   "utc": "2027-06-21T15:04:00.000Z",
+   "asimut": 246.5035,
+   "hoyde": 39.3146,
+   "geometrisk": 39.2949,
+   "asimut_rutenett": 249.8732,
+   "retning_scene": [
+    -0.726432,
+    -0.266222,
+    0.633579
+   ]
+  },
+  {
+   "k": 303,
+   "minutter": 1026,
+   "klokke": "17.06",
+   "utc": "2027-06-21T15:06:00.000Z",
+   "asimut": 247.0175,
+   "hoyde": 39.0875,
+   "geometrisk": 39.0677,
+   "asimut_rutenett": 250.3872,
+   "retning_scene": [
+    -0.731151,
+    -0.260536,
+    0.630507
+   ]
+  },
+  {
+   "k": 304,
+   "minutter": 1028,
+   "klokke": "17.08",
+   "utc": "2027-06-21T15:08:00.000Z",
+   "asimut": 247.5292,
+   "hoyde": 38.8596,
+   "geometrisk": 38.8396,
+   "asimut_rutenett": 250.8989,
+   "retning_scene": [
+    -0.735813,
+    -0.254814,
+    0.627414
+   ]
+  },
+  {
+   "k": 305,
+   "minutter": 1030,
+   "klokke": "17.10",
+   "utc": "2027-06-21T15:10:00.000Z",
+   "asimut": 248.0386,
+   "hoyde": 38.6308,
+   "geometrisk": 38.6106,
+   "asimut_rutenett": 251.4083,
+   "retning_scene": [
+    -0.740419,
+    -0.249059,
+    0.6243
+   ]
+  },
+  {
+   "k": 306,
+   "minutter": 1032,
+   "klokke": "17.12",
+   "utc": "2027-06-21T15:12:00.000Z",
+   "asimut": 248.5458,
+   "hoyde": 38.4012,
+   "geometrisk": 38.3809,
+   "asimut_rutenett": 251.9155,
+   "retning_scene": [
+    -0.744967,
+    -0.243269,
+    0.621164
+   ]
+  },
+  {
+   "k": 307,
+   "minutter": 1034,
+   "klokke": "17.14",
+   "utc": "2027-06-21T15:14:00.000Z",
+   "asimut": 249.0509,
+   "hoyde": 38.1708,
+   "geometrisk": 38.1503,
+   "asimut_rutenett": 252.4206,
+   "retning_scene": [
+    -0.749457,
+    -0.237446,
+    0.618008
+   ]
+  },
+  {
+   "k": 308,
+   "minutter": 1036,
+   "klokke": "17.16",
+   "utc": "2027-06-21T15:16:00.000Z",
+   "asimut": 249.5537,
+   "hoyde": 37.9396,
+   "geometrisk": 37.9189,
+   "asimut_rutenett": 252.9234,
+   "retning_scene": [
+    -0.75389,
+    -0.23159,
+    0.614831
+   ]
+  },
+  {
+   "k": 309,
+   "minutter": 1038,
+   "klokke": "17.18",
+   "utc": "2027-06-21T15:18:00.000Z",
+   "asimut": 250.0544,
+   "hoyde": 37.7077,
+   "geometrisk": 37.6868,
+   "asimut_rutenett": 253.4241,
+   "retning_scene": [
+    -0.758264,
+    -0.225701,
+    0.611633
+   ]
+  },
+  {
+   "k": 310,
+   "minutter": 1040,
+   "klokke": "17.20",
+   "utc": "2027-06-21T15:20:00.000Z",
+   "asimut": 250.553,
+   "hoyde": 37.475,
+   "geometrisk": 37.454,
+   "asimut_rutenett": 253.9227,
+   "retning_scene": [
+    -0.76258,
+    -0.21978,
+    0.608415
+   ]
+  },
+  {
+   "k": 311,
+   "minutter": 1042,
+   "klokke": "17.22",
+   "utc": "2027-06-21T15:22:00.000Z",
+   "asimut": 251.0495,
+   "hoyde": 37.2416,
+   "geometrisk": 37.2204,
+   "asimut_rutenett": 254.4192,
+   "retning_scene": [
+    -0.766836,
+    -0.213828,
+    0.605178
+   ]
+  },
+  {
+   "k": 312,
+   "minutter": 1044,
+   "klokke": "17.24",
+   "utc": "2027-06-21T15:24:00.000Z",
+   "asimut": 251.5439,
+   "hoyde": 37.0075,
+   "geometrisk": 36.9862,
+   "asimut_rutenett": 254.9136,
+   "retning_scene": [
+    -0.771034,
+    -0.207844,
+    0.60192
+   ]
+  },
+  {
+   "k": 313,
+   "minutter": 1046,
+   "klokke": "17.26",
+   "utc": "2027-06-21T15:26:00.000Z",
+   "asimut": 252.0364,
+   "hoyde": 36.7728,
+   "geometrisk": 36.7512,
+   "asimut_rutenett": 255.4061,
+   "retning_scene": [
+    -0.775172,
+    -0.201829,
+    0.598643
+   ]
+  },
+  {
+   "k": 314,
+   "minutter": 1048,
+   "klokke": "17.28",
+   "utc": "2027-06-21T15:28:00.000Z",
+   "asimut": 252.5268,
+   "hoyde": 36.5374,
+   "geometrisk": 36.5157,
+   "asimut_rutenett": 255.8965,
+   "retning_scene": [
+    -0.77925,
+    -0.195784,
+    0.595347
+   ]
+  },
+  {
+   "k": 315,
+   "minutter": 1050,
+   "klokke": "17.30",
+   "utc": "2027-06-21T15:30:00.000Z",
+   "asimut": 253.0153,
+   "hoyde": 36.3014,
+   "geometrisk": 36.2794,
+   "asimut_rutenett": 256.385,
+   "retning_scene": [
+    -0.783267,
+    -0.18971,
+    0.592032
+   ]
+  },
+  {
+   "k": 316,
+   "minutter": 1052,
+   "klokke": "17.32",
+   "utc": "2027-06-21T15:32:00.000Z",
+   "asimut": 253.5018,
+   "hoyde": 36.0647,
+   "geometrisk": 36.0426,
+   "asimut_rutenett": 256.8715,
+   "retning_scene": [
+    -0.787225,
+    -0.183606,
+    0.588699
+   ]
+  },
+  {
+   "k": 317,
+   "minutter": 1054,
+   "klokke": "17.34",
+   "utc": "2027-06-21T15:34:00.000Z",
+   "asimut": 253.9864,
+   "hoyde": 35.8275,
+   "geometrisk": 35.8052,
+   "asimut_rutenett": 257.3561,
+   "retning_scene": [
+    -0.791121,
+    -0.177473,
+    0.585347
+   ]
+  },
+  {
+   "k": 318,
+   "minutter": 1056,
+   "klokke": "17.36",
+   "utc": "2027-06-21T15:36:00.000Z",
+   "asimut": 254.4692,
+   "hoyde": 35.5897,
+   "geometrisk": 35.5672,
+   "asimut_rutenett": 257.8389,
+   "retning_scene": [
+    -0.794956,
+    -0.171311,
+    0.581977
+   ]
+  },
+  {
+   "k": 319,
+   "minutter": 1058,
+   "klokke": "17.38",
+   "utc": "2027-06-21T15:38:00.000Z",
+   "asimut": 254.9501,
+   "hoyde": 35.3513,
+   "geometrisk": 35.3286,
+   "asimut_rutenett": 258.3198,
+   "retning_scene": [
+    -0.79873,
+    -0.165122,
+    0.578589
+   ]
+  },
+  {
+   "k": 320,
+   "minutter": 1060,
+   "klokke": "17.40",
+   "utc": "2027-06-21T15:40:00.000Z",
+   "asimut": 255.4291,
+   "hoyde": 35.1124,
+   "geometrisk": 35.0895,
+   "asimut_rutenett": 258.7988,
+   "retning_scene": [
+    -0.802443,
+    -0.158905,
+    0.575183
+   ]
+  },
+  {
+   "k": 321,
+   "minutter": 1062,
+   "klokke": "17.42",
+   "utc": "2027-06-21T15:42:00.000Z",
+   "asimut": 255.9064,
+   "hoyde": 34.873,
+   "geometrisk": 34.8499,
+   "asimut_rutenett": 259.2761,
+   "retning_scene": [
+    -0.806093,
+    -0.152661,
+    0.57176
+   ]
+  },
+  {
+   "k": 322,
+   "minutter": 1064,
+   "klokke": "17.44",
+   "utc": "2027-06-21T15:44:00.000Z",
+   "asimut": 256.382,
+   "hoyde": 34.6331,
+   "geometrisk": 34.6098,
+   "asimut_rutenett": 259.7517,
+   "retning_scene": [
+    -0.809681,
+    -0.14639,
+    0.568319
+   ]
+  },
+  {
+   "k": 323,
+   "minutter": 1066,
+   "klokke": "17.46",
+   "utc": "2027-06-21T15:46:00.000Z",
+   "asimut": 256.8557,
+   "hoyde": 34.3927,
+   "geometrisk": 34.3692,
+   "asimut_rutenett": 260.2254,
+   "retning_scene": [
+    -0.813206,
+    -0.140093,
+    0.564862
+   ]
+  },
+  {
+   "k": 324,
+   "minutter": 1068,
+   "klokke": "17.48",
+   "utc": "2027-06-21T15:48:00.000Z",
+   "asimut": 257.3278,
+   "hoyde": 34.1519,
+   "geometrisk": 34.1281,
+   "asimut_rutenett": 260.6975,
+   "retning_scene": [
+    -0.816669,
+    -0.133771,
+    0.561388
+   ]
+  },
+  {
+   "k": 325,
+   "minutter": 1070,
+   "klokke": "17.50",
+   "utc": "2027-06-21T15:50:00.000Z",
+   "asimut": 257.7982,
+   "hoyde": 33.9106,
+   "geometrisk": 33.8866,
+   "asimut_rutenett": 261.1679,
+   "retning_scene": [
+    -0.820069,
+    -0.127424,
+    0.557898
+   ]
+  },
+  {
+   "k": 326,
+   "minutter": 1072,
+   "klokke": "17.52",
+   "utc": "2027-06-21T15:52:00.000Z",
+   "asimut": 258.267,
+   "hoyde": 33.6688,
+   "geometrisk": 33.6447,
+   "asimut_rutenett": 261.6367,
+   "retning_scene": [
+    -0.823405,
+    -0.121051,
+    0.554392
+   ]
+  },
+  {
+   "k": 327,
+   "minutter": 1074,
+   "klokke": "17.54",
+   "utc": "2027-06-21T15:54:00.000Z",
+   "asimut": 258.7341,
+   "hoyde": 33.4267,
+   "geometrisk": 33.4023,
+   "asimut_rutenett": 262.1038,
+   "retning_scene": [
+    -0.826678,
+    -0.114655,
+    0.55087
+   ]
+  },
+  {
+   "k": 328,
+   "minutter": 1076,
+   "klokke": "17.56",
+   "utc": "2027-06-21T15:56:00.000Z",
+   "asimut": 259.1996,
+   "hoyde": 33.1842,
+   "geometrisk": 33.1596,
+   "asimut_rutenett": 262.5693,
+   "retning_scene": [
+    -0.829887,
+    -0.108235,
+    0.547332
+   ]
+  },
+  {
+   "k": 329,
+   "minutter": 1078,
+   "klokke": "17.58",
+   "utc": "2027-06-21T15:58:00.000Z",
+   "asimut": 259.6636,
+   "hoyde": 32.9413,
+   "geometrisk": 32.9165,
+   "asimut_rutenett": 263.0333,
+   "retning_scene": [
+    -0.833032,
+    -0.101792,
+    0.54378
+   ]
+  },
+  {
+   "k": 330,
+   "minutter": 1080,
+   "klokke": "18.00",
+   "utc": "2027-06-21T16:00:00.000Z",
+   "asimut": 260.126,
+   "hoyde": 32.6981,
+   "geometrisk": 32.673,
+   "asimut_rutenett": 263.4957,
+   "retning_scene": [
+    -0.836112,
+    -0.095326,
+    0.540212
+   ]
+  },
+  {
+   "k": 331,
+   "minutter": 1082,
+   "klokke": "18.02",
+   "utc": "2027-06-21T16:02:00.000Z",
+   "asimut": 260.5869,
+   "hoyde": 32.4545,
+   "geometrisk": 32.4292,
+   "asimut_rutenett": 263.9566,
+   "retning_scene": [
+    -0.839129,
+    -0.088838,
+    0.536629
+   ]
+  },
+  {
+   "k": 332,
+   "minutter": 1084,
+   "klokke": "18.04",
+   "utc": "2027-06-21T16:04:00.000Z",
+   "asimut": 261.0464,
+   "hoyde": 32.2106,
+   "geometrisk": 32.185,
+   "asimut_rutenett": 264.4161,
+   "retning_scene": [
+    -0.84208,
+    -0.082328,
+    0.533032
+   ]
+  },
+  {
+   "k": 333,
+   "minutter": 1086,
+   "klokke": "18.06",
+   "utc": "2027-06-21T16:06:00.000Z",
+   "asimut": 261.5043,
+   "hoyde": 31.9664,
+   "geometrisk": 31.9406,
+   "asimut_rutenett": 264.874,
+   "retning_scene": [
+    -0.844966,
+    -0.075797,
+    0.529421
+   ]
+  },
+  {
+   "k": 334,
+   "minutter": 1088,
+   "klokke": "18.08",
+   "utc": "2027-06-21T16:08:00.000Z",
+   "asimut": 261.9609,
+   "hoyde": 31.7219,
+   "geometrisk": 31.6958,
+   "asimut_rutenett": 265.3306,
+   "retning_scene": [
+    -0.847787,
+    -0.069246,
+    0.525796
+   ]
+  },
+  {
+   "k": 335,
+   "minutter": 1090,
+   "klokke": "18.10",
+   "utc": "2027-06-21T16:10:00.000Z",
+   "asimut": 262.416,
+   "hoyde": 31.4771,
+   "geometrisk": 31.4508,
+   "asimut_rutenett": 265.7857,
+   "retning_scene": [
+    -0.850543,
+    -0.062674,
+    0.522158
+   ]
+  },
+  {
+   "k": 336,
+   "minutter": 1092,
+   "klokke": "18.12",
+   "utc": "2027-06-21T16:12:00.000Z",
+   "asimut": 262.8697,
+   "hoyde": 31.2321,
+   "geometrisk": 31.2055,
+   "asimut_rutenett": 266.2394,
+   "retning_scene": [
+    -0.853233,
+    -0.056082,
+    0.518506
+   ]
+  },
+  {
+   "k": 337,
+   "minutter": 1094,
+   "klokke": "18.14",
+   "utc": "2027-06-21T16:14:00.000Z",
+   "asimut": 263.3221,
+   "hoyde": 30.9868,
+   "geometrisk": 30.96,
+   "asimut_rutenett": 266.6918,
+   "retning_scene": [
+    -0.855857,
+    -0.049471,
+    0.514841
+   ]
+  },
+  {
+   "k": 338,
+   "minutter": 1096,
+   "klokke": "18.16",
+   "utc": "2027-06-21T16:16:00.000Z",
+   "asimut": 263.7732,
+   "hoyde": 30.7413,
+   "geometrisk": 30.7142,
+   "asimut_rutenett": 267.1429,
+   "retning_scene": [
+    -0.858415,
+    -0.042842,
+    0.511163
+   ]
+  },
+  {
+   "k": 339,
+   "minutter": 1098,
+   "klokke": "18.18",
+   "utc": "2027-06-21T16:18:00.000Z",
+   "asimut": 264.2229,
+   "hoyde": 30.4956,
+   "geometrisk": 30.4683,
+   "asimut_rutenett": 267.5926,
+   "retning_scene": [
+    -0.860907,
+    -0.036194,
+    0.507473
+   ]
+  },
+  {
+   "k": 340,
+   "minutter": 1100,
+   "klokke": "18.20",
+   "utc": "2027-06-21T16:20:00.000Z",
+   "asimut": 264.6714,
+   "hoyde": 30.2497,
+   "geometrisk": 30.2221,
+   "asimut_rutenett": 268.0411,
+   "retning_scene": [
+    -0.863333,
+    -0.029528,
+    0.50377
+   ]
+  },
+  {
+   "k": 341,
+   "minutter": 1102,
+   "klokke": "18.22",
+   "utc": "2027-06-21T16:22:00.000Z",
+   "asimut": 265.1186,
+   "hoyde": 30.0037,
+   "geometrisk": 29.9758,
+   "asimut_rutenett": 268.4883,
+   "retning_scene": [
+    -0.865692,
+    -0.022846,
+    0.500056
+   ]
+  },
+  {
+   "k": 342,
+   "minutter": 1104,
+   "klokke": "18.24",
+   "utc": "2027-06-21T16:24:00.000Z",
+   "asimut": 265.5646,
+   "hoyde": 29.7575,
+   "geometrisk": 29.7293,
+   "asimut_rutenett": 268.9343,
+   "retning_scene": [
+    -0.867984,
+    -0.016146,
+    0.496329
+   ]
+  },
+  {
+   "k": 343,
+   "minutter": 1106,
+   "klokke": "18.26",
+   "utc": "2027-06-21T16:26:00.000Z",
+   "asimut": 266.0094,
+   "hoyde": 29.5111,
+   "geometrisk": 29.4827,
+   "asimut_rutenett": 269.3791,
+   "retning_scene": [
+    -0.870209,
+    -0.009431,
+    0.492592
+   ]
+  },
+  {
+   "k": 344,
+   "minutter": 1108,
+   "klokke": "18.28",
+   "utc": "2027-06-21T16:28:00.000Z",
+   "asimut": 266.453,
+   "hoyde": 29.2646,
+   "geometrisk": 29.2359,
+   "asimut_rutenett": 269.8227,
+   "retning_scene": [
+    -0.872367,
+    -0.002699,
+    0.488844
+   ]
+  },
+  {
+   "k": 345,
+   "minutter": 1110,
+   "klokke": "18.30",
+   "utc": "2027-06-21T16:30:00.000Z",
+   "asimut": 266.8955,
+   "hoyde": 29.018,
+   "geometrisk": 28.989,
+   "asimut_rutenett": 270.2652,
+   "retning_scene": [
+    -0.874458,
+    0.004047,
+    0.485084
+   ]
+  },
+  {
+   "k": 346,
+   "minutter": 1112,
+   "klokke": "18.32",
+   "utc": "2027-06-21T16:32:00.000Z",
+   "asimut": 267.3368,
+   "hoyde": 28.7713,
+   "geometrisk": 28.742,
+   "asimut_rutenett": 270.7065,
+   "retning_scene": [
+    -0.876481,
+    0.010808,
+    0.481314
+   ]
+  },
+  {
+   "k": 347,
+   "minutter": 1114,
+   "klokke": "18.34",
+   "utc": "2027-06-21T16:34:00.000Z",
+   "asimut": 267.777,
+   "hoyde": 28.5245,
+   "geometrisk": 28.4949,
+   "asimut_rutenett": 271.1467,
+   "retning_scene": [
+    -0.878437,
+    0.017583,
+    0.477534
+   ]
+  },
+  {
+   "k": 348,
+   "minutter": 1116,
+   "klokke": "18.36",
+   "utc": "2027-06-21T16:36:00.000Z",
+   "asimut": 268.2161,
+   "hoyde": 28.2776,
+   "geometrisk": 28.2477,
+   "asimut_rutenett": 271.5858,
+   "retning_scene": [
+    -0.880325,
+    0.024372,
+    0.473744
+   ]
+  },
+  {
+   "k": 349,
+   "minutter": 1118,
+   "klokke": "18.38",
+   "utc": "2027-06-21T16:38:00.000Z",
+   "asimut": 268.6542,
+   "hoyde": 28.0307,
+   "geometrisk": 28.0005,
+   "asimut_rutenett": 272.0239,
+   "retning_scene": [
+    -0.882145,
+    0.031174,
+    0.469945
+   ]
+  },
+  {
+   "k": 350,
+   "minutter": 1120,
+   "klokke": "18.40",
+   "utc": "2027-06-21T16:40:00.000Z",
+   "asimut": 269.0913,
+   "hoyde": 27.7838,
+   "geometrisk": 27.7532,
+   "asimut_rutenett": 272.461,
+   "retning_scene": [
+    -0.883897,
+    0.037988,
+    0.466136
+   ]
+  },
+  {
+   "k": 351,
+   "minutter": 1122,
+   "klokke": "18.42",
+   "utc": "2027-06-21T16:42:00.000Z",
+   "asimut": 269.5273,
+   "hoyde": 27.5368,
+   "geometrisk": 27.5059,
+   "asimut_rutenett": 272.897,
+   "retning_scene": [
+    -0.885581,
+    0.044815,
+    0.462318
+   ]
+  },
+  {
+   "k": 352,
+   "minutter": 1124,
+   "klokke": "18.44",
+   "utc": "2027-06-21T16:44:00.000Z",
+   "asimut": 269.9623,
+   "hoyde": 27.2898,
+   "geometrisk": 27.2586,
+   "asimut_rutenett": 273.332,
+   "retning_scene": [
+    -0.887196,
+    0.051653,
+    0.458491
+   ]
+  },
+  {
+   "k": 353,
+   "minutter": 1126,
+   "klokke": "18.46",
+   "utc": "2027-06-21T16:46:00.000Z",
+   "asimut": 270.3964,
+   "hoyde": 27.0428,
+   "geometrisk": 27.0113,
+   "asimut_rutenett": 273.7661,
+   "retning_scene": [
+    -0.888744,
+    0.058502,
+    0.454656
+   ]
+  },
+  {
+   "k": 354,
+   "minutter": 1128,
+   "klokke": "18.48",
+   "utc": "2027-06-21T16:48:00.000Z",
+   "asimut": 270.8295,
+   "hoyde": 26.7959,
+   "geometrisk": 26.764,
+   "asimut_rutenett": 274.1992,
+   "retning_scene": [
+    -0.890222,
+    0.065361,
+    0.450813
+   ]
+  },
+  {
+   "k": 355,
+   "minutter": 1130,
+   "klokke": "18.50",
+   "utc": "2027-06-21T16:50:00.000Z",
+   "asimut": 271.2617,
+   "hoyde": 26.5489,
+   "geometrisk": 26.5167,
+   "asimut_rutenett": 274.6314,
+   "retning_scene": [
+    -0.891632,
+    0.072231,
+    0.446962
+   ]
+  },
+  {
+   "k": 356,
+   "minutter": 1132,
+   "klokke": "18.52",
+   "utc": "2027-06-21T16:52:00.000Z",
+   "asimut": 271.693,
+   "hoyde": 26.302,
+   "geometrisk": 26.2695,
+   "asimut_rutenett": 275.0627,
+   "retning_scene": [
+    -0.892973,
+    0.07911,
+    0.443103
+   ]
+  },
+  {
+   "k": 357,
+   "minutter": 1134,
+   "klokke": "18.54",
+   "utc": "2027-06-21T16:54:00.000Z",
+   "asimut": 272.1234,
+   "hoyde": 26.0552,
+   "geometrisk": 26.0223,
+   "asimut_rutenett": 275.4931,
+   "retning_scene": [
+    -0.894246,
+    0.085998,
+    0.439237
+   ]
+  },
+  {
+   "k": 358,
+   "minutter": 1136,
+   "klokke": "18.56",
+   "utc": "2027-06-21T16:56:00.000Z",
+   "asimut": 272.553,
+   "hoyde": 25.8085,
+   "geometrisk": 25.7752,
+   "asimut_rutenett": 275.9227,
+   "retning_scene": [
+    -0.895449,
+    0.092894,
+    0.435364
+   ]
+  },
+  {
+   "k": 359,
+   "minutter": 1138,
+   "klokke": "18.58",
+   "utc": "2027-06-21T16:58:00.000Z",
+   "asimut": 272.9817,
+   "hoyde": 25.5618,
+   "geometrisk": 25.5282,
+   "asimut_rutenett": 276.3514,
+   "retning_scene": [
+    -0.896583,
+    0.099798,
+    0.431484
+   ]
+  },
+  {
+   "k": 360,
+   "minutter": 1140,
+   "klokke": "19.00",
+   "utc": "2027-06-21T17:00:00.000Z",
+   "asimut": 273.4096,
+   "hoyde": 25.3152,
+   "geometrisk": 25.2813,
+   "asimut_rutenett": 276.7793,
+   "retning_scene": [
+    -0.897648,
+    0.10671,
+    0.427598
+   ]
+  },
+  {
+   "k": 361,
+   "minutter": 1142,
+   "klokke": "19.02",
+   "utc": "2027-06-21T17:02:00.000Z",
+   "asimut": 273.8368,
+   "hoyde": 25.0688,
+   "geometrisk": 25.0344,
+   "asimut_rutenett": 277.2065,
+   "retning_scene": [
+    -0.898644,
+    0.113628,
+    0.423706
+   ]
+  },
+  {
+   "k": 362,
+   "minutter": 1144,
+   "klokke": "19.04",
+   "utc": "2027-06-21T17:04:00.000Z",
+   "asimut": 274.2631,
+   "hoyde": 24.8225,
+   "geometrisk": 24.7877,
+   "asimut_rutenett": 277.6328,
+   "retning_scene": [
+    -0.899571,
+    0.120553,
+    0.419808
+   ]
+  },
+  {
+   "k": 363,
+   "minutter": 1146,
+   "klokke": "19.06",
+   "utc": "2027-06-21T17:06:00.000Z",
+   "asimut": 274.6887,
+   "hoyde": 24.5763,
+   "geometrisk": 24.5412,
+   "asimut_rutenett": 278.0584,
+   "retning_scene": [
+    -0.900428,
+    0.127483,
+    0.415905
+   ]
+  },
+  {
+   "k": 364,
+   "minutter": 1148,
+   "klokke": "19.08",
+   "utc": "2027-06-21T17:08:00.000Z",
+   "asimut": 275.1136,
+   "hoyde": 24.3303,
+   "geometrisk": 24.2948,
+   "asimut_rutenett": 278.4833,
+   "retning_scene": [
+    -0.901216,
+    0.134419,
+    0.411996
+   ]
+  },
+  {
+   "k": 365,
+   "minutter": 1150,
+   "klokke": "19.10",
+   "utc": "2027-06-21T17:10:00.000Z",
+   "asimut": 275.5378,
+   "hoyde": 24.0845,
+   "geometrisk": 24.0485,
+   "asimut_rutenett": 278.9075,
+   "retning_scene": [
+    -0.901934,
+    0.141359,
+    0.408083
+   ]
+  },
+  {
+   "k": 366,
+   "minutter": 1152,
+   "klokke": "19.12",
+   "utc": "2027-06-21T17:12:00.000Z",
+   "asimut": 275.9612,
+   "hoyde": 23.8388,
+   "geometrisk": 23.8024,
+   "asimut_rutenett": 279.3309,
+   "retning_scene": [
+    -0.902583,
+    0.148304,
+    0.404165
+   ]
+  },
+  {
+   "k": 367,
+   "minutter": 1154,
+   "klokke": "19.14",
+   "utc": "2027-06-21T17:14:00.000Z",
+   "asimut": 276.384,
+   "hoyde": 23.5934,
+   "geometrisk": 23.5566,
+   "asimut_rutenett": 279.7537,
+   "retning_scene": [
+    -0.903162,
+    0.155252,
+    0.400243
+   ]
+  },
+  {
+   "k": 368,
+   "minutter": 1156,
+   "klokke": "19.16",
+   "utc": "2027-06-21T17:16:00.000Z",
+   "asimut": 276.8062,
+   "hoyde": 23.3481,
+   "geometrisk": 23.3109,
+   "asimut_rutenett": 280.1759,
+   "retning_scene": [
+    -0.903672,
+    0.162204,
+    0.396316
+   ]
+  },
+  {
+   "k": 369,
+   "minutter": 1158,
+   "klokke": "19.18",
+   "utc": "2027-06-21T17:18:00.000Z",
+   "asimut": 277.2277,
+   "hoyde": 23.1031,
+   "geometrisk": 23.0654,
+   "asimut_rutenett": 280.5974,
+   "retning_scene": [
+    -0.904112,
+    0.169158,
+    0.392387
+   ]
+  },
+  {
+   "k": 370,
+   "minutter": 1160,
+   "klokke": "19.20",
+   "utc": "2027-06-21T17:20:00.000Z",
+   "asimut": 277.6486,
+   "hoyde": 22.8583,
+   "geometrisk": 22.8202,
+   "asimut_rutenett": 281.0183,
+   "retning_scene": [
+    -0.904482,
+    0.176114,
+    0.388453
+   ]
+  },
+  {
+   "k": 371,
+   "minutter": 1162,
+   "klokke": "19.22",
+   "utc": "2027-06-21T17:22:00.000Z",
+   "asimut": 278.0689,
+   "hoyde": 22.6138,
+   "geometrisk": 22.5752,
+   "asimut_rutenett": 281.4386,
+   "retning_scene": [
+    -0.904783,
+    0.183071,
+    0.384517
+   ]
+  },
+  {
+   "k": 372,
+   "minutter": 1164,
+   "klokke": "19.24",
+   "utc": "2027-06-21T17:24:00.000Z",
+   "asimut": 278.4887,
+   "hoyde": 22.3695,
+   "geometrisk": 22.3305,
+   "asimut_rutenett": 281.8584,
+   "retning_scene": [
+    -0.905013,
+    0.19003,
+    0.380578
+   ]
+  },
+  {
+   "k": 373,
+   "minutter": 1166,
+   "klokke": "19.26",
+   "utc": "2027-06-21T17:26:00.000Z",
+   "asimut": 278.9079,
+   "hoyde": 22.1255,
+   "geometrisk": 22.086,
+   "asimut_rutenett": 282.2776,
+   "retning_scene": [
+    -0.905174,
+    0.196989,
+    0.376636
+   ]
+  },
+  {
+   "k": 374,
+   "minutter": 1168,
+   "klokke": "19.28",
+   "utc": "2027-06-21T17:28:00.000Z",
+   "asimut": 279.3266,
+   "hoyde": 21.8818,
+   "geometrisk": 21.8418,
+   "asimut_rutenett": 282.6963,
+   "retning_scene": [
+    -0.905265,
+    0.203948,
+    0.372693
+   ]
+  },
+  {
+   "k": 375,
+   "minutter": 1170,
+   "klokke": "19.30",
+   "utc": "2027-06-21T17:30:00.000Z",
+   "asimut": 279.7447,
+   "hoyde": 21.6384,
+   "geometrisk": 21.5979,
+   "asimut_rutenett": 283.1144,
+   "retning_scene": [
+    -0.905287,
+    0.210907,
+    0.368747
+   ]
+  },
+  {
+   "k": 376,
+   "minutter": 1172,
+   "klokke": "19.32",
+   "utc": "2027-06-21T17:32:00.000Z",
+   "asimut": 280.1623,
+   "hoyde": 21.3953,
+   "geometrisk": 21.3543,
+   "asimut_rutenett": 283.532,
+   "retning_scene": [
+    -0.905238,
+    0.217864,
+    0.3648
+   ]
+  },
+  {
+   "k": 377,
+   "minutter": 1174,
+   "klokke": "19.34",
+   "utc": "2027-06-21T17:34:00.000Z",
+   "asimut": 280.5795,
+   "hoyde": 21.1525,
+   "geometrisk": 21.111,
+   "asimut_rutenett": 283.9492,
+   "retning_scene": [
+    -0.90512,
+    0.22482,
+    0.360852
+   ]
+  },
+  {
+   "k": 378,
+   "minutter": 1176,
+   "klokke": "19.36",
+   "utc": "2027-06-21T17:36:00.000Z",
+   "asimut": 280.9962,
+   "hoyde": 20.9101,
+   "geometrisk": 20.8681,
+   "asimut_rutenett": 284.3659,
+   "retning_scene": [
+    -0.904932,
+    0.231773,
+    0.356902
+   ]
+  },
+  {
+   "k": 379,
+   "minutter": 1178,
+   "klokke": "19.38",
+   "utc": "2027-06-21T17:38:00.000Z",
+   "asimut": 281.4125,
+   "hoyde": 20.668,
+   "geometrisk": 20.6255,
+   "asimut_rutenett": 284.7822,
+   "retning_scene": [
+    -0.904674,
+    0.238724,
+    0.352952
+   ]
+  },
+  {
+   "k": 380,
+   "minutter": 1180,
+   "klokke": "19.40",
+   "utc": "2027-06-21T17:40:00.000Z",
+   "asimut": 281.8283,
+   "hoyde": 20.4263,
+   "geometrisk": 20.3832,
+   "asimut_rutenett": 285.198,
+   "retning_scene": [
+    -0.904347,
+    0.245672,
+    0.349002
+   ]
+  },
+  {
+   "k": 381,
+   "minutter": 1182,
+   "klokke": "19.42",
+   "utc": "2027-06-21T17:42:00.000Z",
+   "asimut": 282.2437,
+   "hoyde": 20.185,
+   "geometrisk": 20.1414,
+   "asimut_rutenett": 285.6134,
+   "retning_scene": [
+    -0.903949,
+    0.252616,
+    0.345052
+   ]
+  },
+  {
+   "k": 382,
+   "minutter": 1184,
+   "klokke": "19.44",
+   "utc": "2027-06-21T17:44:00.000Z",
+   "asimut": 282.6588,
+   "hoyde": 19.944,
+   "geometrisk": 19.8999,
+   "asimut_rutenett": 286.0285,
+   "retning_scene": [
+    -0.903482,
+    0.259555,
+    0.341102
+   ]
+  },
+  {
+   "k": 383,
+   "minutter": 1186,
+   "klokke": "19.46",
+   "utc": "2027-06-21T17:46:00.000Z",
+   "asimut": 283.0734,
+   "hoyde": 19.7035,
+   "geometrisk": 19.6588,
+   "asimut_rutenett": 286.4431,
+   "retning_scene": [
+    -0.902946,
+    0.26649,
+    0.337153
+   ]
+  },
+  {
+   "k": 384,
+   "minutter": 1188,
+   "klokke": "19.48",
+   "utc": "2027-06-21T17:48:00.000Z",
+   "asimut": 283.4877,
+   "hoyde": 19.4634,
+   "geometrisk": 19.4181,
+   "asimut_rutenett": 286.8574,
+   "retning_scene": [
+    -0.902339,
+    0.27342,
+    0.333205
+   ]
+  },
+  {
+   "k": 385,
+   "minutter": 1190,
+   "klokke": "19.50",
+   "utc": "2027-06-21T17:50:00.000Z",
+   "asimut": 283.9017,
+   "hoyde": 19.2237,
+   "geometrisk": 19.1778,
+   "asimut_rutenett": 287.2714,
+   "retning_scene": [
+    -0.901664,
+    0.280343,
+    0.329258
+   ]
+  },
+  {
+   "k": 386,
+   "minutter": 1192,
+   "klokke": "19.52",
+   "utc": "2027-06-21T17:52:00.000Z",
+   "asimut": 284.3153,
+   "hoyde": 18.9845,
+   "geometrisk": 18.9379,
+   "asimut_rutenett": 287.685,
+   "retning_scene": [
+    -0.900918,
+    0.287261,
+    0.325312
+   ]
+  },
+  {
+   "k": 387,
+   "minutter": 1194,
+   "klokke": "19.54",
+   "utc": "2027-06-21T17:54:00.000Z",
+   "asimut": 284.7287,
+   "hoyde": 18.7457,
+   "geometrisk": 18.6985,
+   "asimut_rutenett": 288.0984,
+   "retning_scene": [
+    -0.900103,
+    0.294171,
+    0.321368
+   ]
+  },
+  {
+   "k": 388,
+   "minutter": 1196,
+   "klokke": "19.56",
+   "utc": "2027-06-21T17:56:00.000Z",
+   "asimut": 285.1417,
+   "hoyde": 18.5074,
+   "geometrisk": 18.4595,
+   "asimut_rutenett": 288.5114,
+   "retning_scene": [
+    -0.899219,
+    0.301074,
+    0.317427
+   ]
+  },
+  {
+   "k": 389,
+   "minutter": 1198,
+   "klokke": "19.58",
+   "utc": "2027-06-21T17:58:00.000Z",
+   "asimut": 285.5545,
+   "hoyde": 18.2695,
+   "geometrisk": 18.2211,
+   "asimut_rutenett": 288.9242,
+   "retning_scene": [
+    -0.898265,
+    0.307969,
+    0.313488
+   ]
+  },
+  {
+   "k": 390,
+   "minutter": 1200,
+   "klokke": "20.00",
+   "utc": "2027-06-21T18:00:00.000Z",
+   "asimut": 285.967,
+   "hoyde": 18.0322,
+   "geometrisk": 17.983,
+   "asimut_rutenett": 289.3367,
+   "retning_scene": [
+    -0.897243,
+    0.314855,
+    0.309551
+   ]
+  },
+  {
+   "k": 391,
+   "minutter": 1202,
+   "klokke": "20.02",
+   "utc": "2027-06-21T18:02:00.000Z",
+   "asimut": 286.3792,
+   "hoyde": 17.7954,
+   "geometrisk": 17.7455,
+   "asimut_rutenett": 289.7489,
+   "retning_scene": [
+    -0.896151,
+    0.321732,
+    0.305618
+   ]
+  },
+  {
+   "k": 392,
+   "minutter": 1204,
+   "klokke": "20.04",
+   "utc": "2027-06-21T18:04:00.000Z",
+   "asimut": 286.7913,
+   "hoyde": 17.559,
+   "geometrisk": 17.5085,
+   "asimut_rutenett": 290.161,
+   "retning_scene": [
+    -0.894989,
+    0.3286,
+    0.301688
+   ]
+  },
+  {
+   "k": 393,
+   "minutter": 1206,
+   "klokke": "20.06",
+   "utc": "2027-06-21T18:06:00.000Z",
+   "asimut": 287.2031,
+   "hoyde": 17.3232,
+   "geometrisk": 17.272,
+   "asimut_rutenett": 290.5728,
+   "retning_scene": [
+    -0.893759,
+    0.335458,
+    0.297762
+   ]
+  },
+  {
+   "k": 394,
+   "minutter": 1208,
+   "klokke": "20.08",
+   "utc": "2027-06-21T18:08:00.000Z",
+   "asimut": 287.6147,
+   "hoyde": 17.088,
+   "geometrisk": 17.036,
+   "asimut_rutenett": 290.9844,
+   "retning_scene": [
+    -0.89246,
+    0.342305,
+    0.29384
+   ]
+  },
+  {
+   "k": 395,
+   "minutter": 1210,
+   "klokke": "20.10",
+   "utc": "2027-06-21T18:10:00.000Z",
+   "asimut": 288.0262,
+   "hoyde": 16.8533,
+   "geometrisk": 16.8005,
+   "asimut_rutenett": 291.3959,
+   "retning_scene": [
+    -0.891092,
+    0.349141,
+    0.289922
+   ]
+  },
+  {
+   "k": 396,
+   "minutter": 1212,
+   "klokke": "20.12",
+   "utc": "2027-06-21T18:12:00.000Z",
+   "asimut": 288.4374,
+   "hoyde": 16.6192,
+   "geometrisk": 16.5656,
+   "asimut_rutenett": 291.8071,
+   "retning_scene": [
+    -0.889656,
+    0.355966,
+    0.286009
+   ]
+  },
+  {
+   "k": 397,
+   "minutter": 1214,
+   "klokke": "20.14",
+   "utc": "2027-06-21T18:14:00.000Z",
+   "asimut": 288.8486,
+   "hoyde": 16.3856,
+   "geometrisk": 16.3313,
+   "asimut_rutenett": 292.2183,
+   "retning_scene": [
+    -0.888151,
+    0.362778,
+    0.282101
+   ]
+  },
+  {
+   "k": 398,
+   "minutter": 1216,
+   "klokke": "20.16",
+   "utc": "2027-06-21T18:16:00.000Z",
+   "asimut": 289.2596,
+   "hoyde": 16.1527,
+   "geometrisk": 16.0975,
+   "asimut_rutenett": 292.6293,
+   "retning_scene": [
+    -0.886577,
+    0.369578,
+    0.278197
+   ]
+  },
+  {
+   "k": 399,
+   "minutter": 1218,
+   "klokke": "20.18",
+   "utc": "2027-06-21T18:18:00.000Z",
+   "asimut": 289.6704,
+   "hoyde": 15.9203,
+   "geometrisk": 15.8643,
+   "asimut_rutenett": 293.0401,
+   "retning_scene": [
+    -0.884935,
+    0.376364,
+    0.2743
+   ]
+  },
+  {
+   "k": 400,
+   "minutter": 1220,
+   "klokke": "20.20",
+   "utc": "2027-06-21T18:20:00.000Z",
+   "asimut": 290.0812,
+   "hoyde": 15.6886,
+   "geometrisk": 15.6318,
+   "asimut_rutenett": 293.4509,
+   "retning_scene": [
+    -0.883224,
+    0.383137,
+    0.270408
+   ]
+  },
+  {
+   "k": 401,
+   "minutter": 1222,
+   "klokke": "20.22",
+   "utc": "2027-06-21T18:22:00.000Z",
+   "asimut": 290.4918,
+   "hoyde": 15.4575,
+   "geometrisk": 15.3998,
+   "asimut_rutenett": 293.8615,
+   "retning_scene": [
+    -0.881446,
+    0.389895,
+    0.266523
+   ]
+  },
+  {
+   "k": 402,
+   "minutter": 1224,
+   "klokke": "20.24",
+   "utc": "2027-06-21T18:24:00.000Z",
+   "asimut": 290.9024,
+   "hoyde": 15.227,
+   "geometrisk": 15.1684,
+   "asimut_rutenett": 294.2721,
+   "retning_scene": [
+    -0.8796,
+    0.396639,
+    0.262644
+   ]
+  },
+  {
+   "k": 403,
+   "minutter": 1226,
+   "klokke": "20.26",
+   "utc": "2027-06-21T18:26:00.000Z",
+   "asimut": 291.3129,
+   "hoyde": 14.9972,
+   "geometrisk": 14.9377,
+   "asimut_rutenett": 294.6826,
+   "retning_scene": [
+    -0.877685,
+    0.403368,
+    0.258772
+   ]
+  },
+  {
+   "k": 404,
+   "minutter": 1228,
+   "klokke": "20.28",
+   "utc": "2027-06-21T18:28:00.000Z",
+   "asimut": 291.7234,
+   "hoyde": 14.7681,
+   "geometrisk": 14.7076,
+   "asimut_rutenett": 295.0931,
+   "retning_scene": [
+    -0.875703,
+    0.410081,
+    0.254907
+   ]
+  },
+  {
+   "k": 405,
+   "minutter": 1230,
+   "klokke": "20.30",
+   "utc": "2027-06-21T18:30:00.000Z",
+   "asimut": 292.1338,
+   "hoyde": 14.5396,
+   "geometrisk": 14.4782,
+   "asimut_rutenett": 295.5035,
+   "retning_scene": [
+    -0.873654,
+    0.416777,
+    0.251049
+   ]
+  },
+  {
+   "k": 406,
+   "minutter": 1232,
+   "klokke": "20.32",
+   "utc": "2027-06-21T18:32:00.000Z",
+   "asimut": 292.5442,
+   "hoyde": 14.3118,
+   "geometrisk": 14.2495,
+   "asimut_rutenett": 295.9139,
+   "retning_scene": [
+    -0.871537,
+    0.423457,
+    0.247199
+   ]
+  },
+  {
+   "k": 407,
+   "minutter": 1234,
+   "klokke": "20.34",
+   "utc": "2027-06-21T18:34:00.000Z",
+   "asimut": 292.9546,
+   "hoyde": 14.0848,
+   "geometrisk": 14.0214,
+   "asimut_rutenett": 296.3243,
+   "retning_scene": [
+    -0.869353,
+    0.430119,
+    0.243357
+   ]
+  },
+  {
+   "k": 408,
+   "minutter": 1236,
+   "klokke": "20.36",
+   "utc": "2027-06-21T18:36:00.000Z",
+   "asimut": 293.365,
+   "hoyde": 13.8584,
+   "geometrisk": 13.794,
+   "asimut_rutenett": 296.7347,
+   "retning_scene": [
+    -0.867102,
+    0.436764,
+    0.239524
+   ]
+  },
+  {
+   "k": 409,
+   "minutter": 1238,
+   "klokke": "20.38",
+   "utc": "2027-06-21T18:38:00.000Z",
+   "asimut": 293.7754,
+   "hoyde": 13.6328,
+   "geometrisk": 13.5673,
+   "asimut_rutenett": 297.1451,
+   "retning_scene": [
+    -0.864784,
+    0.443391,
+    0.235699
+   ]
+  },
+  {
+   "k": 410,
+   "minutter": 1240,
+   "klokke": "20.40",
+   "utc": "2027-06-21T18:40:00.000Z",
+   "asimut": 294.1858,
+   "hoyde": 13.408,
+   "geometrisk": 13.3413,
+   "asimut_rutenett": 297.5555,
+   "retning_scene": [
+    -0.862399,
+    0.449998,
+    0.231883
+   ]
+  },
+  {
+   "k": 411,
+   "minutter": 1242,
+   "klokke": "20.42",
+   "utc": "2027-06-21T18:42:00.000Z",
+   "asimut": 294.5962,
+   "hoyde": 13.1839,
+   "geometrisk": 13.1161,
+   "asimut_rutenett": 297.9659,
+   "retning_scene": [
+    -0.859948,
+    0.456586,
+    0.228077
+   ]
+  },
+  {
+   "k": 412,
+   "minutter": 1244,
+   "klokke": "20.44",
+   "utc": "2027-06-21T18:44:00.000Z",
+   "asimut": 295.0067,
+   "hoyde": 12.9605,
+   "geometrisk": 12.8916,
+   "asimut_rutenett": 298.3764,
+   "retning_scene": [
+    -0.85743,
+    0.463155,
+    0.22428
+   ]
+  },
+  {
+   "k": 413,
+   "minutter": 1246,
+   "klokke": "20.46",
+   "utc": "2027-06-21T18:46:00.000Z",
+   "asimut": 295.4173,
+   "hoyde": 12.738,
+   "geometrisk": 12.6678,
+   "asimut_rutenett": 298.787,
+   "retning_scene": [
+    -0.854846,
+    0.469703,
+    0.220493
+   ]
+  },
+  {
+   "k": 414,
+   "minutter": 1248,
+   "klokke": "20.48",
+   "utc": "2027-06-21T18:48:00.000Z",
+   "asimut": 295.8279,
+   "hoyde": 12.5162,
+   "geometrisk": 12.4448,
+   "asimut_rutenett": 299.1976,
+   "retning_scene": [
+    -0.852196,
+    0.476231,
+    0.216716
+   ]
+  },
+  {
+   "k": 415,
+   "minutter": 1250,
+   "klokke": "20.50",
+   "utc": "2027-06-21T18:50:00.000Z",
+   "asimut": 296.2387,
+   "hoyde": 12.2953,
+   "geometrisk": 12.2226,
+   "asimut_rutenett": 299.6084,
+   "retning_scene": [
+    -0.849481,
+    0.482737,
+    0.21295
+   ]
+  },
+  {
+   "k": 416,
+   "minutter": 1252,
+   "klokke": "20.52",
+   "utc": "2027-06-21T18:52:00.000Z",
+   "asimut": 296.6495,
+   "hoyde": 12.0751,
+   "geometrisk": 12.0012,
+   "asimut_rutenett": 300.0192,
+   "retning_scene": [
+    -0.8467,
+    0.489221,
+    0.209194
+   ]
+  },
+  {
+   "k": 417,
+   "minutter": 1254,
+   "klokke": "20.54",
+   "utc": "2027-06-21T18:54:00.000Z",
+   "asimut": 297.0604,
+   "hoyde": 11.8558,
+   "geometrisk": 11.7805,
+   "asimut_rutenett": 300.4301,
+   "retning_scene": [
+    -0.843853,
+    0.495683,
+    0.20545
+   ]
+  },
+  {
+   "k": 418,
+   "minutter": 1256,
+   "klokke": "20.56",
+   "utc": "2027-06-21T18:56:00.000Z",
+   "asimut": 297.4715,
+   "hoyde": 11.6374,
+   "geometrisk": 11.5607,
+   "asimut_rutenett": 300.8412,
+   "retning_scene": [
+    -0.840942,
+    0.502122,
+    0.201717
+   ]
+  },
+  {
+   "k": 419,
+   "minutter": 1258,
+   "klokke": "20.58",
+   "utc": "2027-06-21T18:58:00.000Z",
+   "asimut": 297.8827,
+   "hoyde": 11.4198,
+   "geometrisk": 11.3417,
+   "asimut_rutenett": 301.2524,
+   "retning_scene": [
+    -0.837966,
+    0.508538,
+    0.197996
+   ]
+  },
+  {
+   "k": 420,
+   "minutter": 1260,
+   "klokke": "21.00",
+   "utc": "2027-06-21T19:00:00.000Z",
+   "asimut": 298.294,
+   "hoyde": 11.2031,
+   "geometrisk": 11.1235,
+   "asimut_rutenett": 301.6637,
+   "retning_scene": [
+    -0.834925,
+    0.51493,
+    0.194288
+   ]
+  },
+  {
+   "k": 421,
+   "minutter": 1262,
+   "klokke": "21.02",
+   "utc": "2027-06-21T19:02:00.000Z",
+   "asimut": 298.7055,
+   "hoyde": 10.9873,
+   "geometrisk": 10.9062,
+   "asimut_rutenett": 302.0752,
+   "retning_scene": [
+    -0.831819,
+    0.521298,
+    0.190591
+   ]
+  },
+  {
+   "k": 422,
+   "minutter": 1264,
+   "klokke": "21.04",
+   "utc": "2027-06-21T19:04:00.000Z",
+   "asimut": 299.1172,
+   "hoyde": 10.7724,
+   "geometrisk": 10.6897,
+   "asimut_rutenett": 302.4869,
+   "retning_scene": [
+    -0.828649,
+    0.527642,
+    0.186908
+   ]
+  },
+  {
+   "k": 423,
+   "minutter": 1266,
+   "klokke": "21.06",
+   "utc": "2027-06-21T19:06:00.000Z",
+   "asimut": 299.529,
+   "hoyde": 10.5584,
+   "geometrisk": 10.474,
+   "asimut_rutenett": 302.8987,
+   "retning_scene": [
+    -0.825416,
+    0.53396,
+    0.183237
+   ]
+  },
+  {
+   "k": 424,
+   "minutter": 1268,
+   "klokke": "21.08",
+   "utc": "2027-06-21T19:08:00.000Z",
+   "asimut": 299.9411,
+   "hoyde": 10.3453,
+   "geometrisk": 10.2593,
+   "asimut_rutenett": 303.3108,
+   "retning_scene": [
+    -0.822118,
+    0.540252,
+    0.17958
+   ]
+  },
+  {
+   "k": 425,
+   "minutter": 1270,
+   "klokke": "21.10",
+   "utc": "2027-06-21T19:10:00.000Z",
+   "asimut": 300.3533,
+   "hoyde": 10.1332,
+   "geometrisk": 10.0454,
+   "asimut_rutenett": 303.723,
+   "retning_scene": [
+    -0.818758,
+    0.546518,
+    0.175937
+   ]
+  },
+  {
+   "k": 426,
+   "minutter": 1272,
+   "klokke": "21.12",
+   "utc": "2027-06-21T19:12:00.000Z",
+   "asimut": 300.7657,
+   "hoyde": 9.922,
+   "geometrisk": 9.8325,
+   "asimut_rutenett": 304.1354,
+   "retning_scene": [
+    -0.815334,
+    0.552758,
+    0.172307
+   ]
+  },
+  {
+   "k": 427,
+   "minutter": 1274,
+   "klokke": "21.14",
+   "utc": "2027-06-21T19:14:00.000Z",
+   "asimut": 301.1784,
+   "hoyde": 9.7118,
+   "geometrisk": 9.6204,
+   "asimut_rutenett": 304.5481,
+   "retning_scene": [
+    -0.811847,
+    0.55897,
+    0.168692
+   ]
+  },
+  {
+   "k": 428,
+   "minutter": 1276,
+   "klokke": "21.16",
+   "utc": "2027-06-21T19:16:00.000Z",
+   "asimut": 301.5912,
+   "hoyde": 9.5026,
+   "geometrisk": 9.4093,
+   "asimut_rutenett": 304.9609,
+   "retning_scene": [
+    -0.808297,
+    0.565155,
+    0.165092
+   ]
+  },
+  {
+   "k": 429,
+   "minutter": 1278,
+   "klokke": "21.18",
+   "utc": "2027-06-21T19:18:00.000Z",
+   "asimut": 302.0044,
+   "hoyde": 9.2944,
+   "geometrisk": 9.1991,
+   "asimut_rutenett": 305.3741,
+   "retning_scene": [
+    -0.804685,
+    0.571312,
+    0.161507
+   ]
+  },
+  {
+   "k": 430,
+   "minutter": 1280,
+   "klokke": "21.20",
+   "utc": "2027-06-21T19:20:00.000Z",
+   "asimut": 302.4177,
+   "hoyde": 9.0872,
+   "geometrisk": 8.9898,
+   "asimut_rutenett": 305.7874,
+   "retning_scene": [
+    -0.801011,
+    0.57744,
+    0.157937
+   ]
+  },
+  {
+   "k": 431,
+   "minutter": 1282,
+   "klokke": "21.22",
+   "utc": "2027-06-21T19:22:00.000Z",
+   "asimut": 302.8313,
+   "hoyde": 8.881,
+   "geometrisk": 8.7815,
+   "asimut_rutenett": 306.201,
+   "retning_scene": [
+    -0.797275,
+    0.583539,
+    0.154383
+   ]
+  },
+  {
+   "k": 432,
+   "minutter": 1284,
+   "klokke": "21.24",
+   "utc": "2027-06-21T19:24:00.000Z",
+   "asimut": 303.2452,
+   "hoyde": 8.6759,
+   "geometrisk": 8.5742,
+   "asimut_rutenett": 306.6149,
+   "retning_scene": [
+    -0.793478,
+    0.589609,
+    0.150845
+   ]
+  },
+  {
+   "k": 433,
+   "minutter": 1286,
+   "klokke": "21.26",
+   "utc": "2027-06-21T19:26:00.000Z",
+   "asimut": 303.6594,
+   "hoyde": 8.4718,
+   "geometrisk": 8.3679,
+   "asimut_rutenett": 307.0291,
+   "retning_scene": [
+    -0.789619,
+    0.595649,
+    0.147323
+   ]
+  },
+  {
+   "k": 434,
+   "minutter": 1288,
+   "klokke": "21.28",
+   "utc": "2027-06-21T19:28:00.000Z",
+   "asimut": 304.0738,
+   "hoyde": 8.2688,
+   "geometrisk": 8.1625,
+   "asimut_rutenett": 307.4435,
+   "retning_scene": [
+    -0.785699,
+    0.601659,
+    0.143818
+   ]
+  },
+  {
+   "k": 435,
+   "minutter": 1290,
+   "klokke": "21.30",
+   "utc": "2027-06-21T19:30:00.000Z",
+   "asimut": 304.4886,
+   "hoyde": 8.0669,
+   "geometrisk": 7.9581,
+   "asimut_rutenett": 307.8583,
+   "retning_scene": [
+    -0.781719,
+    0.607638,
+    0.14033
+   ]
+  },
+  {
+   "k": 436,
+   "minutter": 1292,
+   "klokke": "21.32",
+   "utc": "2027-06-21T19:32:00.000Z",
+   "asimut": 304.9036,
+   "hoyde": 7.8661,
+   "geometrisk": 7.7548,
+   "asimut_rutenett": 308.2733,
+   "retning_scene": [
+    -0.777678,
+    0.613585,
+    0.136859
+   ]
+  },
+  {
+   "k": 437,
+   "minutter": 1294,
+   "klokke": "21.34",
+   "utc": "2027-06-21T19:34:00.000Z",
+   "asimut": 305.319,
+   "hoyde": 7.6665,
+   "geometrisk": 7.5525,
+   "asimut_rutenett": 308.6887,
+   "retning_scene": [
+    -0.773577,
+    0.619501,
+    0.133406
+   ]
+  },
+  {
+   "k": 438,
+   "minutter": 1296,
+   "klokke": "21.36",
+   "utc": "2027-06-21T19:36:00.000Z",
+   "asimut": 305.7346,
+   "hoyde": 7.4679,
+   "geometrisk": 7.3512,
+   "asimut_rutenett": 309.1043,
+   "retning_scene": [
+    -0.769417,
+    0.625384,
+    0.129971
+   ]
+  },
+  {
+   "k": 439,
+   "minutter": 1298,
+   "klokke": "21.38",
+   "utc": "2027-06-21T19:38:00.000Z",
+   "asimut": 306.1506,
+   "hoyde": 7.2705,
+   "geometrisk": 7.151,
+   "asimut_rutenett": 309.5203,
+   "retning_scene": [
+    -0.765197,
+    0.631235,
+    0.126555
+   ]
+  },
+  {
+   "k": 440,
+   "minutter": 1300,
+   "klokke": "21.40",
+   "utc": "2027-06-21T19:40:00.000Z",
+   "asimut": 306.567,
+   "hoyde": 7.0743,
+   "geometrisk": 6.9518,
+   "asimut_rutenett": 309.9367,
+   "retning_scene": [
+    -0.760918,
+    0.637053,
+    0.123157
+   ]
+  },
+  {
+   "k": 441,
+   "minutter": 1302,
+   "klokke": "21.42",
+   "utc": "2027-06-21T19:42:00.000Z",
+   "asimut": 306.9836,
+   "hoyde": 6.8793,
+   "geometrisk": 6.7537,
+   "asimut_rutenett": 310.3533,
+   "retning_scene": [
+    -0.75658,
+    0.642838,
+    0.119778
+   ]
+  },
+  {
+   "k": 442,
+   "minutter": 1304,
+   "klokke": "21.44",
+   "utc": "2027-06-21T19:44:00.000Z",
+   "asimut": 307.4006,
+   "hoyde": 6.6855,
+   "geometrisk": 6.5567,
+   "asimut_rutenett": 310.7703,
+   "retning_scene": [
+    -0.752183,
+    0.648588,
+    0.116419
+   ]
+  },
+  {
+   "k": 443,
+   "minutter": 1306,
+   "klokke": "21.46",
+   "utc": "2027-06-21T19:46:00.000Z",
+   "asimut": 307.818,
+   "hoyde": 6.4929,
+   "geometrisk": 6.3608,
+   "asimut_rutenett": 311.1877,
+   "retning_scene": [
+    -0.747729,
+    0.654304,
+    0.11308
+   ]
+  },
+  {
+   "k": 444,
+   "minutter": 1308,
+   "klokke": "21.48",
+   "utc": "2027-06-21T19:48:00.000Z",
+   "asimut": 308.2358,
+   "hoyde": 6.3016,
+   "geometrisk": 6.166,
+   "asimut_rutenett": 311.6055,
+   "retning_scene": [
+    -0.743217,
+    0.659986,
+    0.109761
+   ]
+  },
+  {
+   "k": 445,
+   "minutter": 1310,
+   "klokke": "21.50",
+   "utc": "2027-06-21T19:50:00.000Z",
+   "asimut": 308.6539,
+   "hoyde": 6.1115,
+   "geometrisk": 5.9723,
+   "asimut_rutenett": 312.0236,
+   "retning_scene": [
+    -0.738647,
+    0.665632,
+    0.106463
+   ]
+  },
+  {
+   "k": 446,
+   "minutter": 1312,
+   "klokke": "21.52",
+   "utc": "2027-06-21T19:52:00.000Z",
+   "asimut": 309.0724,
+   "hoyde": 5.9226,
+   "geometrisk": 5.7797,
+   "asimut_rutenett": 312.4421,
+   "retning_scene": [
+    -0.734021,
+    0.671242,
+    0.103185
+   ]
+  },
+  {
+   "k": 447,
+   "minutter": 1314,
+   "klokke": "21.54",
+   "utc": "2027-06-21T19:54:00.000Z",
+   "asimut": 309.4913,
+   "hoyde": 5.7351,
+   "geometrisk": 5.5883,
+   "asimut_rutenett": 312.861,
+   "retning_scene": [
+    -0.729338,
+    0.676817,
+    0.099929
+   ]
+  },
+  {
+   "k": 448,
+   "minutter": 1316,
+   "klokke": "21.56",
+   "utc": "2027-06-21T19:56:00.000Z",
+   "asimut": 309.9105,
+   "hoyde": 5.5489,
+   "geometrisk": 5.398,
+   "asimut_rutenett": 313.2802,
+   "retning_scene": [
+    -0.724598,
+    0.682355,
+    0.096695
+   ]
+  },
+  {
+   "k": 449,
+   "minutter": 1318,
+   "klokke": "21.58",
+   "utc": "2027-06-21T19:58:00.000Z",
+   "asimut": 310.3302,
+   "hoyde": 5.364,
+   "geometrisk": 5.2089,
+   "asimut_rutenett": 313.6999,
+   "retning_scene": [
+    -0.719802,
+    0.687856,
+    0.093483
+   ]
+  },
+  {
+   "k": 450,
+   "minutter": 1320,
+   "klokke": "22.00",
+   "utc": "2027-06-21T20:00:00.000Z",
+   "asimut": 310.7503,
+   "hoyde": 5.1805,
+   "geometrisk": 5.0209,
+   "asimut_rutenett": 314.12,
+   "retning_scene": [
+    -0.714951,
+    0.693319,
+    0.090293
+   ]
+  }
+ ]
+}
