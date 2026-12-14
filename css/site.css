@@ -473,6 +473,6 @@ nav.hoved a.btn--primar, nav.hoved a.btn--primar:hover { color: #1A1712; }
 .prosjekt-hoved img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
 .prosjekt-hoved-tekst { padding: 1.8rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
 .prosjekt-hoved-tekst .badge { align-self: flex-start; margin-bottom: 0.4rem; }
-.prosjekt-hoved-tekst h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.15; }
+.prosjekt-hoved-tekst h2, .prosjekt-hoved-tekst h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.15; }
 .prosjekt-hoved-lenke { color: var(--sand); margin-top: 0.6rem; }
 @media (max-width: 780px) { .prosjekt-hoved { grid-template-columns: 1fr; } }

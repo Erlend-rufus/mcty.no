@@ -34,3 +34,28 @@ Merk: 404-regelen virker først når endringen er publisert. Og den gjelder bare
 GitHub-repoet er offentlig, så kildefilen med arealene kan fortsatt leses der, også i
 historikken. Skal arealene være utilgjengelige, må repoet gjøres privat eller kildefilen
 flyttes ut av repoet. Det er ikke gjort her, og må avgjøres av eieren.
+
+## 2. Kontrast
+
+axe-core fant 8 kontrastbrudd (WCAG AA) på forsiden og 5 på Vi kjøper eiendom. Rettet med
+tekstfarger, ikke med merkefargen. Sand `#C7B287` er uendret som bakgrunn på knapper og som
+dekor.
+
+| Sted | Før | Etter | Forhold |
+| --- | --- | --- | --- |
+| «Selg til oss» i menyen på forsiden | lys tekst `#F2F0EA` på sand | mørk tekst `#1A1712` på sand, som de andre sidene | 1,8 til 8,6 |
+| Etikett «Vi kjøper eiendom» og tallene 1 til 3 i lys seksjon | `#8A6F44` | `#7C6239` | 4,2 til 5,0 |
+| Etiketter og personverntekst i det lyse skjemaet | `#6E6A60` | `#666258` | 4,3 til 4,8 |
+| Vi kjøper eiendom, nederste blokk: overskrift, ingress og kontaktlinje | mørk tekst på mørk bakgrunn (1,2 til 3,7) | sidens lyse tekstfarger | 7,3 til 17 |
+
+Det siste var en feil, ikke et fargevalg: blokka gjenbrukte klassen for den lyse seksjonen
+på mørk bakgrunn, så overskriften var nesten usynlig.
+
+I tillegg, uten synlig endring: forsiden har fått `<main>`, og «Geitevikja» på Prosjekter er
+`h2` i stedet for `h3` (overskriftsrekkefølge). Helsidebilder før og etter har samme høyde
+og bredde.
+
+Før og etter: `docs/kontroll/kontrast-for-etter.jpg`. axe-core 4 med reglene for WCAG 2.0,
+2.1 og 2.2 nivå A og AA og «best practice», på alle ti sidene i `sitemap.xml`, i 1280 og
+390 bredde: 0 brudd. Det axe ikke kan avgjøre selv (tekst over bilde og video, video uten
+teksting) står som før og må vurderes med øynene.
