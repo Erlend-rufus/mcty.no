@@ -96,3 +96,19 @@ Ikke gjort, med vilje:
 - Stilarket `css/site.css` har regler som ikke brukes på alle sider (rundt 24 kB). Det er
   ikke delt opp.
 - 360-bildene, modellfilene og three.js har ingen mellomlagring ut over Netlifys standard.
+
+## 4. Safari-motor (WebKit): ikke testet
+
+Playwright WebKit lot seg ikke installere i arbeidsmiljøet. `npx playwright install webkit`
+stoppet fordi nedlastingen fra `cdn.playwright.dev` og
+`playwright.download.prss.microsoft.com` ble avvist av nettverksreglene (403). Punktet er
+derfor hoppet over, og ingenting i denne fasen er kontrollert i Safari-motoren.
+
+Det som bør prøves på en ekte iPhone eller i WebKit før lansering: forsiden,
+Geitevikja-sidene, 3D-visningen, 360-omvisningen, sol-glidebryteren, filmen og skjemaene.
+Kommandoen når nedlasting er tillatt:
+
+    npx playwright install webkit
+
+Testene i `tools/` starter Chromium. Bytt `chromium` med `webkit` i `require('playwright')`
+og fjern `ARGS` for å kjøre dem i WebKit.
