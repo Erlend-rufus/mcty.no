@@ -6,7 +6,11 @@
  * åpninger, og trappehull og møbler er hindringer. Kameraet holder avstand til alt dette,
  * og kommer derfor ikke gjennom vegger. Etasjebytte skjer med knapp, ikke i trappa.
  *
- * Kobles til fra viser.js med ett kall. Se docs/3d-geitevikja/FASE7-inne.md.
+ * Fra fase H er dette et mål-verktøy, «Mål og planløsning»: jevne farger uten teksturer og
+ * mål på rektangulære rom. Opplevelsen av rommene er omvisningen i 360-bilder
+ * (viser-360.js). Arealtall vises ikke.
+ *
+ * Kobles til fra viser.js med ett kall. Se docs/3d-geitevikja/FASE7-inne.md og FASE-H.md.
  */
 const OYE = 1.6;      /* øyehøyde over gulv, meter */
 const RADIUS = 0.2;   /* minste avstand til vegg og møbel. Større enn 0,22 stenger den trangeste døra. */
@@ -17,7 +21,9 @@ const STEG = 0.4;     /* ett tastetrykk ved redusert bevegelse, meter */
 const HIMMEL = '#C3CED6';
 
 const TEKST = {
-  gruppe: 'Inne i boligen',
+  gruppe: 'Mål og planløsning',
+  om: 'Enkel modell med jevne farger og innvendige mål på rommene, lest av tegningene. Bildene av rommene finner du i omvisningen.',
+  maal: (b, d) => b + ' x ' + d + ' m',
   inn: 'Gå inn',
   ut: 'Ut til oversikten',
   laster: 'Laster rommene.',
@@ -271,6 +277,8 @@ export default function kobleInne(k) {
   });
   velger.addEventListener('change', () => gaTilRom(velger.value));
   valg.append(merke, velger);
+  const om = el('p', 'viser-note', TEKST.om);
+  gruppe.appendChild(om);
   kontroller.insertBefore(gruppe, hjelp);
 
   const topp = el('div', 'viser-inne-topp');
@@ -289,7 +297,10 @@ export default function kobleInne(k) {
     b.setAttribute('aria-label', TEKST[hva]);
     return [hva, b];
   });
-  flate.append(topp, styr);
+  const maalflate = el('div', 'viser-inne-maal');
+  maalflate.setAttribute('aria-hidden', 'true');
+  maalflate.hidden = true;
+  flate.append(topp, styr, maalflate);
 
   /* Tilstand. Posisjonen er i husets lokale akser, retningen er kompassretning i modellen. */
   let aktiv = false;
@@ -319,11 +330,48 @@ export default function kobleInne(k) {
     romnavn.textContent = r.navn + ', ' + TEKST.bolig.toLowerCase() + ' ' + r.bolig + ', ' + plan.etasje.navn.toLowerCase();
     velger.value = r.id;
   };
+  /* Mål på rommene: innvendig bredde og dybde for rom som er rektangler i planen. Står midt i rommet
+     på gulvet, bare i etasjen og huset en står i. Ikke areal. */
+  const tall = (m) => (Math.round(m * 10) / 10).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let maalNokkel = '';
+  let maal = [];
+  const p3 = new T.Vector3();
+  const plasserMaal = () => {
+    if (!aktiv) return;
+    const nokkel = hus + '|' + plan.etasje.id;
+    if (nokkel !== maalNokkel) {
+      maalNokkel = nokkel;
+      maalflate.replaceChildren();
+      maal = plan.rom.filter((r) => r.p.length === 4 && r.p.every((a, i) => {
+        const b = r.p[(i + 1) % 4];
+        return Math.abs(a[0] - b[0]) < 0.02 || Math.abs(a[1] - b[1]) < 0.02;
+      })).map((r) => {
+        const xs = r.p.map((q) => q[0]);
+        const ys = r.p.map((q) => q[1]);
+        const e = el('p', 'viser-inne-maalmerke');
+        e.append(el('span', '', r.navn), el('span', '', TEKST.maal(tall(Math.max(...xs) - Math.min(...xs)), tall(Math.max(...ys) - Math.min(...ys)))));
+        maalflate.appendChild(e);
+        return { e, mm: [((Math.max(...xs) + Math.min(...xs)) / 2) * 1000, ((Math.max(...ys) + Math.min(...ys)) / 2) * 1000, plan.etasje.gulv + 50] };
+      });
+    }
+    const b = flate.clientWidth;
+    const h = flate.clientHeight;
+    maal.forEach((m) => {
+      p3.copy(k.fraBygg(hus, m.mm));
+      const avstand = p3.distanceTo(kamera.position);
+      p3.project(kamera);
+      const synlig = p3.z < 1 && Math.abs(p3.x) < 1 && Math.abs(p3.y) < 1 && avstand < 9;
+      m.e.hidden = !synlig;
+      if (synlig) m.e.style.transform = 'translate(' + Math.round(((p3.x + 1) / 2) * b) + 'px,' + Math.round(((1 - p3.y) / 2) * h) + 'px) translate(-50%, -50%)';
+    });
+  };
   const oppdater = (straks) => {
     const p = k.fraBygg(hus, [x * 1000, y * 1000, plan.etasje.gulv + OYE * 1000]);
     const c = Math.cos(stig);
     kamera.position.copy(p);
     kamera.lookAt(mal.set(p.x + Math.sin(retning) * c, p.y + Math.sin(stig), p.z - Math.cos(retning) * c));
+    kamera.updateMatrixWorld();
+    plasserMaal();
     visRom();
     if (straks) renderer.render(scene, kamera); else k.tegn();
   };
@@ -508,6 +556,13 @@ export default function kobleInne(k) {
     return l;
   });
   fyll.push(new T.HemisphereLight(0xffffff, 0xe6e0d4, 0.55));
+  /* Jevne farger: hvert materiale byttes mot en flat utgave med samme grunnfarge, uten teksturer. */
+  const flate_ = new Map();
+  const jevn = (m) => {
+    if (!m || m.transparent || !m.color) return m;
+    if (!flate_.has(m)) flate_.set(m, new T.MeshLambertMaterial({ color: m.color.clone(), side: m.side }));
+    return flate_.get(m);
+  };
   const kle = () => {
     const vegg = inne.find((o) => o.userData.materiale === 'innervegg');
     if (!innside && vegg) {
@@ -517,13 +572,13 @@ export default function kobleInne(k) {
     deler.forEach((o) => {
       if (o.userData.gruppe === 'ute') return;
       o.visible = true;
-      o.material = innside && o.userData.objekt === hus && o.userData.materiale === 'kledning' ? innside : o.userData.eget;
+      o.material = jevn(innside && o.userData.objekt === hus && o.userData.materiale === 'kledning' ? innside : o.userData.eget);
       o.castShadow = !o.userData.eget.transparent;
     });
     inne.forEach((o) => {
       const tak = String(o.userData.gruppe).startsWith('himling');
       o.visible = true;
-      o.material = tak && himling ? himling : o.userData.eget;
+      o.material = tak && himling ? himling : jevn(o.userData.eget);
       if (tak) { o.castShadow = false; o.receiveShadow = false; }
     });
   };
@@ -553,6 +608,8 @@ export default function kobleInne(k) {
       rot.classList.add('viser--inne');
       topp.hidden = false;
       styr.hidden = false;
+      maalflate.hidden = false;
+      maalNokkel = '';
       valg.hidden = false;
       startknapp.textContent = TEKST.ut;
       if (hjelp) hjelp.textContent = TEKST.hjelp;
@@ -596,6 +653,8 @@ export default function kobleInne(k) {
     rot.classList.remove('viser--inne');
     topp.hidden = true;
     styr.hidden = true;
+    maalflate.hidden = true;
+    deler.forEach((o) => { if (o.userData.eget) o.material = o.userData.eget; });
     valg.hidden = true;
     startknapp.textContent = TEKST.inn;
     if (hjelp) hjelp.textContent = lagret.hjelp;

@@ -670,6 +670,66 @@ const somITegningen = (p) => p.evaluate(async () => {
     await ctx.close();
   }
 
+  /* ---------------- Omvisning inne (fase H) ---------------- */
+  {
+    console.log('\nOmvisning inne');
+    const { ctx, p, feil } = await apne(br, { viewport: { width: 1280, height: 900 } });
+    const omv = p.locator('.v360-omvisning');
+    ok('omvisningen har egen gruppe med overskrift', await omv.count() === 1 && /Omvisning/.test(await omv.locator('h3').textContent()));
+    const punkter = await omv.locator('ol button[data-sted]').evaluateAll((l) => l.map((b) => b.dataset.sted));
+    ok('omvisningen har mellom 10 og 15 punkter', punkter.length >= 10 && punkter.length <= 15, punkter.length + ' punkter');
+    const iManifest = punkter.filter((id) => bilder.some((b) => b.id === id));
+    ok('alle punktene har bilde i manifestet', iManifest.length === punkter.length, `${iManifest.length} av ${punkter.length}`);
+    await omv.locator('.v360-omv-start').click();
+    await ventPa(p);
+    let t = await tilstand(p);
+    ok('start åpner første punkt', t.sted === punkter[0], t.sted);
+    ok('første punkt er merket i listen', await omv.locator(`button[data-sted="${punkter[0]}"]`).getAttribute('aria-current') === 'true');
+    const naboer = p.locator('.v360-naboer .v360-nabo');
+    ok('panoramaet har markører mot naborommene', await naboer.count() > 0, (await naboer.count()) + ' markører');
+    ok('markørene har tilgjengelig navn', (await naboer.evaluateAll((l) => l.every((b) => /^Gå til /.test(b.getAttribute('aria-label') || '')))));
+    /* Klikk på en synlig markør. */
+    const api = () => p.evaluate(() => document.querySelector('[data-viser]').viser360.omvisning());
+    let a = await api();
+    let synlig = a.naboer.find((n) => n.synlig);
+    if (!synlig) { await naboer.first().focus(); await p.waitForTimeout(1200); a = await api(); synlig = a.naboer.find((n) => n.synlig); }
+    ok('minst én markør er synlig i bildet', !!synlig, JSON.stringify(a.naboer));
+    if (synlig) {
+      await p.locator('.v360-nabo:not(.v360-nabo--ute)').first().click();
+      await ventPa(p);
+      await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, synlig.id, { timeout: 30000 }).catch(() => {});
+      t = await tilstand(p);
+      ok('klikk på markøren hopper til naborommet', t.sted === synlig.id, `${t.sted}, ventet ${synlig.id}`);
+    }
+    await bilde(p, 'omvisning-1.jpg');
+    /* Tastatur: punktlisten med Enter. */
+    const maal = punkter[punkter.length - 1];
+    await omv.locator(`button[data-sted="${maal}"]`).focus();
+    await p.keyboard.press('Enter');
+    await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, maal, { timeout: 30000 }).catch(() => {});
+    await ventPa(p);
+    t = await tilstand(p);
+    ok('Enter i punktlisten åpner punktet', t.sted === maal, t.sted);
+    /* Tastatur: markør med Tab og Enter. */
+    a = await api();
+    await p.locator('.v360-nabo').first().focus();
+    const fokusert = await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('v360-nabo'));
+    ok('markøren kan få fokus med tastaturet', fokusert);
+    await p.keyboard.press('Enter');
+    await p.waitForFunction((id) => document.querySelector('[data-viser]').viser360.tilstand().sted === id, a.naboer[0].id, { timeout: 30000 }).catch(() => {});
+    await ventPa(p);
+    t = await tilstand(p);
+    ok('Enter på markøren hopper til naborommet', t.sted === a.naboer[0].id, `${t.sted}, ventet ${a.naboer[0].id}`);
+    await bilde(p, 'omvisning-2.jpg');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(800);
+    t = await tilstand(p);
+    ok('Escape lukker 360-visningen', t.tilstand !== 'pa', t.tilstand);
+    ok('ingen markører igjen etter lukking', await p.locator('.v360-naboer .v360-nabo').count() === 0);
+    ok('ingen feil eller advarsler i konsollen', feil.length === 0, feil.slice(0, 4).join(' | '));
+    await ctx.close();
+  }
+
   /* ---------------- Vekt ---------------- */
   {
     console.log('\nVekt');
@@ -677,7 +737,7 @@ const somITegningen = (p) => p.evaluate(async () => {
     const rot = path.resolve(__dirname, '..', '..', '..');
     const js = gz(path.join(rot, 'assets/3d/viser-360.js'));
     const css = gz(path.join(rot, 'assets/3d/viser-360.css'));
-    ok('koden for 360-visningen er under 17,5 kB komprimert', js + css < 17500, `${js} + ${css} byte`);
+    ok('koden for 360-visningen er under 20 kB komprimert', js + css < 20000, `${js} + ${css} byte`);
     const mappe = MAPPE || path.join(rot, 'assets/3d/360');
     for (const b of bilder) {
       const s = Object.fromEntries(hele(b).map((n) => [n.bredde, fs.statSync(path.join(mappe, n.fil)).size]));

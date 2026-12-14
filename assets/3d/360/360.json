@@ -96,27 +96,27 @@
      "fil": "hus-nedre-a-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 21530,
+     "byte": 21716,
      "kvalitet": 80
     },
     {
      "fil": "hus-nedre-a-stue-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 116512,
+     "byte": 115744,
      "kvalitet": 90
     },
     {
      "fil": "hus-nedre-a-stue-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 457204,
+     "byte": 457006,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1076116,
+     "byte": 1068028,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -135,24 +135,24 @@
     }
    ],
    "test": false,
-   "rendret": "2026-12-13",
+   "rendret": "2026-12-14",
    "kvalitet": "gpu",
-   "straler": 512,
-   "sekunder": 359.2,
+   "straler": 256,
+   "sekunder": 185.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
    "loft_median_trinn": 0.81,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.413,
+    1.415,
     1.0,
-    0.556
+    0.555
    ],
    "som": {
     "sprang": 0.0108,
     "nabokolonner": 0.0157,
-    "andel_storre": 0.778
+    "andel_storre": 0.78
    }
   },
   {
@@ -248,27 +248,27 @@
      "fil": "hus-nedre-b-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 20744,
+     "byte": 21934,
      "kvalitet": 80
     },
     {
      "fil": "hus-nedre-b-stue-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 112502,
+     "byte": 119276,
      "kvalitet": 90
     },
     {
      "fil": "hus-nedre-b-stue-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 418872,
+     "byte": 437358,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1011182,
+     "byte": 1019892,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -287,24 +287,24 @@
     }
    ],
    "test": false,
-   "rendret": "2026-12-13",
+   "rendret": "2026-12-14",
    "kvalitet": "gpu",
-   "straler": 512,
-   "sekunder": 367.1,
+   "straler": 256,
+   "sekunder": 189.1,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
    "loft_median_trinn": 0.8,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.413,
+    1.414,
     1.0,
-    0.555
+    0.556
    ],
    "som": {
-    "sprang": 0.0125,
-    "nabokolonner": 0.0159,
-    "andel_storre": 0.64
+    "sprang": 0.0124,
+    "nabokolonner": 0.0158,
+    "andel_storre": 0.648
    }
   },
   {
@@ -400,27 +400,27 @@
      "fil": "hus-ovre-a-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 21878,
+     "byte": 21738,
      "kvalitet": 80
     },
     {
      "fil": "hus-ovre-a-stue-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 117352,
+     "byte": 117478,
      "kvalitet": 90
     },
     {
      "fil": "hus-ovre-a-stue-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 460872,
+     "byte": 461194,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1035108,
+     "byte": 1041442,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -439,24 +439,24 @@
     }
    ],
    "test": false,
-   "rendret": "2026-12-13",
+   "rendret": "2026-12-14",
    "kvalitet": "gpu",
-   "straler": 512,
-   "sekunder": 375.5,
+   "straler": 256,
+   "sekunder": 193.0,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
-   "loft_median_trinn": 0.77,
+   "loft_median_trinn": 0.78,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.402,
+    1.401,
     1.0,
-    0.554
+    0.551
    ],
    "som": {
-    "sprang": 0.0107,
-    "nabokolonner": 0.0161,
-    "andel_storre": 0.781
+    "sprang": 0.0109,
+    "nabokolonner": 0.0159,
+    "andel_storre": 0.771
    }
   },
   {
@@ -552,27 +552,27 @@
      "fil": "hus-ovre-b-stue-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 21186,
+     "byte": 21264,
      "kvalitet": 80
     },
     {
      "fil": "hus-ovre-b-stue-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 114988,
+     "byte": 113752,
      "kvalitet": 90
     },
     {
      "fil": "hus-ovre-b-stue-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 445084,
+     "byte": 428888,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 999726,
+     "byte": 1003028,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -591,24 +591,24 @@
     }
    ],
    "test": false,
-   "rendret": "2026-12-13",
+   "rendret": "2026-12-14",
    "kvalitet": "gpu",
-   "straler": 512,
-   "sekunder": 375.0,
+   "straler": 256,
+   "sekunder": 189.8,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.8,
    "loft_median_trinn": 0.73,
    "hvitbalanse": 0.8,
    "lysfarge_inne": [
-    1.413,
+    1.414,
     1.0,
     0.544
    ],
    "som": {
-    "sprang": 0.0578,
-    "nabokolonner": 0.016,
-    "andel_storre": 0.029
+    "sprang": 0.0569,
+    "nabokolonner": 0.0159,
+    "andel_storre": 0.03
    }
   },
   {
@@ -831,6 +831,786 @@
     "sprang": 0.0877,
     "nabokolonner": 0.0805,
     "andel_storre": 0.414
+   }
+  },
+  {
+   "id": "hus-nedre-a-bad",
+   "navn": "Bolig A, badet i 2. etasje",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -5.402,
+    1.958,
+    28.036
+   ],
+   "midt_retning": 332.395,
+   "start_retning": 0.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-bad-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 13928,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-bad-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 80350,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-bad-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 331632,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 922654,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-bad-8192-0-0.webp",
+       "hus-nedre-a-bad-8192-0-1.webp",
+       "hus-nedre-a-bad-8192-0-2.webp",
+       "hus-nedre-a-bad-8192-0-3.webp",
+       "hus-nedre-a-bad-8192-1-0.webp",
+       "hus-nedre-a-bad-8192-1-1.webp",
+       "hus-nedre-a-bad-8192-1-2.webp",
+       "hus-nedre-a-bad-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 167.9,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.9,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.418,
+    1.0,
+    0.578
+   ],
+   "som": {
+    "sprang": 0.0158,
+    "nabokolonner": 0.0178,
+    "andel_storre": 0.743
+   }
+  },
+  {
+   "id": "hus-nedre-a-bad-1",
+   "navn": "Bolig A, badet i 1. etasje",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -5.702,
+    -0.842,
+    25.15
+   ],
+   "midt_retning": 242.395,
+   "start_retning": 180.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-bad-1-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 10922,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-bad-1-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 66450,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-bad-1-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 272794,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 765088,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-bad-1-8192-0-0.webp",
+       "hus-nedre-a-bad-1-8192-0-1.webp",
+       "hus-nedre-a-bad-1-8192-0-2.webp",
+       "hus-nedre-a-bad-1-8192-0-3.webp",
+       "hus-nedre-a-bad-1-8192-1-0.webp",
+       "hus-nedre-a-bad-1-8192-1-1.webp",
+       "hus-nedre-a-bad-1-8192-1-2.webp",
+       "hus-nedre-a-bad-1-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 162.5,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.5,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.416,
+    1.0,
+    0.577
+   ],
+   "som": {
+    "sprang": 0.0141,
+    "nabokolonner": 0.0162,
+    "andel_storre": 0.79
+   }
+  },
+  {
+   "id": "hus-nedre-a-gang",
+   "navn": "Bolig A, gangen og trappa",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -8.102,
+    -0.842,
+    25.15
+   ],
+   "midt_retning": 242.395,
+   "start_retning": 180.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-gang-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 12268,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-gang-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 66306,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-gang-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 255668,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 658824,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-gang-8192-0-0.webp",
+       "hus-nedre-a-gang-8192-0-1.webp",
+       "hus-nedre-a-gang-8192-0-2.webp",
+       "hus-nedre-a-gang-8192-0-3.webp",
+       "hus-nedre-a-gang-8192-1-0.webp",
+       "hus-nedre-a-gang-8192-1-1.webp",
+       "hus-nedre-a-gang-8192-1-2.webp",
+       "hus-nedre-a-gang-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 162.5,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.5,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.335,
+    1.0,
+    0.551
+   ],
+   "som": {
+    "sprang": 0.0069,
+    "nabokolonner": 0.0093,
+    "andel_storre": 0.809
+   }
+  },
+  {
+   "id": "hus-nedre-a-kjokken",
+   "navn": "Bolig A, kjøkkenet",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -8.552,
+    1.858,
+    28.036
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-kjokken-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 17416,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-kjokken-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 89988,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-kjokken-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 331048,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 798986,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-kjokken-8192-0-0.webp",
+       "hus-nedre-a-kjokken-8192-0-1.webp",
+       "hus-nedre-a-kjokken-8192-0-2.webp",
+       "hus-nedre-a-kjokken-8192-0-3.webp",
+       "hus-nedre-a-kjokken-8192-1-0.webp",
+       "hus-nedre-a-kjokken-8192-1-1.webp",
+       "hus-nedre-a-kjokken-8192-1-2.webp",
+       "hus-nedre-a-kjokken-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 176.2,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 1.49,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.454,
+    1.0,
+    0.536
+   ],
+   "som": {
+    "sprang": 0.0128,
+    "nabokolonner": 0.0119,
+    "andel_storre": 0.412
+   }
+  },
+  {
+   "id": "hus-nedre-a-soverom",
+   "navn": "Bolig A, soverommet i 2. etasje",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -5.802,
+    -0.842,
+    28.036
+   ],
+   "midt_retning": 242.395,
+   "start_retning": 180.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-soverom-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 14376,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-soverom-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 87350,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-soverom-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 360444,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 994192,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-soverom-8192-0-0.webp",
+       "hus-nedre-a-soverom-8192-0-1.webp",
+       "hus-nedre-a-soverom-8192-0-2.webp",
+       "hus-nedre-a-soverom-8192-0-3.webp",
+       "hus-nedre-a-soverom-8192-1-0.webp",
+       "hus-nedre-a-soverom-8192-1-1.webp",
+       "hus-nedre-a-soverom-8192-1-2.webp",
+       "hus-nedre-a-soverom-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 181.4,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.1,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.243,
+    1.0,
+    0.661
+   ],
+   "som": {
+    "sprang": 0.0184,
+    "nabokolonner": 0.0146,
+    "andel_storre": 0.292
+   }
+  },
+  {
+   "id": "hus-nedre-a-soverom-1",
+   "navn": "Bolig A, soverom 1",
+   "gruppe": "Nedre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    -10.002,
+    -2.142,
+    25.15
+   ],
+   "midt_retning": 287.395,
+   "start_retning": 270.0,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-nedre-a-soverom-1-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 9926,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-nedre-a-soverom-1-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 62476,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-nedre-a-soverom-1-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 277826,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 777734,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-nedre-a-soverom-1-8192-0-0.webp",
+       "hus-nedre-a-soverom-1-8192-0-1.webp",
+       "hus-nedre-a-soverom-1-8192-0-2.webp",
+       "hus-nedre-a-soverom-1-8192-0-3.webp",
+       "hus-nedre-a-soverom-1-8192-1-0.webp",
+       "hus-nedre-a-soverom-1-8192-1-1.webp",
+       "hus-nedre-a-soverom-1-8192-1-2.webp",
+       "hus-nedre-a-soverom-1-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 183.8,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.06,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.27,
+    1.0,
+    0.523
+   ],
+   "som": {
+    "sprang": 0.0053,
+    "nabokolonner": 0.0095,
+    "andel_storre": 0.902
+   }
+  },
+  {
+   "id": "hus-ovre-b-gang",
+   "navn": "Bolig B, gangen og trappa",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    10.949,
+    0.857,
+    26.15
+   ],
+   "midt_retning": 349.104,
+   "start_retning": 33.419,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-gang-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 13458,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-gang-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 72410,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-gang-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 271118,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 697206,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-gang-8192-0-0.webp",
+       "hus-ovre-b-gang-8192-0-1.webp",
+       "hus-ovre-b-gang-8192-0-2.webp",
+       "hus-ovre-b-gang-8192-0-3.webp",
+       "hus-ovre-b-gang-8192-1-0.webp",
+       "hus-ovre-b-gang-8192-1-1.webp",
+       "hus-ovre-b-gang-8192-1-2.webp",
+       "hus-ovre-b-gang-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 169.0,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.5,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.408,
+    1.0,
+    0.508
+   ],
+   "som": {
+    "sprang": 0.0078,
+    "nabokolonner": 0.009,
+    "andel_storre": 0.742
+   }
+  },
+  {
+   "id": "hus-ovre-b-kjokken",
+   "navn": "Bolig B, kjøkkenet",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    9.087,
+    -1.149,
+    29.036
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-kjokken-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 17314,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-kjokken-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 91346,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-kjokken-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 331794,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 798494,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-kjokken-8192-0-0.webp",
+       "hus-ovre-b-kjokken-8192-0-1.webp",
+       "hus-ovre-b-kjokken-8192-0-2.webp",
+       "hus-ovre-b-kjokken-8192-0-3.webp",
+       "hus-ovre-b-kjokken-8192-1-0.webp",
+       "hus-ovre-b-kjokken-8192-1-1.webp",
+       "hus-ovre-b-kjokken-8192-1-2.webp",
+       "hus-ovre-b-kjokken-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 180.3,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 1.37,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.46,
+    1.0,
+    0.52
+   ],
+   "som": {
+    "sprang": 0.0119,
+    "nabokolonner": 0.0119,
+    "andel_storre": 0.496
+   }
+  },
+  {
+   "id": "hus-ovre-b-soverom",
+   "navn": "Bolig B, soverommet i 2. etasje",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    12.868,
+    -0.411,
+    29.036
+   ],
+   "midt_retning": 349.104,
+   "start_retning": 33.419,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-soverom-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 14282,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-soverom-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 87334,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-soverom-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 377128,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 942082,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-soverom-8192-0-0.webp",
+       "hus-ovre-b-soverom-8192-0-1.webp",
+       "hus-ovre-b-soverom-8192-0-2.webp",
+       "hus-ovre-b-soverom-8192-0-3.webp",
+       "hus-ovre-b-soverom-8192-1-0.webp",
+       "hus-ovre-b-soverom-8192-1-1.webp",
+       "hus-ovre-b-soverom-8192-1-2.webp",
+       "hus-ovre-b-soverom-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 196.8,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 3.44,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.246,
+    1.0,
+    0.658
+   ],
+   "som": {
+    "sprang": 0.0301,
+    "nabokolonner": 0.0141,
+    "andel_storre": 0.14
+   }
+  },
+  {
+   "id": "hus-ovre-b-soverom-2",
+   "navn": "Bolig B, soverom 2",
+   "gruppe": "Øvre hus",
+   "utsiktspunkt": null,
+   "inne": true,
+   "pos": [
+    8.758,
+    0.985,
+    26.15
+   ],
+   "midt_retning": 304.114,
+   "start_retning": 303.438,
+   "start_helning": 0.0,
+   "nivaer": [
+    {
+     "fil": "hus-ovre-b-soverom-2-1024.webp",
+     "bredde": 1024,
+     "hoyde": 512,
+     "byte": 13008,
+     "kvalitet": 80
+    },
+    {
+     "fil": "hus-ovre-b-soverom-2-2048.webp",
+     "bredde": 2048,
+     "hoyde": 1024,
+     "byte": 73836,
+     "kvalitet": 90
+    },
+    {
+     "fil": "hus-ovre-b-soverom-2-4096.webp",
+     "bredde": 4096,
+     "hoyde": 2048,
+     "byte": 323324,
+     "kvalitet": 92
+    },
+    {
+     "bredde": 8192,
+     "hoyde": 4096,
+     "byte": 829370,
+     "kvalitet": 90,
+     "fliser": {
+      "kolonner": 4,
+      "rader": 2,
+      "filer": [
+       "hus-ovre-b-soverom-2-8192-0-0.webp",
+       "hus-ovre-b-soverom-2-8192-0-1.webp",
+       "hus-ovre-b-soverom-2-8192-0-2.webp",
+       "hus-ovre-b-soverom-2-8192-0-3.webp",
+       "hus-ovre-b-soverom-2-8192-1-0.webp",
+       "hus-ovre-b-soverom-2-8192-1-1.webp",
+       "hus-ovre-b-soverom-2-8192-1-2.webp",
+       "hus-ovre-b-soverom-2-8192-1-3.webp"
+      ]
+     }
+    }
+   ],
+   "test": false,
+   "rendret": "2026-12-14",
+   "kvalitet": "gpu",
+   "straler": 256,
+   "sekunder": 183.6,
+   "strimler": 1,
+   "eksponering": -2.3,
+   "utjevning": 0.8,
+   "loft_median_trinn": 2.95,
+   "hvitbalanse": 0.8,
+   "lysfarge_inne": [
+    1.506,
+    1.0,
+    0.447
+   ],
+   "som": {
+    "sprang": 0.0093,
+    "nabokolonner": 0.0109,
+    "andel_storre": 0.601
    }
   }
  ]

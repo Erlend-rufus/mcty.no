@@ -402,6 +402,11 @@ main.side { padding: 3.5rem 0 4.5rem; }
 .viser-inne-rom { margin: 0; min-height: 1.6em; font-size: 0.85rem; font-weight: 600; color: var(--lys); background: rgba(11,10,9,0.72); padding: 0.4rem 0.7rem; max-width: none; }
 .viser-inne-rom:empty { display: none; }
 .viser-inne-topp .viser-valg, .viser-inne-styr .viser-valg { pointer-events: auto; background: rgba(11,10,9,0.72); color: var(--lys); border-color: rgba(242,240,234,0.35); }
+.viser-inne-maal { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.viser-inne-maal[hidden] { display: none; }
+.viser-inne-maalmerke { position: absolute; left: 0; top: 0; margin: 0; transform: translate(-50%, -50%); font-size: 0.72rem; line-height: 1.3; text-align: center; white-space: nowrap; color: var(--lys); background: rgba(11,10,9,0.68); padding: 0.15rem 0.45rem; max-width: none; }
+.viser-inne-maalmerke span { display: block; }
+.viser-inne-maalmerke[hidden] { display: none; }
 .viser-inne-topp .viser-valg:hover, .viser-inne-styr .viser-valg:hover { border-color: var(--sand); }
 .viser-inne-styr { position: absolute; left: 50%; bottom: 0.8rem; transform: translateX(-50%); z-index: 2; display: flex; gap: 0.4rem; }
 .viser-inne-styr .viser-valg { min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; line-height: 1; letter-spacing: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
