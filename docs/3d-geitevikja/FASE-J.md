@@ -216,3 +216,14 @@ i fire lister.
 Svakt: de nye bildene er rendret med samme soltidspunkt som resten. Bolig A i øvre hus og
 bolig B i nedre hus er speilvendte utgaver av samme plan, så bildene ligner mye på dem som
 fantes. Listen i omvisningen er blitt lang på mobil (28 punkter).
+
+## 8. Opprydding etter før/etter-glideren
+
+Den gamle glideren på forsiden ble tatt ut tidligere, men stilene og bildene lå igjen. Fjernet:
+
+- `.sammenlign`-reglene og skriptet for glideren i `index.html`
+- `.sammenlign`, `.case-hero .bilde` og `.g-bilde.ekte` i `css/site.css`
+- `assets/for.jpg` og `assets/etter.jpg`
+
+Kontrollert med grep at ingen HTML bruker klassene og at ingenting annet viser til bildene.
+Helsideskjermbilder av forsiden, prosjektoversikten og «Vi kjøper» er like før og etter.

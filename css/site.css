@@ -118,22 +118,6 @@
   .sek-hode .alle { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--sand); white-space: nowrap; }
   .sek-hode .alle:hover { text-decoration: underline; }
 
-  .sammenlign { position: relative; overflow: hidden; border: 1px solid var(--linje); }
-  .sammenlign .foto { min-height: 460px; }
-  @media (max-width: 700px) { .sammenlign .foto { min-height: 320px; } }
-  .sammenlign .lag-for { position: absolute; inset: 0; width: var(--pos, 50%); overflow: hidden; border-right: 2px solid var(--lys); }
-  .sammenlign .lag-for .foto { position: absolute; inset: 0; width: 100%; min-height: 100%; }
-  .sammenlign input[type="range"] {
-    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-    opacity: 0; cursor: ew-resize;
-  }
-  .sammenlign input[type="range"]:focus-visible ~ .handtak { outline: 3px solid var(--sand); outline-offset: 2px; }
-  .sammenlign .handtak {
-    position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, -50%);
-    width: 44px; height: 44px; border-radius: 50%; background: var(--lys); border: 1px solid #211F1C;
-    display: flex; align-items: center; justify-content: center; pointer-events: none;
-    font-size: 0.85rem; color: #211F1C;
-  }
   .case-fakta { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 1.1rem; }
   .badge {
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -263,7 +247,6 @@
   @media (max-width: 820px) { nav.hoved .lenke { display: none; } }
 
   .case-hero { position: relative; min-height: 62vh; display: flex; align-items: flex-end; overflow: hidden; }
-  .case-hero .bilde { position: absolute; inset: 0; background: url('../etter.jpg') center/cover no-repeat; }
   .case-hero .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,9,0.35) 0%, rgba(11,10,9,0.15) 40%, rgba(11,10,9,0.88) 88%, #0B0A09 100%); }
   .case-hero .innhold { position: relative; z-index: 1; padding-bottom: 3rem; width: 100%; }
   .brodsmule { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--note); margin-bottom: 0.8rem; }
@@ -287,14 +270,6 @@
   .sek-hode { margin-bottom: 2.2rem; }
   .sek-hode h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
 
-  .sammenlign { position: relative; overflow: hidden; border: 1px solid var(--linje); }
-  .sammenlign .foto { min-height: 500px; position: relative; display: flex; align-items: flex-end; background-size: cover; background-position: center; }
-  @media (max-width: 700px) { .sammenlign .foto { min-height: 340px; } }
-  .sammenlign .lag-for { position: absolute; inset: 0; width: var(--pos, 50%); overflow: hidden; border-right: 2px solid var(--lys); }
-  .sammenlign .lag-for .foto { position: absolute; inset: 0; width: 100%; min-height: 100%; }
-  .sammenlign input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-  .sammenlign input[type="range"]:focus-visible ~ .handtak { outline: 3px solid var(--sand); outline-offset: 2px; }
-  .sammenlign .handtak { position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: var(--lys); border: 1px solid #211F1C; display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 0.85rem; color: #211F1C; }
   .merk { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(33,31,28,0.78); background: rgba(242,240,234,0.85); padding: 0.35rem 0.7rem; margin: 0.8rem; }
 
   .akter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
@@ -312,7 +287,6 @@
   .video-knapp:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
   .galleri { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.6rem; }
   .g-bilde { border: 1px solid var(--linje); background: linear-gradient(160deg, #2A251E, #1C1916); display: flex; align-items: flex-end; min-height: 220px; }
-  .g-bilde.ekte { background: url('../etter.jpg') center/cover no-repeat; }
   .g-bilde .merk { color: var(--note); background: rgba(11,10,9,0.6); }
 
   .kart { border: 1px solid var(--linje); background: var(--kort); min-height: 260px; display: flex; align-items: center; justify-content: center; }

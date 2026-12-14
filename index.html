@@ -143,22 +143,6 @@
   .sek-hode .alle { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--sand); white-space: nowrap; }
   .sek-hode .alle:hover { text-decoration: underline; }
 
-  .sammenlign { position: relative; overflow: hidden; border: 1px solid var(--linje); }
-  .sammenlign .foto { min-height: 460px; }
-  @media (max-width: 700px) { .sammenlign .foto { min-height: 320px; } }
-  .sammenlign .lag-for { position: absolute; inset: 0; width: var(--pos, 50%); overflow: hidden; border-right: 2px solid var(--lys); }
-  .sammenlign .lag-for .foto { position: absolute; inset: 0; width: 100%; min-height: 100%; }
-  .sammenlign input[type="range"] {
-    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-    opacity: 0; cursor: ew-resize;
-  }
-  .sammenlign input[type="range"]:focus-visible ~ .handtak { outline: 3px solid var(--sand); outline-offset: 2px; }
-  .sammenlign .handtak {
-    position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, -50%);
-    width: 44px; height: 44px; border-radius: 50%; background: var(--lys); border: 1px solid #211F1C;
-    display: flex; align-items: center; justify-content: center; pointer-events: none;
-    font-size: 0.85rem; color: #211F1C;
-  }
   .case-fakta { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 1.1rem; }
   .badge {
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -593,12 +577,6 @@
       else { vid.pause(); knapp.innerHTML = '&#9654;'; knapp.setAttribute('aria-label', 'Spill av filmen'); }
     });
   }
-  document.querySelectorAll('.sammenlign').forEach(function (el) {
-    var input = el.querySelector('input[type="range"]');
-    input.addEventListener('input', function () {
-      el.style.setProperty('--pos', input.value + '%');
-    });
-  });
 </script>
 </body>
 </html>
