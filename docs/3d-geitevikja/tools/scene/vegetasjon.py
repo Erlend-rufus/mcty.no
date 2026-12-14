@@ -86,8 +86,8 @@ def lag_gress(rng):
     uv = m.ny("ShaderNodeTexCoord").outputs["UV"]
     langs = m.xyz(uv)[1]
     oi = m.ny("ShaderNodeObjectInfo")
-    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(96, 106, 52)), (0.4, srgb(128, 120, 62)), (0.75, srgb(152, 130, 74)), (1.0, srgb(166, 140, 84))])
-    tipp = m.bland(0.5, gronn, srgb(178, 152, 98))
+    gronn = m.rampe(oi.outputs["Random"], [(0.0, srgb(66, 104, 44)), (0.4, srgb(88, 122, 50)), (0.75, srgb(112, 134, 58)), (1.0, srgb(140, 142, 72))])
+    tipp = m.bland(0.5, gronn, srgb(150, 158, 88))
     c = m.bland(m.trapp(0.25, 1.0, langs), gronn, tipp)
     c = m.bland(m.trapp(0.3, 0.0, langs), c, srgb(58, 52, 30))
     c = m.vmath("SCALE", c, skala=T.MATTE_LYSHET)
@@ -183,10 +183,14 @@ def hent_steiner(res):
 
 # ------------------------------------------------------------------ trær og kratt fra laserdataene
 
+LOV_ANDEL = 0.52        # fase G: grunnandel løvtre blant trær der typen er usikker (var 0,20)
+LOV_MAKS_M = 17.0       # høyere trær enn dette blir ikke løvtre (var 14 m)
+
+
 def velg_art(typ, h, r, tett, kurv, kote, naer_hus, u):
     """Treslag for ett tre. typ: 0 usikker, 1 bartre, 2 løvtre. tett: antall trær innen 7 m. u: tilfeldig tall 0 til 1.
-    Blandingen er den vanlige ytterst på Vestlandet: furu dominerer, bjørk og annet løv i le og nær hus,
-    gran (ofte plantet sitkagran) i tette, høye holt."""
+    Fase G: stedet har mye løvtrær (bjørk, or, rogn) blandet med furu og noe gran. Der målingen ikke skiller
+    løv fra bar, er løvtre derfor det vanligste. Målte bartrær og løvtrær beholder typen sin."""
     slank = h / max(2 * r, 0.5)
     if typ == 2:
         return "bjork" if h >= 3.5 else "kratt"
@@ -195,7 +199,7 @@ def velg_art(typ, h, r, tett, kurv, kote, naer_hus, u):
             return "gran"
         return "gran" if u < 0.25 else "furu"
     p_gran = 0.06 + (0.55 if (h > 17 and tett >= 3) else 0.0) + (0.12 if slank > 2.2 else 0.0)
-    p_bjork = 0.20 + (0.18 if kurv > 0.03 else 0.0) + (0.15 if naer_hus else 0.0) - (0.12 if (kurv < -0.03 or kote < 6) else 0.0)
+    p_bjork = LOV_ANDEL + (0.18 if kurv > 0.03 else 0.0) + (0.15 if naer_hus else 0.0) - (0.12 if (kurv < -0.03 or kote < 6) else 0.0)
     if r > 0.5 * h:                       # bred, lav krone: ikke gran
         p_gran = 0.0
     if h < 3.5:
@@ -242,7 +246,7 @@ def plasser_traer(felt, arter, nabobygg):
         h = max(K["y_topp"][i] - bakke[i], 1.5)
         r = max(K["radius"][i] * 0.9, 0.4)
         art = velg_art(int(K["type"][i]), h, r, tett[i], kurv[i], bakke[i], nabo_avst[i] < 18.0, u)
-        if art == "bjork" and h > 14:
+        if art == "bjork" and h > LOV_MAKS_M:
             art = "furu"
         q = np.clip(r / (kr(art) * h), *grenser[art])
         mal = arter[art][int(v1 * len(arter[art])) % len(arter[art])]
@@ -265,11 +269,12 @@ def plasser_traer(felt, arter, nabobygg):
         u, v1, v2, v3, v4 = rng.random(5)
         if cs[i] or cb[i] < 0.6 or u > min(1.0, 0.35 + C["dekning"][i]):
             continue
-        if v1 < 0.55:
+        # fase G: mer løvkratt og småbjørk, mindre einer
+        if v1 < 0.52:
             art = "kratt"
-        elif v1 < 0.55 + (0.3 if ck[i] < 0 else 0.15):
+        elif v1 < 0.52 + (0.12 if ck[i] < 0 else 0.06):
             art = "einer"
-        elif v1 < 0.9:
+        elif v1 < 0.93:
             art = "bjork"
         else:
             art = "furu"
@@ -292,9 +297,9 @@ def plasser_traer(felt, arter, nabobygg):
 LAG = [
     # navn, samling, vekt per materiale (berg, lyng, gress, mose), tetthet per m2 nær kamera, høyde min og maks, bredde i forhold til høyde,
     # rekkevidde i meter, senkning i meter
-    dict(navn="lyng", saml="bib-lyng", vekt=(0.0, 1.0, 0.08, 0.35), tetthet=6.5, hoyde=(0.22, 0.48), bredde=1.0, rekkevidde=320.0, senk=0.05, vokser=3.2),
-    dict(navn="gress", saml="bib-gress", vekt=(0.0, 0.3, 1.0, 0.3), tetthet=20.0, hoyde=(0.14, 0.52), bredde=1.0, rekkevidde=170.0, senk=0.02, vokser=2.6, flekker=0.19),
-    dict(navn="einer", saml="bib-einer", vekt=(0.0, 1.0, 0.15, 0.2), tetthet=0.035, hoyde=(0.35, 1.5), bredde=1.2, rekkevidde=400.0, senk=0.05, vokser=1.0),
+    dict(navn="lyng", saml="bib-lyng", vekt=(0.0, 1.0, 0.03, 0.3), tetthet=6.5, hoyde=(0.22, 0.48), bredde=1.0, rekkevidde=320.0, senk=0.05, vokser=3.2),
+    dict(navn="gress", saml="bib-gress", vekt=(0.0, 0.3, 1.0, 0.3), tetthet=24.0, hoyde=(0.14, 0.52), bredde=1.0, rekkevidde=170.0, senk=0.02, vokser=2.6, flekker=0.19),
+    dict(navn="einer", saml="bib-einer", vekt=(0.0, 1.0, 0.06, 0.2), tetthet=0.03, hoyde=(0.35, 1.5), bredde=1.2, rekkevidde=400.0, senk=0.05, vokser=1.0),
     dict(navn="stein", saml="bib-stein", vekt=(0.45, 0.35, 0.3, 0.2), tetthet=0.11, hoyde=(0.1, 0.85), bredde=1.0, rekkevidde=250.0, senk=0.03, vokser=1.0),
 ]
 NAER_M = 22.0           # innenfor denne avstanden fra kameraet er tettheten full

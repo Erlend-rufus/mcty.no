@@ -174,15 +174,15 @@ def kontroll(a):
             ark.paste(Image.open(gammel).convert("RGB").resize((B, H), Image.LANCZOS), (0, 0))
         ark.paste(merket(ny), (B + SKILLE, 0))
         d = ImageDraw.Draw(ark)
-        if id_ == POSTER_ID:
+        if id_ == POSTER_ID and not a.for_tekst:
             venstre = "Før: assets/3d/geitevikja-poster.jpg, skjermbilde av 3D-visningen. Illustrasjon"
         elif os.path.exists(gammel):
-            venstre = f"Før: assets/3d/stills/{id_}.jpg fra grenen claude/realisme-samlet. Illustrasjon"
+            venstre = a.for_tekst.replace("{id}", id_) if a.for_tekst else f"Før: assets/3d/stills/{id_}.jpg fra grenen claude/realisme-samlet. Illustrasjon"
         else:
             venstre = "Nytt bilde i fase E. Det fantes ikke noe tilsvarende før."
         d.text((10, H + 10), venstre, fill=(242, 240, 234), font=f)
         d.text((B + SKILLE + 10, H + 10), tekster.get(id_, "Etter: rendret fra den målte scenen. Illustrasjon"), fill=(242, 240, 234), font=f)
-        ut = os.path.join(KONTROLL, f"faseE-for-etter-{id_}.jpg")
+        ut = os.path.join(KONTROLL, f"fase{a.fase}-for-etter-{id_}.jpg")
         q = lagre_jpeg(ark, ut, KONTROLL_TAK, start=86, slutt=40)
         print(f"{os.path.relpath(ut, ROT)}: {os.path.getsize(ut) / 1024:.0f} kB, kvalitet {q}")
 
@@ -251,6 +251,8 @@ def main():
     s.add_argument("--inn", required=True)
     s.add_argument("--for", dest="for_", required=True, help="mappe med stillbildene slik de var før")
     s.add_argument("--tekster", help="json med bildetekst per id")
+    s.add_argument("--fase", default="E", help="bokstaven i filnavnet, f.eks. G gir faseG-for-etter-<id>.jpg")
+    s.add_argument("--for-tekst", dest="for_tekst", help="teksten under det gamle bildet, {id} byttes med bilde-id")
     s.set_defaults(f=kontroll)
     s = sub.add_parser("flimmer")
     s.add_argument("--inn", required=True)

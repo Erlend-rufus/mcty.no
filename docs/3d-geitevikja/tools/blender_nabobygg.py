@@ -32,7 +32,7 @@ from mathutils import Vector
 # Tall fra assets/3d/bibliotek/materialer/materialer.json
 KLEDNING_FLIS_M, KLEDNING_TONE = 1.184, (0.938, 0.8, 0.67)
 TAK_FLIS_M, TAK_TONE = 2.0, (0.18, 0.18, 0.18)
-TAKFARGE = (0.0595, 0.0685, 0.0802)       # #454A50 i lineært lys, som i bygg_nabobygg.py
+TAKFARGE = (0.0423, 0.0482, 0.0561)       # #3A3E43 i lineært lys, som i bygg_nabobygg.py
 VINDUFARGE = (0.041, 0.056, 0.069)        # #39434A, som i bygg_nabobygg.py
 KARMFARGE = (0.509, 0.491, 0.445)         # #BDBAB2
 # Aldring av de malte veggene. Antatt, ikke målt: laserdataene har ingen farge. Tallene er styrker fra 0 til 1.
