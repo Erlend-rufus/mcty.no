@@ -10,9 +10,16 @@ viser = s[s.index('  <section class="viser"'):]
 viser = viser[:viser.index('</section>') + len('</section>')]
 viser_script = '<script type="module" src="/assets/3d/viser.js"></script>' + '\n<script type="module" src="/assets/3d/viser-kommentar.js"></script>' + '\n<script type="module" src="/assets/3d/viser-ar.js"></script>'
 
-def side(tittel, beskrivelse, kropp, skript=''):
+def side(tittel, beskrivelse, kropp, skript='', sti='/prosjekter/geitevikja/'):
+    # Hodet kopieres fra inngangssiden. Tittel, beskrivelse, canonical og Open Graph
+    # skrives om slik at hver underside peker på sin egen adresse.
+    url = f'https://mcty.no{sti}'
     h = re.sub(r'<title>.*?</title>', f'<title>{tittel} | MCTY</title>', hode)
     h = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{beskrivelse}">', h)
+    h = re.sub(r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{url}">', h)
+    h = re.sub(r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{url}">', h)
+    h = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{tittel} | MCTY">', h)
+    h = re.sub(r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{beskrivelse}">', h)
     return h + '<main class="side">\n<div class="wrap">\n' + kropp + '</div>\n</main>\n' + fot + '\n' + skript + '\n</body>\n</html>\n'
 
 def skjema(navn, pre, felt, knapp, tittel_id):
@@ -163,7 +170,7 @@ bolig = '''  <div class="side-hode">
 
 ''' + andre_vei('/prosjekter/geitevikja/grunneier/', 'Har du en tomt eller bolig å selge')
 (rot / 'prosjekter/geitevikja/bolig').mkdir(exist_ok=True)
-(rot / 'prosjekter/geitevikja/bolig/index.html').write_text(side('Bolig i Geitevikja', 'Bolig i Geitevikja i Øygarden: planløsning etasje for etasje i en målriktig 3D-modell, og skjema for å melde interesse.', bolig, viser_script))
+(rot / 'prosjekter/geitevikja/bolig/index.html').write_text(side('Bolig i Geitevikja', 'Bolig i Geitevikja i Øygarden: planløsning etasje for etasje i en målriktig 3D-modell, og skjema for å melde interesse.', bolig, viser_script, '/prosjekter/geitevikja/bolig/'))
 
 # ---------- Grunneier ----------
 grunn = '''  <div class="side-hode">
@@ -208,5 +215,5 @@ grunn = '''  <div class="side-hode">
 
 ''' + andre_vei('/prosjekter/geitevikja/bolig/', 'Ser du etter bolig')
 (rot / 'prosjekter/geitevikja/grunneier').mkdir(exist_ok=True)
-(rot / 'prosjekter/geitevikja/grunneier/index.html').write_text(side('Geitevikja for grunneier', 'Slik er den skrå tomta i Geitevikja løst med to platåer og støttemurer, og hvordan MCTY samarbeider med grunneiere.', grunn))
+(rot / 'prosjekter/geitevikja/grunneier/index.html').write_text(side('Geitevikja for grunneier', 'Slik er den skrå tomta i Geitevikja løst med to platåer og støttemurer, og hvordan MCTY samarbeider med grunneiere.', grunn, sti='/prosjekter/geitevikja/grunneier/'))
 print('ok')

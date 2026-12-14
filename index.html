@@ -8,6 +8,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <title>MCTY | Vi kjøper, utvikler og leier ut eiendom</title>
+<meta name="description" content="MCTY kjøper tomter og boliger i hele Norge, utvikler dem og selger eller leier ut. Selg tomt eller bolig direkte til oss.">
+<link rel="canonical" href="https://mcty.no/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCTY">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="MCTY | Vi kjøper, utvikler og leier ut eiendom">
+<meta property="og:description" content="MCTY kjøper tomter og boliger i hele Norge, utvikler dem og selger eller leier ut. Selg tomt eller bolig direkte til oss.">
+<meta property="og:url" content="https://mcty.no/">
+<meta property="og:image" content="https://mcty.no/assets/og/mcty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MCTY-logo med plantegning">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -227,13 +240,27 @@
   footer.site a { text-decoration: none; }
   footer.site a:hover { text-decoration: underline; color: var(--sand); }
   footer.site .jur { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #1E1B18; font-size: 0.78rem; color: #7E786C; }
+
+/* Ett hovedprosjekt i stedet for et rutenett av kort. */
+  .prosjekt-hoved { display: grid; grid-template-columns: 3fr 2fr; background: var(--kort); border: 1px solid var(--linje); color: inherit; text-decoration: none; margin-top: 2.5rem; }
+  .prosjekt-hoved:hover { border-color: var(--sand-mork); }
+  .prosjekt-hoved:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+  .prosjekt-hoved img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+  .prosjekt-hoved-tekst { padding: 1.8rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+  .prosjekt-hoved-tekst .badge { align-self: flex-start; margin-bottom: 0.4rem; }
+  .prosjekt-hoved-tekst h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.15; }
+  .prosjekt-hoved-lenke { color: var(--sand); margin-top: 0.6rem; }
+  @media (max-width: 780px) { .prosjekt-hoved { grid-template-columns: 1fr; } }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"MCTY","legalName":"MCTY Eiendom AS","url":"https://mcty.no","email":"anders@mcty.no","taxID":"935896134","address":{"@type":"PostalAddress","streetAddress":"Austevågen 41","postalCode":"5354","addressLocality":"Straume","addressCountry":"NO"},"sameAs":["https://www.instagram.com/mctyeiendom/"]}
+</script>
 </head>
 <body>
 
 <div class="wrap">
   <header class="site">
-    <a class="logo" href="#" aria-label="MCTY Eiendom, til forsiden">
+    <a class="logo" href="/" aria-label="MCTY Eiendom, til forsiden">
       <svg viewBox="0 0 680 420" role="img" aria-label="MCTY-logo med plantegning">
   <defs>
     <linearGradient id="gull-hd" x1="0" y1="0" x2="1" y2="1">
@@ -348,48 +375,21 @@
     <div class="sek-hode">
       <div>
         <span class="eyebrow">Prosjekter</span>
-        <h2 class="serif">Før og etter. Ikke bare etter.</h2>
+        <h2 class="serif">Pågående prosjekt</h2>
       </div>
       <a class="alle" href="/prosjekter/">Alle prosjekter →</a>
     </div>
 
-    <div class="sammenlign" style="--pos: 50%;">
-      <div class="foto foto--bilde" style="background-image:url('/assets/etter.jpg');"><span class="merk">Etter</span></div>
-      <div class="lag-for"><div class="foto foto--bilde" style="background-image:url('/assets/for.jpg');"><span class="merk">Før</span></div></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Sammenlign før- og etter-bilde" />
-      <div class="handtak" aria-hidden="true">⇤⇥</div>
-    </div>
-    <div class="case-fakta">
-      <span class="badge">Solgt</span>
-      <a class="fakta-linje serif" href="/prosjekter/prosjekt-1/" style="font-size:1.3rem; color:var(--lys);">[Prosjektnavn, f.eks. gatenavn] →</a>
-      <span class="fakta-linje">[Boligtype] &middot; [Totalrenovering] &middot; Kjøpt [år] → Solgt [år] &middot; [sted]</span>
-    </div>
-    <span class="ph-note">Dra i glideren (eller bruk piltaster) for å sammenligne før og etter</span>
-
-    <div class="case-grid">
-      <article class="case-kort">
-        <div class="split">
-          <div class="foto foto--for"><span class="merk">Før</span></div>
-          <div class="foto foto--etter"><span class="merk">Etter</span></div>
-        </div>
-        <div class="tekst">
-          <span class="badge badge--arbeid">Utleid</span>
-          <h3>[Prosjektnavn 2]</h3>
-          <p class="fakta-linje">[Boligtype] &middot; [seksjonering til X enheter] &middot; Kjøpt [år] &middot; [sted]</p>
-        </div>
-      </article>
-      <article class="case-kort">
-        <div class="split">
-          <div class="foto foto--for"><span class="merk">Før</span></div>
-          <div class="foto foto--etter"><span class="merk">Etter</span></div>
-        </div>
-        <div class="tekst">
-          <span class="badge badge--arbeid">Under arbeid</span>
-          <h3>[Prosjektnavn 3]</h3>
-          <p class="fakta-linje">[Tomt / bolig] &middot; [hva gjøres] &middot; Kjøpt [år] &middot; [sted]</p>
-        </div>
-      </article>
-    </div>
+    <a class="prosjekt-hoved" href="/prosjekter/geitevikja/">
+      <img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på de to tomannsboligene i Geitevikja sett fra vest i kveldssol.">
+      <div class="prosjekt-hoved-tekst">
+        <span class="badge badge--arbeid">Under arbeid</span>
+        <h3 class="serif">Geitevikja</h3>
+        <p class="fakta-linje">To tomannsboliger &middot; 4 boliger &middot; Øygarden</p>
+        <p>Prosjektet er i byggemeldingsfasen. Se husene i en 3D-modell bygget fra arkitekttegningene.</p>
+        <span class="prosjekt-hoved-lenke">Se prosjektet →</span>
+      </div>
+    </a>
   </section>
 
   <section class="blokk" id="prosess">
@@ -436,7 +436,7 @@
           <img class="portrett" src="/assets/anders.jpg" alt="">
           <div>
             <strong>Anders McIntyre</strong>
-            <span class="ph">[Tittel &middot; direkte e-post / telefon. Plassholder]</span>
+            <span>Daglig leder &middot; <a href="mailto:anders@mcty.no">anders@mcty.no</a> &middot; <a href="tel:+4748114147">481 14 147</a></span>
           </div>
         </div>
       </div>
@@ -452,7 +452,7 @@
         <label for="f-om">Kort om eiendommen (valgfritt)</label>
         <textarea id="f-om" name="om" rows="3"></textarea>
         <button class="btn btn--mork" type="submit">Be om uforpliktende vurdering</button>
-        <p class="gdpr">Vi lagrer henvendelsen kun så lenge det er nødvendig. <a href="#">Personvern</a>. </p>
+        <p class="gdpr">Vi lagrer henvendelsen kun så lenge det er nødvendig. <a href="/personvern/">Personvern</a>. </p>
       </form>
     </div>
   </div>
@@ -561,8 +561,8 @@
       <ul>
         <li><strong style="color:var(--lys);">MCTY</strong></li>
         <li>MCTY Eiendom AS &middot; Org.nr 935 896 134</li>
-        <li class="ph">[post@mcty.no, settes opp]</li>
-        <li><a href="https://www.instagram.com/mctyeiendom">Instagram: @mctyeiendom</a></li>
+        <li><a href="mailto:anders@mcty.no">anders@mcty.no</a></li>
+        <li><a href="https://www.instagram.com/mctyeiendom/" target="_blank" rel="noopener" aria-label="Instagram: @mctyeiendom (åpnes i ny fane)">Instagram: @mctyeiendom</a></li>
       </ul>
       <ul>
         <li><a href="/prosjekter/">Prosjekter</a></li>

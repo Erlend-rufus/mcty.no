@@ -464,3 +464,14 @@ nav.hoved a.btn--primar, nav.hoved a.btn--primar:hover { color: #1A1712; }
 .viser-solklokke { font-size: 0.95rem; color: var(--lys); min-width: 4.5rem; font-variant-numeric: tabular-nums; }
 .viser-solstatus { margin: 0; }
 .viser-solliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.88rem; color: var(--dus); }
+
+/* Ett hovedprosjekt i stedet for et rutenett av kort. */
+.prosjekt-hoved { display: grid; grid-template-columns: 3fr 2fr; background: var(--kort); border: 1px solid var(--linje); color: inherit; text-decoration: none; margin-top: 2.5rem; }
+.prosjekt-hoved:hover { border-color: var(--sand-mork); }
+.prosjekt-hoved:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.prosjekt-hoved img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.prosjekt-hoved-tekst { padding: 1.8rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+.prosjekt-hoved-tekst .badge { align-self: flex-start; margin-bottom: 0.4rem; }
+.prosjekt-hoved-tekst h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.15; }
+.prosjekt-hoved-lenke { color: var(--sand); margin-top: 0.6rem; }
+@media (max-width: 780px) { .prosjekt-hoved { grid-template-columns: 1fr; } }

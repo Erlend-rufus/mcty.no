@@ -9,6 +9,19 @@
 <link rel="stylesheet" href="/css/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Prosjekter | MCTY</title>
+<meta name="description" content="Prosjektene til MCTY. Geitevikja i Øygarden: to tomannsboliger med fire boliger, vist i en 3D-modell bygget fra arkitekttegningene.">
+<link rel="canonical" href="https://mcty.no/prosjekter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCTY">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Prosjekter | MCTY">
+<meta property="og:description" content="Prosjektene til MCTY. Geitevikja i Øygarden: to tomannsboliger med fire boliger, vist i en 3D-modell bygget fra arkitekttegningene.">
+<meta property="og:url" content="https://mcty.no/prosjekter/">
+<meta property="og:image" content="https://mcty.no/assets/og/mcty.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MCTY-logo med plantegning">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="wrap">
@@ -95,32 +108,17 @@
 </div>
 <main class="side">
 <div class="wrap">
-  <div class="side-hode"><span class="eyebrow">Prosjekter</span><h1 class="serif">Før og etter. Ikke bare etter.</h1></div>
-  <div class="filter" role="group" aria-label="Filtrer på status" style="margin-top:2rem;">
-    <button aria-pressed="true" data-status="alle">Alle</button>
-    <button aria-pressed="false" data-status="arbeid">Under arbeid</button>
-    <button aria-pressed="false" data-status="solgt">Solgt</button>
-    <button aria-pressed="false" data-status="utleid">Utleid</button>
-  </div>
-  <div class="case-grid" style="margin-top:0;">
-    <article class="case-kort" data-status="arbeid">
-      <a href="/prosjekter/prosjekt-1/" style="text-decoration:none;">
-        <div class="split">
-          <div class="foto foto--bilde" style="background-image:url('/assets/for.jpg');"><span class="merk">Før</span></div>
-          <div class="foto foto--bilde" style="background-image:url('/assets/etter.jpg');"><span class="merk">Etter &middot; illustrasjon</span></div>
-        </div>
-        <div class="tekst"><span class="badge badge--arbeid">Under arbeid</span><h3 class="ph">[Prosjektnavn]</h3><p class="fakta-linje">Tomannsbolig &middot; 2 enheter &middot; <span class="ph">[sted]</span></p></div>
-      </a>
-    </article>
-    <article class="case-kort" data-status="solgt">
-      <div class="split"><div class="foto foto--for"><span class="merk ph">[Før]</span></div><div class="foto foto--etter"><span class="merk ph">[Etter]</span></div></div>
-      <div class="tekst"><span class="badge">Solgt</span><h3 class="ph">[Prosjektnavn 2]</h3><p class="fakta-linje ph">[Boligtype &middot; hva ble gjort &middot; sted]</p></div>
-    </article>
-    <article class="case-kort" data-status="utleid">
-      <div class="split"><div class="foto foto--for"><span class="merk ph">[Før]</span></div><div class="foto foto--etter"><span class="merk ph">[Etter]</span></div></div>
-      <div class="tekst"><span class="badge badge--arbeid">Utleid</span><h3 class="ph">[Prosjektnavn 3]</h3><p class="fakta-linje ph">[Boligtype &middot; enheter &middot; sted]</p></div>
-    </article>
-  </div>
+  <div class="side-hode"><span class="eyebrow">Det vi bygger</span><h1 class="serif">Prosjekter</h1></div>
+  <a class="prosjekt-hoved" href="/prosjekter/geitevikja/">
+    <img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på de to tomannsboligene i Geitevikja sett fra vest i kveldssol.">
+    <div class="prosjekt-hoved-tekst">
+      <span class="badge badge--arbeid">Under arbeid</span>
+      <h3 class="serif">Geitevikja</h3>
+      <p class="fakta-linje">To tomannsboliger &middot; 4 boliger &middot; Øygarden</p>
+      <p>Prosjektet er i byggemeldingsfasen. Se husene i en 3D-modell bygget fra arkitekttegningene.</p>
+      <span class="prosjekt-hoved-lenke">Se prosjektet →</span>
+    </div>
+  </a>
 </div>
 </main>
 <footer class="site">
@@ -200,9 +198,9 @@
       <ul>
         <li><strong style="color:var(--lys);">MCTY</strong></li>
         <li>MCTY Eiendom AS &middot; Org.nr 935 896 134</li>
-        <li class="ph">[post@mcty.no, settes opp]</li>
+        <li><a href="mailto:anders@mcty.no">anders@mcty.no</a></li>
         <li><a href="/kontakt/">Kontakt</a></li>
-        <li><a href="https://www.instagram.com/mctyeiendom">Instagram: @mctyeiendom</a></li>
+        <li><a href="https://www.instagram.com/mctyeiendom/" target="_blank" rel="noopener" aria-label="Instagram: @mctyeiendom (åpnes i ny fane)">Instagram: @mctyeiendom</a></li>
       </ul>
       <ul>
         <li><a href="/prosjekter/">Prosjekter</a></li>
@@ -215,18 +213,5 @@
     <p class="jur">© MCTY &middot; Illustrasjonsflater er plassholdere og merkes «Illustrasjon» ved publisering &middot; Bygges med cookiefri analyse</p>
   </div>
 </footer>
-<script>
-  var knapper = document.querySelectorAll('.filter button');
-  knapper.forEach(function (k) {
-    k.addEventListener('click', function () {
-      knapper.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      k.setAttribute('aria-pressed', 'true');
-      var st = k.dataset.status;
-      document.querySelectorAll('.case-kort').forEach(function (c) {
-        c.style.display = (st === 'alle' || c.dataset.status === st) ? '' : 'none';
-      });
-    });
-  });
-</script>
 </body>
 </html>

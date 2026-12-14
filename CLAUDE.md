@@ -43,5 +43,7 @@ uten at eieren ber om det. Sjekkliste i `README.md`.
 - **Tekstendring:** finn teksten i riktig `index.html`, endre kun det som er bedt om.
 - **Bildebytte:** nytt bilde legges i `assets/` (JPEG, komprimert, maks ~1600 px bredde),
   behold eksisterende filnavn hvis bildet erstatter et gammelt.
-- **Nytt prosjekt/case:** kopier `prosjekter/prosjekt-1/` som mal, oppdater innhold,
-  legg til kort i `prosjekter/index.html` og ev. på forsiden.
+- **Nytt prosjekt/case:** lag en ny mappe `prosjekter/<navn>/` med `index.html`, med
+  `prosjekter/geitevikja/index.html` som eksempel på oppbygging (header, footer, canonical
+  og Open Graph i `<head>`). Legg prosjektet inn på `prosjekter/index.html` og ev. forsiden,
+  og legg adressen til i `sitemap.xml`. Ikke publiser tomme prosjektkort med plassholdere.
