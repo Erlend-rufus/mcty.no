@@ -228,7 +228,7 @@
     display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
     font-family: "Playfair Display", "Didot", Georgia, serif; font-size: 2.4rem; color: var(--sand);
   }
-  .person img.portrett { object-fit: cover; }
+  .person img.portrett { object-fit: cover; height: auto; }
   .person strong { display: block; font-size: 1.05rem; color: var(--lys); }
   .person .rolle { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); }
   .person p { font-size: 0.88rem; margin: 0.6rem 0 0; }
@@ -384,7 +384,7 @@
     </div>
 
     <a class="prosjekt-hoved" href="/prosjekter/geitevikja/">
-      <img src="/assets/3d/stills/fra-sjosiden.jpg" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på de to tomannsboligene i Geitevikja sett fra vest i kveldssol.">
+      <img src="/assets/3d/stills/fra-sjosiden.jpg" srcset="/assets/3d/stills/fra-sjosiden-800.jpg 800w, /assets/3d/stills/fra-sjosiden.jpg 1600w" sizes="(max-width: 780px) 100vw, 660px" width="1600" height="900" loading="lazy" alt="Illustrasjon: terrassesiden på de to tomannsboligene i Geitevikja sett fra vest i kveldssol.">
       <div class="prosjekt-hoved-tekst">
         <span class="badge badge--arbeid">Under arbeid</span>
         <h3 class="serif">Geitevikja</h3>
@@ -436,7 +436,7 @@
           <li><span class="pnr">3</span><p><strong>Tilbud og trygt oppgjør</strong>Direktekjøp, opsjonsavtale eller samarbeidsprosjekt. Oppgjør via megler/advokat.</p></li>
         </ol>
         <div class="kontaktkort">
-          <img class="portrett" src="/assets/anders.jpg" alt="">
+          <img class="portrett" src="/assets/anders-320.jpg" width="320" height="400" loading="lazy" decoding="async" alt="">
           <div>
             <strong>Anders McIntyre</strong>
             <span>Daglig leder &middot; <a href="mailto:anders@mcty.no">anders@mcty.no</a> &middot; <a href="tel:+4748114147">481 14 147</a></span>
@@ -471,13 +471,13 @@
       </div>
       <div class="folk">
         <div class="person">
-          <img class="portrett" src="/assets/anders.jpg" alt="Anders McIntyre">
+          <img class="portrett" src="/assets/anders.jpg" srcset="/assets/anders-320.jpg 320w, /assets/anders.jpg 800w" sizes="(max-width: 700px) 90vw, 340px" width="800" height="1000" loading="lazy" decoding="async" alt="Anders McIntyre">
           <strong>Anders McIntyre</strong>
           <span class="rolle">Daglig leder</span>
           <p class="ph">[Kort biografi: bakgrunn, fag, antall prosjekter. Plassholder.]</p>
         </div>
         <div class="person">
-          <img class="portrett" src="/assets/marie.jpg" alt="Marie Pamer McIntyre">
+          <img class="portrett" src="/assets/marie.jpg" srcset="/assets/marie-320.jpg 320w, /assets/marie.jpg 800w" sizes="(max-width: 700px) 90vw, 340px" width="800" height="1000" loading="lazy" decoding="async" alt="Marie Pamer McIntyre">
           <strong>Marie Pamer McIntyre</strong>
           <span class="rolle">Kreativ leder</span>
           <p class="ph">[Kort biografi: bakgrunn, fag, ansvarsområde. Plassholder.]</p>

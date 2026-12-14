@@ -59,3 +59,40 @@ Før og etter: `docs/kontroll/kontrast-for-etter.jpg`. axe-core 4 med reglene fo
 2.1 og 2.2 nivå A og AA og «best practice», på alle ti sidene i `sitemap.xml`, i 1280 og
 390 bredde: 0 brudd. Det axe ikke kan avgjøre selv (tekst over bilde og video, video uten
 teksting) står som før og må vurderes med øynene.
+
+## 3. Ytelse
+
+Lighthouse 13 mot lokal server (`python3 -m http.server`, uten komprimering og HTTP/2, så
+tallene er forsiktige sammenlignet med Netlify). Ytelse, og største innholdsbilde (LCP):
+
+| Side | Mobil før | Mobil etter | Desktop før | Desktop etter |
+| --- | --- | --- | --- | --- |
+| Forsiden | 99 (1,6 s) | 100 (1,5 s) | 100 (0,5 s) | 100 (0,4 s) |
+| `/prosjekter/geitevikja/` | 91 (3,4 s) | 98 (2,2 s) | 99 (0,8 s) | 100 (0,8 s) |
+| `/prosjekter/geitevikja/bolig/` | 81 (5,1 s) | 95 (2,8 s) | 99 (1,0 s) | 100 (0,8 s) |
+
+Tilgjengelighet og beste praksis er 100 på alle seks før og etter. SEO er 69 fordi sidene
+har `noindex` med vilje. Bildeforskyvning (CLS) er 0,00 før og etter.
+
+Gjort:
+
+- Stillbildene og posteren til 3D-visningen har fått en utgave på 800 px ved siden av
+  originalen på 1600 px, og sidene bruker `srcset` og `sizes`. Mobil henter rundt 65 kB per
+  bilde i stedet for rundt 300 kB. Skjermer som trenger det, får fortsatt originalen, så
+  bildekvaliteten er uendret. Originalene er ikke rørt.
+- Portrettene har fått en utgave på 320 px, `width` og `height`, og `loading="lazy"`.
+  Kontaktkortet (64 px) henter 30 kB i stedet for 173 kB.
+- `docs/3d-geitevikja/tools/lag_bildevarianter.py` lager utgavene på nytt når et bilde byttes.
+- `netlify.toml`: `Cache-Control` på ett døgn for stillbilder, film, teksturer, himmel og
+  delingsbilder. Skript, stilark og JSON er ikke med, så et nytt opplegg ikke blandes med
+  gamle filer. Sikkerhetsheaderne er ikke rørt.
+
+Ikke gjort, med vilje:
+
+- Skriftene hentes fra Google Fonts, og stilarket derfra blokkerer første visning i rundt
+  0,8 s på treg mobil. Å legge skriftene på eget domene fjerner dette, men er en større
+  endring enn «trygt og enkelt». Det gjør også at besøkendes IP-adresse ikke lenger går
+  til Google, så det bør vurderes sammen med personvernerklæringen.
+- Stilarket `css/site.css` har regler som ikke brukes på alle sider (rundt 24 kB). Det er
+  ikke delt opp.
+- 360-bildene, modellfilene og three.js har ingen mellomlagring ut over Netlifys standard.

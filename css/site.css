@@ -203,7 +203,7 @@
     display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
     font-family: "Playfair Display", "Didot", Georgia, serif; font-size: 2.4rem; color: var(--sand);
   }
-  .person img.portrett { object-fit: cover; }
+  .person img.portrett { object-fit: cover; height: auto; }
   .person strong { display: block; font-size: 1.05rem; color: var(--lys); }
   .person .rolle { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--note); }
   .person p { font-size: 0.88rem; margin: 0.6rem 0 0; }
