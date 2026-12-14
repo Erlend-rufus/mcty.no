@@ -58,7 +58,9 @@ MCTY må gjøre eller bekrefte dette:
 1. Pris, ferdigstillelse, framdrift og salgsstart.
 2. Adresse, avstander og nærområde.
 3. Arealer regnet om etter NS 3940:2023 av megler eller takstmann. Sett deretter
-   `viser.vis_areal` til `true` i `data/geitevikja.modell.json`.
+   `viser.vis_areal` til `true` i `data/geitevikja.modell.json`, og kjør
+   `python3 docs/3d-geitevikja/tools/lag_offentlig_modell.py` så arealene kommer med i den
+   offentlige kopien `assets/3d/geitevikja-modell.json`. Se `FASE-J.md`.
 4. Solforhold og utsikt dokumentert på stedet.
 5. Forholdet mellom MCTY og tiltakshaver, og hvordan det skal omtales.
 6. Svar fra Aasebø Sag på spørsmålene i `oppfolging-til-anders.md`, blant annet antall

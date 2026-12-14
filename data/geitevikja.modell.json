@@ -1,5 +1,5 @@
 {
- "_merknad": "Kilde til sannhet for 3D-modellen av Geitevikja. Lengder i millimeter, koter i meter, UTM i meter. Seksjonen 'tomt' er maskinlest av docs/3d-geitevikja/tools/tolk.py. Alt annet er lest fra tegningene for hånd, med kilde oppgitt per verdi.",
+ "_merknad": "Kilde til sannhet for 3D-modellen av Geitevikja. Lengder i millimeter, koter i meter, UTM i meter. Seksjonen 'tomt' er maskinlest av docs/3d-geitevikja/tools/tolk.py. Alt annet er lest fra tegningene for hånd, med kilde oppgitt per verdi. Denne filen serveres ikke på nettsiden (404-regel for /data/* i netlify.toml). Webviseren laster den offentlige kopien assets/3d/geitevikja-modell.json, som lages av docs/3d-geitevikja/tools/lag_offentlig_modell.py. Kjør skriptet etter hver endring her.",
  "prosjekt": {
   "navn": "Geitevikja",
   "sted": "5353 Straume",
@@ -3830,7 +3830,7 @@
    }
   },
   "vis_areal": false,
-  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort.",
+  "_merknad_areal": "Arealene vises ikke på nettsiden før de er kontrollert mot NS 3940:2023. Sett vis_areal til true når kontrollen er gjort, og kjør docs/3d-geitevikja/tools/lag_offentlig_modell.py. Så lenge vis_areal er false, er arealfeltene tatt ut av den offentlige kopien assets/3d/geitevikja-modell.json.",
   "bygg_navn": {
    "hus-nedre": "Nedre hus",
    "hus-ovre": "Øvre hus"

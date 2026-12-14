@@ -18,6 +18,15 @@
   status = 404
   force = true
 
+# Kildefilen for 3D-modellen (data/geitevikja.modell.json) inneholder romarealer og interne
+# notater som ikke skal publiseres. Nettsiden laster den offentlige kopien
+# assets/3d/geitevikja-modell.json, se docs/3d-geitevikja/tools/lag_offentlig_modell.py.
+[[redirects]]
+  from = "/data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # AR-filer til iPhone og iPad (AR Quick Look). Safari åpner dem bare som AR når de
 # serveres som model/vnd.usdz+zip. Regelen gjelder kun disse to filene og setter kun
 # innholdstypen. Sikkerhetsheaderne over gjelder fortsatt.
