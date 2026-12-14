@@ -13,6 +13,8 @@ export {
   TextureLoader, CanvasTexture, PMREMGenerator, MeshStandardMaterial,
   RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace, NoColorSpace, EquirectangularReflectionMapping,
   LinearFilter, LinearMipmapLinearFilter, NeutralToneMapping, PCFSoftShadowMap,
+  /* Fase J: jevne flater i «Mål og planløsning» (viser-inne.js) */
+  MeshLambertMaterial,
 } from 'three';
 export { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

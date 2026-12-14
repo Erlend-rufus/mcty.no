@@ -95,6 +95,7 @@ export function lagPlan(modell, etasje) {
     if (t < l) leggTil([a[0] + ux * t, a[1] + uy * t], b);
   }));
   dorkanter.filter((k) => !k.apen).forEach((k) => leggTil(k.a, k.b));
+  const vegger = seg.length; /* segmentene så langt er vegger. Trapp og møbler kommer etter. */
 
   /* Trappa: hullet i dekket, og i 1. etasje også trinnene. En går ikke i trappa. */
   const boks = (x0, y0, x1, y1) => kanter([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]).forEach(([a, b]) => leggTil(a, b));
@@ -214,7 +215,34 @@ export function lagPlan(modell, etasje) {
     return ut;
   };
   const romVed = (x, y) => rom.find((r) => iPolygon(r.p, x, y)) || null;
-  return { etasje, rom, seg, fri, vei, celle, naermeste, komp, romAv, romVed, midt, nx, ny, x0, y0, klar };
+  /* Fri sikt mellom to punkter i planen: sant når ingen vegg krysser linja. Døråpninger slipper gjennom. */
+  const siktVegg = (a, b) => {
+    const rx = b[0] - a[0];
+    const ry = b[1] - a[1];
+    for (let i = 0; i < vegger; i++) {
+      const s = seg[i];
+      const sx = s[2] - s[0];
+      const sy = s[3] - s[1];
+      const n = rx * sy - ry * sx;
+      if (Math.abs(n) < 1e-9) continue;
+      const t = ((s[0] - a[0]) * sy - (s[1] - a[1]) * sx) / n;
+      const u = ((s[0] - a[0]) * ry - (s[1] - a[1]) * rx) / n;
+      if (t > 0.001 && t < 0.999 && u >= 0 && u <= 1) return false;
+    }
+    return true;
+  };
+  /* Innvendig bredde og dybde for rom som er rektangler i planen, ellers null. Ikke areal. */
+  rom.forEach((r) => {
+    const rett = r.p.length === 4 && r.p.every((a, i) => {
+      const b = r.p[(i + 1) % 4];
+      return Math.abs(a[0] - b[0]) < 0.02 || Math.abs(a[1] - b[1]) < 0.02;
+    });
+    if (!rett) { r.maal = null; return; }
+    const xs = r.p.map((q) => q[0]);
+    const ys = r.p.map((q) => q[1]);
+    r.maal = { b: Math.max(...xs) - Math.min(...xs), d: Math.max(...ys) - Math.min(...ys), midt: [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2] };
+  });
+  return { etasje, rom, seg, vegger, fri, vei, celle, naermeste, komp, romAv, romVed, siktVegg, midt, nx, ny, x0, y0, klar };
 }
 
 export default function kobleInne(k) {
@@ -323,16 +351,18 @@ export default function kobleInne(k) {
   const tilLokal = (v) => [(v.x - akse.o.x) * akse.ex.x + (v.z - akse.o.z) * akse.ex.z, (v.x - akse.o.x) * akse.ey.x + (v.z - akse.o.z) * akse.ey.z];
   const tilRetning = (dx, dy) => Math.atan2(akse.ex.x * dx + akse.ey.x * dy, -(akse.ex.z * dx + akse.ey.z * dy));
 
+  const tall = (m) => (Math.round(m * 10) / 10).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const visRom = () => {
     const r = plan.romVed(x, y);
     if (!r || r === rom) return;
     rom = r;
-    romnavn.textContent = r.navn + ', ' + TEKST.bolig.toLowerCase() + ' ' + r.bolig + ', ' + plan.etasje.navn.toLowerCase();
+    /* Merket på gulvet i rommet en står i ligger under kameraet, så målene står også her. */
+    romnavn.textContent = r.navn + ', ' + TEKST.bolig.toLowerCase() + ' ' + r.bolig + ', ' + plan.etasje.navn.toLowerCase()
+      + (r.maal ? '. ' + TEKST.maal(tall(r.maal.b), tall(r.maal.d)) : '');
     velger.value = r.id;
   };
   /* Mål på rommene: innvendig bredde og dybde for rom som er rektangler i planen. Står midt i rommet
      på gulvet, bare i etasjen og huset en står i. Ikke areal. */
-  const tall = (m) => (Math.round(m * 10) / 10).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   let maalNokkel = '';
   let maal = [];
   const p3 = new T.Vector3();
@@ -342,27 +372,41 @@ export default function kobleInne(k) {
     if (nokkel !== maalNokkel) {
       maalNokkel = nokkel;
       maalflate.replaceChildren();
-      maal = plan.rom.filter((r) => r.p.length === 4 && r.p.every((a, i) => {
-        const b = r.p[(i + 1) % 4];
-        return Math.abs(a[0] - b[0]) < 0.02 || Math.abs(a[1] - b[1]) < 0.02;
-      })).map((r) => {
-        const xs = r.p.map((q) => q[0]);
-        const ys = r.p.map((q) => q[1]);
+      maal = plan.rom.filter((r) => r.maal).map((r) => {
         const e = el('p', 'viser-inne-maalmerke');
-        e.append(el('span', '', r.navn), el('span', '', TEKST.maal(tall(Math.max(...xs) - Math.min(...xs)), tall(Math.max(...ys) - Math.min(...ys)))));
+        e.append(el('span', '', r.navn), el('span', '', TEKST.maal(tall(r.maal.b), tall(r.maal.d))));
         maalflate.appendChild(e);
-        return { e, mm: [((Math.max(...xs) + Math.min(...xs)) / 2) * 1000, ((Math.max(...ys) + Math.min(...ys)) / 2) * 1000, plan.etasje.gulv + 50] };
+        return { e, rom: r, mm: [r.maal.midt[0] * 1000, r.maal.midt[1] * 1000, plan.etasje.gulv + 50] };
       });
     }
     const b = flate.clientWidth;
     const h = flate.clientHeight;
+    /* Flater merkene ikke skal ligge oppå: romnavnet og knappene i bildet. */
+    const f = flate.getBoundingClientRect();
+    const opptatt = [topp, styr].map((e) => e.getBoundingClientRect()).filter((r) => r.width)
+      .map((r) => [r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top]);
+    const kandidater = [];
     maal.forEach((m) => {
       p3.copy(k.fraBygg(hus, m.mm));
       const avstand = p3.distanceTo(kamera.position);
       p3.project(kamera);
-      const synlig = p3.z < 1 && Math.abs(p3.x) < 1 && Math.abs(p3.y) < 1 && avstand < 9;
-      m.e.hidden = !synlig;
-      if (synlig) m.e.style.transform = 'translate(' + Math.round(((p3.x + 1) / 2) * b) + 'px,' + Math.round(((1 - p3.y) / 2) * h) + 'px) translate(-50%, -50%)';
+      m.e.hidden = true;
+      if (!(p3.z < 1 && Math.abs(p3.x) < 1 && Math.abs(p3.y) < 1 && avstand < 9)) return;
+      /* Et merke vises bare når en ser inn i rommet: rommet en står i, eller fri sikt gjennom en døråpning. */
+      if (m.rom !== rom && !plan.siktVegg([x, y], m.rom.maal.midt)) return;
+      kandidater.push({ m, avstand, px: ((p3.x + 1) / 2) * b, py: ((1 - p3.y) / 2) * h });
+    });
+    kandidater.sort((p, q) => p.avstand - q.avstand).forEach((c) => {
+      /* Merket måles mens det er skjult for øyet, så hele merket får plass innenfor bildet. */
+      c.m.e.hidden = false;
+      const bw = c.m.e.offsetWidth / 2 + 4;
+      const bh = c.m.e.offsetHeight / 2 + 4;
+      const r = [c.px - bw, c.py - bh, c.px + bw, c.py + bh];
+      const utenfor = r[0] < 0 || r[1] < 0 || r[2] > b || r[3] > h;
+      const krasj = opptatt.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+      if (utenfor || krasj) { c.m.e.hidden = true; return; }
+      opptatt.push(r);
+      c.m.e.style.transform = 'translate(' + Math.round(c.px) + 'px,' + Math.round(c.py) + 'px) translate(-50%, -50%)';
     });
   };
   const oppdater = (straks) => {

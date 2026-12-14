@@ -112,3 +112,31 @@ Kommandoen når nedlasting er tillatt:
 
 Testene i `tools/` starter Chromium. Bytt `chromium` med `webkit` i `require('playwright')`
 og fjern `ARGS` for å kjøre dem i WebKit.
+
+## 5. «Mål og planløsning» (`viser-inne.js`)
+
+Modusen virket ikke i det hele tatt: «Gå inn» stoppet med
+`T.MeshLambertMaterial is not a constructor`, fordi materialet ikke var med i den
+skreddersydde three.js-pakken. Det er lagt til i `tools/vendor/entry.js`, og
+`assets/3d/vendor/three-viser.min.js` er bygd på nytt med `tools/vendor/bygg.sh`
+(657 638 til 659 502 byte).
+
+Gjennomgang med skjermbilder av alle 16 rom på skrivebord og mobil ga disse rettelsene:
+
+- Målmerkene ble vist gjennom vegger, også for rom i naboboligen, så samme romnavn kunne
+  stå to ganger i bildet. Et merke vises nå bare for rommet en står i, eller for rom en
+  har fri sikt inn i gjennom en døråpning (`siktVegg` i planen, som bare regner vegger
+  og ikke møbler).
+- Merker som ville blitt kuttet av bildekanten, eller havnet oppå romnavnet, pilknappene
+  eller et annet merke, skjules. Det nærmeste merket vinner.
+- Rommet en står i hadde ingen mål, fordi merket ligger på gulvet under kameraet. Målene
+  står nå sammen med romnavnet øverst til venstre, for eksempel
+  «Soverom 1, bolig A, 1. etasje. 2,5 × 3,3 m».
+
+Mål vises bare for rom som er rektangler i planen. Stue/kjøkken og enkelte bad og ganger
+har en annen form og vises uten mål. Arealer vises ikke (se punkt 1). Kameraet sto ikke
+inne i vegger i noen av rommene. Merket «Illustrasjon» ligger over bildet i hele modusen.
+
+Test: `node docs/3d-geitevikja/tools/test_inne.js http://localhost:8765 <mappe>` går inn,
+besøker alle rom på skrivebord og mobil og kontrollerer kameraplass, romnavn, mål, at
+merker ikke overlapper eller stikker utenfor, at arealer ikke vises, merkingen og Escape.
