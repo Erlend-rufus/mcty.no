@@ -15,6 +15,10 @@
  * Står begge punktene i samme rom, eller i hvert sitt hus, er det fri sikt og funksjonen
  * gir null. Da brukes naboens ståsted som før. a og b er utsiktspunkt med bygg, lokal_mm
  * og interior. Svaret er { mm: [x, y, z] i byggets lokale mål, via: 'dor' | 'trapp' | 'fasade' }.
+ *
+ * Markøren står 0,9 m over gulvet, men aldri mer enn rundt 15 grader under øyehøyde, så en
+ * åpning tett ved ståstedet ikke havner under bildekanten. tidligere er svarene for markørene
+ * som alt står i bildet: en ny markør i samme åpning settes over dem.
  */
 const MARKOR_OVER_GULV = 900;
 function iPolygon(p, x, y) {
@@ -24,7 +28,23 @@ function iPolygon(p, x, y) {
   }
   return inne;
 }
-export function passasje(modell, a, b) {
+export function passasje(modell, a, b, tidligere) {
+  const r = apning(modell, a, b);
+  if (!r) return null;
+  const like = (tidligere || []).filter((t) => t && Math.hypot(t.mm[0] - r.mm[0], t.mm[1] - r.mm[1]) < 50).length;
+  const avstand = Math.hypot(r.mm[0] - a.lokal_mm[0], r.mm[1] - a.lokal_mm[1]);
+  r.mm[2] = Math.max(r.mm[2], a.lokal_mm[2] - avstand * 0.27) + like * 480;
+  return r;
+}
+
+/* Navnet på markøren: bare rommet innenfor samme bolig, med bolig eller hus foran ellers. */
+export function navn(fra, til) {
+  const kort = til.valg.replace(/^Bolig [A-Z], /, '').replace(/^fra /, '');
+  if (fra.id.slice(0, -fra.id.split('-').slice(3).join('-').length) === til.id.slice(0, -til.id.split('-').slice(3).join('-').length)) return kort;
+  return (fra.gruppe === til.gruppe ? til.valg.replace(/, .*/, '') : til.gruppe) + ', ' + kort;
+}
+
+function apning(modell, a, b) {
   const inter = modell.interior;
   if (!inter || !a || !b || !a.lokal_mm || !b.lokal_mm || a.bygg !== b.bygg) return null;
   const etasjeAv = (u) => inter.etasjer.find((e) => e.id === (u.interior || [])[0])

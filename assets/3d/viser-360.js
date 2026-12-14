@@ -465,11 +465,11 @@ export function koble(v) {
     apne(id, { retning: retningMot(mal3) }).then((ok) => { if (ok) lerret.focus({ preventScroll: true }); });
   };
   /* Veifinneren hentes første gang et bilde har markører. */
-  let passasje = null;
+  let vei = null;
   const byggNaboer = (s, bilder) => {
     ryddNaboer();
-    if (!passasje && naboerAv(s.id).length) {
-      import('./viser-360-vei.js').then((m) => { passasje = m.passasje; }, () => { passasje = () => null; })
+    if (!vei && naboerAv(s.id).length) {
+      import('./viser-360-vei.js').then((m) => { vei = m; }, () => { vei = { passasje: () => null, navn: (a, b) => b.valg }; })
         .then(() => { if (aktiv === s && tilstand !== 'av') byggNaboer(s, bilder); });
       return;
     }
@@ -479,22 +479,12 @@ export function koble(v) {
       if (!b2 || !s2) return;
       /* Markøren står i åpningen en går gjennom (viser-360-vei.js), ellers litt under øyehøyde i
          naboens ståsted. To naboer gjennom samme åpning står over hverandre. */
-      const via = v.fraBygg && s.punkt && s2.punkt ? passasje(modell, s.punkt, s2.punkt) : null;
-      let mal3;
-      if (via) {
-        const like = naboer.filter((n) => n.via && Math.hypot(n.via.mm[0] - via.mm[0], n.via.mm[1] - via.mm[1]) < 50).length;
-        mal3 = v.fraBygg(s.punkt.bygg, via.mm);
-        /* Aldri mer enn rundt 15 grader under øyehøyde, så en nær åpning ikke havner under bildekanten. */
-        const her = bilder.get(s.id) ? sted3(bilder.get(s.id), new T.Vector3()) : null;
-        if (her) mal3.y = Math.max(mal3.y, her.y - Math.hypot(mal3.x - her.x, mal3.z - her.z) * 0.27);
-        mal3.y += like * 0.48;
-      } else {
-        mal3 = sted3(b2, new T.Vector3());
-        mal3.y -= 0.7;
-      }
+      const via = v.fraBygg && s.punkt && s2.punkt ? vei.passasje(modell, s.punkt, s2.punkt, naboer.map((n) => n.via)) : null;
+      const mal3 = via ? v.fraBygg(s.punkt.bygg, via.mm) : sted3(b2, new T.Vector3());
+      if (!via) mal3.y -= 0.7;
       const knapp = el('button', { type: 'button', class: 'v360-nabo', 'aria-label': TEKST.tilNabo(s2.navn) }, naboflate);
       el('span', { class: 'v360-nabo-ring', 'aria-hidden': 'true' }, knapp);
-      el('span', { class: 'v360-nabo-navn', text: s2.valg.replace(/^Bolig [A-Z], /, '').replace(/^fra /, '') }, knapp);
+      el('span', { class: 'v360-nabo-navn', text: vei.navn(s, s2) }, knapp);
       knapp.addEventListener('click', () => gaVidere(id, mal3));
       /* En markør som får fokus fra tastaturet utenfor bildet, dreier blikket dit. */
       knapp.addEventListener('focus', () => {

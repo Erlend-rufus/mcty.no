@@ -3957,6 +3957,16 @@
      "ser_mot_lokal_mm": [5400, 4600, 1600],
      "eksponering_som": "hus-ovre-b-stue"
     },
+      {"id": "hus-ovre-a-kjokken", "navn": "Bolig A, kjøkkenet", "bygg": "hus-ovre", "bolig": "A", "etasje": "e2", "lokal_mm": [1600, 4150, 4486], "ser_mot_lokal_mm": [1600, -30000, 4486], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-ovre-a-soverom", "navn": "Bolig A, soverommet i 2. etasje", "bygg": "hus-ovre", "bolig": "A", "etasje": "e2", "lokal_mm": [4300, 6900, 4486], "ser_mot_lokal_mm": [9000, 6900, 4486], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-ovre-a-bad", "navn": "Bolig A, badet i 2. etasje", "bygg": "hus-ovre", "bolig": "A", "etasje": "e2", "lokal_mm": [1500, 7300, 4486], "ser_mot_lokal_mm": [-3000, 7300, 4486], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-ovre-a-gang", "navn": "Bolig A, gangen og trappa", "bygg": "hus-ovre", "bolig": "A", "etasje": "e1", "lokal_mm": [4300, 4600, 1600], "ser_mot_lokal_mm": [9000, 4600, 1600], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-ovre-a-soverom-1", "navn": "Bolig A, soverom 1", "bygg": "hus-ovre", "bolig": "A", "etasje": "e1", "lokal_mm": [5600, 2700, 1600], "ser_mot_lokal_mm": [5600, -30000, 1600], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-ovre-a-bad-1", "navn": "Bolig A, badet i 1. etasje", "bygg": "hus-ovre", "bolig": "A", "etasje": "e1", "lokal_mm": [4300, 7000, 1600], "ser_mot_lokal_mm": [9000, 7000, 1600], "eksponering_som": "hus-ovre-a-stue"},
+      {"id": "hus-nedre-b-kjokken", "navn": "Bolig B, kjøkkenet", "bygg": "hus-nedre", "bolig": "B", "etasje": "e2", "lokal_mm": [12800, 4150, 4486], "ser_mot_lokal_mm": [12800, -30000, 4486], "eksponering_som": "hus-nedre-b-stue"},
+      {"id": "hus-nedre-b-soverom", "navn": "Bolig B, soverommet i 2. etasje", "bygg": "hus-nedre", "bolig": "B", "etasje": "e2", "lokal_mm": [10100, 6900, 4486], "ser_mot_lokal_mm": [5400, 6900, 4486], "eksponering_som": "hus-nedre-b-stue"},
+      {"id": "hus-nedre-b-gang", "navn": "Bolig B, gangen og trappa", "bygg": "hus-nedre", "bolig": "B", "etasje": "e1", "lokal_mm": [10100, 4600, 1600], "ser_mot_lokal_mm": [5400, 4600, 1600], "eksponering_som": "hus-nedre-b-stue"},
+      {"id": "hus-nedre-b-soverom-2", "navn": "Bolig B, soverom 2", "bygg": "hus-nedre", "bolig": "B", "etasje": "e1", "lokal_mm": [11200, 2700, 1600], "ser_mot_lokal_mm": [11200, -30000, 1600], "eksponering_som": "hus-nedre-b-stue"},
     {
      "id": "hus-ovre-b-soverom-2",
      "navn": "Bolig B, soverom 2",
@@ -3969,32 +3979,42 @@
     }
    ],
    "omvisning": {
-    "_merknad": "Omvisning i 360-bilder, se docs/3d-geitevikja/FASE-H.md. 'deler' er rekkefølgen i punktlisten. 'naboer' gir de klikkbare markørene i bildet. Markøren settes i døråpningen, trappa eller fasadeåpningen mellom rommene (passasje i viser-360-vei.js, fra interior.etasjer[].dorer og interior.trapp), og i naboens ståsted når punktene står i samme rom. Badet i 2. etasje nås fra soverommet. Punktene i 'inne' har ikke eget utsiktspunkt i 3D-visningen. 'eksponering_som' er scenekameraet rendre_360.py tar eksponeringen fra. Bolig B er speilet om skilleveggen (x = 14 400 minus x i bolig A).",
+    "_merknad": "Omvisning i 360-bilder, se docs/3d-geitevikja/FASE-H.md. 'deler' er rekkefølgen i punktlisten. 'naboer' gir de klikkbare markørene i bildet. Markøren settes i døråpningen, trappa eller fasadeåpningen mellom rommene (passasje i viser-360-vei.js, fra interior.etasjer[].dorer og interior.trapp), og i naboens ståsted når punktene står i samme rom. Badet i 2. etasje nås fra soverommet. Punktene i 'inne' har ikke eget utsiktspunkt i 3D-visningen. 'eksponering_som' er scenekameraet rendre_360.py tar eksponeringen fra. Bolig B er speilet om skilleveggen (x = 14 400 minus x i bolig A). Fra fase J har alle fire boligene full omvisning: bolig A i øvre hus og bolig B i nedre hus bruker de samme lokale kamerapunktene som boligen av samme type i det andre huset.",
     "deler": [
-     {
-      "navn": "Nedre hus, bolig A",
-      "punkter": ["hus-nedre-a-terrasse", "hus-nedre-a-stue", "hus-nedre-a-kjokken", "hus-nedre-a-bad", "hus-nedre-a-soverom", "hus-nedre-a-gang", "hus-nedre-a-soverom-1", "hus-nedre-a-bad-1"]
-     },
-     {
-      "navn": "Øvre hus, bolig B",
-      "punkter": ["hus-ovre-b-terrasse", "hus-ovre-b-stue", "hus-ovre-b-kjokken", "hus-ovre-b-soverom", "hus-ovre-b-gang", "hus-ovre-b-soverom-2"]
-     }
+      {"navn": "Nedre hus, bolig A", "punkter": ["hus-nedre-a-terrasse", "hus-nedre-a-stue", "hus-nedre-a-kjokken", "hus-nedre-a-bad", "hus-nedre-a-soverom", "hus-nedre-a-gang", "hus-nedre-a-soverom-1", "hus-nedre-a-bad-1"]},
+      {"navn": "Nedre hus, bolig B", "punkter": ["hus-nedre-b-terrasse", "hus-nedre-b-stue", "hus-nedre-b-kjokken", "hus-nedre-b-soverom", "hus-nedre-b-gang", "hus-nedre-b-soverom-2"]},
+      {"navn": "Øvre hus, bolig A", "punkter": ["hus-ovre-a-terrasse", "hus-ovre-a-stue", "hus-ovre-a-kjokken", "hus-ovre-a-bad", "hus-ovre-a-soverom", "hus-ovre-a-gang", "hus-ovre-a-soverom-1", "hus-ovre-a-bad-1"]},
+      {"navn": "Øvre hus, bolig B", "punkter": ["hus-ovre-b-terrasse", "hus-ovre-b-stue", "hus-ovre-b-kjokken", "hus-ovre-b-soverom", "hus-ovre-b-gang", "hus-ovre-b-soverom-2"]}
     ],
     "naboer": {
-     "hus-nedre-a-terrasse": ["hus-nedre-a-stue", "hus-ovre-b-terrasse"],
-     "hus-nedre-a-stue": ["hus-nedre-a-terrasse", "hus-nedre-a-kjokken", "hus-nedre-a-gang", "hus-nedre-a-soverom"],
-     "hus-nedre-a-kjokken": ["hus-nedre-a-stue", "hus-nedre-a-soverom"],
-     "hus-nedre-a-bad": ["hus-nedre-a-soverom"],
-     "hus-nedre-a-soverom": ["hus-nedre-a-kjokken", "hus-nedre-a-stue", "hus-nedre-a-bad"],
-     "hus-nedre-a-gang": ["hus-nedre-a-stue", "hus-nedre-a-soverom-1", "hus-nedre-a-bad-1"],
-     "hus-nedre-a-soverom-1": ["hus-nedre-a-gang"],
-     "hus-nedre-a-bad-1": ["hus-nedre-a-gang"],
-     "hus-ovre-b-terrasse": ["hus-ovre-b-stue", "hus-nedre-a-terrasse"],
-     "hus-ovre-b-stue": ["hus-ovre-b-terrasse", "hus-ovre-b-kjokken", "hus-ovre-b-gang", "hus-ovre-b-soverom"],
-     "hus-ovre-b-kjokken": ["hus-ovre-b-stue", "hus-ovre-b-soverom"],
-     "hus-ovre-b-soverom": ["hus-ovre-b-kjokken", "hus-ovre-b-stue"],
-     "hus-ovre-b-gang": ["hus-ovre-b-stue", "hus-ovre-b-soverom-2"],
-     "hus-ovre-b-soverom-2": ["hus-ovre-b-gang"]
+      "hus-nedre-a-terrasse": ["hus-nedre-a-stue", "hus-nedre-b-terrasse", "hus-ovre-b-terrasse"],
+      "hus-nedre-a-stue": ["hus-nedre-a-terrasse", "hus-nedre-a-kjokken", "hus-nedre-a-gang", "hus-nedre-a-soverom"],
+      "hus-nedre-a-kjokken": ["hus-nedre-a-stue", "hus-nedre-a-soverom"],
+      "hus-nedre-a-bad": ["hus-nedre-a-soverom"],
+      "hus-nedre-a-soverom": ["hus-nedre-a-kjokken", "hus-nedre-a-stue", "hus-nedre-a-bad"],
+      "hus-nedre-a-gang": ["hus-nedre-a-stue", "hus-nedre-a-soverom-1", "hus-nedre-a-bad-1"],
+      "hus-nedre-a-soverom-1": ["hus-nedre-a-gang"],
+      "hus-nedre-a-bad-1": ["hus-nedre-a-gang"],
+      "hus-nedre-b-terrasse": ["hus-nedre-b-stue", "hus-nedre-a-terrasse", "hus-ovre-a-terrasse"],
+      "hus-nedre-b-stue": ["hus-nedre-b-terrasse", "hus-nedre-b-kjokken", "hus-nedre-b-gang", "hus-nedre-b-soverom"],
+      "hus-nedre-b-kjokken": ["hus-nedre-b-stue", "hus-nedre-b-soverom"],
+      "hus-nedre-b-soverom": ["hus-nedre-b-kjokken", "hus-nedre-b-stue"],
+      "hus-nedre-b-gang": ["hus-nedre-b-stue", "hus-nedre-b-soverom-2"],
+      "hus-nedre-b-soverom-2": ["hus-nedre-b-gang"],
+      "hus-ovre-a-terrasse": ["hus-ovre-a-stue", "hus-ovre-b-terrasse", "hus-nedre-b-terrasse"],
+      "hus-ovre-a-stue": ["hus-ovre-a-terrasse", "hus-ovre-a-kjokken", "hus-ovre-a-gang", "hus-ovre-a-soverom"],
+      "hus-ovre-a-kjokken": ["hus-ovre-a-stue", "hus-ovre-a-soverom"],
+      "hus-ovre-a-bad": ["hus-ovre-a-soverom"],
+      "hus-ovre-a-soverom": ["hus-ovre-a-kjokken", "hus-ovre-a-stue", "hus-ovre-a-bad"],
+      "hus-ovre-a-gang": ["hus-ovre-a-stue", "hus-ovre-a-soverom-1", "hus-ovre-a-bad-1"],
+      "hus-ovre-a-soverom-1": ["hus-ovre-a-gang"],
+      "hus-ovre-a-bad-1": ["hus-ovre-a-gang"],
+      "hus-ovre-b-terrasse": ["hus-ovre-b-stue", "hus-ovre-a-terrasse", "hus-nedre-a-terrasse"],
+      "hus-ovre-b-stue": ["hus-ovre-b-terrasse", "hus-ovre-b-kjokken", "hus-ovre-b-gang", "hus-ovre-b-soverom"],
+      "hus-ovre-b-kjokken": ["hus-ovre-b-stue", "hus-ovre-b-soverom"],
+      "hus-ovre-b-soverom": ["hus-ovre-b-kjokken", "hus-ovre-b-stue"],
+      "hus-ovre-b-gang": ["hus-ovre-b-stue", "hus-ovre-b-soverom-2"],
+      "hus-ovre-b-soverom-2": ["hus-ovre-b-gang"]
     }
    }
   },

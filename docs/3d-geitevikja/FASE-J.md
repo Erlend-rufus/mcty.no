@@ -163,7 +163,7 @@ Naboene er rettet ett sted: badet i 2. etasje i bolig A har døra mot soverommet
 kjøkkenet, så badet er nå nabo med soverommet.
 
 Veifinneren ligger i egen fil og hentes første gang et bilde har markører, så koden for
-360-visningen holder vektgrensen i `test_360.js` (20 kB komprimert). Filen selv er 1,9 kB.
+360-visningen holder vektgrensen i `test_360.js` (20 kB komprimert). Filen selv er 2,3 kB.
 
 Kontrollert i alle 14 panoramaene, ett skjermbilde per markør:
 `kontroll/faseJ-markorer-1.jpg` og `kontroll/faseJ-markorer-2.jpg`. `test_360.js` kontrollerer
@@ -171,3 +171,48 @@ i tillegg at hver markør gjennom en dør ligger innenfor en døråpning i model
 mellom etasjene går i trappa og at fri sikt bare brukes der det er riktig.
 
 Svakt: terrassemarkøren mot det andre huset peker fortsatt i rett linje, gjennom eget hus.
+
+## 7. Full omvisning i alle fire boligene
+
+Fram til nå hadde bare bolig A i nedre hus og bolig B i øvre hus alle rommene. De to andre
+hadde terrasse og stue. Nå har alle fire full omvisning, 28 punkter i fire deler:
+
+| Del | Punkter |
+|---|---|
+| Nedre hus, bolig A | 8 (som før) |
+| Nedre hus, bolig B | 6: terrasse, stue, kjøkken, soverom 2. etasje, gang og trapp, soverom 1. etasje |
+| Øvre hus, bolig A | 8: terrasse, stue, kjøkken, bad og soverom 2. etasje, gang og trapp, soverom og bad 1. etasje |
+| Øvre hus, bolig B | 6 (som før) |
+
+De ti nye punktene står i `data/geitevikja.modell.json` under `viser.panorama.inne`, med samme
+kamerapunkt i byggets lokale mm som samme boligtype i det andre huset. Rekkefølge og naboer står
+under `viser.panorama.omvisning`. Terrassene er naboer med stuen i egen bolig, naboterrassen i
+samme hus og terrassen rett overfor i det andre huset.
+
+Markørene bruker veifinneren fra punkt 6 uten endringer i reglene. To ting er lagt til fordi
+det nå er flere naboer per bilde: markører gjennom samme åpning står over hverandre, og
+markørene mot en annen bolig har boligen eller huset i navnet («Bolig B, terrassen»,
+«Øvre hus, terrassen»).
+
+### Rendring
+
+Samme oppskrift som fase H (`FASE-H.md`, kjørebok i `FASE-C-gpu.md`): `rendre_360.py` fra
+`geitevikja-v7.blend`, 8448 x 4096, 256 stråler, på en leid L40S. Scenen lå alt i
+`/workspace/mcty-gpu/faseg/` og ble lenket inn. Først alle ti i prøvekvalitet (11 s hvert) for
+å se at kameraene sto riktig og at rommene var møblert, så full kvalitet (rundt 3 min hvert).
+Leien kostet 43,3 kreditter (37 min, hvorav 31 min rendring). EXR-filene ligger i `/home/user/mcty-ressurser/faseJ/exr/`.
+
+Fremkalling lokalt, som før, til samme formater (webp i 1024, 2048 og 4096, og fliser i 8192):
+
+    flock /home/user/mcty-ressurser/render.lock \
+      python3 docs/3d-geitevikja/tools/scene/fremkall_360.py fremkall \
+      --inn /home/user/mcty-ressurser/faseJ/exr --punkt <de ti id-ene> \
+      --kontroll /home/user/mcty-ressurser/faseJ/kontroll
+
+Kontrollark: `kontroll/faseJ-omvisning-nye.jpg` (de ti nye bildene) og
+`kontroll/faseJ-markorer-3.jpg` til `-5.jpg` (markørene i de to boligene som er nye). `test_360.js` venter nå 28 punkter
+i fire lister.
+
+Svakt: de nye bildene er rendret med samme soltidspunkt som resten. Bolig A i øvre hus og
+bolig B i nedre hus er speilvendte utgaver av samme plan, så bildene ligner mye på dem som
+fantes. Listen i omvisningen er blitt lang på mobil (28 punkter).
