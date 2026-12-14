@@ -1,7 +1,7 @@
 {
  "_merknad": "360-bilder til assets/3d/viser-360.js. Skrives av docs/3d-geitevikja/tools/scene/fremkall_360.py. pos er x øst, y nord og kote i meter fra modellorigo. midt_retning er kompassretningen i rutenettet midt i bildet, og retningen øker mot høyre. Bildene er illustrasjoner.",
  "versjon": 1,
- "oppdatert": "2026-12-13",
+ "oppdatert": "2026-12-14",
  "bilder": [
   {
    "id": "hus-nedre-a-terrasse",
@@ -22,27 +22,27 @@
      "fil": "hus-nedre-a-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 29160,
+     "byte": 30644,
      "kvalitet": 80
     },
     {
      "fil": "hus-nedre-a-terrasse-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 181958,
+     "byte": 188598,
      "kvalitet": 90
     },
     {
      "fil": "hus-nedre-a-terrasse-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 730412,
+     "byte": 768264,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1850850,
+     "byte": 1984312,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -64,7 +64,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 161.8,
+   "sekunder": 145.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -72,9 +72,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.021,
-    "nabokolonner": 0.0445,
-    "andel_storre": 0.793
+    "sprang": 0.0137,
+    "nabokolonner": 0.0452,
+    "andel_storre": 0.948
    }
   },
   {
@@ -174,27 +174,27 @@
      "fil": "hus-nedre-b-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 30880,
+     "byte": 32596,
      "kvalitet": 80
     },
     {
      "fil": "hus-nedre-b-terrasse-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 193224,
+     "byte": 204038,
      "kvalitet": 90
     },
     {
      "fil": "hus-nedre-b-terrasse-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 795496,
+     "byte": 842636,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 2047222,
+     "byte": 2204540,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -216,7 +216,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 167.9,
+   "sekunder": 156.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -224,9 +224,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0903,
-    "nabokolonner": 0.0453,
-    "andel_storre": 0.095
+    "sprang": 0.1032,
+    "nabokolonner": 0.045,
+    "andel_storre": 0.071
    }
   },
   {
@@ -326,27 +326,27 @@
      "fil": "hus-ovre-a-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 26984,
+     "byte": 27856,
      "kvalitet": 80
     },
     {
      "fil": "hus-ovre-a-terrasse-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 176600,
+     "byte": 181220,
      "kvalitet": 90
     },
     {
      "fil": "hus-ovre-a-terrasse-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 719890,
+     "byte": 738160,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1846008,
+     "byte": 1921990,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -368,7 +368,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 165.6,
+   "sekunder": 148.3,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -376,9 +376,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0262,
-    "nabokolonner": 0.0445,
-    "andel_storre": 0.658
+    "sprang": 0.0241,
+    "nabokolonner": 0.0437,
+    "andel_storre": 0.69
    }
   },
   {
@@ -478,27 +478,27 @@
      "fil": "hus-ovre-b-terrasse-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 28006,
+     "byte": 28008,
      "kvalitet": 80
     },
     {
      "fil": "hus-ovre-b-terrasse-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 170220,
+     "byte": 171946,
      "kvalitet": 90
     },
     {
      "fil": "hus-ovre-b-terrasse-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 682290,
+     "byte": 691928,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 1766638,
+     "byte": 1821786,
      "kvalitet": 90,
      "fliser": {
       "kolonner": 4,
@@ -520,7 +520,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 153.2,
+   "sekunder": 144.1,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -528,9 +528,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0161,
-    "nabokolonner": 0.0327,
-    "andel_storre": 0.877
+    "sprang": 0.0163,
+    "nabokolonner": 0.0325,
+    "andel_storre": 0.874
    }
   },
   {
@@ -630,27 +630,27 @@
      "fil": "ute-fugl-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 36204,
+     "byte": 32454,
      "kvalitet": 80
     },
     {
      "fil": "ute-fugl-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 225452,
+     "byte": 212332,
      "kvalitet": 90
     },
     {
      "fil": "ute-fugl-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 905256,
+     "byte": 878486,
      "kvalitet": 92
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 2309942,
+     "byte": 2225134,
      "kvalitet": 88,
      "fliser": {
       "kolonner": 4,
@@ -672,7 +672,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 200.4,
+   "sekunder": 158.3,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -680,9 +680,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0686,
-    "nabokolonner": 0.0579,
-    "andel_storre": 0.26
+    "sprang": 0.062,
+    "nabokolonner": 0.0554,
+    "andel_storre": 0.339
    }
   },
   {
@@ -704,28 +704,28 @@
      "fil": "ute-sjo-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 48386,
+     "byte": 45280,
      "kvalitet": 80
     },
     {
      "fil": "ute-sjo-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 288806,
+     "byte": 286940,
      "kvalitet": 90
     },
     {
      "fil": "ute-sjo-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 943768,
+     "byte": 949590,
      "kvalitet": 89
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 2252938,
-     "kvalitet": 83,
+     "byte": 2277618,
+     "kvalitet": 84,
      "fliser": {
       "kolonner": 4,
       "rader": 2,
@@ -746,7 +746,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 133.9,
+   "sekunder": 486.2,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -754,9 +754,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.0707,
-    "nabokolonner": 0.0757,
-    "andel_storre": 0.59
+    "sprang": 0.0616,
+    "nabokolonner": 0.0718,
+    "andel_storre": 0.681
    }
   },
   {
@@ -778,28 +778,28 @@
      "fil": "ute-tomta-1024.webp",
      "bredde": 1024,
      "hoyde": 512,
-     "byte": 37890,
+     "byte": 38464,
      "kvalitet": 80
     },
     {
      "fil": "ute-tomta-2048.webp",
      "bredde": 2048,
      "hoyde": 1024,
-     "byte": 292370,
+     "byte": 304932,
      "kvalitet": 90
     },
     {
      "fil": "ute-tomta-4096.webp",
      "bredde": 4096,
      "hoyde": 2048,
-     "byte": 931960,
-     "kvalitet": 88
+     "byte": 940140,
+     "kvalitet": 87
     },
     {
      "bredde": 8192,
      "hoyde": 4096,
-     "byte": 2966472,
-     "kvalitet": 88,
+     "byte": 2897066,
+     "kvalitet": 87,
      "fliser": {
       "kolonner": 4,
       "rader": 2,
@@ -820,7 +820,7 @@
    "rendret": "2026-12-13",
    "kvalitet": "gpu",
    "straler": 256,
-   "sekunder": 164.8,
+   "sekunder": 490.5,
    "strimler": 1,
    "eksponering": -2.3,
    "utjevning": 0.0,
@@ -828,9 +828,9 @@
    "hvitbalanse": 0.0,
    "lysfarge_inne": null,
    "som": {
-    "sprang": 0.1044,
-    "nabokolonner": 0.0795,
-    "andel_storre": 0.273
+    "sprang": 0.0877,
+    "nabokolonner": 0.0805,
+    "andel_storre": 0.414
    }
   }
  ]

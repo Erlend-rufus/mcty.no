@@ -56,13 +56,18 @@ const TONER = {
 };
 
 /*
- * Kystlynghei i stedet for plen: gresset brytes opp i flekker der lyng og mose tar over, noe av det
+ * Fase G: bakkedekket følger det eieren har observert på stedet (Google Street View, mai 2026): mest
+ * grønt gress og eng mellom berget, lite lyng, og grå gneis med rosa årer. Ingen bilder er brukt.
+ * Gresset brytes fortsatt opp i flekker der lyng og mose tar over, litt av det
  * er vissent, og bakken er mørkere og litt blankere der den er fuktig. Samme grep som i
  * Blender-scenen (tools/scene/terreng.py). Mønsteret er regnet, ikke målt.
  */
 const HEI = {
   flekk: [0.36, 0.6],          /* terskler for heiflekkene i støyen */
-  utGress: 0.72,               /* så mye av gresset som går ut i flekkene */
+  utGress: 0.22,               /* så mye av gresset som går ut i flekkene (fase G: var 0,72) */
+  eng: 0.72,                   /* fase G: så mye av lyngen i kartet som vises som gress og eng der det ikke er bratt */
+  bergtone: [0.74, 0.75, 0.78], /* fase G: grå gneis, mørkere og kjøligere enn teksturens lyse svaberg */
+  gresstone: [0.74, 0.92, 0.6], /* fase G: frodig grønt gress */
   tilMose: 0.3,                /* så mye av det som blir mose, resten blir lyng */
   vissen: [1.25, 1.02, 0.56],  /* fargen på vissent gress, ganget med gressets lyshet */
   fukt: 0.3,                   /* mørkning i fuktige flekker */
@@ -202,6 +207,9 @@ uniform vec3 uToneGress;
 uniform vec3 uToneMose;
 uniform vec3 uToneFjaere;
 uniform vec3 uToneGrus;
+uniform float uEng;           /* andelen av lyngen som vises som gress der det ikke er bratt */
+uniform vec3 uBergtone;
+uniform vec3 uGresstone;
 uniform vec4 uHei;            /* terskler for heiflekkene, hvor mye gress som går ut, og hvor mye av det som blir mose */
 uniform vec3 uVissen;         /* fargen på vissent gress, ganget med gressets lyshet */
 uniform vec2 uFukt;           /* fuktige flekker: mørkning og hvor mye blankere */
@@ -300,8 +308,16 @@ const FARGE = {
     w = mix(w, s, inne);
   }
 #endif
+  {
+    float eng = uEng * w.y * (1.0 - smoothstep(16.0, 30.0, helning));
+    w.z += eng;
+    w.y -= eng;
+  }
   float wF = 1.0 - smoothstep(0.4, 1.4, kote + 0.6 * st);
   w *= 1.0 - wF;
+  /* Rosa årer i gneisen: smale bånd langs strøket. Regnet, ikke målt. */
+  float are = lysStoy(vec2(p.x * 0.3 + middels * 2.0, p.y * 2.4) + 23.0);
+  vec3 bergtone = uBergtone * mix(vec3(1.0), vec3(1.55, 1.06, 0.98), 0.55 * smoothstep(0.6, 0.68, are) * (1.0 - smoothstep(0.72, 0.8, are)));
   vec3 c = vec3(0.0);
 #ifdef LYS_TEKSTUR
   vec3 cB = texture2D(tBerg, p / uFlis.x).rgb;
@@ -320,14 +336,14 @@ const FARGE = {
   /* Lyngen skifter mellom brunt og rustrødt. Gresset er gulgrønt og vissent i flekker, ikke plengrønt. */
   cL *= mix(vec3(0.94, 1.0, 1.02), vec3(1.2, 0.95, 0.84), smoothstep(0.4, 0.75, flekk));
   vec3 cG = texture2D(tGress, p / uFlis.z).rgb;
-  cG = mix(cG, dot(cG, vec3(0.3, 0.6, 0.1)) * uVissen, 0.3 + 0.45 * vissen);
-  c = cB * w.x + cL * w.y + cG * (w.z * 0.8) + texture2D(tMose, p / uFlis.w).rgb * w.w
+  cG = mix(cG * uGresstone, dot(cG, vec3(0.3, 0.6, 0.1)) * uVissen, 0.06 + 0.2 * vissen);
+  c = cB * bergtone * w.x + cL * w.y + cG * (w.z * 0.8) + texture2D(tMose, p / uFlis.w).rgb * w.w
     + texture2D(tFjaere, p / uFlisFjaere).rgb * wF;
 #else
   float fin = lysStoy(p * 1.7 + 5.0);
   float naer = 1.0 - smoothstep(0.15, 0.6, fwidth(p.x) + fwidth(p.y));
-  vec3 cG = mix(uToneGress, dot(uToneGress, vec3(0.3, 0.6, 0.1)) * uVissen, 0.3 + 0.45 * vissen);
-  c = uToneBerg * (0.9 + 0.2 * middels) * w.x + uToneLyng * w.y + cG * w.z + uToneMose * w.w + uToneFjaere * wF;
+  vec3 cG = mix(uToneGress * uGresstone, dot(uToneGress, vec3(0.3, 0.6, 0.1)) * uVissen, 0.06 + 0.2 * vissen);
+  c = uToneBerg * bergtone * (0.9 + 0.2 * middels) * w.x + uToneLyng * w.y + cG * w.z + uToneMose * w.w + uToneFjaere * wF;
   c *= 1.0 + (fin - 0.5) * 0.3 * naer;
 #endif
   c *= 0.74 + 0.52 * grov;
@@ -515,6 +531,9 @@ export function koble({ T, rot, modell, renderer, scene, kamera, deler, kvalitet
     uToneGrus: { value: tone('grus') },
     uHei: { value: new T.Vector4(HEI.flekk[0], HEI.flekk[1], HEI.utGress, HEI.tilMose) },
     uVissen: { value: new T.Vector3(...HEI.vissen) },
+    uEng: { value: HEI.eng },
+    uBergtone: { value: new T.Vector3(...HEI.bergtone) },
+    uGresstone: { value: new T.Vector3(...HEI.gresstone) },
     uFukt: { value: new T.Vector2(HEI.fukt, HEI.blank) },
     uSpeilstyrke: { value: 1 / INNSTILLING.eksponering },
     /* Himmelbildene. Fylles når detaljene er lastet. */

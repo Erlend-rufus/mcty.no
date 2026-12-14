@@ -108,20 +108,23 @@ VEGG_NED_M = 0.5           # veggene føres så langt under laveste terrengpunkt
 VINDU = {"bredde": 1.0, "bredder": (0.8, 1.0, 1.3), "hoyde": 1.15, "brystning": 0.9, "etasje": 2.7, "avstand": 3.4,
          "min_vegg": 4.5, "andel": 0.62, "etasje_andel": 0.85, "flytt": 0.35, "ut": 0.05, "karm": 0.07}
 
-# Veggfarger. Ikke målt: laserdata har ingen farge. Nøytrale, lite mettede toner som er vanlige på
-# trehus på Vestlandet (brukket hvit, grått, sand, oker, dempet rød, beiset mørk), fordelt etter byggets
-# plassering (fast, ikke tilfeldig per kjøring). Tonene er holdt i mellomsjiktet: den lyseste er en
-# brukket gråhvit, så ingen vegg lyser opp i bildet. Illustrasjon.
-PALETT = [("gråhvit", "#C9C6BD"), ("varm grå", "#A8A196"), ("lys grå", "#B5B4AD"), ("grå", "#8E8F8B"), ("mørk grå", "#62656A"),
-          ("sand", "#B3A892"), ("blågrå", "#7F8A90"), ("dempet rød", "#7A5049"), ("oker", "#A39068"), ("brunsvart", "#4D4741"),
-          ("grågrønn", "#828979")]
-# Bygg med stor fasade (to etasjer eller mer til gesims, eller en vegg over 18 m) får ikke de to lyseste
-# tonene og ikke de to varme (sand og oker), som lyser gult i lavt kveldslys. En stor, lys vegg tar
-# oppmerksomheten fra husene på tomta. Antatt, som resten av fargene.
-STOR_FASADE = {"gesims_m": 5.5, "vegg_m": 18.0, "lyse": ("gråhvit", "lys grå", "sand", "oker"),
-               "rolige": ("varm grå", "grå", "grågrønn", "blågrå", "mørk grå")}
+# Veggfarger. Ikke målt: laserdata har ingen farge. Fase G: fargene er lagt i retningen eieren har observert i
+# Google Street View (mai 2026): hvite rekkehus med enkelte mørkegrå fasader, et rødt hus med mørkt saltak og et
+# hvitt hus med mørkt tak. Bildene er bare brukt som faktareferanse. Ingen farge er målt i dem, og hvilket bygg
+# som har hvilken farge, er bare delvis avklart. Regelen under er fast (ikke tilfeldig per kjøring). Illustrasjon.
+PALETT = [("hvit", "#E2E0D8"), ("brukket hvit", "#D5D1C5"), ("lys grå", "#B5B4AD"), ("brun beis", "#5C4838"), ("grå", "#8E8F8B"),
+          ("hvit", "#E2E0D8"), ("mørk grå", "#4F5256"), ("rød", "#8C302B")]
+# Rekkehus og andre sammenbygde boliger (Matrikkelens bygningstyper under) og bygg med flatt tak: hvite, og hver
+# tredje gruppe mørk grå.
+REKKEHUSTYPER = (121, 122, 123, 124, 131, 133, 135, 136, 141, 142, 143, 144, 145, 146)
+# Faste valg. N21 og N22 er bygget rett nord for tomta (Matrikkelen: bygningstype 131, rekkehus, pulttak).
+# Den største delen er hvit og endedelen mørk grå. N18 er valgt som det røde huset med saltak: hvilket hus
+# som er rødt i virkeligheten, er ikke avklart.
+FAST_FARGE = {"N21": "mørk grå", "N22": "hvit", "N18": "rød", "N19": "hvit", "N19b": "hvit"}
+# Enebolig- og uthusgruppene veksler mellom disse (rød er holdt til ett hus)
+ANDRE = ("hvit", "brukket hvit", "lys grå", "brun beis", "grå", "hvit", "mørk grå")
 VEGG_NEDE = 0.86            # antatt. Veggfargen er litt mørkere nederst (sprut og mindre himmellys) enn øverst
-TAKFARGE = "#454A50"        # mørk grå, antrasitt
+TAKFARGE = "#3A3E43"        # mørk grå, antrasitt. Fase G: litt mørkere, takene på stedet er mørke
 VINDUFARGE = "#39434A"      # grått glass som speiler himmelen. Lysere enn før, så vinduene ikke står som mørke ruter
 KARMFARGE = "#BDBAB2"       # lyse, grå karmer, bare i filen til Blender
 BOLIGTYPER = range(100, 200)   # Matrikkelens bygningstyper 1xx er boliger (og garasjer, uthus og naust: 18x)
@@ -1135,19 +1138,19 @@ def etterbehandle(deler: list, felt: Felt, k: dict, modell: dict, punkter: list,
     for d in vist:
         typer.setdefault(d["kropp"], []).extend(p["bygningstype"] for p in d["punkt"] if p["bygningstype"])
     alle_traer = np.array([[r[0], r[1]] for r in traer["traer"]["rader"]]) if traer else np.zeros((0, 2))
-    # Stor fasade: høyeste gesims og lengste vegg i gruppen (alle deler med samme farge).
-    stor = {}
-    for d in vist:
-        ring = np.array(d["vegg_utm"].exterior.coords)
-        lengst = float(np.hypot(*np.diff(ring, axis=0).T).max())
-        stor[d["komp"]] = stor.get(d["komp"], False) or d["hoyder"]["gesimshoyde_m"] >= STOR_FASADE["gesims_m"] or lengst >= STOR_FASADE["vegg_m"]
     navn_til_farge = dict(PALETT)
+    rekke = {}
+    for d in vist:
+        rekke[d["komp"]] = rekke.get(d["komp"], False) or d["modell"]["form"] == "flatt" or any(t in REKKEHUSTYPER for t in typer[d["kropp"]])
     for d in vist:
         m = d["modell"]
-        d["farge"] = PALETT[(d["komp"] * 7 + 3) % len(PALETT)]
-        if stor[d["komp"]] and d["farge"][0] in STOR_FASADE["lyse"]:
-            rolig = STOR_FASADE["rolige"][(d["komp"] * 7 + 3) % len(STOR_FASADE["rolige"])]
-            d["farge"] = (rolig, navn_til_farge[rolig])
+        if d["id"] in FAST_FARGE:
+            navn = FAST_FARGE[d["id"]]
+        elif rekke[d["komp"]]:
+            navn = "mørk grå" if d["komp"] % 3 == 0 else "hvit"
+        else:
+            navn = ANDRE[(d["komp"] * 3 + 1) % len(ANDRE)]
+        d["farge"] = (navn, navn_til_farge[navn])
         d["vinduer_mulig"] = any(t in BOLIGTYPER and t not in UTEN_VINDU for t in typer[d["kropp"]])
         d["har_punkt"] = d["komp"] in med_punkt
         d["traer"] = [int(i) for i in np.flatnonzero(contains_xy(d["vegg_utm"], alle_traer[:, 0], alle_traer[:, 1]))] if len(alle_traer) else []
@@ -1462,9 +1465,10 @@ def main() -> int:
                  "hoyder": "gesims er takflaten ved laveste takkant, møne er høyeste punkt på takflaten. Høydene i meter er regnet fra snittet av terrenget langs veggene.",
                  "restavvik": "overflatemodell minus tilpasset takflate, i rutene som ligger minst 0,7 m innenfor takkanten"},
         "antakelser": {"takutstikk_m": TAKUTSTIKK_M, "taktykkelse_m": TAKTYKKELSE_M, "vegg_under_laveste_terreng_m": VEGG_NED_M,
-                       "veggfarger": "ikke målt, antatt. Fast palett med nøytrale, lite mettede farger, én farge per gruppe av sammenbygde deler. "
-                                     "Fargen er litt mørkere nederst på veggen enn øverst. Bygg med stor fasade får ikke de to lyseste tonene og ikke sand eller oker",
-                       "vegg_nede": VEGG_NEDE, "stor_fasade": STOR_FASADE, "takfarge": TAKFARGE,
+                       "veggfarger": "ikke målt. Fargene er lagt i retningen som er observert i Google Street View (mai 2026): hvite rekkehus "
+                                     "med enkelte mørkegrå fasader, ett rødt hus og mørke tak. Hvilket bygg som har hvilken farge, er bare delvis avklart. "
+                                     "Fargen er litt mørkere nederst på veggen enn øverst",
+                       "vegg_nede": VEGG_NEDE, "faste_farger": FAST_FARGE, "rekkehustyper": list(REKKEHUSTYPER), "takfarge": TAKFARGE,
                        "vinduer": "ikke målt, antatt. Få flater, ujevnt fordelt etter en fast regel, på deler der Matrikkelen har et boligpunkt "
                                   "(bygningstype 111 til 179). Antall, størrelse og plassering sier ingenting om de virkelige vinduene",
                        "vindu": VINDU, "vindufarge": VINDUFARGE},

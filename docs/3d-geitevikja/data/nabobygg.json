@@ -25,26 +25,32 @@
   "takutstikk_m": 0.3,
   "taktykkelse_m": 0.25,
   "vegg_under_laveste_terreng_m": 0.5,
-  "veggfarger": "ikke målt, antatt. Fast palett med nøytrale, lite mettede farger, én farge per gruppe av sammenbygde deler. Fargen er litt mørkere nederst på veggen enn øverst. Bygg med stor fasade får ikke de to lyseste tonene og ikke sand eller oker",
+  "veggfarger": "ikke målt. Fargene er lagt i retningen som er observert i Google Street View (mai 2026): hvite rekkehus med enkelte mørkegrå fasader, ett rødt hus og mørke tak. Hvilket bygg som har hvilken farge, er bare delvis avklart. Fargen er litt mørkere nederst på veggen enn øverst",
   "vegg_nede": 0.86,
-  "stor_fasade": {
-   "gesims_m": 5.5,
-   "vegg_m": 18.0,
-   "lyse": [
-    "gråhvit",
-    "lys grå",
-    "sand",
-    "oker"
-   ],
-   "rolige": [
-    "varm grå",
-    "grå",
-    "grågrønn",
-    "blågrå",
-    "mørk grå"
-   ]
+  "faste_farger": {
+   "N21": "mørk grå",
+   "N22": "hvit",
+   "N18": "rød",
+   "N19": "hvit",
+   "N19b": "hvit"
   },
-  "takfarge": "#454A50",
+  "rekkehustyper": [
+   121,
+   122,
+   123,
+   124,
+   131,
+   133,
+   135,
+   136,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146
+  ],
+  "takfarge": "#3A3E43",
   "vinduer": "ikke målt, antatt. Få flater, ujevnt fordelt etter en fast regel, på deler der Matrikkelen har et boligpunkt (bygningstype 111 til 179). Antall, størrelse og plassering sier ingenting om de virkelige vinduene",
   "vindu": {
    "bredde": 1.0,
@@ -64,16 +70,20 @@
  },
  "palett": [
   {
-   "navn": "gråhvit",
-   "hex": "#C9C6BD"
+   "navn": "hvit",
+   "hex": "#E2E0D8"
   },
   {
-   "navn": "varm grå",
-   "hex": "#A8A196"
+   "navn": "brukket hvit",
+   "hex": "#D5D1C5"
   },
   {
    "navn": "lys grå",
    "hex": "#B5B4AD"
+  },
+  {
+   "navn": "brun beis",
+   "hex": "#5C4838"
   },
   {
    "navn": "grå",
@@ -81,31 +91,11 @@
   },
   {
    "navn": "mørk grå",
-   "hex": "#62656A"
+   "hex": "#4F5256"
   },
   {
-   "navn": "sand",
-   "hex": "#B3A892"
-  },
-  {
-   "navn": "blågrå",
-   "hex": "#7F8A90"
-  },
-  {
-   "navn": "dempet rød",
-   "hex": "#7A5049"
-  },
-  {
-   "navn": "oker",
-   "hex": "#A39068"
-  },
-  {
-   "navn": "brunsvart",
-   "hex": "#4D4741"
-  },
-  {
-   "navn": "grågrønn",
-   "hex": "#828979"
+   "navn": "rød",
+   "hex": "#8C302B"
   }
  ],
  "terskler": {
@@ -322,7 +312,7 @@
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
     "navn": "mørk grå",
-    "hex": "#62656A",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -403,8 +393,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -479,8 +469,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -578,8 +568,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "sand",
-    "hex": "#B3A892",
+    "navn": "lys grå",
+    "hex": "#B5B4AD",
     "malt": false
    },
    "vinduer": {
@@ -672,8 +662,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -766,8 +756,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grågrønn",
-    "hex": "#828979",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -848,8 +838,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -930,8 +920,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grå",
-    "hex": "#8E8F8B",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -994,8 +984,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": false,
    "veggfarge": {
-    "navn": "dempet rød",
-    "hex": "#7A5049",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1068,8 +1058,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grå",
-    "hex": "#8E8F8B",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1150,8 +1140,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grågrønn",
-    "hex": "#828979",
+    "navn": "lys grå",
+    "hex": "#B5B4AD",
     "malt": false
    },
    "vinduer": {
@@ -1232,8 +1222,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "blågrå",
-    "hex": "#7F8A90",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1314,8 +1304,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "lys grå",
-    "hex": "#B5B4AD",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -1378,8 +1368,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -1454,8 +1444,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -1536,8 +1526,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -1618,8 +1608,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "sand",
-    "hex": "#B3A892",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1696,8 +1686,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "brun beis",
+    "hex": "#5C4838",
     "malt": false
    },
    "vinduer": {
@@ -1778,8 +1768,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "rød",
+    "hex": "#8C302B",
     "malt": false
    },
    "vinduer": {
@@ -1854,8 +1844,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1918,8 +1908,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -1982,8 +1972,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": false,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -2065,8 +2055,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "blågrå",
-    "hex": "#7F8A90",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -2140,8 +2130,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "blågrå",
-    "hex": "#7F8A90",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -2228,8 +2218,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "dempet rød",
-    "hex": "#7A5049",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -2310,8 +2300,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "dempet rød",
-    "hex": "#7A5049",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -2456,8 +2446,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grågrønn",
-    "hex": "#828979",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -2543,8 +2533,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "blågrå",
-    "hex": "#7F8A90",
+    "navn": "brun beis",
+    "hex": "#5C4838",
     "malt": false
    },
    "vinduer": {
@@ -2625,8 +2615,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "lys grå",
-    "hex": "#B5B4AD",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -2711,8 +2701,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -2786,8 +2776,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grågrønn",
-    "hex": "#828979",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -2874,8 +2864,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -2956,8 +2946,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -3032,8 +3022,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "oker",
-    "hex": "#A39068",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -3114,8 +3104,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "oker",
-    "hex": "#A39068",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -3190,8 +3180,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "oker",
-    "hex": "#A39068",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -3266,8 +3256,8 @@
    "sikkerhet": "lav",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "oker",
-    "hex": "#A39068",
+    "navn": "grå",
+    "hex": "#8E8F8B",
     "malt": false
    },
    "vinduer": {
@@ -3349,7 +3339,7 @@
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
     "navn": "mørk grå",
-    "hex": "#62656A",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -3434,8 +3424,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "gråhvit",
-    "hex": "#C9C6BD",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -3533,8 +3523,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "dempet rød",
-    "hex": "#7A5049",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -3608,8 +3598,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grå",
-    "hex": "#8E8F8B",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -3690,8 +3680,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "blågrå",
-    "hex": "#7F8A90",
+    "navn": "brukket hvit",
+    "hex": "#D5D1C5",
     "malt": false
    },
    "vinduer": {
@@ -3758,8 +3748,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": false,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -3830,8 +3820,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": false,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -3924,8 +3914,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "brunsvart",
-    "hex": "#4D4741",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -4006,8 +3996,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "sand",
-    "hex": "#B3A892",
+    "navn": "brun beis",
+    "hex": "#5C4838",
     "malt": false
    },
    "vinduer": {
@@ -4088,8 +4078,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "varm grå",
-    "hex": "#A8A196",
+    "navn": "mørk grå",
+    "hex": "#4F5256",
     "malt": false
    },
    "vinduer": {
@@ -4158,8 +4148,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "oker",
-    "hex": "#A39068",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -4240,8 +4230,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "mørk grå",
-    "hex": "#62656A",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -4310,8 +4300,8 @@
    "sikkerhet": "høy",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "dempet rød",
-    "hex": "#7A5049",
+    "navn": "hvit",
+    "hex": "#E2E0D8",
     "malt": false
    },
    "vinduer": {
@@ -4392,8 +4382,8 @@
    "sikkerhet": "middels",
    "gruppen_har_bygningspunkt": true,
    "veggfarge": {
-    "navn": "grågrønn",
-    "hex": "#828979",
+    "navn": "brun beis",
+    "hex": "#5C4838",
     "malt": false
    },
    "vinduer": {

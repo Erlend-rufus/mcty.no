@@ -3915,17 +3915,13 @@
    },
    {
     "id": "fra-vika",
-    "navn": "Husene og vika sett fra vest-sørvest, fra 160 meters avstand",
+    "navn": "Husene og vika sett fra vest, fra 220 meters avstand og kote 60",
     "type": "bane",
-    "retning_grader": 255,
-    "avstand_m": 160,
-    "kote": 20,
-    "ser_mot_kote": 6,
-    "bildevinkel_grader": 23,
-    "ser_mot_forskyvning_m": [
-     8,
-     -31.5
-    ],
+    "retning_grader": 270,
+    "avstand_m": 220,
+    "kote": 60,
+    "ser_mot_kote": 11,
+    "bildevinkel_grader": 24,
     "soltid": "2027-06-15T21:00+02:00",
     "eksponering": 0.0
    },
@@ -4165,6 +4161,7 @@
   "glass_alfa": 0.2,
   "soltid": "2027-06-15T20:30+02:00",
   "film_bildevinkel_grader": 28,
+  "_merknad_fase_g": "Fase G: fra-vika har nytt ståsted (270 grader, 220 m, kote 60, bildevinkel 24). Det gamle sto lavt i vest-sørvest, der målte bartrær skjulte det øvre huset. Det nye står høyere, viser begge husene og har sjøen nederst i bildet. De andre kameraene og filmbanen er som i fase F.",
   "_merknad_fase_f": "Fase F: ny bane fra vest til nordvest. Et knutepunkt kan ha ser_mot_forskyvning_m [øst, nord], som flytter punktet kameraet ser mot bort fra midten av bebyggelsen. Leses av tools/scene/gpuE/rendre_e.py. Den gamle tools/render_film.py og tools/gpu/pakk_scene.py leser ikke forskyvningen.",
   "_merknad_fase_e": "Fase E: stillbildene har egen soltid per kamera (feltet soltid), og filmen bruker film.soltid. Banen og soltidene leses av tools/scene/gpuE/rendre_e.py. Feltet sol over brukes bare av den gamle tools/render_film.py."
  },
