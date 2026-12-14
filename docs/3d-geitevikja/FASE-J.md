@@ -140,3 +140,34 @@ inne i vegger i noen av rommene. Merket «Illustrasjon» ligger over bildet i he
 Test: `node docs/3d-geitevikja/tools/test_inne.js http://localhost:8765 <mappe>` går inn,
 besøker alle rom på skrivebord og mobil og kontrollerer kameraplass, romnavn, mål, at
 merker ikke overlapper eller stikker utenfor, at arealer ikke vises, merkingen og Escape.
+
+## 6. Markørene i 360-omvisningen står i døråpningene
+
+Markørene sto i rett linje mot naborommets kamerapunkt, så de kunne se ut til å stå på en
+vegg. Nå regner `passasje` i den nye filen `assets/3d/viser-360-vei.js` ut hvor en faktisk
+går, fra modelldataene:
+
+| Vei | Markøren står |
+|---|---|
+| Dør mellom rommene (`interior.etasjer[].dorer`) | midt i døråpningen, den første døra på veien |
+| Mellom etasjene (`interior.trapp`) | på nederste trinn sett nedenfra, øverste trinn sett ovenfra |
+| Stue og terrasse (ingen innvendig dør) | der linja mellom punktene går gjennom fasaden, altså i skyvedøra |
+| Samme rom, eller hvert sitt hus | i naboens ståsted, som før |
+
+Markøren står 0,9 m over gulvet, men aldri mer enn rundt 15 grader under øyehøyde, så en
+åpning tett ved ståstedet ikke havner under bildekanten. To naboer gjennom samme åpning
+(stue og kjøkken sett fra soverommet) står over hverandre. Ved hopp åpnes neste bilde med
+blikket i gangretningen, som før.
+
+Naboene er rettet ett sted: badet i 2. etasje i bolig A har døra mot soverommet, ikke mot
+kjøkkenet, så badet er nå nabo med soverommet.
+
+Veifinneren ligger i egen fil og hentes første gang et bilde har markører, så koden for
+360-visningen holder vektgrensen i `test_360.js` (20 kB komprimert). Filen selv er 1,9 kB.
+
+Kontrollert i alle 14 panoramaene, ett skjermbilde per markør:
+`kontroll/faseJ-markorer-1.jpg` og `kontroll/faseJ-markorer-2.jpg`. `test_360.js` kontrollerer
+i tillegg at hver markør gjennom en dør ligger innenfor en døråpning i modellen, at veien
+mellom etasjene går i trappa og at fri sikt bare brukes der det er riktig.
+
+Svakt: terrassemarkøren mot det andre huset peker fortsatt i rett linje, gjennom eget hus.

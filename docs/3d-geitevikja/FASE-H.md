@@ -87,10 +87,9 @@ klikk på en markør, Enter i listen, Tab og Enter på en markør, Escape, og in
 
 ## Svakheter
 
-- Markørene peker mot naborommets kamerapunkt i rett linje. Gjennom en vegg kan det se ut som
-  markøren står på veggen, ikke i døra.
-- Bare bolig A i nedre hus og bolig B i øvre hus har full omvisning. De speilvendte boligene har
-  bare stuebildet.
+- Markørene pekte mot naborommets kamerapunkt i rett linje. Rettet i fase J, se `FASE-J.md` punkt 6.
+- Bare bolig A i nedre hus og bolig B i øvre hus hadde full omvisning. Rettet i fase J, se
+  `FASE-J.md` punkt 7.
 - Trappa har ikke eget punkt; gangpunktet i 1. etasje ser mot trappa.
 - Bildene er rendret med ett tidspunkt for sola. Rom mot nord blir mørkere og er løftet i
   fremkallingen.

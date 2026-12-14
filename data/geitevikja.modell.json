@@ -3969,7 +3969,7 @@
     }
    ],
    "omvisning": {
-    "_merknad": "Omvisning i 360-bilder, se docs/3d-geitevikja/FASE-H.md. 'deler' er rekkefølgen i punktlisten. 'naboer' gir de klikkbare markørene i bildet; retningen regnes fra ståstedene i manifestet. Punktene i 'inne' har ikke eget utsiktspunkt i 3D-visningen. 'eksponering_som' er scenekameraet rendre_360.py tar eksponeringen fra. Bolig B er speilet om skilleveggen (x = 14 400 minus x i bolig A).",
+    "_merknad": "Omvisning i 360-bilder, se docs/3d-geitevikja/FASE-H.md. 'deler' er rekkefølgen i punktlisten. 'naboer' gir de klikkbare markørene i bildet. Markøren settes i døråpningen, trappa eller fasadeåpningen mellom rommene (passasje i viser-360-vei.js, fra interior.etasjer[].dorer og interior.trapp), og i naboens ståsted når punktene står i samme rom. Badet i 2. etasje nås fra soverommet. Punktene i 'inne' har ikke eget utsiktspunkt i 3D-visningen. 'eksponering_som' er scenekameraet rendre_360.py tar eksponeringen fra. Bolig B er speilet om skilleveggen (x = 14 400 minus x i bolig A).",
     "deler": [
      {
       "navn": "Nedre hus, bolig A",
@@ -3983,9 +3983,9 @@
     "naboer": {
      "hus-nedre-a-terrasse": ["hus-nedre-a-stue", "hus-ovre-b-terrasse"],
      "hus-nedre-a-stue": ["hus-nedre-a-terrasse", "hus-nedre-a-kjokken", "hus-nedre-a-gang", "hus-nedre-a-soverom"],
-     "hus-nedre-a-kjokken": ["hus-nedre-a-stue", "hus-nedre-a-bad", "hus-nedre-a-soverom"],
-     "hus-nedre-a-bad": ["hus-nedre-a-kjokken"],
-     "hus-nedre-a-soverom": ["hus-nedre-a-kjokken", "hus-nedre-a-stue"],
+     "hus-nedre-a-kjokken": ["hus-nedre-a-stue", "hus-nedre-a-soverom"],
+     "hus-nedre-a-bad": ["hus-nedre-a-soverom"],
+     "hus-nedre-a-soverom": ["hus-nedre-a-kjokken", "hus-nedre-a-stue", "hus-nedre-a-bad"],
      "hus-nedre-a-gang": ["hus-nedre-a-stue", "hus-nedre-a-soverom-1", "hus-nedre-a-bad-1"],
      "hus-nedre-a-soverom-1": ["hus-nedre-a-gang"],
      "hus-nedre-a-bad-1": ["hus-nedre-a-gang"],
